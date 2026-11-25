@@ -1,0 +1,561 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дармал — Ө, Ү нь бүтэн кирилл фонтын сан</title>
+<meta name="description" content="Монгол кирилл фонтыг өөрийн үгээр туршиж, зэрэгцүүлж харьцуулна. Ө, Ү нь бүтэн зурагдсан фонт л орно.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fira+Sans+Extra+Condensed:wght@800;900&family=Fira+Sans:wght@400;500;700&family=Inter:wght@800&family=Roboto:wght@700&family=Noto+Sans:wght@700&family=IBM+Plex+Sans:wght@700&family=PT+Sans:wght@700&family=PT+Serif:wght@700&family=Noto+Serif:wght@700&family=Literata:wght@700&family=JetBrains+Mono:wght@700&family=PT+Mono&subset=cyrillic,cyrillic-ext&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fff; --surface: #f4f4f4; --ink: #111; --ink-muted: #5f6368;
+  --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  --accent: #1f30e0; --accent-ink: #fff;
+  --font-display: system-ui, sans-serif; --font-body: system-ui, sans-serif;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+  --t-small: 14px; --t-body: 17px; --t-lead: 20px; --t-h3: 24px;
+  --radius: 8px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 var(--t-body)/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4 {
+  margin: 0; font-family: var(--font-display); line-height: 1.08;
+  text-wrap: balance; overflow-wrap: anywhere;
+  hyphens: auto; hyphenate-limit-chars: 10 4 4;
+}
+p { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; }
+a { color: inherit; text-underline-offset: .2em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+input, select, textarea { font-size: max(16px, 1em); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
+* { caret-color: var(--accent); }
+.measure { max-width: 62ch; }
+.num, .price, time, dl.hours { font-variant-numeric: tabular-nums; }
+.grid > *, .row > * { min-width: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---- Дармал · Зурагт хуудас ---- */
+:root {
+  --bg: #F1F2EE; --surface: #FBFCFA; --ink: #111111; --ink-muted: #4A4D55;
+  --line: #111111; --rule: 4px;
+  --accent: #FF4B24; --accent-ink: #111111;
+  --signal: #FFD60A;
+  --field: #19278C; --field-ink: #F1F2EE;
+  --font-display: "Fira Sans Extra Condensed", "Arial Narrow", sans-serif;
+  --font-body: "Fira Sans", system-ui, sans-serif;
+  --t-h1: 104px; --t-h2: 72px; --t-h3: 32px; --t-lead: 21px; --t-body: 17px; --t-small: 14px;
+  --radius: 0px; --radius-key: 4px;
+  --pad: 40px;
+  --snap: cubic-bezier(.2, 0, 0, 1);
+}
+@media (max-width: 1200px) { :root { --t-h1: 84px; --t-h2: 64px; } }
+@media (max-width: 860px) { :root { --t-h1: 52px; --t-h2: 44px; --t-h3: 28px; --t-lead: 19px; --pad: 16px; } }
+
+h1, h2, h3 { font-weight: 900; letter-spacing: 0; }
+h1 { font-size: var(--t-h1); line-height: .98; }
+h2 { font-size: var(--t-h2); line-height: 1; }
+h3 { font-size: var(--t-h3); }
+.wrap { padding-inline: var(--pad); }
+.label { font-size: var(--t-small); font-weight: 500; }
+
+/* keys — буттон дарагдана */
+.key {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 8px 18px; cursor: pointer; text-decoration: none;
+  font: 700 16px/1.1 var(--font-body); color: var(--ink);
+  background: var(--surface); border: 3px solid var(--ink); border-bottom-width: 7px;
+  border-radius: var(--radius-key);
+  transition: transform .06s steps(1), border-bottom-width .06s steps(1), background-color .06s steps(1);
+}
+.key:hover { background: var(--signal); }
+.key:active, .key.is-down { transform: translateY(4px); border-bottom-width: 3px; }
+.key-primary { background: var(--accent); }
+.key-primary:hover { background: var(--signal); }
+.key-ink { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.key-ink:hover { background: var(--field); color: var(--field-ink); }
+.key-small { min-height: 44px; padding: 6px 12px; font-size: 17px; font-weight: 500; border-bottom-width: 5px; }
+.key svg { width: 18px; height: 18px; flex: none; }
+.key[disabled] { background: var(--bg); color: var(--ink-muted); border-color: var(--ink-muted); cursor: default; }
+
+/* nav */
+.nav { display: flex; align-items: center; gap: 28px; padding: 14px var(--pad); border-bottom: var(--rule) solid var(--ink); background: var(--bg); }
+.brand { font: 900 34px/1 var(--font-display); text-decoration: none; margin-right: auto; }
+.brand b { background: var(--ink); color: var(--bg); padding: 2px 8px 4px; font-weight: 900; }
+.nav-links { display: flex; gap: 22px; list-style: none; margin: 0; padding: 0; }
+.nav-links a { font-size: 17px; font-weight: 500; text-decoration: none; padding: 12px 0; border-bottom: 3px solid transparent; }
+.nav-links a:hover { border-bottom-color: var(--accent); }
+@media (max-width: 1180px) { .nav-links { display: none; } }
+
+/* 1 — нүүр */
+.hero { padding-top: 36px; }
+.hero-head { display: block; }
+.hero h1 .blk { display: inline-block; padding: 0 12px 6px; margin-left: -12px; }
+.blk-blue { background: var(--field); color: var(--field-ink); }
+.blk-ink { background: var(--ink); color: var(--bg); }
+.hero-side { display: flex; align-items: center; gap: 22px; margin-top: 18px; }
+.fact { display: inline-block; background: var(--signal); font: 900 30px/1 var(--font-display); padding: 8px 12px 10px; flex: none; transform: rotate(-2deg); }
+.hero-side p { font-size: var(--t-body); color: var(--ink-muted); max-width: 62ch; }
+.strip { margin-top: 28px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; border: var(--rule) solid var(--ink); background: var(--surface); }
+.strip label { display: flex; align-items: center; padding: 0 22px; font: 900 var(--t-h3)/1 var(--font-display); background: var(--ink); color: var(--bg); }
+.strip input { border: 0; background: transparent; padding: 14px 20px; font: 500 22px/1.2 var(--font-body); min-width: 0; width: 100%; outline-offset: -4px; }
+.strip input::placeholder { color: var(--ink-muted); }
+.strip .key { margin: 8px; }
+.presets { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-top: 12px; }
+.presets .label { margin-right: 6px; color: var(--ink-muted); }
+
+/* posters */
+.wall { margin-top: 28px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--rule); padding: var(--rule) var(--pad); }
+.poster { position: relative; outline: var(--rule) solid var(--ink); background: var(--surface); color: var(--ink); min-height: 540px; display: flex; }
+.poster.p-ink { background: var(--ink); color: var(--bg); }
+.poster.p-blue { background: var(--field); color: var(--field-ink); }
+.face { flex: 1; display: flex; flex-direction: column; padding: 18px 20px 20px; min-width: 0; }
+.face[hidden] { display: none; }
+.front { cursor: pointer; }
+.p-top { display: flex; justify-content: space-between; align-items: flex-start; }
+.p-no { font: 900 76px/.85 var(--font-display); }
+.p-red .p-no { color: var(--accent); }
+.p-price { font: 900 26px/1 var(--font-display); background: var(--signal); color: var(--ink); width: 58px; height: 58px; border-radius: 50%; display: grid; place-items: center; transform: rotate(-10deg); }
+.p-word { flex: 1; display: flex; align-items: center; font-weight: 700; line-height: 1; margin: 18px 0; overflow-wrap: anywhere; min-width: 0; font-size: 56px; }
+.p-rule { height: var(--rule); background: currentColor; }
+.p-bottom { display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding-top: 12px; }
+.p-name { font: 900 var(--t-h3)/1 var(--font-display); }
+.p-cat { font-size: var(--t-body); font-weight: 500; margin-top: 4px; }
+.p-ou { font-size: 92px; line-height: .9; font-weight: 700; white-space: nowrap; }
+.flip { margin-top: 16px; align-self: flex-start; }
+.back h3 { font-size: 44px; }
+.back dl { margin: 16px 0 0; display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; font-size: 17px; }
+.back dt { font-weight: 500; opacity: .75; }
+.back dd { margin: 0; font-weight: 700; }
+.back .abc { margin: 18px 0; padding: 14px 0; border-block: var(--rule) solid currentColor; font-size: 26px; line-height: 1.25; overflow-wrap: anywhere; }
+.back .acts { margin-top: auto; display: flex; flex-direction: column; gap: 10px; align-items: stretch; }
+
+/* 2 — гудамж */
+.street { position: relative; margin-top: 72px; border-block: var(--rule) solid var(--ink); background: var(--bg); height: 560px; overflow: hidden; isolation: isolate; }
+.street img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); }
+.street::after { content: ""; position: absolute; inset: 0; background: var(--field); mix-blend-mode: lighten; pointer-events: none; }
+.street-line { position: absolute; left: 0; bottom: 0; z-index: 2; background: var(--bg); padding: 22px var(--pad) 26px; max-width: 760px; border-top: var(--rule) solid var(--ink); border-right: var(--rule) solid var(--ink); }
+
+/* 3 — сан */
+.sec { padding-top: 96px; }
+.sec-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 24px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 0; border: var(--rule) solid var(--ink); }
+.tab { font: 900 30px/1 var(--font-display); padding: 12px 22px 14px; min-height: 56px; background: var(--surface); border: 0; border-right: var(--rule) solid var(--ink); cursor: pointer; }
+.tab:last-child { border-right: 0; }
+.tab:hover { background: var(--signal); }
+.tab[aria-selected="true"] { background: var(--ink); color: var(--bg); }
+.cat { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-flow: dense; gap: var(--rule); padding: var(--rule) var(--pad); }
+.cat .poster { grid-column: span 2; min-height: 480px; }
+.cat .poster.w-4 { grid-column: span 4; min-height: 560px; }
+.cat .poster.w-6 { grid-column: span 6; min-height: 380px; }
+.cat .poster.w-4 .p-no, .cat .poster.w-6 .p-no { font-size: 120px; }
+.cat .poster.w-4 .p-ou, .cat .poster.w-6 .p-ou { font-size: 150px; }
+.cat .poster[data-off] { display: none; }
+
+/* 4 — харьцуулах */
+.cmp { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border: var(--rule) solid var(--ink); }
+.cmp-side { padding: 24px 28px 28px; background: var(--surface); min-width: 0; }
+.cmp-side + .cmp-side { border-left: 10px solid var(--ink); background: var(--bg); }
+.cmp-bar { display: flex; align-items: center; gap: 10px; }
+.cmp-bar .p-name { margin-right: auto; }
+.cmp-word { font-weight: 700; line-height: 1.02; margin: 28px 0 20px; font-size: 96px; overflow-wrap: anywhere; min-height: 2em; display: flex; align-items: center; }
+.cmp-ou { font-size: 56px; font-weight: 700; line-height: 1; border-top: var(--rule) solid var(--ink); padding-top: 14px; }
+.cmp-foot { display: flex; align-items: center; gap: 16px; margin-top: 16px; flex-wrap: wrap; }
+
+/* 5 — лиценз */
+.notice { background: var(--surface); border: var(--rule) solid var(--ink); max-width: 1120px; margin-inline: auto; position: relative; }
+.notice-top { padding: 40px 40px 36px; display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 32px; align-items: end; }
+.notice-top p { font-size: var(--t-lead); }
+.pin { position: absolute; top: -14px; width: 24px; height: 24px; border-radius: 50%; background: var(--accent); border: 3px solid var(--ink); }
+.pin.l { left: 40px; } .pin.r { right: 40px; }
+.stubs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 3px dashed var(--ink); }
+.stub { height: 340px; padding: 18px 10px; display: flex; flex-direction: row-reverse; justify-content: center; gap: 10px; border-left: 3px dashed var(--ink); background: var(--surface); transform-origin: top center; transition: transform .1s steps(2); }
+.stub:first-child { border-left: 0; }
+.stub:hover { transform: rotate(-2.5deg) translateY(6px); }
+.stub span { writing-mode: vertical-rl; }
+.stub .price { font: 900 64px/1 var(--font-display); white-space: nowrap; }
+.stub .tier { font-size: 17px; font-weight: 500; line-height: 1.3; max-height: 100%; }
+.stub .mark { background: var(--signal); padding: 8px 0; }
+
+/* 6 — фонт илгээх */
+.send { margin-top: 96px; background: var(--field); color: var(--field-ink); border-block: var(--rule) solid var(--ink); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+.send-text { padding: 72px var(--pad); display: flex; flex-direction: column; gap: 20px; align-items: flex-start; justify-content: center; }
+.send-text .no { font: 900 120px/.8 var(--font-display); color: var(--signal); }
+.send-text p { font-size: var(--t-lead); max-width: 46ch; }
+.send img { width: 100%; height: 100%; min-height: 420px; object-fit: cover; border-left: var(--rule) solid var(--ink); }
+.send :focus-visible { outline-color: var(--signal); }
+
+/* 7 — хаяг */
+.addr { padding-block: 96px 72px; }
+.addr h2 { font-size: 120px; line-height: .92; margin-top: 8px; }
+.addr h2 em { font-style: normal; background: var(--ink); color: var(--bg); padding: 0 12px 6px; }
+.addr-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; gap: 32px; margin-top: 40px; padding-top: 24px; border-top: var(--rule) solid var(--ink); align-items: start; }
+.addr-grid p + p { margin-top: 4px; }
+.foot { border-top: var(--rule) solid var(--ink); padding: 20px var(--pad) 28px; display: flex; flex-wrap: wrap; gap: 8px 22px; align-items: center; font-size: 17px; }
+.foot a { text-decoration: none; padding: 12px 0; font-weight: 500; }
+.foot a:hover { text-decoration: underline; }
+.foot .brand { font-size: 26px; }
+
+@media (max-width: 860px) {
+  .nav { gap: 12px; padding-block: 10px; }
+  .brand { font-size: 28px; }
+  .nav .key { min-height: 44px; padding: 6px 12px; font-size: 16px; }
+  .hero { padding-top: 22px; }
+    .hero h1 .blk { padding: 0 8px 4px; margin-left: -8px; }
+  .hero-side { flex-direction: column; align-items: flex-start; gap: 10px; margin-top: 14px; }
+  .fact { font-size: 24px; }
+  .strip { grid-template-columns: minmax(0, 1fr) auto; margin-top: 18px; }
+  .strip label { grid-column: 1 / -1; padding: 8px 14px 10px; }
+  .strip input { padding: 12px 14px; font-size: 19px; }
+  .strip .key { margin: 6px; padding-inline: 12px; font-size: 16px; }
+  .presets { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; scrollbar-width: none; }
+  .presets .key { flex: none; }
+  .presets .label { display: none; }
+  .wall { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; margin-top: 16px; scrollbar-width: none; scroll-padding-left: var(--pad); }
+  .wall .poster { flex: 0 0 calc(100% - 52px); scroll-snap-align: start; min-height: 470px; }
+  .p-no { font-size: 64px; }
+  .p-ou { font-size: 80px; }
+  .street { height: 420px; margin-top: 56px; }
+  .street-line { max-width: calc(100% - 40px); padding-block: 16px 18px; }
+  .sec { padding-top: 64px; }
+  .tabs { width: 100%; }
+  .tab { font-size: 22px; padding: 10px 6px 12px; flex: 1 1 auto; min-height: 48px; }
+  .cat { grid-template-columns: minmax(0, 1fr); }
+  .cat .poster, .cat .poster.w-4, .cat .poster.w-6 { grid-column: auto; min-height: 420px; }
+  .cat .poster.w-4 { min-height: 500px; }
+  .cat .poster.w-4 .p-no, .cat .poster.w-6 .p-no { font-size: 88px; }
+  .cat .poster.w-4 .p-ou, .cat .poster.w-6 .p-ou { font-size: 96px; }
+  .cmp-side { padding: 14px 12px 16px; }
+  .cmp-side + .cmp-side { border-left-width: 6px; }
+  .cmp-bar { flex-wrap: wrap; gap: 6px; }
+  .cmp-bar .p-name { flex: 1 0 100%; font-size: 24px; }
+  .cmp-word { font-size: 40px; margin: 18px 0 14px; }
+  .cmp-ou { font-size: 34px; }
+  .notice-top { grid-template-columns: minmax(0, 1fr); padding: 30px 18px 24px; gap: 12px; }
+  .pin.l { left: 18px; } .pin.r { right: 18px; }
+  .stub { height: 400px; padding: 14px 4px; gap: 4px; }
+  .stub .price { font-size: 44px; }
+  .stub .tier { font-size: 17px; }
+  .send { grid-template-columns: minmax(0, 1fr); margin-top: 64px; }
+  .send-text { padding-block: 48px 40px; }
+  .send-text .no { font-size: 88px; }
+  .send img { min-height: 280px; height: 300px; border-left: 0; border-top: var(--rule) solid var(--ink); }
+  .addr { padding-block: 64px 48px; }
+  .addr h2 { font-size: 56px; }
+  .addr h2 em { padding: 0 8px 4px; }
+  .addr-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; margin-top: 28px; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="Дармал"><b>Дармал</b></a>
+  <ul class="nav-links">
+    <li><a href="#san">Фонтын сан</a></li>
+    <li><a href="#try">Үгээр турших</a></li>
+    <li><a href="#cmp">Харьцуулах</a></li>
+    <li><a href="#lic">Лиценз</a></li>
+    <li><a href="#send">Фонт илгээх</a></li>
+    <li><a href="#addr">Холбоо барих</a></li>
+  </ul>
+  <a class="key key-primary" href="#try" data-try>Үгээр турших</a>
+</header>
+
+<main id="top">
+  <!-- 1 -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-head">
+        <h1><span class="blk blk-blue">Ө, Ү нь бүтэн</span> фонт л <span class="blk blk-ink">хананд өлгөгдөнө</span></h1>
+        <div class="hero-side">
+          <span class="fact num">10 фонт · бүгд 0₮</span>
+          <p>Монгол кирилл фонтын сан, Улаанбаатар. Фонт бүрийг санд оруулахаас өмнө Ө, Ү-г нь шалгадаг.</p>
+        </div>
+      </div>
+      <form class="strip" id="try" autocomplete="off">
+        <label for="word">Үгээ бич</label>
+        <input id="word" name="w" type="text" maxlength="24" placeholder="Жишээ нь: Өгөөж" inputmode="text">
+        <button class="key key-primary" type="submit">Үгээр турших</button>
+      </form>
+      <div class="presets" id="presets">
+        <span class="label">Бэлэн үг:</span>
+        <button class="key key-small" type="button">Өвөлжөө</button>
+        <button class="key key-small" type="button">Үүлэн чөлөө</button>
+        <button class="key key-small" type="button">Улаанбаатар</button>
+        <button class="key key-small" type="button">Хөх тэнгэр</button>
+        <button class="key key-small" type="button">Цагаан сар</button>
+      </div>
+    </div>
+    <div class="wall" id="wall" aria-label="Эхний дөрвөн фонт"></div>
+  </section>
+
+  <!-- 2 -->
+  <section class="street" aria-label="Улаанбаатарын гудамж">
+    <img src="/looks/img/3-street.png" alt="Бүрэнхий болж буй Улаанбаатарын гудамж, дэлгүүрийн хаягийн гэрэл нойтон замд тусна" width="1536" height="1024" loading="lazy">
+    <div class="street-line"><h2>Хотын хаяг бүр кириллээр гэрэлтдэг</h2></div>
+  </section>
+
+  <!-- 3 -->
+  <section class="sec" id="san">
+    <div class="wrap sec-head">
+      <h2>Фонтын сан</h2>
+      <div class="tabs" role="tablist" aria-label="Ангилал" id="tabs">
+        <button class="tab" role="tab" aria-selected="true" data-cat="">Бүгд</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="Гротеск">Гротеск</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="Сериф">Сериф</button>
+        <button class="tab" role="tab" aria-selected="false" data-cat="Моно">Моно</button>
+      </div>
+    </div>
+    <div class="cat" id="cat"></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="sec" id="cmp">
+    <div class="wrap">
+      <div class="sec-head"><h2>Харьцуулах</h2><p class="measure">Хоёр фонтыг зэрэгцүүлж хадна. Үг чинь хоёуланд нь нэг дор солигдоно.</p></div>
+      <div class="cmp">
+        <div class="cmp-side" data-side="a">
+          <div class="cmp-bar"><span class="p-name"></span>
+            <button class="key key-small" type="button" data-step="-1" aria-label="Өмнөх фонт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+            <button class="key key-small" type="button" data-step="1" aria-label="Дараах фонт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          </div>
+          <div class="cmp-word"></div><div class="cmp-ou">Өө Үү</div>
+        </div>
+        <div class="cmp-side" data-side="b">
+          <div class="cmp-bar"><span class="p-name"></span>
+            <button class="key key-small" type="button" data-step="-1" aria-label="Өмнөх фонт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></svg></button>
+            <button class="key key-small" type="button" data-step="1" aria-label="Дараах фонт"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+          </div>
+          <div class="cmp-word"></div><div class="cmp-ou">Өө Үү</div>
+        </div>
+      </div>
+      <div class="cmp-foot">
+        <button class="key key-small" type="button" id="copy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg><span>Холбоос хуулах</span></button>
+        <span class="label">Холбоосоор нээхэд яг энэ хоёр фонт, энэ үг гарна.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="sec" id="lic">
+    <div class="wrap">
+      <div class="notice">
+        <i class="pin l"></i><i class="pin r"></i>
+        <div class="notice-top">
+          <h2>Лиценз: тохирохоо тасдаад ав</h2>
+          <p>Нээлттэй фонт үнэгүй. Монгол дизайнерын зохиогчийн фонт гурван үнэтэй.</p>
+        </div>
+        <div class="stubs">
+          <div class="stub"><span class="price mark">0₮</span><span class="tier">Нээлттэй лицензтэй фонт</span></div>
+          <div class="stub"><span class="price">45 000₮</span><span class="tier">Зохиогчийн фонт · хувийн хэрэглээ</span></div>
+          <div class="stub"><span class="price">180 000₮</span><span class="tier">Зохиогчийн фонт · арилжааны лиценз</span></div>
+          <div class="stub"><span class="price">320 000₮</span><span class="tier">Фонтын бүтэн гэр бүл · бүх зузаан</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="send" id="send">
+    <div class="send-text">
+      <span class="no" aria-hidden="true">№ 11</span>
+      <h2>Дараагийн зурагт хуудас таных байж болно</h2>
+      <p>Өөрийн зурсан кирилл фонтоо илгээ. Ө, Ү-г нь шалгаад, бүтэн бол санд өлгөнө.</p>
+      <a class="key key-primary" href="#addr">Фонт илгээх</a>
+    </div>
+    <img src="/looks/img/3-wall.png" alt="Зурагт хуудас наасан студийн хана, доор нь харандаан ноорогтой дэвтэр" width="1536" height="1024" loading="lazy">
+  </section>
+
+  <!-- 7 -->
+  <section class="addr wrap" id="addr">
+    <p class="label">Сүхбаатар дүүрэг, 1-р хороо</p>
+    <h2>Сөүлийн гудамж 12, <em>3 давхар</em></h2>
+    <div class="addr-grid">
+      <div>
+        <p>Сайт өдөр шөнөгүй ажиллана.</p>
+        <p>Лицензийн асуултад Даваа–Баасан <time>10:00–19:00</time> хариулна.</p>
+      </div>
+      <div>
+        <p>Утас: <a class="num" href="tel:+97677112046">7711-2046</a></p>
+        <p>Утас: <a class="num" href="tel:+97699113582">9911-3582</a></p>
+      </div>
+      <a class="key key-primary" href="#try" data-try>Үгээр турших</a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="#top"><b>Дармал</b></a>
+  <a href="#san">Фонтын сан</a><a href="#try">Үгээр турших</a><a href="#cmp">Харьцуулах</a><a href="#lic">Лиценз</a><a href="#send">Фонт илгээх</a><a href="#addr">Холбоо барих</a>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  var F = [
+    { n: "Inter", c: "Гротеск", w: "9 зузаан · 100–900", s: "sans-serif", word: "Өвөлжөө" },
+    { n: "Roboto", c: "Гротеск", w: "9 зузаан · 100–900", s: "sans-serif", word: "Цагаан сар" },
+    { n: "Noto Sans", c: "Гротеск", w: "9 зузаан · 100–900", s: "sans-serif", word: "Хөх тэнгэр" },
+    { n: "IBM Plex Sans", c: "Гротеск", w: "7 зузаан · 100–700", s: "sans-serif", word: "Өвөлжөө" },
+    { n: "PT Sans", c: "Гротеск", w: "2 зузаан · 400, 700", s: "sans-serif", word: "Хөх тэнгэр" },
+    { n: "PT Serif", c: "Сериф", w: "2 зузаан · 400, 700", s: "serif", word: "Үүлэн чөлөө" },
+    { n: "Noto Serif", c: "Сериф", w: "9 зузаан · 100–900", s: "serif", word: "Улаанбаатар" },
+    { n: "Literata", c: "Сериф", w: "8 зузаан · 200–900", s: "serif", word: "Үүлэн чөлөө" },
+    { n: "JetBrains Mono", c: "Моно", w: "8 зузаан · 100–800", s: "monospace", word: "Улаанбаатар" },
+    { n: "PT Mono", c: "Моно", w: "1 зузаан · 400", s: "monospace", word: "Цагаан сар" }
+  ];
+  var WALL = [[0, "p-red"], [7, "p-blue"], [8, "p-ink"], [4, ""]];
+  var CAT = [[1, "w-4 p-ink"], [5, "p-red"], [2, ""], [6, "p-blue"], [3, "p-red"], [9, "w-6"]];
+  var qs = new URLSearchParams(location.search);
+  var state = { w: (qs.get("w") || "").slice(0, 24), a: +qs.get("a") || 0, b: qs.has("b") ? +qs.get("b") : 7, next: "a" };
+  if (!(state.a >= 0 && state.a < 10)) state.a = 0;
+  if (!(state.b >= 0 && state.b < 10)) state.b = 7;
+  function ff(f) { return "'" + f.n + "', " + f.s; }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function no(i) { return (i < 9 ? "0" : "") + (i + 1); }
+  function poster(i, cls) {
+    var f = F[i];
+    return '<article class="poster ' + cls + '" data-i="' + i + '" data-c="' + f.c + '">' +
+      '<div class="face front">' +
+        '<div class="p-top"><span class="p-no num">№ ' + no(i) + '</span><span class="p-price">0₮</span></div>' +
+        '<div class="p-word" style="font-family:' + ff(f) + '"></div>' +
+        '<div class="p-rule"></div>' +
+        '<div class="p-bottom"><div><div class="p-name">' + f.n + '</div><div class="p-cat">' + f.c + '</div></div>' +
+        '<div class="p-ou" style="font-family:' + ff(f) + '" aria-label="Ө, Ү үсэг">ӨҮ</div></div>' +
+        '<button class="key key-small flip" type="button">Ар талыг эргүүлэх</button>' +
+      '</div>' +
+      '<div class="face back" hidden>' +
+        '<h3>' + f.n + '</h3>' +
+        '<dl><dt>Ангилал</dt><dd>' + f.c + '</dd><dt>Зузаан</dt><dd>' + f.w + '</dd><dt>Лиценз</dt><dd>Нээлттэй · 0₮</dd><dt>Ө, Ү</dt><dd>Бүтэн, шалгасан</dd></dl>' +
+        '<p class="abc" style="font-family:' + ff(f) + '">Өө Үү Жж Щщ Ыы Ёё 0123</p>' +
+        '<div class="acts">' +
+          '<a class="key key-primary" href="https://fonts.google.com/specimen/' + f.n.replace(/ /g, "+") + '" target="_blank" rel="noopener">' + f.n + ' татах</a>' +
+          '<button class="key key-small add" type="button">Харьцуулалтад нэмэх</button>' +
+          '<button class="key key-small flip" type="button">Нүүр тал руу эргүүлэх</button>' +
+        '</div>' +
+      '</div></article>';
+  }
+  var wall = document.getElementById("wall"), cat = document.getElementById("cat");
+  wall.innerHTML = WALL.map(function (p) { return poster(p[0], p[1]); }).join("");
+  cat.innerHTML = CAT.map(function (p) { return poster(p[0], p[1]); }).join("");
+
+  function fit(el, text, max, min) {
+    var longest = text.split(/\s+/).reduce(function (m, w) { return Math.max(m, w.length); }, 1);
+    var wd = el.clientWidth || 260;
+    el.style.fontSize = Math.max(min, Math.min(max, Math.floor(wd / (longest * 0.66)))) + "px";
+    el.textContent = text;
+  }
+  function paint() {
+    document.querySelectorAll(".poster").forEach(function (p) {
+      var f = F[+p.dataset.i], big = p.classList.contains("w-4") || p.classList.contains("w-6");
+      fit(p.querySelector(".p-word"), state.w || f.word, big ? 150 : 96, 30);
+    });
+    ["a", "b"].forEach(function (k) {
+      var side = document.querySelector('[data-side="' + k + '"]'), f = F[state[k]];
+      side.querySelector(".p-name").textContent = "№ " + no(state[k]) + " " + f.n;
+      var w = side.querySelector(".cmp-word"); w.style.fontFamily = ff(f);
+      fit(w, state.w || "Өгөөж", innerWidth < 860 ? 44 : 120, 24);
+      side.querySelector(".cmp-ou").style.fontFamily = ff(f);
+    });
+  }
+  function url() {
+    var q = new URLSearchParams(); if (state.w) q.set("w", state.w); q.set("a", state.a); q.set("b", state.b);
+    return location.origin + location.pathname + "?" + q.toString();
+  }
+  function sync() { paint(); history.replaceState(null, "", url() + location.hash); }
+
+  var input = document.getElementById("word");
+  input.value = state.w;
+  input.addEventListener("input", function () { state.w = input.value.trim(); sync(); });
+  document.getElementById("try").addEventListener("submit", function (e) { e.preventDefault(); state.w = input.value.trim(); sync(); if (!state.w) input.focus(); else slam(wall.querySelectorAll(".poster")); });
+  document.getElementById("presets").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return; input.value = state.w = b.textContent; sync(); slam(wall.querySelectorAll(".poster"));
+  });
+  document.querySelectorAll("[data-try]").forEach(function (a) { a.addEventListener("click", function () { setTimeout(function () { input.focus({ preventScroll: true }); }, 0); }); });
+
+  function flip(p) {
+    var fr = p.querySelector(".front"), bk = p.querySelector(".back");
+    function swap() { var toBack = bk.hidden; bk.hidden = !toBack; fr.hidden = toBack; }
+    if (window.gsap && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      gsap.timeline().to(p, { scaleX: 0, duration: .1, ease: "steps(2)" }).add(swap).to(p, { scaleX: 1, duration: .1, ease: "steps(2)" });
+    } else swap();
+  }
+  document.addEventListener("click", function (e) {
+    var p = e.target.closest(".poster"); if (!p) return;
+    if (e.target.closest(".add")) {
+      var k = state.next; state[k] = +p.dataset.i; state.next = k === "a" ? "b" : "a"; sync();
+      var b = e.target.closest(".add"); b.textContent = (k === "a" ? "Зүүн" : "Баруун") + " талд нэмлээ";
+      setTimeout(function () { b.textContent = "Харьцуулалтад нэмэх"; }, 1600); return;
+    }
+    if (e.target.closest("a")) return;
+    if (e.target.closest(".flip") || e.target.closest(".front")) flip(p);
+  });
+  document.getElementById("tabs").addEventListener("click", function (e) {
+    var t = e.target.closest(".tab"); if (!t) return;
+    this.querySelectorAll(".tab").forEach(function (x) { x.setAttribute("aria-selected", x === t); });
+    var shown = [];
+    cat.querySelectorAll(".poster").forEach(function (p) {
+      var on = !t.dataset.cat || p.dataset.c === t.dataset.cat;
+      if (on) { p.removeAttribute("data-off"); shown.push(p); } else p.setAttribute("data-off", "");
+    });
+    paint(); slam(shown);
+  });
+  document.querySelectorAll(".cmp-side").forEach(function (s) {
+    s.addEventListener("click", function (e) {
+      var b = e.target.closest("[data-step]"); if (!b) return;
+      var k = s.dataset.side; state[k] = (state[k] + (+b.dataset.step) + 10) % 10; sync();
+      if (window.gsap) gsap.fromTo(s.querySelector(".cmp-word"), { x: 40 * +b.dataset.step }, { x: 0, duration: .12, ease: "steps(3)" });
+    });
+  });
+  document.getElementById("copy").addEventListener("click", function () {
+    var sp = this.querySelector("span"), u = url() + "#cmp";
+    (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(function () { sp.textContent = "Холбоос хуулагдлаа"; }, function () { sp.textContent = "Хаягийн мөрөөс хуулна уу"; });
+    setTimeout(function () { sp.textContent = "Холбоос хуулах"; }, 1800);
+  });
+
+  var moving = false;
+  function slam(els) {
+    if (!window.gsap || !moving || !els.length) return;
+    gsap.killTweensOf(els);
+    gsap.fromTo(els, { y: -90, scale: 1.12, rotation: function (i) { return [-5, 4, -3, 6][i % 4]; }, visibility: "hidden" },
+      { y: 0, scale: 1, rotation: 0, visibility: "visible", duration: .2, ease: "power3.in", stagger: .11, clearProps: "transform,visibility" });
+  }
+  paint();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(paint);
+  addEventListener("resize", paint);
+
+  if (window.gsap) {
+    gsap.registerPlugin(ScrollTrigger);
+    var mm = gsap.matchMedia();
+    mm.add("(prefers-reduced-motion: no-preference)", function () {
+      moving = true;
+      gsap.from(".hero h1 .blk", { clipPath: "inset(0 100% 0 0)", x: -60, duration: .3, ease: "steps(4)", stagger: .18 });
+      gsap.from(".fact", { scale: 2, rotation: 14, visibility: "hidden", duration: .14, delay: .55, ease: "power3.in" });
+      gsap.delayedCall(.25, function () { slam(wall.querySelectorAll(".poster")); });
+      ScrollTrigger.batch("#cat .poster", { start: "top 88%", once: true, onEnter: function (b) { slam(b); } });
+      gsap.from(".street-line", { xPercent: -100, duration: .3, ease: "steps(5)", scrollTrigger: { trigger: ".street", start: "top 60%" } });
+      gsap.from(".cmp-side", { xPercent: function (i) { return i ? 100 : -100; }, duration: .25, ease: "steps(4)", scrollTrigger: { trigger: ".cmp", start: "top 80%" } });
+      gsap.from(".stub", { rotation: function (i) { return [-7, 5, -4, 6][i]; }, y: 26, duration: .18, ease: "steps(3)", stagger: .09, scrollTrigger: { trigger: ".stubs", start: "top 85%" } });
+      gsap.from(".send-text .no", { x: -160, duration: .25, ease: "steps(4)", scrollTrigger: { trigger: ".send", start: "top 70%" } });
+      gsap.from(".addr h2 em", { clipPath: "inset(0 100% 0 0)", duration: .3, ease: "steps(4)", scrollTrigger: { trigger: ".addr", start: "top 70%" } });
+      return function () { moving = false; };
+    });
+  }
+})();
+</script>
+</body>
+</html>

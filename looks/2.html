@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дармал — Монгол кирилл фонтыг үгээрээ зэрэгцүүлж турших</title>
+<meta name="description" content="Дармал: Ө, Ү нь бүрэн, зөв зурагдсан кирилл фонтуудыг өөрийн үгээр зэрэгцүүлж харьцуулах фонтын сан. Улаанбаатар.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&family=Inter&family=Roboto&family=Noto+Sans&family=IBM+Plex+Sans&family=PT+Sans&family=PT+Serif&family=Noto+Serif&family=Literata&family=PT+Mono&subset=cyrillic,cyrillic-ext&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #fff; --surface: #f4f4f4; --ink: #111; --ink-muted: #5f6368;
+  --line: color-mix(in oklab, var(--ink) 14%, transparent);
+  --accent: #1f30e0; --accent-ink: #fff;
+  --font-display: system-ui, sans-serif; --font-body: system-ui, sans-serif;
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+  --t-small: 14px; --t-body: 17px; --t-lead: 20px; --t-h3: 24px;
+  --radius: 8px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; }
+body {
+  background: var(--bg); color: var(--ink);
+  font: 400 var(--t-body)/1.55 var(--font-body);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+img, svg, video { display: block; max-width: 100%; height: auto; }
+h1, h2, h3, h4 {
+  margin: 0; font-family: var(--font-display); line-height: 1.08;
+  text-wrap: balance; overflow-wrap: anywhere;
+  hyphens: auto; hyphenate-limit-chars: 10 4 4;
+}
+p { margin: 0; text-wrap: pretty; overflow-wrap: anywhere; }
+a { color: inherit; text-underline-offset: .2em; }
+button, input, select, textarea { font: inherit; color: inherit; }
+input, select, textarea { font-size: max(16px, 1em); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+::selection { background: color-mix(in oklab, var(--accent) 30%, transparent); }
+* { caret-color: var(--accent); }
+.measure { max-width: 62ch; }
+.num, .price, time, dl.hours { font-variant-numeric: tabular-nums; }
+.grid > *, .row > * { min-width: 0; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* ---- Зэрэгцүүлэл ---- */
+:root {
+  --bg: #111C2B; --surface: #18263A; --ink: #EAF1F8; --ink-muted: #8FA3BA;
+  --line: #2A3B54; --accent: #45E0B4; --accent-ink: #0B1722;
+  --mark-b: #FF6B8B; --field: #123844; --field-line: #1F5361;
+  --font-display: "JetBrains Mono", ui-monospace, monospace;
+  --font-body: "Golos Text", system-ui, sans-serif;
+  --t-h2: 40px; --t-link: 40px; --t-glyph: 340px;
+  --radius: 4px; --pad: 32px;
+}
+@media (max-width: 719px) {
+  :root { --t-h2: 28px; --t-link: 22px; --t-glyph: 168px; --pad: 16px; --t-h3: 22px; }
+}
+.wrap { padding-inline: var(--pad); max-width: 1440px; margin-inline: auto; }
+section { border-top: 1px solid var(--line); }
+.fig { font: 500 14px/1.3 var(--font-display); color: var(--accent); }
+h2 { font-size: var(--t-h2); font-weight: 500; margin-top: var(--s3); }
+.lead { color: var(--ink-muted); max-width: 58ch; margin-top: var(--s4); }
+.band { padding-block: var(--s9) var(--s8); }
+@media (max-width: 719px) { .band { padding-block: var(--s8) var(--s7); } }
+
+/* nav */
+.nav { display: flex; align-items: center; gap: var(--s5); padding-block: var(--s3); flex-wrap: wrap; }
+.brand { font: 700 22px/1 var(--font-display); text-decoration: none; margin-right: auto; display: flex; align-items: baseline; gap: var(--s2); }
+.brand i { font-style: normal; color: var(--accent); }
+.nav ul { display: flex; gap: var(--s5); list-style: none; margin: 0; padding: 0; flex-wrap: wrap; }
+.nav li a { font: 500 14px/44px var(--font-body); color: var(--ink-muted); text-decoration: none; display: block; transition: color .2s; }
+.nav li a:hover { color: var(--ink); }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 var(--s5);
+  font: 500 15px/1 var(--font-display); border-radius: var(--radius); border: 1px solid var(--accent);
+  background: var(--accent); color: var(--accent-ink); text-decoration: none; cursor: pointer;
+  transition: background-color .2s, transform .2s var(--ease); }
+.btn:hover { background: #7BEBCB; transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.btn.ghost:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+.btn.big { min-height: 64px; font-size: 20px; padding-inline: var(--s7); }
+@media (max-width: 719px) {
+  .nav { gap: var(--s2) var(--s4); }
+  .nav ul { order: 3; width: 100%; gap: 0 var(--s4); }
+  .nav li a { line-height: 36px; font-size: 13px; }
+}
+
+/* tool */
+.tool { border-top: 1px solid var(--line); padding-block: var(--s6) var(--s7); }
+.tool-head { display: flex; align-items: baseline; gap: var(--s5); flex-wrap: wrap; }
+.tool-head h1 { font-size: 24px; font-weight: 500; }
+.tool-head p { color: var(--ink-muted); font-size: 15px; }
+.controls { display: grid; grid-template-columns: minmax(220px, 360px) 1fr auto; gap: var(--s4); align-items: end; margin-top: var(--s5); }
+.controls label { display: block; font: 500 14px/1.3 var(--font-body); color: var(--ink-muted); margin-bottom: var(--s2); }
+#word { width: 100%; min-height: 48px; padding: 0 var(--s4); background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius); font: 500 18px/1 var(--font-display); transition: border-color .2s; }
+#word:hover, #word:focus { border-color: var(--accent); }
+.presets { display: flex; gap: var(--s2); flex-wrap: wrap; }
+.chip { min-height: 44px; padding: 0 var(--s4); background: transparent; border: 1px solid var(--line); border-radius: var(--radius);
+  font: 500 14px/1 var(--font-body); color: var(--ink-muted); cursor: pointer; transition: color .2s, border-color .2s; }
+.chip:hover { color: var(--ink); border-color: var(--ink-muted); }
+.chip[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); }
+.stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: var(--s6); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
+.col { min-width: 0; border-left: 1px solid var(--line); border-top: 2px solid transparent; cursor: pointer; }
+.col:first-child { border-left: 0; }
+.col.is-ref { border-top-color: var(--accent); }
+.col-top { display: flex; align-items: center; gap: var(--s3); padding: var(--s4) var(--s5) var(--s3); transition: transform .3s var(--ease); }
+.col.is-ref .col-top { transform: translateY(-4px); }
+.col-top .fig { color: var(--ink-muted); min-width: 1.2em; }
+.col.is-ref .col-top .fig { color: var(--accent); }
+.col select { flex: 1; min-width: 0; min-height: 44px; padding: 0 var(--s3); background: var(--bg); border: 1px solid var(--line);
+  border-radius: var(--radius); font: 500 16px/1 var(--font-body); cursor: pointer; transition: border-color .2s; }
+.col select:hover { border-color: var(--accent); }
+.spec { position: relative; height: 150px; padding-inline: var(--s5); overflow: hidden; }
+.w { position: absolute; left: var(--s5); top: 20px; white-space: nowrap; line-height: 1; font-size: 64px; font-weight: 400; }
+.bm { display: inline-block; width: 0; height: 0; }
+.g { position: absolute; left: 0; right: 0; height: 1px; background: var(--accent); opacity: .85; pointer-events: none; }
+.g.g-x, .g.g-cap { background: none; border-top: 1px dashed var(--accent); opacity: .45; }
+.col-facts { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); padding: var(--s3) var(--s5) var(--s4); font: 500 14px/1.4 var(--font-display); color: var(--ink-muted); border-top: 1px solid var(--line); }
+.col-facts .ok { color: var(--accent); }
+.col-facts .price, .col-facts b { color: var(--ink); font-weight: 500; }
+.legend { display: flex; gap: var(--s2) var(--s5); flex-wrap: wrap; margin-top: var(--s4); font-size: 14px; color: var(--ink-muted); }
+.legend i { display: inline-block; width: 28px; border-top: 1px solid var(--accent); vertical-align: middle; margin-right: var(--s2); }
+.legend i.d { border-top-style: dashed; }
+@media (max-width: 1099px) { .stage { grid-template-columns: repeat(2, minmax(0, 1fr)); } .col[data-k="c"] { display: none; } }
+@media (max-width: 719px) {
+  .controls { grid-template-columns: 1fr; }
+  .stage { grid-template-columns: 1fr; }
+  .col { border-left: 0; }
+  .col + .col { border-top: 2px solid var(--line); }
+  .col.is-ref { border-top-color: var(--accent); }
+  .col-top, .col-facts { padding-inline: var(--s4); }
+  .spec { padding-inline: var(--s4); } .w { left: var(--s4); }
+  .tool-head h1 { font-size: 20px; }
+  .tool-head p { display: none; }
+  .tool { padding-top: var(--s5); }
+  .tool > .wrap { display: flex; flex-direction: column; }
+  .controls { display: contents; }
+  .tool-head { order: 1; } .controls > div:first-child { order: 2; margin-top: var(--s4); }
+  .presets { order: 3; margin-top: var(--s3); flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); }
+  .presets .chip { flex: none; }
+  .stage { order: 4; margin-top: var(--s4); } .controls > [data-copy] { order: 5; margin-top: var(--s4); } .legend { order: 6; }
+  .nav li a { line-height: 32px; }
+}
+
+/* Зур. 1.1 */
+.ov-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr); gap: var(--s7); align-items: end; margin-top: var(--s6); }
+.ov { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: var(--radius); }
+.ovc { display: grid; align-items: baseline; justify-items: center; padding: var(--s5) 0 var(--s6); min-width: 0; overflow: hidden; }
+.ovc + .ovc { border-left: 1px solid var(--line); }
+.ovc span { grid-area: 1 / 1; font-size: var(--t-glyph); line-height: 1; font-weight: 400; }
+.ovc .a { color: color-mix(in oklab, var(--accent) 34%, transparent); -webkit-text-stroke: 1.5px var(--accent); }
+.ovc .b { color: transparent; -webkit-text-stroke: 2px var(--mark-b); }
+.key { list-style: none; padding: 0; margin: 0 0 var(--s5); font: 500 15px/1.5 var(--font-display); }
+.key li { display: flex; align-items: center; gap: var(--s3); }
+.key i { width: 18px; height: 18px; border: 2px solid var(--accent); background: color-mix(in oklab, var(--accent) 34%, transparent); border-radius: 2px; }
+.key li + li i { border-color: var(--mark-b); background: none; }
+.checks { margin: var(--s4) 0 0; padding: 0; list-style: none; color: var(--ink-muted); }
+.checks li { padding: var(--s3) 0; border-top: 1px solid var(--line); }
+.checks b { color: var(--ink); font-weight: 500; }
+@media (max-width: 899px) { .ov-grid { grid-template-columns: 1fr; gap: var(--s6); } }
+
+/* table */
+.tbl { width: 100%; border-collapse: collapse; margin-top: var(--s6); table-layout: fixed; }
+.tbl th, .tbl td { text-align: left; padding: var(--s4) var(--s4); border-bottom: 1px solid var(--line); vertical-align: baseline; font-weight: 400; overflow-wrap: anywhere; transition: background-color .2s, padding-left .25s var(--ease); }
+.tbl thead th { font: 400 32px/1.1 var(--font-body); padding-block: var(--s5); border-bottom: 1px solid var(--ink-muted); }
+.tbl thead th small { display: block; font: 500 14px/1.3 var(--font-display); color: var(--ink-muted); margin-bottom: var(--s2); }
+.tbl thead th.is-ref small { color: var(--accent); }
+.tbl tbody th { font: 500 14px/1.5 var(--font-display); color: var(--ink-muted); width: 22%; }
+.tbl col.lab { width: 22%; }
+.tbl td.is-ref, .tbl th.is-ref { background: var(--surface); }
+.tbl tbody tr:hover td, .tbl tbody tr:hover th { background: var(--surface); }
+.tbl tbody tr:hover th { color: var(--accent); padding-left: var(--s5); }
+.tbl .ok { color: var(--accent); font-family: var(--font-display); }
+.tbl .part th { font: 500 var(--t-h3)/1.2 var(--font-display); color: var(--ink); padding-top: var(--s7); border-bottom-color: var(--ink-muted); background: none; }
+.tbl .tier th { font: 400 17px/1.5 var(--font-body); color: var(--ink); width: auto; }
+.tbl .tier td { font: 500 var(--t-h3)/1.2 var(--font-display); text-align: right; white-space: nowrap; }
+.tbl .tier:first-of-type td { color: var(--accent); }
+[data-assumed] { text-decoration: underline dotted var(--ink-muted); text-underline-offset: .25em; }
+@media (max-width: 899px) {
+  .tbl .c3 { display: none; }
+  .tbl thead th { font-size: 20px; }
+  .tbl th, .tbl td { padding: var(--s3) var(--s2); font-size: 15px; }
+  .tbl tbody th, .tbl col.lab { width: 30%; font-size: 13px; }
+  .tbl .tier th { font-size: 15px; } .tbl .tier td { font-size: 18px; }
+}
+
+/* photo band */
+.photo { border-top: 1px solid var(--line); }
+.photo img { width: 100%; height: 560px; object-fit: cover; }
+.photo figcaption { display: flex; gap: var(--s4); align-items: baseline; padding-block: var(--s4); color: var(--ink-muted); font-size: 15px; flex-wrap: wrap; }
+figure { margin: 0; }
+@media (max-width: 719px) { .photo img { height: 300px; } }
+
+/* share */
+.share { background: var(--field); border-top-color: var(--field-line); }
+.share .lead { color: #A9C4CC; }
+.linkbox { margin-top: var(--s6); padding-block: var(--s5); border-block: 1px solid var(--field-line); font: 500 var(--t-link)/1.3 var(--font-display); overflow-wrap: anywhere; word-break: break-all; }
+.linkbox em { font-style: normal; color: var(--accent); }
+.share .btn { margin-top: var(--s5); }
+
+/* submit */
+.sub-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--s8); margin-top: var(--s6); }
+.steps { list-style: none; margin: 0 0 var(--s6); padding: 0; }
+.steps li { display: grid; grid-template-columns: 96px 1fr; gap: var(--s4); padding: var(--s5) 0; border-top: 1px solid var(--line); align-items: baseline; }
+.steps h3 { font: 500 var(--t-h3)/1.2 var(--font-display); }
+.steps p { color: var(--ink-muted); margin-top: var(--s2); }
+.new h3 { font: 500 var(--t-h3)/1.2 var(--font-display); padding-bottom: var(--s4); border-bottom: 1px solid var(--ink-muted); }
+.new ul { list-style: none; margin: 0; padding: 0; }
+.new button { display: flex; width: 100%; justify-content: space-between; align-items: baseline; gap: var(--s4); min-height: 60px; padding: var(--s3) 0;
+  background: none; border: 0; border-bottom: 1px solid var(--line); cursor: pointer; text-align: left; font-size: 26px; line-height: 1.2; transition: padding-left .25s var(--ease), color .2s; }
+.new button:hover { padding-left: var(--s3); color: var(--accent); }
+.new button small { font: 500 14px/1 var(--font-display); color: var(--ink-muted); white-space: nowrap; }
+.new p { color: var(--ink-muted); font-size: 14px; margin-top: var(--s3); }
+@media (max-width: 899px) { .sub-grid { grid-template-columns: 1fr; gap: var(--s7); } .steps li { grid-template-columns: 76px 1fr; } }
+
+/* close */
+.close-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: var(--s8); align-items: start; }
+.close h2 { margin-bottom: var(--s5); }
+.keys { display: flex; flex-wrap: wrap; gap: var(--s2); margin: var(--s3) 0 var(--s5); }
+kbd { display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--s3); font: 500 16px/1 var(--font-display); color: var(--ink);
+  background: var(--surface); border: 1px solid var(--line); border-bottom-width: 4px; border-radius: var(--radius); }
+.contact { margin-top: var(--s7); padding-top: var(--s5); border-top: 1px solid var(--line); }
+.contact h3 { font: 500 var(--t-h3)/1.2 var(--font-display); margin-bottom: var(--s3); }
+.contact p { color: var(--ink-muted); }
+.contact p b { color: var(--ink); font-weight: 500; }
+.contact a { text-decoration: none; color: var(--ink); }
+.contact a:hover { color: var(--accent); }
+.close img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); }
+.close figcaption { color: var(--ink-muted); font-size: 14px; margin-top: var(--s3); }
+footer.end { border-top: 1px solid var(--line); padding-block: var(--s5); color: var(--ink-muted); font-size: 14px; }
+@media (max-width: 899px) { .close-grid { grid-template-columns: 1fr; gap: var(--s7); } .btn.big { width: 100%; padding-inline: var(--s4); } }
+</style>
+</head>
+<body>
+
+<header class="wrap nav">
+  <a class="brand" href="#turshih">Дармал <i>Ө·Ү</i></a>
+  <ul>
+    <li><a href="#san">Фонтын сан</a></li>
+    <li><a href="#turshih">Үгээр турших</a></li>
+    <li><a href="#haritsuulah">Харьцуулах</a></li>
+    <li><a href="#litsenz">Лиценз</a></li>
+    <li><a href="#ilgeeh">Фонт илгээх</a></li>
+    <li><a href="#holboo">Холбоо барих</a></li>
+  </ul>
+  <a class="btn" href="#turshih" data-focus>Үгээр турших</a>
+</header>
+
+<main>
+<!-- 1. Ажиллаж буй харьцуулалт -->
+<div class="tool" id="turshih">
+  <div class="wrap">
+    <div class="tool-head">
+      <h1>Нэг үг, зэрэгцээ фонтууд — ялгаа нь шууд харагдана</h1>
+      <p>Монгол кирилл фонтын сан · Улаанбаатар</p>
+    </div>
+    <div class="controls">
+      <div>
+        <label for="word">Өөрийн үгээ бичнэ үү</label>
+        <input id="word" type="text" value="Үүлэн чөлөө" maxlength="24" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="presets" role="group" aria-label="Бэлэн үгс">
+        <button class="chip" type="button">Өвөлжөө</button>
+        <button class="chip" type="button" aria-pressed="true">Үүлэн чөлөө</button>
+        <button class="chip" type="button">Улаанбаатар</button>
+        <button class="chip" type="button">Хөх тэнгэр</button>
+        <button class="chip" type="button">Цагаан сар</button>
+      </div>
+      <button class="btn ghost" type="button" data-copy>Холбоос хуулах</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <article class="col is-ref" data-k="a">
+        <div class="col-top"><span class="fig">А</span><select aria-label="А баганын фонт"></select></div>
+        <div class="spec"><i class="g g-cap"></i><i class="g g-x"></i><i class="g g-base"></i><span class="w" style="font-family:'Inter',sans-serif"><span class="t">Үүлэн чөлөө</span><i class="bm"></i></span></div>
+        <div class="col-facts"><span class="ok">Ө ✓ Ү ✓</span><span class="price">0₮</span><span class="cat">Гротеск</span><span>x-өндөр <b class="num" data-m="x">–</b></span><span>том үсэг <b class="num" data-m="cap">–</b></span></div>
+      </article>
+      <article class="col" data-k="b">
+        <div class="col-top"><span class="fig">Б</span><select aria-label="Б баганын фонт"></select></div>
+        <div class="spec"><i class="g g-cap"></i><i class="g g-x"></i><i class="g g-base"></i><span class="w" style="font-family:'Literata',serif"><span class="t">Үүлэн чөлөө</span><i class="bm"></i></span></div>
+        <div class="col-facts"><span class="ok">Ө ✓ Ү ✓</span><span class="price">0₮</span><span class="cat">Сериф</span><span>x-өндөр <b class="num" data-m="x">–</b></span><span>том үсэг <b class="num" data-m="cap">–</b></span></div>
+      </article>
+      <article class="col" data-k="c">
+        <div class="col-top"><span class="fig">В</span><select aria-label="В баганын фонт"></select></div>
+        <div class="spec"><i class="g g-cap"></i><i class="g g-x"></i><i class="g g-base"></i><span class="w" style="font-family:'JetBrains Mono',monospace"><span class="t">Үүлэн чөлөө</span><i class="bm"></i></span></div>
+        <div class="col-facts"><span class="ok">Ө ✓ Ү ✓</span><span class="price">0₮</span><span class="cat">Моно</span><span>x-өндөр <b class="num" data-m="x">–</b></span><span>том үсэг <b class="num" data-m="cap">–</b></span></div>
+      </article>
+    </div>
+    <div class="legend">
+      <span><i></i>суурь шугам</span><span><i class="d"></i>жижиг, том үсгийн өндөр — сонгосон баганынхаар</span><span>Багана дээр дарж жишиг болгоно. Өндрийг 1000 нэгжид хөрвүүлж, дэлгэц дээр хэмжив.</span>
+    </div>
+  </div>
+</div>
+
+<!-- 2. Зур. 1.1 -->
+<section class="band" id="san">
+  <div class="wrap">
+    <span class="fig">Зур. 1.1 — Ө ба Ү</span>
+    <h2>Хоёр фонтын Ө, Ү-г давхарлаж тавихад</h2>
+    <div class="ov-grid">
+      <div class="ov" aria-hidden="true">
+        <div class="ovc"><span class="a">Ө</span><span class="b">Ө</span></div>
+        <div class="ovc"><span class="a">Ү</span><span class="b">Ү</span></div>
+      </div>
+      <div>
+        <ul class="key">
+          <li><i></i><span id="keyA">Inter</span> — дүүргэлт</li>
+          <li><i></i><span id="keyB">Literata</span> — хүрээ</li>
+        </ul>
+        <p>Санд орох фонт бүрийг жагсаахаас өмнө шалгадаг. Нэг нь л дутвал оруулдаггүй.</p>
+        <ul class="checks">
+          <li><b>Ө</b> — хөндлөн зураас нь дугуйг бүтэн огтолсон, О-гоос тод ялгардаг.</li>
+          <li><b>Ү</b> — иш нь шулуун, У-тай андуурагдахгүй.</li>
+          <li><b>Ө ө Ү ү</b> — том, жижиг дөрвүүлээ, зузаан бүрд зурагдсан.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. Хүснэгт -->
+<section class="band" id="haritsuulah">
+  <div class="wrap">
+    <span class="fig">Зур. 1.2 — Харьцуулах</span>
+    <h2>Сонгосон фонтууд мөр мөрөөр</h2>
+    <table class="tbl">
+      <colgroup><col class="lab"><col><col><col class="c3"></colgroup>
+      <thead><tr id="thr"><th></th></tr></thead>
+      <tbody id="tb"></tbody>
+      <tbody id="litsenz">
+        <tr class="part"><th colspan="4">Лиценз ба үнэ</th></tr>
+        <tr class="tier"><th colspan="2">Нээлттэй лицензтэй фонт</th><td colspan="2" class="price">0₮</td></tr>
+        <tr class="tier"><th colspan="2">Монгол дизайнерын зохиогчийн фонт, хувийн хэрэглээ</th><td colspan="2" class="price">45 000₮</td></tr>
+        <tr class="tier"><th colspan="2">Мөн фонт, арилжааны лиценз</th><td colspan="2" class="price">180 000₮</td></tr>
+        <tr class="tier"><th colspan="2">Фонтын бүтэн гэр бүл (бүх зузаан)</th><td colspan="2" class="price">320 000₮</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- 4. Зураг -->
+<figure class="photo">
+  <img src="/looks/img/2-desk.png" alt="Оройн студийн ширээ: дэлгэц дээр үсгийн муруй, зангилаа цэгүүд, гар, ган шугам" loading="lazy">
+  <figcaption class="wrap"><span class="fig">Зур. 1.3</span><span>Оройн ширээ. Үсэг бүрийн муруй, цэг нэг бүрийг нь харж байж санд оруулдаг.</span></figcaption>
+</figure>
+
+<!-- 5. Холбоос -->
+<section class="band share">
+  <div class="wrap">
+    <span class="fig">Зур. 1.4 — Холбоос</span>
+    <h2>Сонголтоо нэг мөрөөр илгээ</h2>
+    <p class="lead">Үг, фонтоо солих бүрд холбоос шинэчлэгдэнэ. Багш, захиалагч тань нээхэд яг энэ харьцуулалт гарна.</p>
+    <div class="linkbox" id="link" aria-live="polite"><span data-assumed>darmal.mn</span>/h?u=<em>Үүлэн+чөлөө</em>&amp;a=<em>inter</em>&amp;b=<em>literata</em></div>
+    <button class="btn" type="button" data-copy>Холбоос хуулах</button>
+  </div>
+</section>
+
+<!-- 6. Фонт илгээх -->
+<section class="band" id="ilgeeh">
+  <div class="wrap">
+    <span class="fig">Зур. 2 — Фонт илгээх</span>
+    <h2>Илгээсэн фонт гурван шалгуур давна</h2>
+    <div class="sub-grid">
+      <div>
+        <ol class="steps">
+          <li><span class="fig">Зур. 2.1</span><div><h3>Ө, Ү бүрэн эсэх</h3><p>Ө ө Ү ү дөрвөн тэмдэгт бүгд зурагдсан, О, У-гаас ялгарч байгаа эсэхийг үсэг үсгээр нь үзнэ.</p></div></li>
+          <li><span class="fig">Зур. 2.2</span><div><h3>Зузаанууд</h3><p>Нимгэнээс тод хүртэл зузаан бүрд Ө, Ү ижил чанартай байх ёстой.</p></div></li>
+          <li><span class="fig">Зур. 2.3</span><div><h3>Лиценз</h3><p>Нээлттэй эсвэл зохиогчийн лиценз нь бичгээр тодорхой, хэрэглэх нөхцөл нь ойлгомжтой байна.</p></div></li>
+        </ol>
+        <a class="btn ghost" href="#holboo">Фонт илгээх</a>
+      </div>
+      <div class="new">
+        <h3>Шинээр нэмэгдсэн</h3>
+        <ul data-assumed-list>
+          <li><button type="button" data-font="literata" style="font-family:'Literata',serif">Literata <small>Сериф · 0₮</small></button></li>
+          <li><button type="button" data-font="jetbrains-mono" style="font-family:'JetBrains Mono',monospace">JetBrains Mono <small>Моно · 0₮</small></button></li>
+          <li><button type="button" data-font="ibm-plex-sans" style="font-family:'IBM Plex Sans',sans-serif">IBM Plex Sans <small>Гротеск · 0₮</small></button></li>
+          <li><button type="button" data-font="noto-serif" style="font-family:'Noto Serif',serif">Noto Serif <small>Сериф · 0₮</small></button></li>
+          <li><button type="button" data-font="pt-mono" style="font-family:'PT Mono',monospace">PT Mono <small>Моно · 0₮</small></button></li>
+        </ul>
+        <p><span data-assumed>Сүүлд нэмэгдсэн дарааллаар.</span> Нэр дээр дарвал Б баганад орно.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7. Төгсгөл -->
+<section class="band close" id="holboo">
+  <div class="wrap close-grid">
+    <div>
+      <span class="fig">Зур. 3 — Эхлэх</span>
+      <h2>Үгээ бичээд, фонтуудаа зэрэгцүүл</h2>
+      <a class="btn big" href="#turshih" data-focus>Үгээр турших</a>
+      <div class="contact">
+        <h3>Холбоо барих</h3>
+        <p>Сайт өдөр шөнөгүй ажиллана. Лицензийн асуултад хариулах цаг:</p>
+        <div class="keys"><kbd>Даваа–Баасан</kbd><kbd>10:00–19:00</kbd></div>
+        <p><b>Хаяг:</b> Сүхбаатар дүүрэг, 1-р хороо, Сөүлийн гудамж 12, 3 давхар</p>
+        <p><b>Утас:</b> <a class="num" href="tel:77112046">7711-2046</a>, <a class="num" href="tel:99113582">9911-3582</a></p>
+      </div>
+    </div>
+    <figure>
+      <img src="/looks/img/2-tools.png" alt="Зүсэлтийн дэвсгэр дээрх ган шугам, хутга, хэвлэсэн туршилтын зурвасууд" loading="lazy">
+      <figcaption>Дэлгэцээс гадна цаасан дээр хэвлэж бас шалгадаг.</figcaption>
+    </figure>
+  </div>
+</section>
+</main>
+
+<footer class="end"><div class="wrap">Дармал · Монгол кирилл фонтын сан · Улаанбаатар</div></footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  var F = [
+    { id: 'inter', n: 'Inter', cat: 'Гротеск', fb: 'sans-serif', w: '9 · хувьсах' },
+    { id: 'roboto', n: 'Roboto', cat: 'Гротеск', fb: 'sans-serif', w: '9 · хувьсах', as: 1 },
+    { id: 'noto-sans', n: 'Noto Sans', cat: 'Гротеск', fb: 'sans-serif', w: '9 · хувьсах' },
+    { id: 'ibm-plex-sans', n: 'IBM Plex Sans', cat: 'Гротеск', fb: 'sans-serif', w: '7', as: 1 },
+    { id: 'pt-sans', n: 'PT Sans', cat: 'Гротеск', fb: 'sans-serif', w: '2' },
+    { id: 'pt-serif', n: 'PT Serif', cat: 'Сериф', fb: 'serif', w: '2' },
+    { id: 'noto-serif', n: 'Noto Serif', cat: 'Сериф', fb: 'serif', w: '9 · хувьсах' },
+    { id: 'literata', n: 'Literata', cat: 'Сериф', fb: 'serif', w: '8 · хувьсах', as: 1 },
+    { id: 'jetbrains-mono', n: 'JetBrains Mono', cat: 'Моно', fb: 'monospace', w: '8' },
+    { id: 'pt-mono', n: 'PT Mono', cat: 'Моно', fb: 'monospace', w: '1' }
+  ];
+  var $ = function (s) { return document.querySelector(s); };
+  var $$ = function (s) { return Array.prototype.slice.call(document.querySelectorAll(s)); };
+  var by = function (id) { return F.filter(function (f) { return f.id === id; })[0]; };
+  var fam = function (f) { return '"' + f.n + '", ' + f.fb; };
+  var cv = document.createElement('canvas').getContext('2d');
+  var S = { u: 'Үүлэн чөлөө', f: ['inter', 'literata', 'jetbrains-mono'], ref: 0 };
+  var q = new URLSearchParams(location.search);
+  if (q.get('u')) S.u = q.get('u').slice(0, 24);
+  ['a', 'b', 'c'].forEach(function (k, i) { if (by(q.get(k))) S.f[i] = q.get(k); });
+  var motion = window.gsap && matchMedia('(prefers-reduced-motion: no-preference)').matches;
+  var cols = $$('.col'), word = $('#word'), shown = {};
+  word.value = S.u;
+
+  cols.forEach(function (c, i) {
+    var sel = c.querySelector('select');
+    ['Гротеск', 'Сериф', 'Моно'].forEach(function (cat) {
+      var g = document.createElement('optgroup'); g.label = cat;
+      F.filter(function (f) { return f.cat === cat; }).forEach(function (f) {
+        var o = document.createElement('option'); o.value = f.id; o.textContent = f.n; g.appendChild(o);
+      });
+      sel.appendChild(g);
+    });
+    sel.value = S.f[i];
+    sel.addEventListener('change', function () { S.f[i] = sel.value; render(i); });
+    sel.addEventListener('click', function (e) { e.stopPropagation(); });
+    c.addEventListener('click', function () { S.ref = i; render(); });
+  });
+
+  function met(f) {
+    cv.font = '400 1000px ' + fam(f);
+    return { x: Math.round(cv.measureText('x').actualBoundingBoxAscent), cap: Math.round(cv.measureText('Н').actualBoundingBoxAscent), w: cv.measureText(S.u || ' ').width / 1000 };
+  }
+  function count(el, v, key) {
+    if (shown[key] === v) { el.textContent = v; return; }
+    var from = shown[key] || 0; shown[key] = v;
+    if (!motion) { el.textContent = v; return; }
+    var o = { v: from };
+    gsap.to(o, { v: v, duration: .7, ease: 'power2.out', onUpdate: function () { el.textContent = Math.round(o.v); } });
+  }
+  function esc(s) { return s.replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  function render(changed) {
+    var vis = cols.filter(function (c) { return getComputedStyle(c).display !== 'none'; });
+    if (S.ref >= vis.length) S.ref = 0;
+    var txt = S.u.trim() || 'Үүлэн чөлөө';
+    var loads = vis.map(function (c, i) { return document.fonts.load('400 100px "' + by(S.f[i]).n + '"', txt + 'xНӨҮөү'); });
+    Promise.all(loads).catch(function () {}).then(function () { draw(vis, txt, changed); });
+  }
+  function draw(vis, txt, changed) {
+    var M = vis.map(function (c, i) { return met(by(S.f[i])); });
+    var fs = innerWidth < 720 ? 56 : 120;
+    vis.forEach(function (c, i) {
+      var sp = c.querySelector('.spec');
+      var avail = sp.clientWidth - 2 * parseFloat(getComputedStyle(sp).paddingLeft);
+      fs = Math.min(fs, avail / (M[i].w || 1));
+    });
+    fs = Math.max(22, Math.floor(fs));
+    var H = Math.round(fs * 1.9), base = Math.round(H * .7), R = M[S.ref];
+    vis.forEach(function (c, i) {
+      var f = by(S.f[i]), w = c.querySelector('.w'), sp = c.querySelector('.spec');
+      c.classList.toggle('is-ref', i === S.ref);
+      sp.style.height = H + 'px';
+      w.style.fontFamily = fam(f); w.style.fontSize = fs + 'px'; w.style.top = '0px';
+      w.querySelector('.t').textContent = txt;
+      var off = w.querySelector('.bm').getBoundingClientRect().bottom - w.getBoundingClientRect().top;
+      w.style.top = (base - off) + 'px';
+      c.querySelector('.g-base').style.top = base + 'px';
+      c.querySelector('.g-x').style.top = Math.round(base - R.x * fs / 1000) + 'px';
+      c.querySelector('.g-cap').style.top = Math.round(base - R.cap * fs / 1000) + 'px';
+      c.querySelector('.cat').textContent = f.cat;
+      count(c.querySelector('[data-m="x"]'), M[i].x, i + 'x' + f.id);
+      count(c.querySelector('[data-m="cap"]'), M[i].cap, i + 'c' + f.id);
+      if (motion && changed === i) gsap.fromTo(w, { filter: 'blur(12px)', opacity: .3 }, { filter: 'blur(0px)', opacity: 1, duration: .6, ease: 'power2.out', clearProps: 'filter' });
+    });
+    // хүснэгт
+    var ids = S.f.slice(0, 3), n = vis.length;
+    var cls = function (i) { return (i === 2 ? 'c3' : '') + (i === S.ref ? ' is-ref' : ''); };
+    $('#thr').innerHTML = '<th></th>' + ids.map(function (id, i) {
+      var f = by(id); return '<th class="' + cls(i) + '" style="font-family:' + esc(fam(f)) + '"><small>' + 'АБВ'[i] + (i === S.ref ? ' · жишиг' : '') + '</small>' + f.n + '</th>';
+    }).join('');
+    var rows = [
+      ['Ангилал', function (f) { return f.cat; }],
+      ['Зузааны тоо', function (f) { return '<span class="num"' + (f.as ? ' data-assumed' : '') + '>' + f.w + '</span>'; }],
+      ['Ө / Ү', function () { return '<span class="ok">Ө ✓ Ү ✓</span>'; }],
+      ['Лиценз', function (f) { return 'Нээлттэй · SIL OFL'; }],
+      ['Үнэ', function () { return '<span class="price">0₮</span>'; }]
+    ];
+    $('#tb').innerHTML = rows.map(function (r) {
+      return '<tr><th>' + r[0] + '</th>' + ids.map(function (id, i) { return '<td class="' + cls(i) + '">' + r[1](by(id)) + '</td>'; }).join('') + '</tr>';
+    }).join('');
+    // Ө, Ү давхарлал: жишиг багана + дараагийнх
+    var a = by(S.f[S.ref]), b = by(S.f[S.ref === 0 ? 1 : 0]);
+    $$('.ovc .a').forEach(function (e) { e.style.fontFamily = fam(a); });
+    $$('.ovc .b').forEach(function (e) { e.style.fontFamily = fam(b); });
+    document.fonts.load('400 100px "' + b.n + '"', 'ӨҮ');
+    $('#keyA').textContent = a.n; $('#keyB').textContent = b.n;
+    // холбоос
+    var parts = [['u', txt.replace(/ /g, '+')]].concat(ids.slice(0, n).map(function (id, i) { return ['abc'[i], id]; }));
+    $('#link').innerHTML = '<span data-assumed>darmal.mn</span>/h?' + parts.map(function (p) { return p[0] + '=<em>' + esc(p[1]) + '</em>'; }).join('&amp;');
+    S.link = 'https://darmal.mn/h?' + parts.map(function (p) { return p[0] + '=' + p[1]; }).join('&');
+    try { history.replaceState(null, '', '?' + parts.map(function (p) { return p[0] + '=' + encodeURIComponent(p[1]).replace(/%2B/g, '+'); }).join('&') + location.hash); } catch (e) {}
+    $$('.chip').forEach(function (ch) { ch.setAttribute('aria-pressed', ch.textContent === txt ? 'true' : 'false'); });
+  }
+
+  word.addEventListener('input', function () { S.u = word.value; render(); });
+  $$('.chip').forEach(function (ch) { ch.addEventListener('click', function () { S.u = word.value = ch.textContent; render(-1); if (motion) gsap.fromTo('.w', { filter: 'blur(10px)' }, { filter: 'blur(0px)', duration: .5, stagger: .08, clearProps: 'filter' }); }); });
+  $$('[data-copy]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var done = function () { b.textContent = 'Хуулагдлаа'; setTimeout(function () { b.textContent = 'Холбоос хуулах'; }, 1600); };
+      if (navigator.clipboard) navigator.clipboard.writeText(S.link).then(done, done); else done();
+    });
+  });
+  $$('[data-focus]').forEach(function (b) { b.addEventListener('click', function () { setTimeout(function () { word.focus({ preventScroll: true }); word.select(); }, 50); }); });
+  $$('[data-font]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      S.f[1] = b.dataset.font; cols[1].querySelector('select').value = S.f[1]; render(1);
+      $('#turshih').scrollIntoView({ behavior: motion ? 'smooth' : 'auto' });
+    });
+  });
+  var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(render, 120); });
+  render();
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { render(); });
+
+  if (!window.gsap) return;
+  gsap.registerPlugin(ScrollTrigger);
+  gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', function () {
+    // чиглүүлэгч шугам багана дамжин зурагдана
+    cols.forEach(function (c, i) {
+      gsap.from(c.querySelectorAll('.g'), { scaleX: 0, transformOrigin: '0 50%', duration: .45, ease: 'none', delay: .2 + i * .45, stagger: .06 });
+    });
+    gsap.from('.w', { filter: 'blur(14px)', opacity: .15, duration: .9, ease: 'power2.out', stagger: .18, clearProps: 'filter' });
+    gsap.from('.ovc .b', { xPercent: 26, opacity: 0, duration: 1.1, ease: 'power3.out', stagger: .15, scrollTrigger: { trigger: '.ov', start: 'top 72%' } });
+    gsap.from('.tbl tbody tr', { x: -18, opacity: 0, duration: .5, ease: 'power2.out', stagger: .05, scrollTrigger: { trigger: '.tbl', start: 'top 78%' } });
+    gsap.from('.photo img', { scale: 1.06, duration: 1.4, ease: 'power2.out', scrollTrigger: { trigger: '.photo', start: 'top 85%' } });
+    gsap.from('#link', { clipPath: 'inset(0 100% 0 0)', duration: 1, ease: 'power2.inOut', scrollTrigger: { trigger: '#link', start: 'top 85%' } });
+    gsap.from('.steps li', { opacity: 0, y: 14, duration: .5, stagger: .12, scrollTrigger: { trigger: '.steps', start: 'top 80%' } });
+    gsap.from('kbd', { y: -8, opacity: 0, duration: .35, stagger: .1, ease: 'power2.out', scrollTrigger: { trigger: '.keys', start: 'top 90%' } });
+  });
+})();
+</script>
+</body>
+</html>
