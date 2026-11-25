@@ -1,0 +1,66 @@
+/* Дармал · «Том үг» — the design's values. Every page styles through these. */
+:root {
+  /* colour */
+  --bg: #BEBEBE;
+  --surface: #C8C8C8;
+  --press: #A9A9A9;
+  --ink: #0A0A0A;
+  --ink-soft: #2A2A2A;
+  --ink-muted: #3A3A3A;
+  --line: #0A0A0A;
+  --accent: #D93A12;
+  --accent-ink: #FFFFFF;
+  --photo-dark: #2B2B2B;
+  --photo-mid: #9C9C9C;
+
+  /* type */
+  --font-display: "Onest", system-ui, sans-serif;
+  --font-body: "Onest", system-ui, sans-serif;
+  --t-small: 14px;
+  --t-meta: 15px;
+  --t-ui: 16px;
+  --t-body: 17px;
+  --t-input: 18px;
+  --t-lead: 20px;
+  --t-brand: 22px;
+  --t-h3: 24px;
+  --t-h2: 64px;
+  --t-word: 300px;
+  --t-row: 44px;
+  --t-spec: 72px;
+  --t-lic: 40px;
+  --t-pair: 280px;
+  --t-close: 300px;
+  --t-abc: 56px;
+
+  /* space */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
+  --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
+  --pad: 24px;
+  --card-pad: 22px;
+
+  /* shape */
+  --radius: 10px;
+  --pill: 999px;
+  --line-w: 1px;
+  --control-h: 44px;
+  --control-h-lg: 48px;
+  --control-h-xl: 56px;
+
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+
+@media (max-width: 760px) {
+  :root {
+    --pad: 14px;
+    --card-pad: 14px;
+    --t-h2: 40px;
+    --t-word: 110px;
+    --t-row: 28px;
+    --t-spec: 44px;
+    --t-lic: 24px;
+    --t-pair: 150px;
+    --t-close: 96px;
+    --t-abc: 32px;
+  }
+}

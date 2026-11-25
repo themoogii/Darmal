@@ -1,0 +1,80 @@
+import {useQuery}  from "@tanstack/react-query";
+import {listFonts} from "../server/fonts";
+import type {Font, FontCategory} from "../server/types";
+
+// What the pages share about the catalogue: the words, the categories, how
+// a font is named in CSS and how a price is written.
+
+export const DEFAULT_WORD = "Өгөөж";
+export const MAX_WORD     = 24;
+export const PRESETS      = [
+  "Өвөлжөө", "Үүлэн чөлөө", "Улаанбаатар", "Хөх тэнгэр", "Цагаан сар",
+];
+
+export const CATEGORIES: {id: FontCategory; label: string}[] = [
+  {id: "grotesk", label: "Гротеск"},
+  {id: "serif",   label: "Сериф"},
+  {id: "mono",    label: "Моно"},
+];
+
+export const catLabel = (c: FontCategory): string =>
+  CATEGORIES.find((x) => x.id === c)?.label ?? c;
+
+/** What a specimen needs to be drawn. */
+export type Face = Pick<Font, "name" | "displayWeight">;
+
+// Drawn while the catalogue is on its way, so screen one is never empty.
+export const FALLBACK_FONT: Font = {
+  id            : 0,
+  slug          : "inter",
+  name          : "Inter",
+  category      : "grotesk",
+  weights       : [100, 200, 300, 400, 500, 600, 700, 800, 900],
+  displayWeight : 900,
+  license       : "Нээлттэй лиценз",
+  price         : 0,
+  sourceUrl     : "https://fonts.google.com/specimen/Inter",
+};
+
+export const family = (f: Pick<Font, "name">): string =>
+  `"${f.name}", var(--font-body)`;
+
+export const money = (n: number): string =>
+  `${n.toLocaleString("en-US").replace(/,/g, " ")}₮`;
+
+/** The word on screen: what was typed, or the default when it is empty. */
+export const shownWord = (typed: string | undefined): string => {
+  const w = (typed ?? DEFAULT_WORD).slice(0, MAX_WORD);
+  return w.trim() ? w : DEFAULT_WORD;
+};
+
+/** A word as it is kept in the address — the default stays out of it. */
+export const wordParam = (w: string): string | undefined => {
+  const cut = w.slice(0, MAX_WORD);
+  return cut === DEFAULT_WORD ? undefined : cut;
+};
+
+export const parseList = (csv: string | undefined): string[] =>
+  (csv ?? "").split(",").map((s) => s.trim()).filter(Boolean);
+
+/** A search value as text: the router reads «123» back as a number. */
+export const str = (v: unknown): string | undefined =>
+  typeof v === "string" ? v : typeof v === "number" ? String(v) : undefined;
+
+export const motionOK = (): boolean =>
+  typeof window !== "undefined" &&
+  window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
+
+export function useFonts() {
+  const q = useQuery({
+    queryKey  : ["fonts"],
+    queryFn   : () => listFonts(),
+    staleTime : 5 * 60_000,
+  });
+  return {
+    fonts   : q.data ?? [],
+    loading : q.isPending,
+    failed  : q.isError,
+    retry   : () => void q.refetch(),
+  };
+}

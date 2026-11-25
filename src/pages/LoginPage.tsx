@@ -1,8 +1,6 @@
 import {useState, type FormEvent} from "react";
 import {useAuth}                  from "../lib/auth";
 
-// Plain markup on purpose — no styling, no layout. It is restyled in the
-// app's own design along with everything else.
 export default function LoginPage() {
   const {login, register} = useAuth();
   const [mode, setMode]         = useState<"login" | "register">("login");
@@ -27,28 +25,38 @@ export default function LoginPage() {
   };
 
   return (
-    <main>
-      <form onSubmit={onSubmit}>
-        <h1>{mode === "login" ? "Нэвтрэх" : "Бүртгүүлэх"}</h1>
+    <main className="wrap f-page f-login">
+      <h1 className="f-title">{mode === "login" ? "Нэвтрэх" : "Бүртгүүлэх"}</h1>
+      <form className="f-panel f-form f-narrow" onSubmit={onSubmit}>
         {mode === "register" && (
-          <label>
-            Нэр
-            <input value={name} onChange={(e) => setName(e.target.value)} />
-          </label>
+          <div className="f-field">
+            <label className="f-label" htmlFor="l-name">Нэр</label>
+            <input
+              id           = "l-name"
+              className    = "f-input"
+              value        = {name}
+              autoComplete = "name"
+              onChange     = {(e) => setName(e.target.value)}
+            />
+          </div>
         )}
-        <label>
-          Имэйл
+        <div className="f-field">
+          <label className="f-label" htmlFor="l-email">Имэйл</label>
           <input
+            id           = "l-email"
+            className    = "f-input"
             type         = "email"
             value        = {email}
             autoComplete = "username"
             onChange     = {(e) => setEmail(e.target.value)}
             required
           />
-        </label>
-        <label>
-          Нууц үг
+        </div>
+        <div className="f-field">
+          <label className="f-label" htmlFor="l-pass">Нууц үг</label>
           <input
+            id           = "l-pass"
+            className    = "f-input"
             type         = "password"
             value        = {password}
             autoComplete = {mode === "login"
@@ -56,17 +64,20 @@ export default function LoginPage() {
             onChange     = {(e) => setPassword(e.target.value)}
             required
           />
-        </label>
-        {error && <p role="alert">{error}</p>}
-        <button type="submit" disabled={busy}>
-          {mode === "login" ? "Нэвтрэх" : "Бүртгүүлэх"}
-        </button>
-        <button
-          type    = "button"
-          onClick = {() => setMode(mode === "login" ? "register" : "login")}
-        >
-          {mode === "login" ? "Бүртгэл үүсгэх" : "Бүртгэлтэй юу? Нэвтрэх"}
-        </button>
+        </div>
+        {error && <p className="f-status" role="alert">{error}</p>}
+        <div className="f-actions">
+          <button type="submit" className="pill solid f-btn-lg" disabled={busy}>
+            {mode === "login" ? "Нэвтрэх" : "Бүртгүүлэх"}
+          </button>
+          <button
+            type      = "button"
+            className = "pill"
+            onClick   = {() => setMode(mode === "login" ? "register" : "login")}
+          >
+            {mode === "login" ? "Бүртгэл үүсгэх" : "Бүртгэлтэй юу? Нэвтрэх"}
+          </button>
+        </div>
       </form>
     </main>
   );

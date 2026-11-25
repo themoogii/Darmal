@@ -1,11 +1,24 @@
 import type {ReactNode}   from "react";
 import type {QueryClient} from "@tanstack/react-query";
+import tokens             from "../styles/tokens.css?url";
 import css                from "../styles/app.css?url";
-import LoginPage          from "../pages/LoginPage";
-import {AuthProvider, useAuth} from "../lib/auth";
+import forms              from "../styles/forms.css?url";
+import {AuthProvider}     from "../lib/auth";
+import {SiteNav}          from "../components/Site";
 import {
   HeadContent, Link, Outlet, Scripts, createRootRouteWithContext,
 } from "@tanstack/react-router";
+
+// The site's own type (Onest) and one weight of every font in the
+// collection — the weight its specimen is set in. A font's own page brings
+// in the rest of its weights.
+const FONTS = "https://fonts.googleapis.com/css2" +
+  "?family=Onest:wght@400;500;600;800" +
+  "&family=Inter:wght@900&family=Roboto:wght@900&family=Noto+Sans:wght@900" +
+  "&family=IBM+Plex+Sans:wght@700&family=PT+Sans:wght@700" +
+  "&family=PT+Serif:wght@700&family=Noto+Serif:wght@900" +
+  "&family=Literata:wght@900&family=JetBrains+Mono:wght@800&family=PT+Mono" +
+  "&display=swap";
 
 // ssr: false — the page is drawn in the browser. The server only answers
 // server functions, so production stays light and nothing renders twice.
@@ -15,17 +28,40 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
     meta  : [
       {charSet: "utf-8"},
       {name: "viewport", content: "width=device-width, initial-scale=1"},
-      {title: "App"},
+      {title: "Дармал — Монгол кирилл фонтын сан"},
+      {
+        name    : "description",
+        content : "Дармал — Улаанбаатарын Монгол кирилл фонтын сан. Үгээ " +
+          "бичээд фонт бүрээр харьцуулж үз. Ө, Ү бүрийг шалгасан.",
+      },
     ],
-    links : [{rel: "stylesheet", href: css}],
+    links : [
+      {rel: "preconnect", href: "https://fonts.googleapis.com"},
+      {
+        rel         : "preconnect",
+        href        : "https://fonts.gstatic.com",
+        crossOrigin : "anonymous",
+      },
+      {rel: "stylesheet", href: FONTS},
+      {rel: "stylesheet", href: tokens},
+      {rel: "stylesheet", href: css},
+      {rel: "stylesheet", href: forms},
+    ],
   }),
   shellComponent    : Document,
-  component         : () => <AuthProvider><Shell /></AuthProvider>,
+  // The site is open to everyone: sign-in is only asked for on /admin.
+  component         : () => <AuthProvider><Outlet /></AuthProvider>,
   notFoundComponent : () => (
-    <main>
-      <p>Хуудас олдсонгүй</p>
-      <Link to="/">Нүүр</Link>
-    </main>
+    <>
+      <SiteNav />
+      <main className="wrap">
+        <div className="state">
+          Хуудас олдсонгүй.
+          <br />
+          <Link className="pill" to="/">Нүүр хуудас</Link>
+        </div>
+      </main>
+    </>
   ),
 });
 
@@ -40,21 +76,5 @@ function Document({children}: {children: ReactNode}) {
         <Scripts />
       </body>
     </html>
-  );
-}
-
-function Shell() {
-  const {user, loading, logout} = useAuth();
-  if (loading) return <p>Ачааллаж байна…</p>;
-  if (!user) return <LoginPage />;
-  return (
-    <>
-      <header>
-        <Link to="/">App</Link>
-        <span>{user.name || user.email}</span>
-        <button onClick={() => void logout()}>Гарах</button>
-      </header>
-      <Outlet />
-    </>
   );
 }

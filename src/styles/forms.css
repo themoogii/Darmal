@@ -1,0 +1,218 @@
+/* Forms (f-) and the admin list (adm-). Tokens only — see tokens.css. */
+
+/* ---------- page ---------- */
+.f-page,
+.adm-page {
+  padding-block: var(--s7) var(--s8);
+  color: var(--ink);
+  font: 400 var(--t-body)/1.5 var(--font-body);
+}
+
+.f-head { max-width: 60ch; margin-bottom: var(--s6); }
+
+.f-title {
+  margin: 0 0 var(--s4);
+  font: 800 var(--t-h2)/1 var(--font-display);
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.f-lead { margin: 0; font-size: var(--t-lead); line-height: 1.45; }
+
+.f-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 1;
+  object-fit: cover;
+  border-radius: var(--radius);
+  background: var(--press);
+  margin-bottom: var(--s5);
+}
+
+/* ---------- panel + form ---------- */
+.f-panel {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: var(--s6) var(--card-pad);
+}
+
+.f-form { display: flex; flex-direction: column; gap: var(--s5); }
+
+.f-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--s5);
+}
+
+.f-field { display: flex; flex-direction: column; gap: var(--s2); min-width: 0; }
+
+.f-label {
+  font: 500 var(--t-small)/1.3 var(--font-body);
+  color: var(--ink);
+}
+.f-opt { color: var(--ink-muted); font-weight: 400; }
+
+.f-input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  min-height: var(--control-h-lg);
+  padding: 0 var(--s5);
+  border: var(--line-w) solid var(--line);
+  border-radius: var(--pill);
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 var(--t-input)/1.2 var(--font-body);
+}
+.f-input::placeholder { color: var(--ink-muted); opacity: 1; }
+.f-input:hover { background: var(--bg); }
+.f-input[aria-invalid="true"] { border-color: var(--accent); }
+
+.f-textarea {
+  min-height: calc(var(--control-h-lg) * 3);
+  padding: var(--s3) var(--s5);
+  border-radius: var(--radius);
+  line-height: 1.45;
+  resize: vertical;
+}
+
+.f-hint { margin: 0; font-size: var(--t-small); color: var(--ink-muted); line-height: 1.4; }
+
+.f-error {
+  margin: 0;
+  font: 600 var(--t-small)/1.4 var(--font-body);
+  color: var(--accent);
+}
+
+.f-status {
+  margin: 0;
+  font: 600 var(--t-ui)/1.4 var(--font-body);
+  color: var(--accent);
+}
+
+.f-choices { display: flex; flex-wrap: wrap; gap: var(--s2); }
+
+.f-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  padding-top: var(--s2);
+}
+
+.f-btn-lg {
+  min-height: var(--control-h-xl);
+  padding-inline: var(--s6);
+  font-size: var(--t-input);
+}
+.f-page .pill:disabled, .adm-page .pill:disabled { cursor: default; opacity: 0.6; }
+
+/* ---------- confirmation ---------- */
+.f-done { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s4); max-width: 56ch; }
+.f-done-title { margin: 0; font: 800 var(--t-h3)/1.2 var(--font-display); }
+.f-done-text { margin: 0; font-size: var(--t-body); }
+.f-done-text strong { font-weight: 600; overflow-wrap: anywhere; }
+
+/* ---------- login ---------- */
+.f-narrow { max-width: 480px; margin: 0; }
+
+/* ---------- admin ---------- */
+.adm-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s4) var(--s5);
+  margin-bottom: var(--s5);
+}
+.adm-head .f-title { margin: 0; }
+
+.adm-who { display: flex; align-items: center; gap: var(--s4); min-width: 0; }
+.adm-user { display: flex; flex-direction: column; min-width: 0; line-height: 1.3; }
+.adm-name { font-weight: 600; font-size: var(--t-ui); }
+.adm-mail { font-size: var(--t-meta); color: var(--ink-muted); overflow-wrap: anywhere; }
+
+.adm-filters { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s5); }
+
+.adm-state {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s4);
+  padding: var(--s6) var(--card-pad);
+  background: var(--surface);
+  border-radius: var(--radius);
+  margin: 0;
+}
+.adm-state p { margin: 0; }
+
+.adm-list {
+  --adm-cols: 9.5rem minmax(9rem, 1fr) minmax(12rem, 1.3fr) minmax(10rem, 1.6fr) 7rem minmax(15rem, 1.4fr);
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 0 var(--card-pad);
+}
+
+.adm-row {
+  display: grid;
+  grid-template-columns: var(--adm-cols);
+  gap: var(--s4);
+  align-items: start;
+  padding-block: var(--s4);
+  border-top: var(--line-w) solid var(--line);
+}
+.adm-row:first-child { border-top: 0; }
+
+.adm-row-head {
+  font: 500 var(--t-small)/1.3 var(--font-body);
+  color: var(--ink-muted);
+  padding-block: var(--s3);
+}
+
+.adm-cell { display: flex; flex-direction: column; gap: var(--s1); min-width: 0; font-size: var(--t-body); }
+.adm-k { display: none; }
+.adm-date { font-size: var(--t-meta); font-variant-numeric: tabular-nums; }
+.adm-font { font-weight: 600; overflow-wrap: anywhere; }
+.adm-sub { font-size: var(--t-meta); color: var(--ink-muted); overflow-wrap: anywhere; }
+.adm-note { white-space: pre-wrap; overflow-wrap: anywhere; }
+.adm-link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; overflow-wrap: anywhere; }
+.adm-link:hover { color: var(--ink-soft); }
+
+.adm-status { display: flex; flex-wrap: wrap; gap: var(--s1); }
+.adm-pill {
+  min-height: var(--control-h);
+  padding: 0 var(--s3);
+  font-size: var(--t-small);
+}
+
+/* medium screens: the six columns get tight — stack before they crush */
+@media (max-width: 1100px) {
+  .adm-list { padding: 0; background: transparent; }
+  .adm-row-head { display: none; }
+  .adm-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--s3);
+    padding: var(--card-pad);
+    margin-bottom: var(--s2);
+    border: 0;
+    border-radius: var(--radius);
+    background: var(--surface);
+  }
+  .adm-k {
+    display: block;
+    font: 500 var(--t-small)/1.3 var(--font-body);
+    color: var(--ink-muted);
+  }
+}
+
+@media (max-width: 760px) {
+  .f-page, .adm-page { padding-block: var(--s6) var(--s7); }
+  .f-grid { grid-template-columns: minmax(0, 1fr); }
+  .f-photo { aspect-ratio: 4 / 3; }
+  .f-panel { padding: var(--s5) var(--card-pad); }
+  .f-actions .f-btn-lg { width: 100%; justify-content: center; }
+  .f-login .f-actions .pill { width: 100%; justify-content: center; }
+  .adm-who { width: 100%; justify-content: space-between; }
+  .adm-filters { flex-wrap: wrap; }
+}

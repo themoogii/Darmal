@@ -1,0 +1,23 @@
+import {Navigate, createFileRoute} from "@tanstack/react-router";
+import LoginPage           from "../pages/LoginPage";
+import {SiteFoot, SiteNav} from "../components/Site";
+import {useAuth}           from "../lib/auth";
+
+// Sign-in is for the people who run the collection; visitors never need it.
+export const Route = createFileRoute("/login")({
+  component: Login,
+});
+
+function Login() {
+  const {user, loading} = useAuth();
+  if (user) return <Navigate to={user.role === "admin" ? "/admin" : "/"} />;
+  return (
+    <>
+      <SiteNav />
+      {loading
+        ? <main className="wrap"><p className="state">Ачааллаж байна…</p></main>
+        : <LoginPage />}
+      <SiteFoot />
+    </>
+  );
+}

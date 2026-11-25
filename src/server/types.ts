@@ -5,3 +5,44 @@ export interface User {
   name  : string;
   role  : "admin" | "user";
 }
+
+export type FontCategory = "grotesk" | "serif" | "mono";
+
+/** A font of the catalogue. Listed only after its Ө and Ү were checked. */
+export interface Font {
+  id            : number;
+  slug          : string;          // "ibm-plex-sans"
+  name          : string;          // the CSS family: "IBM Plex Sans"
+  category      : FontCategory;
+  weights       : number[];        // [100, 200, … 900]
+  displayWeight : number;          // the weight a specimen is set in
+  license       : string;          // «Нээлттэй лиценз»
+  price         : number;          // ₮, 0 for an open licence
+  sourceUrl     : string;          // where the files are downloaded from
+}
+
+export type SubmissionStatus = "new" | "checking" | "accepted" | "rejected";
+
+/** A font a designer sent in to be checked and listed. */
+export interface Submission {
+  id           : number;
+  designerName : string;
+  email        : string;
+  phone        : string;
+  fontName     : string;
+  category     : FontCategory;
+  fileUrl      : string;           // a link to the font files
+  note         : string;
+  status       : SubmissionStatus;
+  createdAt    : string;           // ISO
+}
+
+export interface SubmissionInput {
+  designerName : string;
+  email        : string;
+  phone        : string;
+  fontName     : string;
+  category     : FontCategory;
+  fileUrl      : string;
+  note         : string;
+}

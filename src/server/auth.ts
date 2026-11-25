@@ -42,7 +42,11 @@ export const register = createServerFn({method: "POST"})
     const taken = await db()("users").where({email: data.email}).first("id");
     if (taken) throw new Error("Энэ имэйлээр бүртгэл байна");
     // The first account of a new app runs it.
-    const [{n}] = await db()("users").count<{n: string}[]>("* as n");
+    // The QA account (preview only) does not count as a real one.
+    const qa = process.env.QA_EMAIL?.trim().toLowerCase();
+    const [{n}] = await db()("users")
+      .modify((q) => { if (qa) q.whereNot({email: qa}); })
+      .count<{n: string}[]>("* as n");
     const [row] = await db()<UserRow>("users").insert({
       email         : data.email,
       name          : data.name,
