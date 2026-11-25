@@ -28,7 +28,9 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
     meta  : [
       {charSet: "utf-8"},
       {name: "viewport", content: "width=device-width, initial-scale=1"},
-      {title: "Дармал — Монгол кирилл фонтын сан"},
+      {title: "Дармал (Darmal) — Монгол кирилл фонтын сан"},
+      {name: "application-name", content: "Дармал"},
+      {property: "og:site_name", content: "Дармал (Darmal)"},
       {
         name    : "description",
         content : "Дармал — Улаанбаатарын Монгол кирилл фонтын сан. Үгээ " +
