@@ -1,6 +1,6 @@
 import {Link, useSearch} from "@tanstack/react-router";
-import {FitWord}         from "./FitWord";
-import {parseList, str, wordParam, type Face} from "../lib/catalog";
+import HalftoneWordmarkFooter from "./HalftoneWordmarkFooter";
+import {parseList, str, wordParam} from "../lib/catalog";
 import {explorerSearch} from "../lib/explorer";
 
 // The menu at the top and the close at the foot — the same on every page.
@@ -11,9 +11,6 @@ interface Props {
   /** Fonts picked for comparison (slugs). */
   cmp?   : string[];
 }
-
-const BRAND: Face = {name: "Onest", displayWeight: 800};
-const closeMax = () => 520;
 
 function useLinks({word, cmp}: Props) {
   const current = useSearch({strict: false}) as Record<string, unknown>;
@@ -58,43 +55,32 @@ export function SiteNav(props: Props) {
 export function SiteFoot(props: Props & {hideContact?: boolean}) {
   const {shared, compare} = useLinks(props);
   return (
-    <section className="wrap close" id="holboo">
-      <FitWord
-        text      = "Дармал"
-        font      = {BRAND}
-        maxSize   = {closeMax}
-        className = "name"
-        hidden
-      />
-      <div className="act">
-        <Link
-          className = "pill solid big"
-          to        = "/try"
-          search    = {shared}
-        >
-          Үгээр турших
-        </Link>
-        <span>Сайт өдөр шөнөгүй ажиллана.</span>
-      </div>
-      <footer className="foot">
-        {!props.hideContact && <ContactDetails />}
-        <div>
-          <h3>Цэс</h3>
-          <ul>
-            <li><Link to="/fonts" search={shared}>Фонтын сан</Link></li>
-            <li>
-              <Link to="/try" search={shared}>
-                Үгээр турших
-              </Link>
-            </li>
-            <li><Link to="/compare" search={compare}>Харьцуулах</Link></li>
-            <li><Link to="/license" search={shared}>Лиценз</Link></li>
-            <li><Link to="/submit" search={shared}>Фонт илгээх</Link></li>
-            <li><Link to="/contact" search={shared}>Холбоо барих</Link></li>
-          </ul>
-        </div>
-      </footer>
-    </section>
+    <HalftoneWordmarkFooter>
+      <nav className="hwf-col" aria-label="Фонтын цэс">
+        <h3>Фонт</h3>
+        <ul>
+          <li><Link to="/fonts" search={shared}>Фонтын сан</Link></li>
+          <li><Link to="/try" search={shared}>Үгээр турших</Link></li>
+          <li><Link to="/compare" search={compare}>Харьцуулах</Link></li>
+        </ul>
+      </nav>
+      <nav className="hwf-col" aria-label="Мэдээллийн цэс">
+        <h3>Дармал</h3>
+        <ul>
+          <li><Link to="/license" search={shared}>Лиценз</Link></li>
+          <li><Link to="/submit" search={shared}>Фонт илгээх</Link></li>
+          <li><Link to="/contact" search={shared}>Холбоо барих</Link></li>
+        </ul>
+      </nav>
+      {!props.hideContact && <nav className="hwf-col" aria-label="Холбогдох утас">
+        <h3>Холбогдох</h3>
+        <ul>
+          <li><a href="tel:+97677112046">7711-2046</a></li>
+          <li><a href="tel:+97699113582">9911-3582</a></li>
+        </ul>
+        <p className="hwf-hours">Даваа–Баасан<br />10:00–19:00</p>
+      </nav>}
+    </HalftoneWordmarkFooter>
   );
 }
 

@@ -47,6 +47,13 @@
   --control-h-lg: 48px;
   --control-h-xl: 56px;
 
+  /* Halftone footer */
+  --footer-height: 560px;
+  --footer-word-space: 420px;
+  --t-footer: 12px;
+  --footer-tracking: .12em;
+  --footer-rule-opacity: 24%;
+
   --ease: cubic-bezier(.16, 1, .3, 1);
 }
 
