@@ -77,7 +77,7 @@ function FontPage() {
             <div className="state">
               Ийм фонт санд алга.
               <br />
-              <Link className="pill" to="/" hash="san">Фонтын сан</Link>
+              <Link className="pill" to="/fonts">Фонтын сан</Link>
             </div>
           )}
         </main>

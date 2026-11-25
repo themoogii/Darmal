@@ -9,13 +9,22 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as TryRouteImport } from './routes/try'
 import { Route as SubmitRouteImport } from './routes/submit'
 import { Route as LoginRouteImport } from './routes/login'
+import { Route as LicenseRouteImport } from './routes/license'
+import { Route as FontsRouteImport } from './routes/fonts'
+import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as AdminRouteImport } from './routes/admin'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as FontSlugRouteImport } from './routes/font.$slug'
 
+const TryRoute = TryRouteImport.update({
+  id: '/try',
+  path: '/try',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SubmitRoute = SubmitRouteImport.update({
   id: '/submit',
   path: '/submit',
@@ -24,6 +33,21 @@ const SubmitRoute = SubmitRouteImport.update({
 const LoginRoute = LoginRouteImport.update({
   id: '/login',
   path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LicenseRoute = LicenseRouteImport.update({
+  id: '/license',
+  path: '/license',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FontsRoute = FontsRouteImport.update({
+  id: '/fonts',
+  path: '/fonts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContactRoute = ContactRouteImport.update({
+  id: '/contact',
+  path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
 const CompareRoute = CompareRouteImport.update({
@@ -51,16 +75,24 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/compare': typeof CompareRoute
+  '/contact': typeof ContactRoute
+  '/fonts': typeof FontsRoute
+  '/license': typeof LicenseRoute
   '/login': typeof LoginRoute
   '/submit': typeof SubmitRoute
+  '/try': typeof TryRoute
   '/font/$slug': typeof FontSlugRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/compare': typeof CompareRoute
+  '/contact': typeof ContactRoute
+  '/fonts': typeof FontsRoute
+  '/license': typeof LicenseRoute
   '/login': typeof LoginRoute
   '/submit': typeof SubmitRoute
+  '/try': typeof TryRoute
   '/font/$slug': typeof FontSlugRoute
 }
 export interface FileRoutesById {
@@ -68,22 +100,50 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/admin': typeof AdminRoute
   '/compare': typeof CompareRoute
+  '/contact': typeof ContactRoute
+  '/fonts': typeof FontsRoute
+  '/license': typeof LicenseRoute
   '/login': typeof LoginRoute
   '/submit': typeof SubmitRoute
+  '/try': typeof TryRoute
   '/font/$slug': typeof FontSlugRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/admin' | '/compare' | '/login' | '/submit' | '/font/$slug'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/compare'
+    | '/contact'
+    | '/fonts'
+    | '/license'
+    | '/login'
+    | '/submit'
+    | '/try'
+    | '/font/$slug'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/admin' | '/compare' | '/login' | '/submit' | '/font/$slug'
+  to:
+    | '/'
+    | '/admin'
+    | '/compare'
+    | '/contact'
+    | '/fonts'
+    | '/license'
+    | '/login'
+    | '/submit'
+    | '/try'
+    | '/font/$slug'
   id:
     | '__root__'
     | '/'
     | '/admin'
     | '/compare'
+    | '/contact'
+    | '/fonts'
+    | '/license'
     | '/login'
     | '/submit'
+    | '/try'
     | '/font/$slug'
   fileRoutesById: FileRoutesById
 }
@@ -91,13 +151,24 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdminRoute: typeof AdminRoute
   CompareRoute: typeof CompareRoute
+  ContactRoute: typeof ContactRoute
+  FontsRoute: typeof FontsRoute
+  LicenseRoute: typeof LicenseRoute
   LoginRoute: typeof LoginRoute
   SubmitRoute: typeof SubmitRoute
+  TryRoute: typeof TryRoute
   FontSlugRoute: typeof FontSlugRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/try': {
+      id: '/try'
+      path: '/try'
+      fullPath: '/try'
+      preLoaderRoute: typeof TryRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/submit': {
       id: '/submit'
       path: '/submit'
@@ -110,6 +181,27 @@ declare module '@tanstack/react-router' {
       path: '/login'
       fullPath: '/login'
       preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/license': {
+      id: '/license'
+      path: '/license'
+      fullPath: '/license'
+      preLoaderRoute: typeof LicenseRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/fonts': {
+      id: '/fonts'
+      path: '/fonts'
+      fullPath: '/fonts'
+      preLoaderRoute: typeof FontsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/contact': {
+      id: '/contact'
+      path: '/contact'
+      fullPath: '/contact'
+      preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/compare': {
@@ -147,8 +239,12 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdminRoute: AdminRoute,
   CompareRoute: CompareRoute,
+  ContactRoute: ContactRoute,
+  FontsRoute: FontsRoute,
+  LicenseRoute: LicenseRoute,
   LoginRoute: LoginRoute,
   SubmitRoute: SubmitRoute,
+  TryRoute: TryRoute,
   FontSlugRoute: FontSlugRoute,
 }
 export const routeTree = rootRouteImport

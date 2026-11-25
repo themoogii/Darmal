@@ -38,6 +38,7 @@ input, select, textarea { font-size: max(var(--t-ui), 1em); }
 .pill.page[aria-current="page"] { background: var(--press); }
 .pill.solid { background: var(--ink); color: var(--bg); }
 .pill.solid:hover { background: var(--ink-soft); }
+.top .pill.solid[aria-current="page"] { text-decoration: underline; }
 .pill:disabled { opacity: .55; cursor: default; }
 .pill .n { font-variant-numeric: tabular-nums; }
 .pill.big { min-height: var(--control-h-xl); padding: 0 28px; font-size: var(--t-input); }
@@ -196,4 +197,14 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
   section { padding-block: var(--s8) var(--s7); }
   .wrow { grid-template-columns: 56px minmax(0, 1fr); }
   .cmp-row .meta .pill { margin-left: 0; }
+}
+
+/* Цэсний тусдаа хуудсууд */
+.explorer-title { padding-top: var(--s6); margin-bottom: var(--s4); }
+.catalogue-page, .license-page { padding-top: var(--s6); }
+.catalogue-input { margin-bottom: var(--s5); }
+.license-page h1 { margin-bottom: var(--s6); }
+.contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); }
+@media (max-width: 760px) {
+  .contact-grid { grid-template-columns: 1fr; }
 }
