@@ -48,6 +48,13 @@
   --control-h-lg: 48px;
   --control-h-xl: 56px;
 
+  /* Cursor-proximity section titles */
+  --title-weight-rest: 100;
+  --title-weight-near: 900;
+  --title-weight-static: 600;
+  --title-proximity-radius: 80px;
+  --title-proximity-response: .2;
+
   /* Glyph inspection and vertical specimens */
   --t-glyph: 192px;
   --t-glyph-large: 256px;

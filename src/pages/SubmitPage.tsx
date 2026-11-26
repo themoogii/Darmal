@@ -1,3 +1,4 @@
+import {ProximityTitle} from "../components/ProximityTitle";
 import {useState, type FormEvent} from "react";
 import {useMutation}                from "@tanstack/react-query";
 import {submitFont}                 from "../server/submissions";
@@ -105,7 +106,7 @@ export default function SubmitPage() {
   return (
     <main className="wrap f-page">
       <header className="f-head">
-        <h1 className="f-title">Зурсан фонтоо илгээ</h1>
+        <ProximityTitle as="h1" className="f-title">Зурсан фонтоо илгээ</ProximityTitle>
         <p className="f-lead">
           Кирилл фонтоо илгээгээрэй. Ө, ө, Ү, ү үсгийг дэмждэг эсэхээр нь
           хоёр ангиллын аль нэгийг сонгоно. Ө/Ү үсэггүй кирилл фонт ч илгээж болно.

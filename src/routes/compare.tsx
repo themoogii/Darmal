@@ -1,3 +1,4 @@
+import {ProximityTitle} from "../components/ProximityTitle";
 import {useCallback, useLayoutEffect, useRef, useState} from "react";
 import {Link, createFileRoute, useRouterState} from "@tanstack/react-router";
 import {SpecimenControls, FontSpecimen, CapabilityBadges, MissingGlyphNotice} from "../components/SpecimenTools";
@@ -75,7 +76,7 @@ function Compare() {
       <SiteNav word={word} cmp={picks} />
       <main>
         <div className="wrap page-head">
-          <h1 className="h2">Харьцуулах</h1>
+          <ProximityTitle as="h1" className="h2">Харьцуулах</ProximityTitle>
           <div className="controls">
             <form className="type" onSubmit={(e) => e.preventDefault()}>
               <label className="sr" htmlFor="ug">Өөрийн үгээ бич</label>

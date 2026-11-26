@@ -1,9 +1,10 @@
+import {ProximityTitle} from "./ProximityTitle";
 import {money} from "../lib/catalog";
 
 export function LicenseSection({page = false}: {page?: boolean}) {
   return (
     <section className={page ? "wrap lic license-page" : "wrap lic"} id="litsenz">
-          {page ? <h1 className="h2">Лиценз</h1> : <h2>Лиценз</h2>}
+          <ProximityTitle as={page ? "h1" : "h2"} className="h2">Лиценз</ProximityTitle>
           <ol>
             <li>
               <span className="s">Нээлттэй лицензтэй фонтыг чөлөөтэй тат</span>

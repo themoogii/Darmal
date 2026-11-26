@@ -1,3 +1,4 @@
+import {ProximityTitle} from "../components/ProximityTitle";
 import {useEffect, useRef, useState, type FormEvent} from "react";
 import {Link, useNavigate} from "@tanstack/react-router";
 import {CapabilityFilters, SpecimenControls, FontSpecimen, GlyphInspector, CapabilityBadges} from "../components/SpecimenTools";
@@ -94,7 +95,7 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
       <main>
         <div className="wrap preview-head"><CapabilityFilters state={s} onChange={(patch) => onChange({...patch, font: undefined})} /></div>
         {mode !== "fonts" && <div className="wrap hero" id="turshih">
-          {mode === "try" && <h1 className="h2 explorer-title">Үгээр турших</h1>}
+          {mode === "try" && <ProximityTitle as="h1" className="h2 explorer-title">Үгээр турших</ProximityTitle>}
           {hasPreview ? <FontSpecimen font={font} text={word} state={s} hero tag={mode === "home" ? "h1" : "p"} /> :
             <p className="state">{loading ? "Фонтуудыг ачаалж байна…" : "Шүүлтэд тохирох фонт алга."}</p>}
 
@@ -197,7 +198,7 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
 
         {mode !== "try" && <section className={mode === "fonts" ? "wrap san catalogue-page" : "wrap san"} id="san">
           <div className="san-head">
-            {mode === "fonts" ? <h1 className="h2">Фонтын сан</h1> : <h2>Фонтын сан</h2>}
+            <ProximityTitle as={mode === "fonts" ? "h1" : "h2"} className="h2">Фонтын сан</ProximityTitle>
             <div className="toggle" role="group" aria-label="Харагдах байдал">
               <button
                 type         = "button"
@@ -321,7 +322,7 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
               loading = "lazy"
             />
             <div className="txt">
-              <h2>Зурсан фонтоо илгээ</h2>
+              <ProximityTitle>Зурсан фонтоо илгээ</ProximityTitle>
               <div>
                 <p>
                   Кирилл фонтоо илгээгээрэй. Ө/Ү үсгийг дэмждэг эсэхээс

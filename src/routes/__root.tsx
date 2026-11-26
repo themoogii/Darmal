@@ -13,7 +13,7 @@ import {
 // collection — the weight its specimen is set in. A font's own page brings
 // in the rest of its weights.
 const FONTS = "https://fonts.googleapis.com/css2" +
-  "?family=Onest:wght@400;500;600;800" +
+  "?family=Onest:wght@100..900" +
   "&family=Inter:wght@900&family=Roboto:wght@900&family=Noto+Sans:wght@900" +
   "&family=IBM+Plex+Sans:wght@700&family=PT+Sans:wght@700" +
   "&family=PT+Serif:wght@700&family=Noto+Serif:wght@900" +

@@ -299,3 +299,15 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 .filter-note { flex-basis: 100%; }
 
 .glyph-script-choice { font: 400 var(--t-h3)/1 var(--font-mongolian-reference); writing-mode: vertical-lr; }
+
+/* Variable weight on editorial headings only; layout reserves the heavy state. */
+.proximity-title { font-family: var(--font-display); font-weight: var(--title-weight-static); }
+.vfc-root { font-kerning: none; }
+.vfc-word { display: inline-block; white-space: nowrap; }
+.vfc-letter { position: relative; display: inline-grid; vertical-align: baseline; grid-template-areas: "glyph"; justify-items: center; }
+.vfc-reserve, .vfc-glyph { grid-area: glyph; }
+.vfc-reserve { visibility: hidden; pointer-events: none; font-weight: var(--title-weight-near); font-variation-settings: "wght" var(--title-weight-near); }
+.vfc-glyph { position: absolute; inset: 0; text-align: center; font-variation-settings: "wght" var(--title-weight-rest); }
+@media (prefers-reduced-motion: reduce), (hover: none), (pointer: coarse) {
+  .vfc-glyph { font-variation-settings: "wght" var(--title-weight-static) !important; }
+}
