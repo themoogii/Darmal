@@ -123,8 +123,13 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 library with a labeled name search, the existing checkbox support panel,
 fixed common specimens and a removable comparison shortlist. Its search
 field and shortlist actions have rounded corners, as do the navigation pills.
-The library offers Cyrillic or vertical traditional-script card previews,
-but no text editor, OpenType controls or glyph inspector.
+The library's script selector filters the catalogue as well as its previews:
+vertical traditional Mongolian requires verified joining support; Cyrillic
+restores the catalogue with the visitor's existing name/capability filters.
+`vertical=on` preserves this selection across refresh and navigation. Empty
+script results show one clear message rather than unsupported font cards or
+empty category panels. The library has no text editor, OpenType controls or
+glyph inspector.
 
 `/try` is a single-font workbench: a prominent selected family, previous/next
 controls, text editor, specimen settings and glyph inspection. It has no

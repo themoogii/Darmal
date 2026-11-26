@@ -2,7 +2,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import type {Font, FontCapabilities} from "../src/server/types";
 import {
-  featureSupport, matchesNeeds, MONGOLIAN_SAMPLE, specimenSearch,
+  featureSupport, matchesNeeds, matchesLibraryFont, MONGOLIAN_SAMPLE, specimenSearch,
   specimenStyle, specimenWord, support,
 } from "../src/lib/specimen";
 
@@ -27,6 +27,26 @@ test("Ө/Ү coverage does not imply native tugrik or traditional script support"
   assert.equal(matchesNeeds(font, {needs: "numero,quotes"}), true);
   assert.equal(matchesNeeds(font, {needs: "traditional"}), false);
   assert.equal(matchesNeeds({...font, capabilities: null}, {needs: "numero"}), false);
+});
+
+test("library script selection requires verified joining support rather than the Mongolian Cyrillic group", () => {
+  const joined = {...font, capabilities: {...capabilities, traditional: true}};
+  assert.equal(matchesLibraryFont(font, {vertical: "on"}), false);
+  assert.equal(matchesLibraryFont({...font, capabilities: null}, {vertical: "on"}), false);
+  assert.equal(matchesLibraryFont(joined, {vertical: "on"}), true);
+  assert.equal(matchesLibraryFont({...joined, category: "cyrillic"}, {vertical: "on"}), true);
+  assert.equal(matchesLibraryFont(font, {}), true);
+  assert.equal(matchesLibraryFont({...font, capabilities: null}, {}), true);
+});
+
+test("script changes compose with name and capability filters without retaining an implicit traditional filter", () => {
+  const joined = {...font, capabilities: {...capabilities, traditional: true}};
+  const selection = {vertical: "on" as const, q: " TEST ", needs: "numero,quotes"};
+  assert.equal(matchesLibraryFont(joined, selection), true);
+  assert.equal(matchesLibraryFont(joined, {...selection, q: "other"}), false);
+  assert.equal(matchesLibraryFont(joined, {...selection, needs: "tugrik"}), false);
+  assert.equal(matchesLibraryFont(font, {...selection, vertical: undefined}), true);
+  assert.equal(selection.needs, "numero,quotes");
 });
 
 test("partial guillemet audits remain unknown unless a missing glyph is verified", () => {

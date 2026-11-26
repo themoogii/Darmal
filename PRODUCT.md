@@ -30,6 +30,9 @@ Pages share data and small components, not one screen with mode branches.
 - Library context: `q` (name query, at most 100 characters), `needs`
   (verified capabilities), `cats` (expanded groups), `view=grid`,
   `filters=on` (expanded support-filter panel).
+  `vertical=on` selects only fonts with verified traditional Mongolian
+  support and uses vertical specimens; clearing it restores the Cyrillic
+  view without changing the name query, explicit filters or shortlist.
 - Selected font: `font=<slug>` on the tester; the path slug on font details.
   An explicit unavailable slug produces an unavailable state. Without a slug,
   the tester uses the first actual published font. Library filters never

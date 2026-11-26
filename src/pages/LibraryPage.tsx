@@ -4,7 +4,7 @@ import {SiteFoot, SiteNav} from "../components/Site";
 import {CapabilityFilters, FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
 import {CATEGORIES, coverageLabel, coverageNote, money, parseList, useFonts} from "../lib/catalog";
 import type {ExplorerSearch} from "../lib/explorer";
-import {FILTERS, matchesNeeds, MONGOLIAN_SAMPLE, needed, support} from "../lib/specimen";
+import {FILTERS, matchesLibraryFont, MONGOLIAN_SAMPLE, needed, support} from "../lib/specimen";
 import {comparisonPicks, togglePick} from "../lib/workflow";
 
 export default function LibraryPage({s, onChange: set}: {
@@ -12,8 +12,7 @@ export default function LibraryPage({s, onChange: set}: {
   onChange: (patch: ExplorerSearch, replace?: boolean) => void;
 }) {
   const {fonts, loading, failed, retry} = useFonts();
-  const query = (s.q ?? "").trim().toLocaleLowerCase();
-  const filtered = fonts.filter((f) => f.name.toLocaleLowerCase().includes(query) && matchesNeeds(f, s));
+  const filtered = fonts.filter((font) => matchesLibraryFont(font, s));
   const picks = comparisonPicks({cmp: s.cmp});
   const available = picks.filter((slug) => fonts.some((f) => f.slug === slug));
   const open = s.cats === undefined ? CATEGORIES.map((c) => c.id) : parseList(s.cats);
@@ -42,8 +41,8 @@ export default function LibraryPage({s, onChange: set}: {
           onClick={() => set({filters: filtersOpen ? undefined : "on"})}>
           Дэмжлэгээр шүүх{activeFilters.length ? ` (${activeFilters.length})` : ""}<span aria-hidden="true">{filtersOpen ? "−" : "+"}</span>
         </button>
-        <div className="library-preview-choice setting-options" role="group" aria-label="Каталогийн сорьц">
-          <span className="setting-label">Сорьц</span>
+        <div className="library-preview-choice setting-options" role="group" aria-label="Бичгээр шүүх">
+          <span className="setting-label">Бичиг</span>
           <button className="setting-choice" type="button" aria-pressed={!s.vertical} onClick={() => set({vertical: undefined})}>Кирилл</button>
           <button className="setting-choice" type="button" aria-pressed={s.vertical === "on"} onClick={() => set({vertical: "on"})}>Босоо · Монгол бичиг</button>
         </div>
@@ -69,10 +68,11 @@ export default function LibraryPage({s, onChange: set}: {
       {loading && <p className="state" role="status">Фонтуудыг ачаалж байна…</p>}
       {failed && <div className="state" role="alert"><p>Фонтын жагсаалт ачаалагдсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
       {!loading && !failed && !filtered.length && <div className="state">
-        <p>{fonts.length ? "Хайлт, шүүлтэд тохирох фонт алга." : "Фонтын сан одоогоор хоосон байна."}</p>
+        <p>{!fonts.length ? "Фонтын сан одоогоор хоосон байна." : s.vertical === "on" && !fonts.some((font) => support(font, "traditional") === true)
+          ? "Монгол бичиг дэмждэгээр баталгаажсан фонт одоогоор алга." : "Хайлт, шүүлтэд тохирох фонт алга."}</p>
       </div>}
       <div className={s.view === "grid" ? "is-grid" : undefined}>
-        {CATEGORIES.map((category) => {
+        {CATEGORIES.filter((category) => s.vertical !== "on" || filtered.some((font) => font.category === category.id)).map((category) => {
           const items = filtered.filter((f) => f.category === category.id);
           const expanded = open.includes(category.id);
           return <div className="cat" key={category.id}>

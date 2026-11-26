@@ -49,6 +49,10 @@ export function support(font: Pick<Font, "capabilities">, key: CapabilityFilter)
 export function matchesNeeds(font: Font, s: SpecimenSearch) {
   return needed(s).every((key) => support(font, key as CapabilityFilter) === true);
 }
+export function matchesLibraryFont(font: Font, s: SpecimenSearch & {q?: string}) {
+  return font.name.toLocaleLowerCase().includes((s.q ?? "").trim().toLocaleLowerCase()) &&
+    matchesNeeds(font, s) && (s.vertical !== "on" || support(font, "traditional") === true);
+}
 export function featureSupport(c: FontCapabilities | null, tag: FeatureTag, s: SpecimenSearch = {}): boolean | null {
   if (!c) return null;
   if (s.vertical === "on") return null;
