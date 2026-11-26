@@ -1,0 +1,71 @@
+/* From Uiverse.io by victoryamaykin - https://uiverse.io/victoryamaykin/funny-rabbit-33
+MIT License, Copyright (c) victoryamaykin (Victor Yamaykin) */
+.darmal-script-switch {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--script-switch-width);
+  height: var(--control-h);
+}
+.darmal-script-switch input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.darmal-script-switch__slider {
+  position: absolute;
+  cursor: pointer;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: var(--script-switch-track-height);
+  transform: translateY(-50%);
+  background-color: var(--script-switch-off);
+  transition: var(--script-switch-duration);
+  border-radius: var(--pill);
+}
+.darmal-script-switch__slider::before {
+  position: absolute;
+  content: "";
+  height: var(--script-switch-thumb-size);
+  width: var(--script-switch-thumb-size);
+  left: var(--s1);
+  bottom: var(--s1);
+  background-color: var(--accent-ink);
+  transition: var(--script-switch-duration);
+  border-radius: var(--pill);
+}
+.darmal-script-switch input:checked + .darmal-script-switch__slider {
+  background-color: var(--script-switch-on);
+}
+.darmal-script-switch input:focus-visible + .darmal-script-switch__slider {
+  box-shadow: 0 0 var(--line-w) var(--script-switch-focus);
+  outline: calc(var(--line-w) * 2) solid var(--script-switch-focus);
+  outline-offset: calc(var(--line-w) * 2);
+}
+.darmal-script-switch input:checked + .darmal-script-switch__slider::before {
+  transform: translateX(var(--script-switch-travel));
+}
+.darmal-script-switch__slider::after {
+  content: attr(data-label);
+  color: var(--accent-ink);
+  display: block;
+  position: absolute;
+  transform: translate(-50%, -50%);
+  top: 50%;
+  left: 50%;
+  font-size: var(--t-script-switch);
+  font-family: var(--font-script-switch);
+  white-space: nowrap;
+}
+.darmal-script-switch input:checked + .darmal-script-switch__slider::after {
+  left: var(--script-switch-label-active-position);
+}
+@media (prefers-reduced-motion: reduce) {
+  .darmal-script-switch__slider, .darmal-script-switch__slider::before { transition: none; }
+}

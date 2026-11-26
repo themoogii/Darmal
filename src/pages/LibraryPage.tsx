@@ -1,5 +1,6 @@
 import {Link} from "@tanstack/react-router";
 import {ProximityTitle} from "../components/ProximityTitle";
+import {ScriptSwitch} from "../components/ui/ScriptSwitch";
 import {SiteFoot, SiteNav} from "../components/Site";
 import {CapabilityFilters, FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
 import {CATEGORIES, coverageLabel, coverageNote, money, parseList, useFonts} from "../lib/catalog";
@@ -43,8 +44,7 @@ export default function LibraryPage({s, onChange: set}: {
         </button>
         <div className="library-preview-choice setting-options" role="group" aria-label="Бичгээр шүүх">
           <span className="setting-label">Бичиг</span>
-          <button className="setting-choice" type="button" aria-pressed={!s.vertical} onClick={() => set({vertical: undefined})}>Кирилл</button>
-          <button className="setting-choice" type="button" aria-pressed={s.vertical === "on"} onClick={() => set({vertical: "on"})}>Босоо · Монгол бичиг</button>
+          <ScriptSwitch checked={s.vertical === "on"} onCheckedChange={(checked) => set({vertical: checked ? "on" : undefined})} />
         </div>
       </div>
       <div id="library-filters" hidden={!filtersOpen}><CapabilityFilters state={s} onChange={set} /></div>
