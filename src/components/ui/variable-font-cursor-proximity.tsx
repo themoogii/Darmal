@@ -44,7 +44,7 @@ export function VariableFontCursorProximity({
       tag, from: from.get(tag) ?? to.get(tag)!, to: to.get(tag) ?? from.get(tag)!,
     }));
     const settings = (amount: number) => axes.map((a) => `"${a.tag}" ${(a.from + (a.to - a.from) * amount).toFixed(2)}`).join(", ");
-    const distance = Math.max(1, radius ?? (parseFloat(css.getPropertyValue("--title-proximity-radius")) || 80));
+    const distance = Math.max(1, radius ?? (parseFloat(css.getPropertyValue("--title-proximity-radius")) || 240));
     const response = Math.max(.01, Math.min(1, parseFloat(css.getPropertyValue("--title-proximity-response")) || .2));
     reserves.forEach((el) => {el.style.fontVariationSettings = settings(1);});
     const motion = window.matchMedia("(prefers-reduced-motion: reduce)");

@@ -87,7 +87,8 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 
 ## Заагчид ойртох хувьсах гарчиг
 - Гол цэсний хуудасны том гарчгууд («Фонтын сан», «Үгээр турших», «Харьцуулах», «Лиценз», «Фонт илгээх», «Холбоо барих») болон нүүрийн сан/лиценз/илгээх хэсгийн гарчигт Onest-ийн бодит `wght` тэнхлэгийг хэрэглэнэ. Заагч ойртох тусам зөвхөн ойрын үсэг нимгэнээс зузаан болно; холдоход жигд буцна.
-- Google Fonts-ийн Onest эхийг `wght@100..900` хүрээгээр ачаална. Шинэ token: `--title-weight-rest` 100, `--title-weight-near` 900, `--title-weight-static` 600, `--title-proximity-radius` 80px, `--title-proximity-response` .2. Өнгө, хэмжээ болон зайг өөрчлөхгүй.
+- Google Fonts-ийн Onest эхийг `wght@100..900` хүрээгээр ачаална. Шинэ token: `--title-weight-rest` 100, `--title-weight-near` 900, `--title-weight-static` 600, `--title-proximity-radius` 240px, `--title-proximity-response` .2. Өнгө, хэмжээ болон зайг өөрчлөхгүй.
+- The 240px proximity radius starts title boldening farther from the pointer and spreads the smooth weight falloff across more neighboring letters.
 - Хамгийн зузаан төлөвийн үл харагдах хэмжээг үсэг бүрт нөөцөлнө: хөдөлгөөнөөр гарчиг ба хажуугийн товчнууд шилжихгүй. Гарчиг нэг бүтэн нэрээр уншигдаж, харагдах үсгийн хуулбарууд accessibility tree-д давтагдахгүй.
 - Touch/coarse заагч болон хөдөлгөөн багасгах тохиргоонд 600 статик зузаантай. Хөдөлгөөн амарсан, таб далд, гарчиг дэлгэцээс гарсан үед animation loop зогсоно. Заагчид тайлбарлах шинэ UI эсвэл товч шаардахгүй.
 - Фонтын сорьц, Ө/Ү шалгалт, OpenType/глифийн үзлэг, Монгол бичгийн залгалт ба цэгэн футер энэ эффектэд хамрагдахгүй. `ProximityTitle` нь semantic h1/h2; дахин ашиглах `VariableFontCursorProximity` нь хэрэглэгчийн жишээний props-ийг дэмжинэ. Монгол бичгийн joining текстийг салгахгүй.
