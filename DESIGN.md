@@ -82,7 +82,7 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 - Цэсний одоогийн хэсэг `--ink` дэвсгэр, `--bg` бичвэртэй. Бусад холбоос хүрээтэй; hover нь `--press`. «Үгээр турших» холбоос зөвхөн `/try` дээр идэвхтэй.
 - Хуудсууд: нүүр (танилцуулга, ажлын зам, сангийн жишээ), `/try` (бүтэн туршигч), `/fonts` (каталог/шүүлт), `/compare`, `/font/<slug>`, `/submit`, `/login`, `/admin`.
 
-- Үндсэн ба нэмэлт цэсний холбоосууд тус бүр өөрийн хуудас нээнэ: «Фонтын сан» `/fonts`, «Үгээр турших» `/try`, «Харьцуулах» `/compare`, «Лиценз» `/license`, «Фонт илгээх» `/submit`, «Холбоо барих» `/contact`. Брэндийн нэр нүүр рүү буцаана.
+- Үндсэн ба нэмэлт цэсний холбоосууд тус бүр өөрийн хуудас нээнэ: «Фонтын сан» `/fonts`, «Үгээр турших» `/try`, «Харьцуулах» `/compare`, «Лиценз» `/license`, «Фонт илгээх» `/submit`. Брэндийн нэр нүүр рүү буцаана.
 - Шинэ хуудсууд одоогийн үсэг, өнгө, зайны token-уудыг хэрэглэнэ. Сан ба турших хуудас тусдаа бүрэлдэхүүнтэй; үг, фонт, хайлт, харагдах байдал, харьцуулах сонголт, нээлттэй ангилал (`cats`) URL-д хадгалагдана. Цэсээр шилжихэд үг ба сонголтууд дамжина.
 
 
@@ -113,7 +113,7 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 
 
 ## Заагчид ойртох хувьсах гарчиг
-- Гол цэсний хуудасны том гарчгууд («Фонтын сан», «Үгээр турших», «Харьцуулах», «Лиценз», «Фонт илгээх», «Холбоо барих») болон нүүрийн сан/лиценз/илгээх хэсгийн гарчигт Onest-ийн бодит `wght` тэнхлэгийг хэрэглэнэ. Заагч ойртох тусам зөвхөн ойрын үсэг нимгэнээс зузаан болно; холдоход жигд буцна.
+- Гол цэсний хуудасны том гарчгууд («Фонтын сан», «Үгээр турших», «Харьцуулах», «Лиценз», «Фонт илгээх») болон нүүрийн сан/лиценз/илгээх хэсгийн гарчигт Onest-ийн бодит `wght` тэнхлэгийг хэрэглэнэ. Заагч ойртох тусам зөвхөн ойрын үсэг нимгэнээс зузаан болно; холдоход жигд буцна.
 - Google Fonts-ийн Onest эхийг `wght@100..900` хүрээгээр ачаална. Шинэ token: `--title-weight-rest` 100, `--title-weight-near` 900, `--title-weight-static` 600, `--title-proximity-radius` 240px, `--title-proximity-response` .2. Өнгө, хэмжээ болон зайг өөрчлөхгүй.
 - The 240px proximity radius starts title boldening farther from the pointer and spreads the smooth weight falloff across more neighboring letters.
 - Хамгийн зузаан төлөвийн үл харагдах хэмжээг үсэг бүрт нөөцөлнө: хөдөлгөөнөөр гарчиг ба хажуугийн товчнууд шилжихгүй. Гарчиг нэг бүтэн нэрээр уншигдаж, харагдах үсгийн хуулбарууд accessibility tree-д давтагдахгүй.
@@ -166,7 +166,7 @@ size tokens or photographic sections are introduced.
 Navigation state follows the page structure: each top-menu link uses the
 same filled current-section style. Font references belong to the library
 section (`aria-current=location`); exact page matches use `aria-current=page`.
-Search parameters do not affect the active section. The footer contains contact information, the halftone wordmark and the secondary license/submission/contact links. Home leaves all three primary links
+Search parameters do not affect the active section. The footer contains contact information, the halftone wordmark and the secondary license/submission links. Home leaves all three primary links
 outlined. Navigation color transitions use the existing pill behavior.
 
 ## Compact controls
@@ -253,7 +253,7 @@ control-height and typography tokens, including on phones.
 ## Concise content and single actions
 
 The public header contains three primary links: library, tester and comparison.
-License, font submission and contact links live once in a compact wrapping
+License and font submission links live once in a compact wrapping
 footer row, using existing spacing, `--t-small` type and 44px link targets.
 Both navigation areas retain URL context and mark their current page.
 The logo returns home; the administration link remains admin-only.
@@ -329,3 +329,10 @@ its listed family and weights. Other source links require an uploaded
 preview before publication. Publishing and unpublishing use the editor's
 single save action. Revision checks prevent stale edits from overwriting
 another editor's changes.
+
+Contact information lives only in the footer: city and street address in the
+left column, phone links and opening hours in the right. There is no separate
+contact page or navigation link. Old `/contact` bookmarks redirect to the
+home footer (`#holboo`) with public URL context preserved. Address styling
+uses existing footer type, muted ink and `--s3` spacing; the established
+footer height and wordmark reserve tokens remain.

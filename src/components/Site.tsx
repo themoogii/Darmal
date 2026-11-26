@@ -59,41 +59,23 @@ export function SiteNav(props: Props) {
   );
 }
 
-export function SiteFoot(props: Props & {hideContact?: boolean}) {
+export function SiteFoot(props: Props) {
   const {shared} = useLinks(props);
   return (
-    <HalftoneWordmarkFooter actions={<SoundToggle />}>
-      {!props.hideContact && <nav className="hwf-col" aria-label="Холбогдох утас">
+    <HalftoneWordmarkFooter actions={<SoundToggle />} location={<address className="hwf-address">
+      Сүхбаатар дүүрэг, 1-р хороо,<br />Сөүлийн гудамж 12, 3 давхар
+    </address>}>
+      <nav className="hwf-col" aria-label="Холбогдох утас">
         <ul>
           <li><a href="tel:+97677112046">7711-2046</a></li>
           <li><a href="tel:+97699113582">9911-3582</a></li>
         </ul>
         <p className="hwf-hours">Даваа–Баасан<br />10:00–19:00</p>
-      </nav>}
+      </nav>
       <nav className="hwf-secondary" aria-label="Нэмэлт цэс">
         <Link activeOptions={pageActiveOptions} to="/license" search={shared}>Лиценз</Link>
         <Link activeOptions={pageActiveOptions} to="/submit" search={shared}>Фонт илгээх</Link>
-        <Link activeOptions={pageActiveOptions} to="/contact" search={shared}>Холбоо барих</Link>
       </nav>
     </HalftoneWordmarkFooter>
-  );
-}
-
-export function ContactDetails() {
-  return (
-    <>
-        <div>
-          <h3>Хаяг</h3>
-          Сүхбаатар дүүрэг, 1-р хороо,<br />
-          Сөүлийн гудамж 12, 3 давхар<br />
-          Улаанбаатар
-        </div>
-        <div className="tel">
-          <h3>Утас · лицензийн асуулт</h3>
-          <a href="tel:+97677112046">7711-2046</a>
-          <a href="tel:+97699113582">9911-3582</a><br />
-          Даваа–Баасан 10:00–19:00
-        </div>
-    </>
   );
 }

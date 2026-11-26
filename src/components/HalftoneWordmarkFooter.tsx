@@ -7,6 +7,7 @@ export interface HalftoneWordmarkFooterProps {
   wordmark?: string;
   label?: string;
   meta?: string;
+  location?: React.ReactNode;
   columns?: FooterColumn[];
   children?: React.ReactNode;
   actions?: React.ReactNode;
@@ -61,7 +62,7 @@ export function hwfFitSize(measured: number, width: number) {
 /** Coverage-based halftone lettering with pointer springs and click ripples. */
 export default function HalftoneWordmarkFooter({
   wordmark = "Дармал", label = "Дармал · Darmal", meta = "Улаанбаатар",
-  columns = [], children, actions, backToTop = true, dotGap = 6, radius = 80,
+  columns = [], children, actions, location, backToTop = true, dotGap = 6, radius = 80,
   crop = .2, grain = .5, interactive = true, fontFamily, fontWeight = 800, className = "",
 }: HalftoneWordmarkFooterProps) {
   const rootRef = React.useRef<HTMLElement>(null);
@@ -276,7 +277,7 @@ export default function HalftoneWordmarkFooter({
       <canvas ref={canvasRef} aria-hidden="true" />
       <span className="sr">{wordmark}</span>
       <div className="hwf-top">
-        <div className="hwf-brand" aria-label={label}><span>{meta}</span></div>
+        <div className="hwf-brand" aria-label={label}><span>{meta}</span>{location}</div>
         {children ?? columns.map((col) => (
           <nav className="hwf-col" key={col.title} aria-label={col.title}>
             <h3>{col.title}</h3>

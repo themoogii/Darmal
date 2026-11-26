@@ -12,7 +12,6 @@ symbols, compare candidates, then check its license and source.
 | Compare `/compare` | Which of my candidates works best? | Display explicitly selected fonts with the same text, settings and size. Remove candidates, test one further, or return to the library to add more. Share the URL. |
 | License `/license` | What usage rights should I check? | General guidance; the chosen font's source remains authoritative. |
 | Submit `/submit` | How do I contribute a font? | Submit a font for review. |
-| Contact `/contact` | How do I contact Darmal? | Contact information. |
 
 ## Main journeys
 
@@ -59,8 +58,9 @@ is a separate capability, not a third catalogue group.
 ## Content and actions
 
 The header contains the library, tester and comparison links; the logo
-returns home. License, font submission and contact live in a compact footer
-navigation row. Each destination appears in one navigation area. Both areas
+returns home. License and font submission live in a compact footer navigation row.
+Address, phone numbers and opening hours are available directly in the footer;
+legacy `/contact` links redirect to the home footer. Each destination appears in one navigation area. Both areas
 carry the current public font/editor/shortlist context. The administration
 link is visible only to admins. The footer retains contact information,
 back-to-top and its single speaker icon for animation sound. Body actions appear once for each
