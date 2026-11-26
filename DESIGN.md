@@ -27,7 +27,7 @@ Shadow: flat — сүүдэргүй, зөвхөн 1px хар зураас
 button-primary: хар дэвсгэр #0A0A0A, бичвэр #BEBEBE, 44px өндөр (хаалтад 56px), бүтэн дугуй / hover #2A2A2A / focus 2px #D93A12 хүрээ, 2px зайтай
 button-secondary: тунгалаг, 1px хар хүрээ, бүтэн дугуй / hover дэвсгэр #A9A9A9 / сонгогдсон: хар дэвсгэр, саарал бичвэр
 input: дэвсгэр #C8C8C8, 1px хар хүрээ, бүтэн дугуй, 48px өндөр, 18px/500
-nav: брэндийн нэр зүүн талд 22px/800, баруун талд зургаан дугуй товч; үндсэн үйлдэл нь хар дүүргэлттэй; утсанд нэг мөрөөр хөндлөн гүйнэ
+nav: брэндийн нэр зүүн талд 22px/800, баруун талд зургаан дугуй товч; идэвхтэй хэсэг нь хар дүүргэлттэй; утсанд нэг мөрөөр хөндлөн гүйнэ
 item (фонтын мөр): сорьц үг өөрийн фонтоор том, доор нь нэр 20px/600 · Ө/Ү дэмжлэгийн тэмдэглэгээ · 0₮ · «Харьцуулалтад нэмэх»; мөр хооронд 1px хар зураас, өөрийн дэвсгэргүй
 category row: #C8C8C8 самбар, 10px булан, том үсгээр 44px/400, баруун талд тооны дугуй (нээгдсэн үед хар)
 toggle: 1px хүрээтэй дугуй сав, дотор нь хоёр сонголт, идэвхтэй нь #A9A9A9
@@ -52,7 +52,7 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 - Token-ууд: `src/styles/tokens.css` (өнгө, фонт, төрлийн шат, зай, радиус, хяналтын өндөр). Нийтлэг загвар: `src/styles/app.css`; маягт ба админ: `src/styles/forms.css` (`f-`, `adm-` ангиуд).
 - Нэмэгдсэн token: `--ink-soft #2A2A2A` (хар товчны hover), `--photo-dark`, `--photo-mid` (зураг ачаалахаас өмнөх дэвсгэр), `--t-meta 15px`, `--t-ui 16px`, `--t-input 18px`, `--t-brand 22px`, `--t-abc 56/32px` (цагаан толгой), `--card-pad 22/14px`, `--line-w 1px`, `--control-h 44px`, `--control-h-lg 48px`, `--control-h-xl 56px`.
 - Аварга үг: `FitWord` бүрэлдэхүүн — үгийг өргөнд тааруулж, фонт солигдоход үсэг үсгээр шилжинэ. Харьцуулах хуудсанд бүх мөр ИЖИЛ хэмжээтэй (хамгийн урт мөрөнд тааруулна).
-- Цэсэнд байгаа хуудасны товч `--press` дэвсгэртэй; хар дүүргэлттэй товч бол үндсэн үйлдэл («Үгээр турших»).
+- Цэсний одоогийн хэсэг `--ink` дэвсгэр, `--bg` бичвэртэй. Бусад холбоос хүрээтэй; hover нь `--press`. «Үгээр турших» холбоос зөвхөн `/try` дээр идэвхтэй.
 - Хуудсууд: нүүр (танилцуулга, ажлын зам, сангийн жишээ, лиценз/илгээх урилга), `/try` (бүтэн туршигч), `/fonts` (каталог/шүүлт), `/compare`, `/font/<slug>`, `/submit`, `/login`, `/admin`.
 
 - Дээд болон доод цэсний зургаан холбоос тус бүр өөрийн хуудас нээнэ: «Фонтын сан» `/fonts`, «Үгээр турших» `/try`, «Харьцуулах» `/compare`, «Лиценз» `/license`, «Фонт илгээх» `/submit`, «Холбоо барих» `/contact`. Брэндийн нэр нүүр рүү буцаана.
@@ -108,7 +108,7 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 - `/try` нь бүтэн үг туршигч, `/fonts` нь каталог/шүүлт. `LibraryPage` ба `TesterPage` тус тусдаа дэлгэц бөгөөд жижиг сорьцын бүрэлдэхүүнүүдийг хуваалцана. Цэсээр өмнөх URL тохиргоо дамжина; нүүрийн ерөнхий танилцуулга тэр тохиргооноос өөрчлөгдөхгүй.
 - Саарал дэвсгэр, хэвлэлийн хар, аварга үг, нарийн зааг, proportional editor-style мөрүүд хэвээр. Шинэ token: `--t-home-hero: clamp(64px,8.5vw,144px)`, `--t-home-signature: clamp(64px,9vw,144px)`, `--t-home-sample: clamp(24px,3vw,44px)`, `--home-project-action-width: 208px` (давтагдсан мөрийн үйлдлийг нэг шугамд барина). Утсанд баганууд нэг мөрийн урсгалд орно. Гол гарчиг ба хэсгийн нэрүүд proximity эффектийг хадгална.
 
-- Нүүрийн hero нь өөрийн `--home-title-weight-rest: 400` суурьтай, proximity үед 900 хүрнэ. `--font-home-signature` нь Inter. Үндсэн үйлдлүүд тайлбарын яг доор байрлана; утсанд хоёулаа ижил бүтэн өргөнтэй. Нүүрт навигацын «Үгээр турших» холбоос энгийн хүрээтэй байж, «Санг нээх» үндсэн үйлдлийг тодруулна; нүүрт одоо байгаа хэрэгслийг идэвхтэй мэт харагдуулахгүй.
+- Нүүрийн hero нь өөрийн `--home-title-weight-rest: 400` суурьтай, proximity үед 900 хүрнэ. `--font-home-signature` нь Inter. Үндсэн үйлдлүүд тайлбарын яг доор байрлана; утсанд хоёулаа ижил бүтэн өргөнтэй. Нүүрт навигацын зургаан холбоос энгийн хүрээтэй байж, «Санг нээх» үндсэн үйлдлийг тодруулна; нүүрт одоо байгаа хэрэгслийг идэвхтэй мэт харагдуулахгүй.
 
 ## Distinct page responsibilities
 
@@ -129,3 +129,10 @@ for additions. Each page explains its purpose in one short introduction.
 The library search, shortlist, selected-family row and reference spacing use
 existing type, spacing, border, surface and control tokens. No new palette,
 size tokens or photographic sections are introduced.
+
+Navigation state follows the page structure: each top-menu link uses the
+same filled current-section style. Font references belong to the library
+section (`aria-current=location`); exact page matches use `aria-current=page`.
+Search parameters do not affect the active section. Footer links follow the
+same section rules with an underline. Home leaves all six section links
+outlined. Navigation color transitions use the existing pill behavior.

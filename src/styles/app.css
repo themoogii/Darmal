@@ -35,10 +35,9 @@ input, select, textarea { font-size: max(var(--t-ui), 1em); }
 }
 .pill:hover { background: var(--press); }
 .pill[aria-pressed="true"], .pill.on { background: var(--ink); color: var(--bg); }
-.pill.page[aria-current="page"] { background: var(--press); }
+.pill.page[aria-current] { background: var(--ink); color: var(--bg); }
 .pill.solid { background: var(--ink); color: var(--bg); }
 .pill.solid:hover { background: var(--ink-soft); }
-.top .pill.solid[aria-current="page"] { text-decoration: underline; }
 .pill:disabled { opacity: .55; cursor: default; }
 .pill .n { font-variant-numeric: tabular-nums; }
 .pill.big { min-height: var(--control-h-xl); padding: 0 28px; font-size: var(--t-input); }
@@ -245,6 +244,7 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
   font: inherit; letter-spacing: inherit; cursor: pointer;
 }
 .hwf-col a:hover, .hwf-up:hover { text-decoration: underline; }
+.hwf-col a[aria-current] { text-decoration: underline; font-weight: 600; }
 .hwf-hours { margin-top: var(--s2); color: var(--ink-muted); }
 .hwf-rule {
   position: relative; z-index: 1; display: flex; justify-content: flex-end; align-items: center;

@@ -1,4 +1,4 @@
-import {Link, useSearch, useParams, useRouterState} from "@tanstack/react-router";
+import {Link, useSearch, useParams} from "@tanstack/react-router";
 import HalftoneWordmarkFooter from "./HalftoneWordmarkFooter";
 import {str, wordParam} from "../lib/catalog";
 import {explorerSearch} from "../lib/explorer";
@@ -13,6 +13,8 @@ interface Props {
   cmp?   : string[];
 }
 
+const pageActiveOptions = {exact: true, includeSearch: false} as const;
+
 function useLinks({word, cmp}: Props) {
   const current = useSearch({strict: false}) as Record<string, unknown>;
   const state = explorerSearch(current);
@@ -21,58 +23,59 @@ function useLinks({word, cmp}: Props) {
   const picks = cmp ?? comparisonPicks({cmp: state.cmp, f: str(current.f)});
   const shared = {...state, font: route.slug ?? state.font, ug, cmp: picks.length ? picks.join(",") : undefined};
   const compare = {...shared, f: picks.join(",")};
-  return {shared, compare, count: picks.length};
+  // A family reference belongs to the library, while the tester owns /try.
+  const libraryInactiveProps = {"aria-current": route.slug ? "location" as const : undefined};
+  return {shared, compare, count: picks.length, libraryInactiveProps};
 }
 
 export function SiteNav(props: Props) {
-  const {shared, compare, count: n} = useLinks(props);
-  const onHome = useRouterState({select: (s) => s.location.pathname === "/"});
+  const {shared, compare, count: n, libraryInactiveProps} = useLinks(props);
   return (
     <header className="wrap top">
-      <Link activeOptions={{exact: true, includeSearch: false}} className="brand" to="/" search={shared}>Дармал</Link>
+      <Link activeOptions={pageActiveOptions} className="brand" to="/" search={shared}>Дармал</Link>
       <nav aria-label="Үндсэн цэс">
-        <Link activeOptions={{exact: true, includeSearch: false}} className="pill page" to="/fonts" search={shared}>
+        <Link activeOptions={pageActiveOptions} inactiveProps={libraryInactiveProps} className="pill page" to="/fonts" search={shared}>
           Фонтын сан
         </Link>
         <Link
-          activeOptions={{exact: true, includeSearch: false}}
-          className = {onHome ? "pill page" : "pill solid"}
+          activeOptions={pageActiveOptions}
+          className = "pill page"
           to        = "/try"
           search    = {shared}
         >
           Үгээр турших
         </Link>
-        <Link activeOptions={{exact: true, includeSearch: false}} className="pill page" to="/compare" search={compare}>
+        <Link activeOptions={pageActiveOptions} className="pill page" to="/compare" search={compare}>
           Харьцуулах{n > 0 && <span className="n">· {n}</span>}
         </Link>
-        <Link activeOptions={{exact: true, includeSearch: false}} className="pill page" to="/license" search={shared}>
+        <Link activeOptions={pageActiveOptions} className="pill page" to="/license" search={shared}>
           Лиценз
         </Link>
-        <Link activeOptions={{exact: true, includeSearch: false}} className="pill page" to="/submit" search={shared}>Фонт илгээх</Link>
-        <Link activeOptions={{exact: true, includeSearch: false}} className="pill page" to="/contact" search={shared}>Холбоо барих</Link>
+        <Link activeOptions={pageActiveOptions} className="pill page" to="/submit" search={shared}>Фонт илгээх</Link>
+        <Link activeOptions={pageActiveOptions} className="pill page" to="/contact" search={shared}>Холбоо барих</Link>
       </nav>
     </header>
   );
 }
 
 export function SiteFoot(props: Props & {hideContact?: boolean}) {
-  const {shared, compare} = useLinks(props);
+  const {shared, compare, libraryInactiveProps} = useLinks(props);
   return (
     <HalftoneWordmarkFooter>
       <nav className="hwf-col" aria-label="Фонтын цэс">
         <h3>Фонт</h3>
         <ul>
-          <li><Link to="/fonts" search={shared}>Фонтын сан</Link></li>
-          <li><Link to="/try" search={shared}>Үгээр турших</Link></li>
-          <li><Link to="/compare" search={compare}>Харьцуулах</Link></li>
+          <li><Link activeOptions={pageActiveOptions} inactiveProps={libraryInactiveProps} to="/fonts" search={shared}>Фонтын сан</Link></li>
+          <li><Link activeOptions={pageActiveOptions} to="/try" search={shared}>Үгээр турших</Link></li>
+          <li><Link activeOptions={pageActiveOptions} to="/compare" search={compare}>Харьцуулах</Link></li>
         </ul>
       </nav>
       <nav className="hwf-col" aria-label="Мэдээллийн цэс">
         <h3>Дармал</h3>
         <ul>
-          <li><Link to="/license" search={shared}>Лиценз</Link></li>
-          <li><Link to="/submit" search={shared}>Фонт илгээх</Link></li>
-          <li><Link to="/contact" search={shared}>Холбоо барих</Link></li>
+          <li><Link activeOptions={pageActiveOptions} to="/license" search={shared}>Лиценз</Link></li>
+          <li><Link activeOptions={pageActiveOptions} to="/submit" search={shared}>Фонт илгээх</Link></li>
+          <li><Link activeOptions={pageActiveOptions} to="/contact" search={shared}>Холбоо барих</Link></li>
         </ul>
       </nav>
       {!props.hideContact && <nav className="hwf-col" aria-label="Холбогдох утас">
