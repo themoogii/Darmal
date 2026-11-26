@@ -1,19 +1,9 @@
 import {createFileRoute} from "@tanstack/react-router";
-import ExplorerPage from "../pages/ExplorerPage";
-import {explorerSearch, type ExplorerSearch} from "../lib/explorer";
+import HomePage from "../pages/HomePage";
+import {explorerSearch} from "../lib/explorer";
 
 export const Route = createFileRoute("/")({
   validateSearch: explorerSearch,
-  component: Page,
+  head: () => ({meta: [{title: "Дармал (Darmal) — Монгол дизайнерын фонтын сан"}]}),
+  component: () => <HomePage state={Route.useSearch()} />,
 });
-
-function Page() {
-  const s = Route.useSearch();
-  const navigate = Route.useNavigate();
-  const set = (patch: ExplorerSearch, replace = false) => void navigate({
-    search: (prev) => ({...prev, ...patch}),
-    replace,
-    resetScroll: false,
-  });
-  return <ExplorerPage s={s} onChange={set} mode="home" />;
-}

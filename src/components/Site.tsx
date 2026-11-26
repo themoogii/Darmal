@@ -1,4 +1,4 @@
-import {Link, useSearch, useParams} from "@tanstack/react-router";
+import {Link, useSearch, useParams, useRouterState} from "@tanstack/react-router";
 import HalftoneWordmarkFooter from "./HalftoneWordmarkFooter";
 import {parseList, str, wordParam} from "../lib/catalog";
 import {explorerSearch} from "../lib/explorer";
@@ -25,6 +25,7 @@ function useLinks({word, cmp}: Props) {
 
 export function SiteNav(props: Props) {
   const {shared, compare, count: n} = useLinks(props);
+  const onHome = useRouterState({select: (s) => s.location.pathname === "/"});
   return (
     <header className="wrap top">
       <Link activeOptions={{exact: true, includeSearch: false}} className="brand" to="/" search={shared}>Дармал</Link>
@@ -34,7 +35,7 @@ export function SiteNav(props: Props) {
         </Link>
         <Link
           activeOptions={{exact: true, includeSearch: false}}
-          className = "pill solid"
+          className = {onHome ? "pill page" : "pill solid"}
           to        = "/try"
           search    = {shared}
         >

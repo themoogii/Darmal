@@ -11,12 +11,11 @@ import {
 } from "../lib/catalog";
 import type {Font} from "../server/types";
 import type {ExplorerSearch} from "../lib/explorer";
-import {LicenseSection} from "../components/LicenseSection";
 
-export default function ExplorerPage({s, onChange, mode = "home"}: {
+export default function ExplorerPage({s, onChange, mode}: {
   s: ExplorerSearch;
   onChange: (patch: ExplorerSearch, replace?: boolean) => void;
-  mode?: "home" | "fonts" | "try";
+  mode: "fonts" | "try";
 }) {
   const navigate = useNavigate();
   const {fonts: allFonts, loading, failed, retry} = useFonts();
@@ -96,7 +95,7 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
         <div className="wrap preview-head"><CapabilityFilters state={s} onChange={(patch) => onChange({...patch, font: undefined})} /></div>
         {mode !== "fonts" && <div className="wrap hero" id="turshih">
           {mode === "try" && <ProximityTitle as="h1" className="h2 explorer-title">Үгээр турших</ProximityTitle>}
-          {hasPreview ? <FontSpecimen font={font} text={word} state={s} hero tag={mode === "home" ? "h1" : "p"} /> :
+          {hasPreview ? <FontSpecimen font={font} text={word} state={s} hero tag="p" /> :
             <p className="state">{loading ? "Фонтуудыг ачаалж байна…" : "Шүүлтэд тохирох фонт алга."}</p>}
 
           <div className="controls">
@@ -307,31 +306,6 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
                 loading = "lazy"
               />
             </figure>
-          </div>
-        </section>}
-
-        {mode === "home" && <LicenseSection />}
-
-        {mode === "home" && <section className="wrap send" id="ilgeeh">
-          <div className="panel">
-            <img
-              src     = "/img/1-proof.png"
-              width   = {1680}
-              height  = {720}
-              alt     = "Хэвлэсэн сорилын хуудсан дээр харандаагаар засвар тэмдэглэж буй гар"
-              loading = "lazy"
-            />
-            <div className="txt">
-              <ProximityTitle>Зурсан фонтоо илгээ</ProximityTitle>
-              <div>
-                <p>
-                  Кирилл фонтоо илгээгээрэй. Ө/Ү үсгийг дэмждэг эсэхээс
-                  үл хамааран хүлээн авна. Фонтын дэмжлэгт тохирох хоёр
-                  ангиллын аль нэгийг сонгоорой.
-                </p>
-                <Link className="pill solid" to="/submit">Фонт илгээх</Link>
-              </div>
-            </div>
           </div>
         </section>}
 

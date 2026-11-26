@@ -48,6 +48,14 @@
   --control-h-lg: 48px;
   --control-h-xl: 56px;
 
+  /* Discovery home page */
+  --t-home-hero: clamp(64px, 8.5vw, 144px);
+  --t-home-signature: clamp(64px, 9vw, 144px);
+  --font-home-signature: "Inter", var(--font-body);
+  --home-title-weight-rest: 400;
+  --t-home-sample: clamp(24px, 3vw, 44px);
+  --home-project-action-width: 208px;
+
   /* In-page filters and specimen settings */
   --filter-checkbox-size: 20px;
   --setting-label-width: 112px;
