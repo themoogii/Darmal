@@ -28,6 +28,14 @@ printing ink and gives the grey/black typography a clear visual signature.
 Active switch and focus colors share this token with footer interactions;
 font specimens remain neutral so their shapes remain the subject.
 
+Header navigation pills reveal an orange fill rising inside their rounded
+boundary on hover or keyboard focus, using `--nav-accent-duration` .28s
+and the existing easing. Labels stay still and white against the accent;
+the current section retains its black fill at rest. Reduced motion makes
+the state change immediate. The library view selector uses 20px grid/list
+icons (`--view-toggle-icon-size`), 44px buttons, orange selected fills,
+accessible Mongolian names and small custom hover/focus hints.
+
 Editorial page/section titles carry a small six-spoke orange ink mark.
 It turns and settles once on entry over `--title-ink-mark-duration` .7s,
 using the existing easing. `--title-ink-mark-size` is clamp(16px, .4em,

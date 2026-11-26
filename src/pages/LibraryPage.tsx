@@ -27,9 +27,20 @@ export default function LibraryPage({s, onChange: set}: {
     <main className="wrap san catalogue-page" id="san">
       <div className="san-head">
         <ProximityTitle as="h1" className="h2">Фонтын сан</ProximityTitle>
-        <div className="toggle" role="group" aria-label="Харагдах байдал">
-          <button type="button" aria-pressed={s.view === "grid"} onClick={() => set({view: "grid"})}>Тор</button>
-          <button type="button" aria-pressed={!s.view} onClick={() => set({view: undefined})}>Жагсаалт</button>
+        <div className="toggle view-toggle" role="group" aria-label="Харагдах байдал">
+          <button type="button" aria-label="Тор" aria-pressed={s.view === "grid"} onClick={() => set({view: "grid"})}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span className="view-toggle-hint" aria-hidden="true">Тор</span>
+          </button>
+          <button type="button" aria-label="Жагсаалт" aria-pressed={!s.view} onClick={() => set({view: undefined})}>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+              <path d="M9 6h12M9 12h12M9 18h12" /><circle cx="4" cy="6" r="1" /><circle cx="4" cy="12" r="1" /><circle cx="4" cy="18" r="1" />
+            </svg>
+            <span className="view-toggle-hint" aria-hidden="true">Жагсаалт</span>
+          </button>
         </div>
       </div>
       <div className="library-toolbar">

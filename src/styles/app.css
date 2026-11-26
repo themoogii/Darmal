@@ -37,6 +37,10 @@ input, select, textarea { font-size: max(var(--t-ui), 1em); }
 .pill:hover { background: var(--press); }
 .pill[aria-pressed="true"], .pill.on { background: var(--ink); color: var(--bg); }
 .pill.page[aria-current] { background: var(--ink); color: var(--bg); }
+.top nav .pill.page { position: relative; isolation: isolate; overflow: hidden; transition: color var(--nav-accent-duration), border-color var(--nav-accent-duration); }
+.top nav .pill.page::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--accent); transform: translateY(105%); transition: transform var(--nav-accent-duration) var(--ease); pointer-events: none; }
+.top nav .pill.page:is(:hover, :focus-visible) { border-color: var(--accent); color: var(--accent-ink); }
+.top nav .pill.page:is(:hover, :focus-visible)::before { transform: translateY(0); }
 .pill.solid { background: var(--ink); color: var(--bg); }
 .pill.solid:hover { background: var(--ink-soft); }
 .pill:disabled { opacity: .55; cursor: default; }
@@ -89,6 +93,11 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 .toggle { display: inline-flex; padding: 3px; border: var(--line-w) solid var(--ink); border-radius: var(--pill); }
 .toggle button { min-height: var(--control-h); padding: 0 18px; border: 0; border-radius: var(--pill); background: transparent; font: 500 var(--t-ui)/1 var(--font-body); cursor: pointer; }
 .toggle button[aria-pressed="true"] { background: var(--press); }
+.view-toggle button { position: relative; display: inline-flex; align-items: center; justify-content: center; width: var(--control-h); padding: 0; transition: background-color var(--nav-accent-duration), color var(--nav-accent-duration); }
+.view-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
+.view-toggle svg { width: var(--view-toggle-icon-size); height: var(--view-toggle-icon-size); }
+.view-toggle-hint { position: absolute; top: calc(100% + var(--s2)); right: 0; z-index: 2; padding: var(--s1) var(--s3); border-radius: var(--pill); background: var(--ink); color: var(--accent-ink); font: 500 var(--t-small)/1.4 var(--font-body); white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; }
+.view-toggle button:is(:hover, :focus-visible) .view-toggle-hint { opacity: 1; visibility: visible; }
 .cat { background: var(--surface); border-radius: var(--radius); margin-bottom: var(--s2); }
 .cat-h {
   display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--s4);

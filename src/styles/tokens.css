@@ -77,6 +77,8 @@
   --font-script-switch: Verdana, sans-serif;
   --t-script-switch: 10px;
   --script-switch-label-active-position: 40%;
+  --nav-accent-duration: .28s;
+  --view-toggle-icon-size: 20px;
   --filter-checkbox-size: 20px;
   --setting-label-width: 112px;
   --feature-switch-width: 34px;
