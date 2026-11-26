@@ -64,3 +64,18 @@ speaker icon controls animation sound. Body actions appear once for each
 purpose; repeated record controls act on different font families. The header
 comparison link uses the current shortlist. Labels and essential support/error
 messages remain accessible while repeated instructional copy is omitted.
+
+## Admin workflow
+
+`/admin` requires the app's own admin account. The submission queue supports
+status filters, font-name search, contact/file review and private notes.
+Creating a catalogue draft is idempotent for each submission. A draft's
+editor owns publication, credits, classification, ordering, font preview,
+description, price and license information. Saving as published accepts the
+linked submission; saving as draft returns it to review. Public catalogue
+and reference routes only receive published fonts. Review status changes
+cannot bypass publication or reject a still-published font.
+
+Admin locations use `tab=catalogue`, `status`, `visibility`, `q`, `edit` and
+`submission`; refresh preserves the open record and filters. Private notes
+and contact details are never stored in URLs or public catalogue responses.

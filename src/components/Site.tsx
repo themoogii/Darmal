@@ -3,6 +3,7 @@ import HalftoneWordmarkFooter from "./HalftoneWordmarkFooter";
 import {wordParam} from "../lib/catalog";
 import {explorerSearch} from "../lib/explorer";
 import {comparisonPicks} from "../lib/workflow";
+import {useAuth} from "../lib/auth";
 import {SoundToggle} from "./SoundControls";
 
 // The menu at the top and the close at the foot — the same on every page.
@@ -30,6 +31,7 @@ function useLinks({word, cmp}: Props) {
 }
 
 export function SiteNav(props: Props) {
+  const {user} = useAuth();
   const {shared, compare, count: n, libraryInactiveProps} = useLinks(props);
   return (
     <header className="wrap top">
@@ -56,6 +58,7 @@ export function SiteNav(props: Props) {
         </Link>
         <Link activeOptions={pageActiveOptions} className="pill page" to="/submit" search={shared}>Фонт илгээх</Link>
         <Link activeOptions={pageActiveOptions} className="pill page" to="/contact" search={shared}>Холбоо барих</Link>
+        {user?.role === "admin" && <Link activeOptions={pageActiveOptions} className="pill page" to="/admin" search={{}}>Удирдлага</Link>}
       </nav>
     </header>
   );

@@ -304,3 +304,24 @@ pressing again while audio is running mutes it. The global gesture-unlock
 listener skips this button so it cannot unlock and immediately mute on the
 same click. The saved preference still controls automatic reactivation on
 other trusted gestures. Confirmation waits briefly for slower device startup.
+
+## Administration
+
+`/admin` is an authenticated workspace with submission and catalogue sections.
+Its grey surfaces, orange focus, pill controls, rounded form panels and type
+follow the public design. Record rows share aligned name, status and action
+tracks using `--admin-status-width: 112px` and `--admin-action-width: 88px`.
+Actions use short text labels. The editor sits beside the list on wide
+screens and precedes it on smaller screens. Search, section, status,
+visibility and selected record remain in the URL; unsaved form values stay
+in the editor. An admin-only header link provides entry.
+
+Review notes stay private. A submission creates one linked draft; publishing
+updates its review status. Drafts do not appear on public pages. Published
+font references display optional designer credits, introduction, license
+terms and license link. Uploaded font files provide real previews and are
+inspected for weights and support; an external Google Fonts source can use
+its listed family and weights. Other source links require an uploaded
+preview before publication. Publishing and unpublishing use the editor's
+single save action. Revision checks prevent stale edits from overwriting
+another editor's changes.

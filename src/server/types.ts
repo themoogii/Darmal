@@ -30,6 +30,11 @@ export interface Font {
   license       : string;          // «Нээлттэй лиценз»
   price         : number;          // ₮, 0 for an open licence
   capabilities  : FontCapabilities | null;
+  previewUrl?   : string;
+  designerName? : string;
+  description?  : string;
+  licenseUrl?   : string;
+  licenseNotes? : string;
   sourceUrl     : string;          // where the files are downloaded from
 }
 
@@ -48,6 +53,7 @@ export interface Submission {
   fileSize     : number | null;
   note         : string;
   status       : SubmissionStatus;
+  reviewNote?  : string;
   createdAt    : string;           // ISO
 }
 

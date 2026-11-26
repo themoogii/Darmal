@@ -1,0 +1,38 @@
+import type {AdminFont} from "../lib/admin-font";
+import type {FontCapabilities, FontCategory} from "./types";
+import {storedFontUrl} from "./font-upload";
+
+export interface CatalogueRow {
+  id: number; name: string; slug: string; font_group: FontCategory | null;
+  weights: number[] | string; display_weight: number; license: string; price: number;
+  source_url: string; capabilities: FontCapabilities | null; published: boolean;
+  designer_name: string; description: string; license_url: string; license_notes: string;
+  preview_path: string | null; sort: number; revision: number; submission_id: number | null; updated_at: Date;
+}
+export function showFont(r: CatalogueRow): AdminFont {
+  return {
+    id: Number(r.id), name: r.name, slug: r.slug, category: r.font_group ?? "cyrillic",
+    weights: typeof r.weights === "string" ? JSON.parse(r.weights) : r.weights,
+    displayWeight: Number(r.display_weight), license: r.license, price: Number(r.price),
+    sourceUrl: r.source_url || (r.preview_path ? storedFontUrl(r.preview_path) : ""),
+    previewUrl: r.preview_path ? storedFontUrl(r.preview_path) : undefined,
+    capabilities: r.capabilities, published: r.published, designerName: r.designer_name,
+    description: r.description, licenseUrl: r.license_url, licenseNotes: r.license_notes,
+    sort: r.sort, revision: r.revision, submissionId: r.submission_id,
+    updatedAt: new Date(r.updated_at).toISOString(),
+  };
+}
+
+export async function fileMetadata(bytes: Buffer) {
+  const {create} = await import("fontkit");
+  const font = create(bytes);
+  if (!("characterSet" in font)) throw new Error("Нэг фонтын файл шаардлагатай.");
+  const weight = Math.min(1000, Math.max(1, Math.round(font["OS/2"]?.usWeightClass || 400)));
+  const axis = font.variationAxes?.wght;
+  const weights = axis ? [...new Set([Math.ceil(axis.min), weight,
+    ...Array.from({length: 10}, (_, i) => (i + 1) * 100).filter((w) => w >= axis.min && w <= axis.max), Math.floor(axis.max)])].sort((a, b) => a - b) : [weight];
+  const {inspectFontBytes} = await import("./font-inspection");
+  const capabilities = inspectFontBytes(bytes, weight);
+  return {weights, displayWeight: weight, capabilities,
+    category: ["Ө", "ө", "Ү", "ү"].every((ch) => capabilities.glyphs[ch]) ? "mongolian" : "cyrillic"};
+}

@@ -31,7 +31,7 @@ export const coverageNote = (category: FontCategory): string =>
 export const FALLBACK_NOTE = "Дутуу үсгийг хөтөч өөр фонтоор орлуулж харуулж болно.";
 
 /** What a specimen needs to be drawn. */
-export type Face = Pick<Font, "name" | "displayWeight">;
+export type Face = Pick<Font, "name" | "displayWeight"> & Partial<Pick<Font, "id" | "previewUrl">>;
 
 // Drawn while the catalogue is on its way, so screen one is never empty.
 export const FALLBACK_FONT: Font = {
@@ -47,8 +47,8 @@ export const FALLBACK_FONT: Font = {
   capabilities  : null,
 };
 
-export const family = (f: Pick<Font, "name">): string =>
-  `"${f.name}", var(--font-body)`;
+export const family = (f: Pick<Font, "name"> & Partial<Pick<Font, "id" | "previewUrl">>): string =>
+  `${JSON.stringify(f.previewUrl ? `Darmal-${f.id}` : f.name)}, var(--font-body)`;
 
 export const money = (n: number): string =>
   `${n.toLocaleString("en-US").replace(/,/g, " ")}₮`;
@@ -92,6 +92,17 @@ export function useFonts() {
     document.head.appendChild(link);
     return () => link.remove();
   }, [faces]);
+  useEffect(() => {
+    const faces = (q.data ?? []).filter((f) => f.previewUrl).map((f) => {
+      const face = new FontFace(`Darmal-${f.id}`, `url(${JSON.stringify(f.previewUrl)})`, {
+        weight: f.weights.length > 1 ? `${Math.min(...f.weights)} ${Math.max(...f.weights)}` : String(f.displayWeight),
+      });
+      document.fonts.add(face);
+      void face.load().catch(() => {});
+      return face;
+    });
+    return () => {for (const face of faces) document.fonts.delete(face);};
+  }, [q.data]);
   return {
     fonts   : q.data ?? [],
     loading : q.isPending,

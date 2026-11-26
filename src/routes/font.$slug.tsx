@@ -80,6 +80,8 @@ function FontPage() {
           <ProximityTitle as="h1" className="h2">{font.name}</ProximityTitle>
           <FontSpecimen font={font} text={word} state={{}} hero />
           <CapabilityBadges font={font} />
+          {font.designerName && <p className="coverage-note">{font.designerName}</p>}
+          {font.description && <p className="reference-description">{font.description}</p>}
           <div className="fact">
             <span>
               {catLabel(font.category)} ·{" "}
@@ -92,6 +94,11 @@ function FontPage() {
             </span>
           </div>
           {font.category === "cyrillic" && <p className="coverage-note">{FALLBACK_NOTE}</p>}
+          {(font.licenseNotes || font.licenseUrl) && <section className="reference-license" aria-label="Ашиглах эрх">
+            <h2>{font.license}</h2>
+            {font.licenseNotes && <p>{font.licenseNotes}</p>}
+            {font.licenseUrl && <a className="pill" href={font.licenseUrl} target="_blank" rel="noopener noreferrer">Лицензийн нөхцөл ↗</a>}
+          </section>}
           <div className="acts">
             <a
               className = "pill solid big"

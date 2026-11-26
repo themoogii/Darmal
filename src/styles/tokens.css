@@ -86,6 +86,10 @@
   --feature-switch-height: 20px;
   --feature-switch-inset: 3px;
 
+  /* Admin record columns */
+  --admin-status-width: 112px;
+  --admin-action-width: 88px;
+
   /* Cursor-proximity section titles */
   --title-weight-rest: 100;
   --title-weight-near: 900;

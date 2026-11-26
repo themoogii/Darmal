@@ -39,6 +39,7 @@ interface SubmissionRow {
   file_size     : number | null;
   note          : string;
   status        : string;
+  review_note   : string;
   created_at    : Date | string;
 }
 
@@ -54,6 +55,7 @@ const shownSubmission = (r: SubmissionRow, fileUrl = r.file_url): Submission => 
   fileSize     : r.file_size,
   note         : r.note,
   status       : r.status as SubmissionStatus,
+  reviewNote   : r.review_note,
   createdAt    : new Date(r.created_at).toISOString(),
 });
 
@@ -123,14 +125,20 @@ export const listSubmissions = createServerFn({method: "GET"})
   });
 
 export const setSubmissionStatus = createServerFn({method: "POST"})
-  .inputValidator(z.object({id: z.number().int().positive(), status: Status}))
+  .inputValidator(z.object({id: z.number().int().positive(), status: Status, reviewNote: z.string().trim().max(4000).optional()}))
   .handler(async ({data}): Promise<Submission> => {
     const user = await (await import("./session")).requireUser();
     if (user.role !== "admin") throw new Error("Зөвхөн админ");
     const {db} = await import("./db");
-    const [row] = await db()<SubmissionRow>("submissions")
-      .where({id: data.id}).update({status: data.status}).returning("*");
-    if (!row) throw new Error("Илгээлт олдсонгүй");
+    if (data.status === "accepted") throw new Error("Санд нэмэхийн тулд фонтын мэдээллийг нийтэлнэ үү.");
+    const row = await db().transaction(async (trx) => {
+      const linked = await trx("fonts").where({submission_id: data.id}).forUpdate().first();
+      if (linked?.published) throw new Error("Нийтэлсэн фонтыг эхлээд ноорог болгоно уу.");
+      const [saved] = await trx<SubmissionRow>("submissions").where({id: data.id})
+        .update({status: data.status, ...(data.reviewNote !== undefined ? {review_note: data.reviewNote} : {})}).returning("*");
+      if (!saved) throw new Error("Илгээлт олдсонгүй");
+      return saved;
+    });
     const {storedFontUrl} = await import("./font-upload");
     return shownSubmission(row, row.file_path ? storedFontUrl(row.file_path) : row.file_url);
   });

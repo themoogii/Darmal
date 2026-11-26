@@ -48,3 +48,24 @@ export async function removeStoredFont(path: string) {
   const response = await fetch(`${base}/${path.split("/").map(encodeURIComponent).join("/")}`, {method: "DELETE", headers, signal: AbortSignal.timeout(10000)});
   if (!response.ok) throw new Error("Файлыг устгаж чадсангүй.");
 }
+
+// Only server-owned storage paths are read here, never submitted external URLs.
+export async function readStoredFont(path: string): Promise<Buffer> {
+  const response = await fetch(storedFontUrl(path), {redirect: "error", signal: AbortSignal.timeout(30000)});
+  if (!response.ok || Number(response.headers.get("content-length")) > 20 * 1024 * 1024)
+    throw new Error("Фонтын файлыг уншиж чадсангүй.");
+  const reader = response.body?.getReader();
+  if (!reader) throw new Error("Фонтын файлыг уншиж чадсангүй.");
+  const chunks: Uint8Array[] = [];
+  let size = 0;
+  try {
+    for (;;) {
+      const {done, value} = await reader.read();
+      if (done) break;
+      size += value.length;
+      if (size > 20 * 1024 * 1024) throw new Error("Файл 20 МБ-аас бага байна.");
+      chunks.push(value);
+    }
+  } finally {await reader.cancel().catch(() => {});}
+  return Buffer.concat(chunks);
+}

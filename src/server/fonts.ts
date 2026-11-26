@@ -1,45 +1,19 @@
 import {z} from "zod";
 import {createServerFn} from "@tanstack/react-start";
-import type {Font, FontCategory, FontCapabilities} from "./types";
+import type {Font} from "./types";
 
-// The catalogue. ⛔ Loaded by the browser too — server modules are imported
-// INSIDE the handler.
-interface FontRow {
-  id             : number;
-  slug           : string;
-  name           : string;
-  font_group     : FontCategory;
-  weights        : unknown;
-  display_weight : number | string;
-  license        : string;
-  price          : number | string;
-  source_url     : string;
-  capabilities   : FontCapabilities | null;
-}
-
-const weightsOf = (w: unknown): number[] => {
-  const list = typeof w === "string" ? JSON.parse(w) : w;
-  return Array.isArray(list) ? list.map(Number) : [];
-};
-
+// Public catalogue responses omit unpublished records and private review data.
 export const listFonts = createServerFn({method: "GET"})
   .handler(async (): Promise<Font[]> => {
     const {db} = await import("./db");
-    const rows = await db()<FontRow>("fonts").whereNotNull("font_group").orderBy([
+    const {showFont} = await import("./admin-catalogue-data");
+    const rows = await db()("fonts").where({published: true}).whereNotNull("font_group").orderBy([
       {column: "sort", order: "asc"}, {column: "id", order: "asc"},
     ]);
-    return rows.map((r) => ({
-      id            : Number(r.id),
-      slug          : r.slug,
-      name          : r.name,
-      category      : r.font_group,
-      weights       : weightsOf(r.weights),
-      displayWeight : Number(r.display_weight),
-      license       : r.license,
-      price         : Number(r.price),
-      sourceUrl     : r.source_url,
-      capabilities  : r.capabilities,
-    }));
+    return rows.map((row) => {
+      const {published, sort, revision, submissionId, updatedAt, ...font} = showFont(row);
+      return font;
+    });
   });
 
 export const auditFont = createServerFn({method: "POST"})
@@ -48,7 +22,7 @@ export const auditFont = createServerFn({method: "POST"})
     const user = await (await import("./session")).requireUser();
     if (user.role !== "admin") throw new Error("Зөвхөн админ");
     const {db} = await import("./db");
-    const row = await db()<FontRow>("fonts").where({id: data.id}).first();
+    const row = await db()("fonts").where({id: data.id}).first();
     if (!row) throw new Error("Фонт олдсонгүй.");
     if (row.source_url !== `https://fonts.google.com/specimen/${row.name.replace(/ /g, "+")}`)
       throw new Error("Энэ фонтыг шалгахын тулд эх файлын дэмжлэгийн мэдээллийг оруулна уу.");
@@ -56,6 +30,8 @@ export const auditFont = createServerFn({method: "POST"})
     const capabilities = await inspectGoogleFont(row.name, Number(row.display_weight)).catch(() => {
       throw new Error("Дэмжлэгийг шалгаж чадсангүй. Түр хүлээгээд дахин оролдоно уу.");
     });
-    await db()("fonts").where({id: row.id}).update({capabilities: JSON.stringify(capabilities)});
+    const changed = await db()("fonts").where({id: row.id, revision: row.revision})
+      .update({capabilities: JSON.stringify(capabilities), revision: row.revision + 1, updated_at: db().fn.now()});
+    if (!changed) throw new Error("Фонт өөрчлөгдсөн байна. Дахин шалгана уу.");
     return {ok: true};
   });

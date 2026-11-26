@@ -3,26 +3,17 @@ import AdminPage           from "../pages/AdminPage";
 import LoginPage           from "../pages/LoginPage";
 import {SiteNav}           from "../components/Site";
 import {useAuth}           from "../lib/auth";
-import type {SubmissionStatus} from "../server/types";
-
-// The fonts designers sent in — for the admin only. The filter lives in
-// the address.
-interface AdminSearch {
-  status?: SubmissionStatus;
-}
-
-const STATUSES: SubmissionStatus[] = ["new", "checking", "accepted", "rejected"];
+import {adminSearch} from "../lib/admin-search";
 
 export const Route = createFileRoute("/admin")({
-  validateSearch : (s: Record<string, unknown>): AdminSearch => ({
-    status: STATUSES.find((x) => x === s.status),
-  }),
-  component      : Admin,
+  validateSearch: adminSearch,
+  head: () => ({meta: [{title: "Удирдлага — Дармал"}]}),
+  component: Admin,
 });
 
 function Admin() {
   const {user, loading} = useAuth();
-  const {status}        = Route.useSearch();
+  const s               = Route.useSearch();
   const navigate        = Route.useNavigate();
 
   let body;
@@ -42,13 +33,9 @@ function Admin() {
     );
   } else {
     body = (
-      <AdminPage
-        status   = {status ?? "all"}
-        onStatus = {(next) => void navigate({
-          search  : {status: next === "all" ? undefined : next},
-          replace : true,
-        })}
-      />
+      <AdminPage s={s} onChange={(patch, replace = false) => void navigate({
+        search: (prev) => ({...prev, ...patch}), replace, resetScroll: false,
+      })} />
     );
   }
   return (
