@@ -208,19 +208,19 @@ states and glyph/fallback explanations remain.
 
 ## Soft cursor blob and clearer footer audio
 
-A small, rounded ink-like cursor follower stretches with movement, grows over
-interactive controls and the halftone footer, and compresses on mouse press.
-Its difference blend keeps it legible on light and dark areas. It adds no
-text or buttons and never intercepts pointer events; the native cursor stays
-visible for precision. It hides over editable fields, during keyboard Tab
-navigation, on pointer leave/blur and in hidden tabs. Coarse pointers,
-reduced-motion and forced-colors modes keep the native cursor alone. The
-animation loop stops after the follower settles.
+Over animated editorial title text only, the I-beam is replaced by a 112px
+white circle with full-opacity difference blending. It tracks the pointer
+position directly, with a small entry/press scale response. It remains a
+circle rather than stretching or trailing. Other text, links, buttons,
+footer areas and inputs use their native cursors; no small follower is shown.
+The cursor hides on title exit, keyboard Tab navigation, blur and hidden tabs.
+Touch/coarse pointers, reduced-motion and forced-colors modes keep native
+cursors throughout. The overlay never intercepts clicks or text selection.
 
-Cursor tokens: `--cursor-size` 18px, `--cursor-fill` white for difference
-blending, `--cursor-opacity` .75, `--cursor-layer` 50, `--cursor-response` .2,
-`--cursor-hover-scale` 1.8, `--cursor-footer-scale` 2.4,
-`--cursor-press-scale` .75 and `--cursor-max-stretch` .35.
+Cursor tokens: `--cursor-size` 112px, `--cursor-fill` white,
+`--cursor-opacity` 1, `--cursor-layer` 50, `--cursor-response` .2 and
+`--cursor-press-scale` .9. Native cursor suppression is scoped to animated
+title text while the replacement is active, and is removed on cleanup.
 
 Footer cues now use triangle waves in a more audible 240–420Hz starting
 range, with 110ms hover plucks and 320ms falling ripple tones. Title ticks
