@@ -1,5 +1,5 @@
-function positionHint(button: HTMLButtonElement) {
-  const hint = button.querySelector<HTMLElement>(".compare-toggle-hint");
+export function positionHint(button: HTMLButtonElement, selector = ".compare-toggle-hint") {
+  const hint = button.querySelector<HTMLElement>(selector);
   if (!hint) return;
   hint.style.translate = "0";
   const {left, right} = hint.getBoundingClientRect();

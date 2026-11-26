@@ -199,7 +199,14 @@ phones); unsupported script messages reserve only their own content height.
 Spacing uses existing tokens and controls retain their 44px touch targets.
 
 The library groups name search, the support-filter disclosure and specimen
-direction into one wrapping toolbar. Filters open with `filters=on`; the
+direction into one wrapping toolbar. The script switch labels identify its
+purpose without a separate “Бичиг” caption. Support filtering uses a 20px
+funnel (`--filter-icon-size`) in a fixed 44px circular button, with a custom
+hover/focus hint, accessible name and expanded state. Applied filters show
+an orange button and a small count; the panel still has labeled choices.
+Public utility actions may use clear icons instead of redundant visible
+words; preserve accessible names, hints, keyboard access and touch targets.
+Admin actions retain text labels. Filters open with `filters=on`; the
 checkbox panel retains its Unicode details and verification note. When the
 panel is closed, applied filters stay visible as removable rounded actions.
 The comparison shortlist uses the smaller existing spacing tokens.

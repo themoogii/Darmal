@@ -1,4 +1,4 @@
-import {CompareToggle} from "../components/CompareToggle";
+import {CompareToggle, positionHint} from "../components/CompareToggle";
 import {Link} from "@tanstack/react-router";
 import {ProximityTitle} from "../components/ProximityTitle";
 import {ScriptSwitch} from "../components/ui/ScriptSwitch";
@@ -50,12 +50,17 @@ export default function LibraryPage({s, onChange: set}: {
           <div className="type"><input id="font-search" type="search" value={s.q ?? ""} maxLength={100}
             placeholder="Фонтын нэрээр хайх" autoComplete="off" onChange={(e) => set({q: e.target.value || undefined}, true)} /></div>
         </form>
-        <button className="sample-choice disclosure-toggle" type="button" aria-expanded={filtersOpen} aria-controls="library-filters"
+        <button className="sample-choice library-filter-toggle" type="button" aria-expanded={filtersOpen} aria-controls="library-filters"
+          aria-label={`Дэмжлэгээр шүүх${activeFilters.length ? ` · ${activeFilters.length} сонгосон` : ""}`} data-active={activeFilters.length > 0}
+          onPointerEnter={(e) => positionHint(e.currentTarget, ".view-toggle-hint")} onFocus={(e) => positionHint(e.currentTarget, ".view-toggle-hint")}
           onClick={() => set({filters: filtersOpen ? undefined : "on"})}>
-          Дэмжлэгээр шүүх{activeFilters.length ? ` (${activeFilters.length})` : ""}<span aria-hidden="true">{filtersOpen ? "−" : "+"}</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z" />
+          </svg>
+          {activeFilters.length > 0 && <span className="library-filter-count" aria-hidden="true">{activeFilters.length}</span>}
+          <span className="view-toggle-hint" aria-hidden="true">Дэмжлэгээр шүүх</span>
         </button>
         <div className="library-preview-choice setting-options" role="group" aria-label="Бичгээр шүүх">
-          <span className="setting-label">Бичиг</span>
           <ScriptSwitch checked={s.vertical === "on"} onCheckedChange={(checked) => set({vertical: checked ? "on" : undefined})} />
         </div>
       </div>
