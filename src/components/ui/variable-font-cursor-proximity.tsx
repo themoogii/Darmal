@@ -95,16 +95,14 @@ export function VariableFontCursorProximity({
       if (!enabled || !visible || e.pointerType === "touch") return;
       cursor = {x: e.clientX, y: e.clientY};
       if (dirty) measure();
-      let nearest = -1, proximity = 0;
-      centres.forEach((p, i) => {
-        const amount = Math.max(0, 1 - Math.hypot(e.clientX - p.x, e.clientY - p.y) / distance);
-        if (amount > proximity) {nearest = i; proximity = amount;}
-      });
-      if (e.isTrusted && proximity > .25 && nearest !== soundLetter) {
-        interactionAudio.play("title", nearest / Math.max(1, letters.length - 1), proximity);
-        soundLetter = nearest;
+      const hit = e.target instanceof Element ? e.target.closest<HTMLElement>(".vfc-letter") : null;
+      const hovered = hit && root.contains(hit) ? letters.indexOf(hit) : -1;
+      if (e.isTrusted && hovered >= 0 && hovered !== soundLetter) {
+        const centre = centres[hovered];
+        const strength = Math.max(0, 1 - Math.hypot(e.clientX - centre.x, e.clientY - centre.y) / distance);
+        interactionAudio.play("title", hovered / Math.max(1, letters.length - 1), strength);
       }
-      if (proximity <= .25) soundLetter = -1;
+      soundLetter = hovered;
       updateTargets = true;
       wake();
     };

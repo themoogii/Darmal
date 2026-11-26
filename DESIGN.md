@@ -207,9 +207,12 @@ rounded selected fills and borders. Compact toolbars, disclosure behavior,
 
 ## Interaction sounds
 
-Title proximity uses a short, quiet type-like tick when the nearest active
-glyph changes. The halftone footer adds sparse low plucks near moving dots
-and a deeper falling spring tone on ripple clicks or taps. Sounds are
+Title sound uses a short, quiet type-like tick only when the pointer directly
+hits a title letter and moves onto another letter. The wider 240px boldening
+range is visual only: nearby blank space, title gaps and other elements stay
+silent, and an idle pointer emits no repeated ticks. The halftone footer adds
+sparse low plucks near moving dots and a deeper falling spring tone on
+ripple clicks or taps. Sounds are
 synthesized with Web Audio; there are no downloaded samples or ambient loops.
 
 One rounded speaker icon sits in the footer's rule row, opposite back-to-top, with an accessible mute/unmute
