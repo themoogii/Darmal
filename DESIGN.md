@@ -27,6 +27,14 @@ Vermilion orange (`--accent`) is Darmal's single chromatic accent. It evokes
 printing ink and gives the grey/black typography a clear visual signature.
 Active switch and focus colors share this token with footer interactions;
 font specimens remain neutral so their shapes remain the subject.
+
+Editorial page/section titles carry a small six-spoke orange ink mark.
+It turns and settles once on entry over `--title-ink-mark-duration` .7s,
+using the existing easing. `--title-ink-mark-size` is clamp(16px, .4em,
+32px), with `--title-ink-mark-stroke` 3 and existing `--s3` spacing.
+The mark is decorative, silent and hidden from assistive technology;
+reduced motion shows it statically. Font samples retain their own shapes
+and neutral color, and the footer retains its established layout.
 --font-display "Onest" 600/800 · --font-body "Onest" 400/500 · сорьцын фонтууд: Inter 900, Roboto 900, Noto Sans 900, IBM Plex Sans 700, PT Sans 700, PT Serif 700, Noto Serif 900, Literata 900, JetBrains Mono 800, PT Mono 400
 Type desktop: аварга үг өргөнд тааруулна (эхлэл 300px, дээд тал 460px) · h2 64px · ангиллын мөр 44px · сорьц 72px · лицензийн мөр 40px · «Ө Ү» хос 280px · хаалтын нэр 300px эхлэл, өргөнд тааруулна · lead 20px · body 17px · label 14–16px/500
 Type phone (≤760px): аварга үг эхлэл 110px, өргөнд тааруулна · h2 40px · ангиллын мөр 28px · сорьц 44px · лицензийн мөр 24px · хос 150px · хаалтын нэр 96px эхлэл

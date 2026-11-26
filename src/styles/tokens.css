@@ -89,6 +89,9 @@
   --title-weight-static: 600;
   --title-proximity-radius: 240px;
   --title-proximity-response: .2;
+  --title-ink-mark-size: clamp(16px, .4em, 32px);
+  --title-ink-mark-stroke: 3;
+  --title-ink-mark-duration: .7s;
 
   /* Title-only difference cursor */
   --cursor-size: 112px;
