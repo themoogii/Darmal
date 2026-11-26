@@ -21,8 +21,7 @@ const Input = z.object({
     .max(200, "Фонтын нэр хэт урт байна"),
   category     : Category,
   fileUrl      : z.string().trim().max(1000, "Холбоос хэт урт байна")
-    .url("Холбоос буруу байна")
-    .refine((u) => /^https?:\/\//i.test(u),
+    .refine((u) => !u || (URL.canParse(u) && /^https?:\/\//i.test(u)),
       "Холбоос http:// эсвэл https://-ээр эхэлнэ"),
   note         : z.string().trim().max(2000, "Тайлбар хэт урт байна"),
 });
@@ -35,46 +34,77 @@ interface SubmissionRow {
   font_name     : string;
   font_group    : FontCategory | null;
   file_url      : string;
+  file_path     : string | null;
+  file_name     : string | null;
+  file_size     : number | null;
   note          : string;
   status        : string;
   created_at    : Date | string;
 }
 
-const shownSubmission = (r: SubmissionRow): Submission => ({
+const shownSubmission = (r: SubmissionRow, fileUrl = r.file_url): Submission => ({
   id           : Number(r.id),
   designerName : r.designer_name,
   email        : r.email,
   phone        : r.phone,
   fontName     : r.font_name,
   category     : r.font_group,
-  fileUrl      : r.file_url,
+  fileUrl,
+  fileName     : r.file_name,
+  fileSize     : r.file_size,
   note         : r.note,
   status       : r.status as SubmissionStatus,
   createdAt    : new Date(r.created_at).toISOString(),
 });
 
+export const fontUploadStatus = createServerFn({method: "GET"}).handler(async () => {
+  const {fontUploadAvailable} = await import("./font-upload");
+  return {available: fontUploadAvailable()};
+});
+
 export const submitFont = createServerFn({method: "POST"})
-  .inputValidator(Input)
+  .inputValidator((data: FormData) => {
+    if (!(data instanceof FormData)) throw new Error("Илгээлт буруу байна.");
+    return data;
+  })
   .handler(async ({data}): Promise<{ok: true}> => {
+    const values = Input.parse(Object.fromEntries(data));
+    const attachment = data.get("file");
+    const file = attachment instanceof File && attachment.name ? attachment : null;
+    if (!file && !values.fileUrl) throw new Error("Фонтын файл эсвэл холбоос оруулна уу.");
     const {db} = await import("./db");
-    const [{n}] = await db()("submissions")
-      .where({email: data.email})
-      .where("created_at", ">", db().raw("now() - interval '24 hours'"))
-      .count<{n: string}[]>("* as n");
-    if (Number(n) >= 10)
-      throw new Error(
-        "Өнөөдөр хангалттай олон фонт илгээсэн байна. Маргааш дахин оролдоно уу.");
-    await db()("submissions").insert({
-      designer_name : data.designerName,
-      email         : data.email,
-      phone         : data.phone,
-      font_name     : data.fontName,
-      category      : data.category,
-      font_group    : data.category,
-      file_url      : data.fileUrl,
-      note          : data.note,
-      status        : "new",
-    });
+    const {validatedFontBytes, storeFontFile, removeStoredFont} = await import("./font-upload");
+    let path: string | null = null;
+    try {
+      await db().transaction(async (trx) => {
+        await trx.raw("select pg_advisory_xact_lock(hashtext(?))", [`submission:${values.email}`]);
+        const [{n}] = await trx("submissions")
+          .where({email: values.email})
+          .where("created_at", ">", db().raw("now() - interval '24 hours'"))
+          .count<{n: string}[]>("* as n");
+        if (Number(n) >= 10)
+          throw new Error(
+            "Өнөөдөр хангалттай олон фонт илгээсэн байна. Маргааш дахин оролдоно уу.");
+        if (file) path = await storeFontFile(file, await validatedFontBytes(file));
+        await trx("submissions").insert({
+          designer_name : values.designerName,
+          email         : values.email,
+          phone         : values.phone,
+          font_name     : values.fontName,
+          category      : values.category,
+          font_group    : values.category,
+          file_url      : file ? "" : values.fileUrl,
+          file_path     : path,
+          file_name     : file?.name ?? null,
+          file_size     : file?.size ?? null,
+          note          : values.note,
+          status        : "new",
+        });
+      });
+    } catch (error) {
+      if (path) await removeStoredFont(path).catch(() => {});
+      throw error;
+    }
     return {ok: true as const};
   });
 
@@ -88,7 +118,8 @@ export const listSubmissions = createServerFn({method: "GET"})
       .orderBy([{column: "created_at", order: "desc"},
         {column: "id", order: "desc"}]);
     if (data?.status) q.where({status: data.status});
-    return (await q).map(shownSubmission);
+    const {storedFontUrl} = await import("./font-upload");
+    return (await q).map((r) => shownSubmission(r, r.file_path ? storedFontUrl(r.file_path) : r.file_url));
   });
 
 export const setSubmissionStatus = createServerFn({method: "POST"})
@@ -100,5 +131,6 @@ export const setSubmissionStatus = createServerFn({method: "POST"})
     const [row] = await db()<SubmissionRow>("submissions")
       .where({id: data.id}).update({status: data.status}).returning("*");
     if (!row) throw new Error("Илгээлт олдсонгүй");
-    return shownSubmission(row as SubmissionRow);
+    const {storedFontUrl} = await import("./font-upload");
+    return shownSubmission(row, row.file_path ? storedFontUrl(row.file_path) : row.file_url);
   });

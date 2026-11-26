@@ -6,6 +6,12 @@
 
 # 1 · Том үг
 
+Font submissions offer a rounded file-picker panel for one TTF, OTF, WOFF or
+WOFF2 file up to 20 MB, with filename, size, replace/remove actions and an
+optional external-link alternative. Uploading and validation errors appear
+in the form; success follows durable storage and submission creation. The
+panel uses existing surface, border, radius, spacing and type tokens.
+
 Anchor: uncut.wtf — саарал дунд зэргийн дэвсгэр, ирмэгээс ирмэг хүрсэн хар аварга үг, 1px хүрээтэй бүтэн дугуй товчнууд, «Тор / Жагсаалт» сэлгүүр, ангиллын том үсэгтэй мөрүүд ба тооны дугуй, арай цайвар бөөрөнхий самбарууд. Зээлээгүй: лого, үг, нэрийн зураг.
 
 ## Direction

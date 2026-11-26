@@ -151,7 +151,7 @@ function Row({s, saving, onChange}: {
           target    = "_blank"
           rel       = "noopener noreferrer"
         >
-          Файл нээх
+          {s.fileName || "Файл нээх"}
         </a>
       </div>
       <div className="adm-cell">

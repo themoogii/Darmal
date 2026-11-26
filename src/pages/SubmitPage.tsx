@@ -1,9 +1,10 @@
 import {ProximityTitle} from "../components/ProximityTitle";
-import {useState, type FormEvent} from "react";
-import {useMutation}                from "@tanstack/react-query";
-import {submitFont}                 from "../server/submissions";
+import {useRef, useState, type FormEvent} from "react";
+import {useMutation, useQuery}       from "@tanstack/react-query";
+import {fontUploadStatus, submitFont} from "../server/submissions";
 import {CATEGORIES} from "../lib/catalog";
 import type {SubmissionInput} from "../server/types";
+import {FONT_FILE_ACCEPT, fontFileError} from "../lib/submission-files";
 
 const EMPTY: SubmissionInput = {
   designerName : "",
@@ -15,15 +16,16 @@ const EMPTY: SubmissionInput = {
   note         : "",
 };
 
-type Errors = Partial<Record<keyof SubmissionInput, string>>;
+type Errors = Partial<Record<keyof SubmissionInput | "file", string>>;
 
-function validate(v: SubmissionInput): Errors {
+function validate(v: SubmissionInput, file: File | null): Errors {
   const e: Errors = {};
   if (v.designerName.trim().length < 2) e.designerName = "Нэрээ бичнэ үү";
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.email.trim()))
     e.email = "Имэйл хаягаа зөв бичнэ үү";
   if (!v.fontName.trim()) e.fontName = "Фонтын нэрийг бичнэ үү";
-  if (!/^https?:\/\/\S+/i.test(v.fileUrl.trim()))
+  if (!file && !v.fileUrl.trim()) e.file = "Фонтын файл эсвэл холбоос оруулна уу.";
+  else if (!file && !/^https?:\/\/\S+/i.test(v.fileUrl.trim()))
     e.fileUrl = "Холбоос http:// эсвэл https://-ээр эхэлнэ";
   return e;
 }
@@ -32,10 +34,19 @@ export default function SubmitPage() {
   const [form, setForm]     = useState<SubmissionInput>(EMPTY);
   const [errors, setErrors] = useState<Errors>({});
   const [sentTo, setSentTo] = useState<string | null>(null);
+  const [file, setFile] = useState<File | null>(null);
+  const fileInput = useRef<HTMLInputElement>(null);
+  const upload = useQuery({queryKey: ["font-upload-status"], queryFn: () => fontUploadStatus(), staleTime: 60_000});
+  const canUpload = upload.data?.available === true;
 
   const send = useMutation({
-    mutationFn : (data: SubmissionInput) => submitFont({data}),
-    onSuccess  : (_r, data) => setSentTo(data.email),
+    mutationFn : ({values, attachment}: {values: SubmissionInput; attachment: File | null}) => {
+      const data = new FormData();
+      Object.entries(values).forEach(([key, value]) => data.set(key, value));
+      if (attachment) {data.set("file", attachment); data.set("fileUrl", "");}
+      return submitFont({data});
+    },
+    onSuccess  : (_r, {values}) => setSentTo(values.email),
   });
 
   const set = <K extends keyof SubmissionInput>(k: K, value: SubmissionInput[K]) => {
@@ -45,14 +56,15 @@ export default function SubmitPage() {
 
   const onSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const found = validate(form);
+    const found = validate(form, file);
+    if (file && !canUpload) found.file = "Файл байршуулах түр боломжгүй байна. Холбоосоор илгээнэ үү.";
     setErrors(found);
     if (Object.keys(found).length) {
       const first = Object.keys(found)[0];
-      document.getElementById(`f-${first}`)?.focus();
+      document.getElementById(`f-${first === "file" && !canUpload ? "fileUrl" : first}`)?.focus();
       return;
     }
-    send.mutate({
+    send.mutate({attachment: file, values: {
       ...form,
       designerName : form.designerName.trim(),
       email        : form.email.trim(),
@@ -60,13 +72,14 @@ export default function SubmitPage() {
       fontName     : form.fontName.trim(),
       fileUrl      : form.fileUrl.trim(),
       note         : form.note.trim(),
-    });
+    }});
   };
 
   const reset = () => {
     setForm(EMPTY);
     setErrors({});
     setSentTo(null);
+    setFile(null);
     send.reset();
   };
 
@@ -96,6 +109,7 @@ export default function SubmitPage() {
           aria-invalid     = {err ? true : undefined}
           aria-describedby = {desc}
           onChange         = {(e) => set(k, e.target.value)}
+          disabled         = {send.isPending}
         />
         {opts.hint && <p className="f-hint" id={`f-${k}-hint`}>{opts.hint}</p>}
         {err && <p className="f-error" id={`f-${k}-err`}>{err}</p>}
@@ -134,7 +148,7 @@ export default function SubmitPage() {
             </button>
           </div>
         ) : (
-          <form className="f-form" onSubmit={onSubmit} noValidate>
+          <form className="f-form" onSubmit={onSubmit} noValidate aria-busy={send.isPending}>
             <div className="f-grid">
               {field("designerName", "Таны нэр", {autoComplete: "name"})}
               {field("email", "Имэйл",
@@ -154,6 +168,7 @@ export default function SubmitPage() {
                     className    = "pill"
                     aria-pressed = {form.category === c.id}
                     onClick      = {() => set("category", c.id)}
+                    disabled     = {send.isPending}
                   >
                     {c.label}
                   </button>
@@ -161,7 +176,35 @@ export default function SubmitPage() {
               </div>
             </div>
 
-            {field("fileUrl", "Фонтын файлын холбоос", {
+            <div className="f-field" role="group" aria-labelledby="f-file-label">
+              <span className="f-label" id="f-file-label">Фонтын файл</span>
+              <div className="f-upload">
+                <input ref={fileInput} type="file" hidden accept={FONT_FILE_ACCEPT}
+                  disabled={send.isPending || !canUpload} onChange={(event) => {
+                    const selected = event.target.files?.[0];
+                    event.target.value = "";
+                    if (!selected) return;
+                    const error = fontFileError(selected);
+                    setFile(error ? null : selected);
+                    setErrors((previous) => ({...previous, file: error}));
+                    send.reset();
+                  }} />
+                <button type="button" id="f-file" className="pill" disabled={send.isPending || !canUpload}
+                  aria-describedby={`f-file-hint${errors.file ? " f-file-err" : ""}`}
+                  aria-invalid={errors.file ? true : undefined} onClick={() => fileInput.current?.click()}>
+                  {file ? "Файл солих" : "Файл сонгох"}
+                </button>
+                {file && <>
+                  <span className="f-upload-name">{file.name} · {(file.size / (1024 * 1024)).toFixed(2)} МБ</span>
+                  <button type="button" className="pill" disabled={send.isPending} onClick={() => {setFile(null); send.reset();}}>Хасах</button>
+                </>}
+              </div>
+              <p className="f-hint" id="f-file-hint">TTF, OTF, WOFF, WOFF2 · 20 МБ хүртэл</p>
+              {!upload.isPending && !canUpload && <p className="f-hint" role="status">Файл байршуулах түр боломжгүй байна. Холбоосоор илгээнэ үү.</p>}
+              {errors.file && <p className="f-error" id="f-file-err" role="alert">{errors.file}</p>}
+            </div>
+
+            {!file && field("fileUrl", "Эсвэл файлын холбоос", {
               type        : "url",
               inputMode   : "url",
               placeholder : "https://…",
@@ -178,6 +221,7 @@ export default function SubmitPage() {
                 rows      = {4}
                 value     = {form.note}
                 onChange  = {(e) => set("note", e.target.value)}
+                disabled  = {send.isPending}
               />
             </div>
 
@@ -195,7 +239,7 @@ export default function SubmitPage() {
                 className = "pill solid f-btn-lg"
                 disabled  = {send.isPending}
               >
-                {send.isPending ? "Илгээж байна…" : "Фонт илгээх"}
+                {send.isPending ? (file ? "Файл илгээж байна…" : "Илгээж байна…") : "Фонт илгээх"}
               </button>
             </div>
           </form>

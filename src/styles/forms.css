@@ -92,6 +92,8 @@
 }
 
 .f-choices { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.f-upload { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); border: var(--line-w) dashed var(--line); border-radius: var(--radius); padding: var(--s4); }
+.f-upload-name { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--t-small); }
 
 .f-actions {
   display: flex;

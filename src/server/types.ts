@@ -44,6 +44,8 @@ export interface Submission {
   fontName     : string;
   category     : FontCategory | null; // null for older, unclassified submissions
   fileUrl      : string;           // a link to the font files
+  fileName     : string | null;
+  fileSize     : number | null;
   note         : string;
   status       : SubmissionStatus;
   createdAt    : string;           // ISO
