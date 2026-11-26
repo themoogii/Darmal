@@ -35,7 +35,6 @@ export function SiteNav(props: Props) {
     <header className="wrap top">
       <div className="site-identity">
         <Link activeOptions={pageActiveOptions} className="brand" to="/" search={shared}>Дармал</Link>
-        <SoundToggle />
       </div>
       <nav aria-label="Үндсэн цэс">
         <Link activeOptions={pageActiveOptions} inactiveProps={libraryInactiveProps} className="pill page" to="/fonts" search={shared}>
@@ -64,7 +63,7 @@ export function SiteNav(props: Props) {
 
 export function SiteFoot(props: Props & {hideContact?: boolean}) {
   return (
-    <HalftoneWordmarkFooter>
+    <HalftoneWordmarkFooter actions={<SoundToggle />}>
       {!props.hideContact && <nav className="hwf-col" aria-label="Холбогдох утас">
         <ul>
           <li><a href="tel:+97677112046">7711-2046</a></li>

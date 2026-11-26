@@ -181,7 +181,7 @@ glyph changes. The halftone footer adds sparse low plucks near moving dots
 and a deeper falling spring tone on ripple clicks or taps. Sounds are
 synthesized with Web Audio; there are no downloaded samples or ambient loops.
 
-One rounded speaker icon sits beside the brand, with an accessible mute/unmute
+One rounded speaker icon sits in the footer's rule row, opposite back-to-top, with an accessible mute/unmute
 label and pressed state. It remembers the visitor's device preference and stops active
 voices immediately when muted. Sound starts only after a trusted click, tap
 or key gesture; initial page rendering and pointer movement cannot unlock it.
@@ -196,10 +196,10 @@ control-height and typography tokens, including on phones.
 
 ## Concise content and single actions
 
-The header is the only global navigation and contains the single sound
-control. The speaker icon has no visible on/off sentence. The footer keeps
-contact information, back-to-top and the animated wordmark without repeating
-the menu, sound control or a small brand descriptor.
+The header is the only global navigation. The single sound control lives
+in the footer, with no visible on/off sentence. The footer keeps contact
+information, back-to-top and the animated wordmark without repeating
+the menu or a small brand descriptor.
 
 Home has no brand/category eyebrow, repeated generic library/test buttons,
 or repeated license/contribution promotions. Project searches and category
