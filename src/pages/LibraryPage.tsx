@@ -4,7 +4,7 @@ import {SiteFoot, SiteNav} from "../components/Site";
 import {CapabilityFilters, FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
 import {CATEGORIES, coverageLabel, coverageNote, money, parseList, useFonts} from "../lib/catalog";
 import type {ExplorerSearch} from "../lib/explorer";
-import {FILTERS, matchesNeeds, MONGOLIAN_SAMPLE, needed} from "../lib/specimen";
+import {FILTERS, matchesNeeds, MONGOLIAN_SAMPLE, needed, support} from "../lib/specimen";
 import {comparisonPicks, togglePick} from "../lib/workflow";
 
 export default function LibraryPage({s, onChange: set}: {
@@ -83,16 +83,23 @@ export default function LibraryPage({s, onChange: set}: {
             {expanded && <div className="cat-b" id={`category-${category.id}`}>
               <p className="category-note">{!loading && !failed && !items.length ? "Энэ ангилалд тохирох фонт алга." : coverageNote(category.id)}</p>
               {items.map((font) => <article className="fnt" key={font.slug}>
-                <FontSpecimen font={font} text={sample} state={specimen} />
-                <CapabilityBadges font={font} />
-                <div className="meta">
-                  <Link className="name" to="/font/$slug" params={{slug: font.slug}} search={{...s, font: font.slug}}>{font.name}</Link>
-                  <span className="ok">{coverageLabel(font.category)}</span><span className="price">{money(font.price)}</span>
+                <div className="library-specimen" data-traditional={String(support(font, "traditional"))}>
+                  <FontSpecimen font={font} text={sample} state={specimen} />
                 </div>
-                <div className="card-actions">
-                  <Link className="pill solid" to="/try" search={{...s, font: font.slug}} aria-label={`${font.name} турших`}>Турших ↗</Link>
-                  {picks.includes(font.slug) ? <span className="tool-note">Сонгосон</span> : <button className="sample-choice" type="button"
-                    onClick={() => set({cmp: togglePick(picks, font.slug)})}>Харьцуулахад сонгох</button>}
+                <div className="library-font-identity">
+                  <h2 className="library-font-name"><Link className="name" to="/font/$slug" params={{slug: font.slug}} search={{...s, font: font.slug}}>{font.name}</Link></h2>
+                  <div className="library-stickers">
+                    <span className="library-coverage-sticker" data-support={String(font.category === "mongolian")}>{coverageLabel(font.category)}</span>
+                    <CapabilityBadges font={font} compact />
+                  </div>
+                </div>
+                <div className="library-card-end">
+                  <span className="price">{money(font.price)}</span>
+                  <div className="card-actions">
+                    <Link className="pill solid" to="/try" search={{...s, font: font.slug}} aria-label={`${font.name} турших`}>Турших ↗</Link>
+                    {picks.includes(font.slug) ? <span className="tool-note">Сонгосон</span> : <button className="sample-choice" type="button"
+                      onClick={() => set({cmp: togglePick(picks, font.slug)})}>Харьцуулахад сонгох</button>}
+                  </div>
                 </div>
               </article>)}
             </div>}

@@ -145,6 +145,21 @@ outlined. Navigation color transitions use the existing pill behavior.
 
 ## Compact controls
 
+Catalogue entries use a compact specimen/name/actions row on wide screens
+and stack on narrow screens or in grid view. Font names use
+`--t-library-name` 32px (28px on phones). Support stickers sit directly with
+the name: white paper fills, pill borders and slight alternating rotations
+(`--library-sticker-tilt` -3deg, `--library-sticker-counter-tilt` 2deg).
+Unsupported and unchecked stickers use dashed neutral fills, × or ? and full
+accessible support labels; they never imply verified support. Sticker fill
+is `--library-sticker-fill`, using the existing white palette token.
+`--library-actions-width` 208px keeps desktop action columns aligned.
+Grid columns fit a `--library-grid-width` 360px minimum so the larger names
+and stickers wrap naturally rather than squeezing into narrow cards.
+Catalogue vertical runs use `--library-vertical-height` 192px (160px on
+phones); unsupported script messages reserve only their own content height.
+Spacing uses existing tokens and controls retain their 44px touch targets.
+
 The library groups name search, the support-filter disclosure and specimen
 direction into one wrapping toolbar. Filters open with `filters=on`; the
 checkbox panel retains its Unicode details and verification note. When the

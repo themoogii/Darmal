@@ -59,6 +59,13 @@
 
   /* In-page filters and specimen settings */
   --library-search-width: 260px;
+  --library-actions-width: 208px;
+  --library-grid-width: 360px;
+  --t-library-name: 32px;
+  --library-vertical-height: 192px;
+  --library-sticker-tilt: -3deg;
+  --library-sticker-counter-tilt: 2deg;
+  --library-sticker-fill: var(--accent-ink);
   --filter-checkbox-size: 20px;
   --setting-label-width: 112px;
   --feature-switch-width: 34px;
@@ -118,5 +125,7 @@
     --t-glyph-context: 24px;
     --glyph-height: 280px;
     --vertical-hero-height: 420px;
+    --t-library-name: 28px;
+    --library-vertical-height: 160px;
   }
 }

@@ -97,11 +97,16 @@ export function SpecimenControls({state, onChange, font}: {state: SpecimenSearch
   </div>;
 }
 
-export function CapabilityBadges({font}: {font: Font}) {
+export function CapabilityBadges({font, compact = false}: {font: Font; compact?: boolean}) {
   return <div className="capability-badges" aria-label={`${font.name} дэмжлэг`}>
-    {FILTERS.map((f) => <span key={f.id} data-support={String(support(font, f.id))}>
-      {f.id === "tugrik" ? "₮" : f.id === "numero" ? "№" : f.id === "quotes" ? "« »" : "Монгол бичиг"}: {statusText(support(font, f.id))}
-    </span>)}
+    {FILTERS.map((f) => {
+      const available = support(font, f.id);
+      const symbol = f.id === "tugrik" ? "₮" : f.id === "numero" ? "№" : f.id === "quotes" ? "« »" : "Монгол бичиг";
+      const description = `${symbol}: ${statusText(available)}`;
+      return <span key={f.id} data-support={String(available)} aria-label={description}>
+        {compact ? (available === true ? f.label : `${symbol} ${available === false ? "×" : "?"}`) : description}
+      </span>;
+    })}
   </div>;
 }
 
