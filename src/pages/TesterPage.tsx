@@ -17,7 +17,7 @@ export default function TesterPage({s, onChange: set}: {
   const index = font ? fonts.indexOf(font) : -1;
   const typed = specimenWord(s, s.ug, DEFAULT_WORD).slice(0, MAX_WORD);
   const word = shownWord(typed);
-  const picks = comparisonPicks(s);
+  const picks = comparisonPicks({cmp: s.cmp});
   const state = {...s, font: font?.slug ?? s.font};
   const step = (offset: number) => {
     if (fonts.length && index >= 0) set({font: fonts[(index + offset + fonts.length) % fonts.length].slug});
@@ -37,13 +37,11 @@ export default function TesterPage({s, onChange: set}: {
     <main>
       <section className="wrap hero tester-page" id="turshih">
         <ProximityTitle as="h1" className="h2 explorer-title">Үгээр турших</ProximityTitle>
-        <p className="category-intro">Нэг фонтыг өөрийн үг, тэмдэг, OpenType тохиргоогоор шалга.</p>
         <div className="tester-selection">
-          <div><span className="tool-note">Одоогийн фонт</span><h2>{font?.name ?? "Фонт сонгох"}</h2></div>
+          <h2>{font?.name ?? "Фонт сонгох"}</h2>
           <div className="card-actions">
             <button className="setting-choice" type="button" disabled={!font || fonts.length < 2} onClick={() => step(-1)}>← Өмнөх</button>
             <button className="setting-choice" type="button" disabled={!font || fonts.length < 2} onClick={() => step(1)}>Дараах →</button>
-            <Link className="pill" to="/fonts" search={state}>Сангаас фонт сонгох ↗</Link>
           </div>
         </div>
         {loading && <p className="state" role="status">Фонтыг ачаалж байна…</p>}
@@ -69,7 +67,6 @@ export default function TesterPage({s, onChange: set}: {
             <Link className="pill" to="/font/$slug" params={{slug: font.slug}} search={state}>Фонтын мэдээлэл, лиценз ↗</Link>
             <button className="sample-choice" type="button" aria-pressed={picks.includes(font.slug)}
               onClick={() => set({cmp: togglePick(picks, font.slug)})}>{picks.includes(font.slug) ? "Харьцуулалтаас хасах" : "Харьцуулахад сонгох"}</button>
-            {picks.length >= 2 && <Link className="pill solid" to="/compare" search={{...state, f: picks.join(",")}}>Сонгосон фонтуудыг харьцуулах ↗</Link>}
           </div>
         </>}
       </section>

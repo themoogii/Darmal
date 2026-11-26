@@ -1,6 +1,6 @@
 import {Link, useSearch, useParams} from "@tanstack/react-router";
 import HalftoneWordmarkFooter from "./HalftoneWordmarkFooter";
-import {str, wordParam} from "../lib/catalog";
+import {wordParam} from "../lib/catalog";
 import {explorerSearch} from "../lib/explorer";
 import {comparisonPicks} from "../lib/workflow";
 import {SoundToggle} from "./SoundControls";
@@ -21,7 +21,7 @@ function useLinks({word, cmp}: Props) {
   const state = explorerSearch(current);
   const route = useParams({strict: false}) as {slug?: string};
   const ug = word === undefined ? state.ug : wordParam(word);
-  const picks = cmp ?? comparisonPicks({cmp: state.cmp, f: str(current.f)});
+  const picks = cmp ?? comparisonPicks({cmp: state.cmp});
   const shared = {...state, font: route.slug ?? state.font, ug, cmp: picks.length ? picks.join(",") : undefined};
   const compare = {...shared, f: picks.join(",")};
   // A family reference belongs to the library, while the tester owns /try.
@@ -63,27 +63,9 @@ export function SiteNav(props: Props) {
 }
 
 export function SiteFoot(props: Props & {hideContact?: boolean}) {
-  const {shared, compare, libraryInactiveProps} = useLinks(props);
   return (
     <HalftoneWordmarkFooter>
-      <nav className="hwf-col" aria-label="Фонтын цэс">
-        <h3>Фонт</h3>
-        <ul>
-          <li><Link activeOptions={pageActiveOptions} inactiveProps={libraryInactiveProps} to="/fonts" search={shared}>Фонтын сан</Link></li>
-          <li><Link activeOptions={pageActiveOptions} to="/try" search={shared}>Үгээр турших</Link></li>
-          <li><Link activeOptions={pageActiveOptions} to="/compare" search={compare}>Харьцуулах</Link></li>
-        </ul>
-      </nav>
-      <nav className="hwf-col" aria-label="Мэдээллийн цэс">
-        <h3>Дармал</h3>
-        <ul>
-          <li><Link activeOptions={pageActiveOptions} to="/license" search={shared}>Лиценз</Link></li>
-          <li><Link activeOptions={pageActiveOptions} to="/submit" search={shared}>Фонт илгээх</Link></li>
-          <li><Link activeOptions={pageActiveOptions} to="/contact" search={shared}>Холбоо барих</Link></li>
-        </ul>
-      </nav>
       {!props.hideContact && <nav className="hwf-col" aria-label="Холбогдох утас">
-        <h3>Холбогдох</h3>
         <ul>
           <li><a href="tel:+97677112046">7711-2046</a></li>
           <li><a href="tel:+97699113582">9911-3582</a></li>

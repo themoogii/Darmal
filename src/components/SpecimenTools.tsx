@@ -20,13 +20,12 @@ export function CapabilityFilters({state, onChange}: {state: SpecimenSearch; onC
   const detail = {tugrik: "U+20AE", numero: "U+2116", quotes: "U+00AB · U+00BB", traditional: "Үндсэн үсэг · Залгалт"};
   return <fieldset className="font-filter-panel">
     <legend className="sr">Үсгийн дэмжлэгээр шүүх</legend>
-    <div className="filter-heading">
-      <span className="filter-title">Дэмжлэгээр шүүх</span>
+    {active.length > 0 && <div className="filter-heading">
       <button className="filter-reset" type="button" aria-label="Шүүлт цэвэрлэх"
         disabled={!active.length} onClick={() => onChange({needs: undefined})}>
         Цэвэрлэх{active.length > 0 ? ` (${active.length})` : ""}
       </button>
-    </div>
+    </div>}
     <div className="filter-options">
       {FILTERS.map((f) => <label className="filter-option" key={f.id} data-checked={active.includes(f.id)}>
         <input className="filter-input" type="checkbox" checked={active.includes(f.id)} aria-label={f.label}
@@ -149,7 +148,7 @@ export function GlyphInspector({font, state, onChange}: {font: Font; state: Spec
   const code = `U+${glyph.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`;
   const style = {...specimenStyle(state), fontFamily: family(font), fontWeight: font.displayWeight};
   return <section className="glyph-inspector" aria-label="Глифийг ойроос шалгах" id="glyphs">
-    <div className="san-head"><h2>Глифийг ойроос</h2><span>{font.name}</span></div>
+    <div className="san-head"><h2>Глифийг ойроос</h2></div>
     <div className="glyph-options" role="group" aria-label="Шалгах глиф">
       {GLYPHS.map((ch) => <button className="pill" type="button" key={ch} aria-pressed={glyph === ch}
         onClick={() => onChange({glyph: ch})}><span className={/[\u1800-\u18af]/.test(ch) ? "glyph-script-choice" : undefined}>{ch}</span></button>)}

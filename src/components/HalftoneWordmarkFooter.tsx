@@ -1,6 +1,5 @@
 import * as React from "react";
 import {interactionAudio} from "../lib/interaction-audio";
-import {SoundToggle} from "./SoundControls";
 
 export interface FooterLink { label: string; href: string; }
 export interface FooterColumn { title: string; links: FooterLink[]; }
@@ -60,7 +59,7 @@ export function hwfFitSize(measured: number, width: number) {
 
 /** Coverage-based halftone lettering with pointer springs and click ripples. */
 export default function HalftoneWordmarkFooter({
-  wordmark = "Дармал", label = "Дармал · Darmal", meta = "Монгол кирилл фонтын сан · Улаанбаатар",
+  wordmark = "Дармал", label = "Дармал · Darmal", meta = "Улаанбаатар",
   columns = [], children, backToTop = true, dotGap = 6, radius = 80,
   crop = .2, grain = .5, interactive = true, fontFamily, fontWeight = 800, className = "",
 }: HalftoneWordmarkFooterProps) {
@@ -273,7 +272,7 @@ export default function HalftoneWordmarkFooter({
       <canvas ref={canvasRef} aria-hidden="true" />
       <span className="sr">{wordmark}</span>
       <div className="hwf-top">
-        <div className="hwf-brand"><strong>{label}</strong><span>{meta}</span></div>
+        <div className="hwf-brand" aria-label={label}><span>{meta}</span></div>
         {children ?? columns.map((col) => (
           <nav className="hwf-col" key={col.title} aria-label={col.title}>
             <h3>{col.title}</h3>
@@ -282,7 +281,6 @@ export default function HalftoneWordmarkFooter({
         ))}
       </div>
       <div className="hwf-rule">
-        <SoundToggle />
         {backToTop && <button type="button" className="hwf-up" onClick={() => window.scrollTo({
           top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         })}>Дээш буцах ↑</button>}

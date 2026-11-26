@@ -75,8 +75,6 @@ function Compare() {
       <main>
         <div className="wrap page-head">
           <ProximityTitle as="h1" className="h2">Харьцуулах</ProximityTitle>
-          <p className="category-intro">Сангаас сонгосон фонтуудаа ижил бичвэр, ижил хэмжээгээр харьцуул.</p>
-          <div className="acts"><Link className="pill" to="/fonts" search={s}>Сангаас фонт нэмэх ↗</Link></div>
           {shown.length > 0 && <div className="controls">
             <form className="type" onSubmit={(e) => e.preventDefault()}>
               <label className="sr" htmlFor="ug">Өөрийн үгээ бич</label>
@@ -210,10 +208,10 @@ function Rows({word, fonts, onRemove, state}: {
             <span>{catLabel(f.category)}</span>
             <span className="ok">{coverageLabel(f.category)}</span>
             <span className="price">{money(f.price)}</span>
-            <Link className="pill" to="/try" search={{...state, font: f.slug}}>Турших ↗</Link>
             <button
               className = "pill"
               type      = "button"
+              aria-label = {`${f.name} хасах`}
               onClick   = {() => onRemove(f.slug)}
             >
               Хасах

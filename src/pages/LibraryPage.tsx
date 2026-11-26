@@ -14,7 +14,7 @@ export default function LibraryPage({s, onChange: set}: {
   const {fonts, loading, failed, retry} = useFonts();
   const query = (s.q ?? "").trim().toLocaleLowerCase();
   const filtered = fonts.filter((f) => f.name.toLocaleLowerCase().includes(query) && matchesNeeds(f, s));
-  const picks = comparisonPicks(s);
+  const picks = comparisonPicks({cmp: s.cmp});
   const available = picks.filter((slug) => fonts.some((f) => f.slug === slug));
   const open = s.cats === undefined ? CATEGORIES.map((c) => c.id) : parseList(s.cats);
   const specimen = s.vertical === "on" ? {vertical: "on" as const} : {};
@@ -32,7 +32,6 @@ export default function LibraryPage({s, onChange: set}: {
           <button type="button" aria-pressed={!s.view} onClick={() => set({view: undefined})}>Жагсаалт</button>
         </div>
       </div>
-      <p className="category-intro">Фонтоо хайж, дэмжлэгээр нь шүүгээд сонго. Өөрийн бичвэр болон үсгийн тохиргоог «Үгээр турших» хуудсанд шалгана.</p>
       <div className="library-toolbar">
         <form className="library-search" role="search" onSubmit={(e) => e.preventDefault()}>
           <label className="sr" htmlFor="font-search">Фонтын нэрээр хайх</label>
@@ -63,7 +62,6 @@ export default function LibraryPage({s, onChange: set}: {
             {fonts.find((f) => f.slug === slug)?.name ?? "Олдохгүй фонт"} ×
           </button>)}
           <button className="filter-reset" type="button" onClick={() => set({cmp: undefined})}>Бүгдийг цэвэрлэх</button>
-          {available.length >= 2 && <Link className="pill solid" to="/compare" search={{...s, f: available.join(","), cmp: available.join(",")}}>Сонгосон {available.length} фонтыг харьцуулах ↗</Link>}
         </div>
         {available.length < 2 && <p className="tool-note">Харьцуулахын тулд сангаас дор хаяж хоёр фонт сонгоно уу.</p>}
         {!loading && !failed && picks.length !== available.length && <p className="tool-note">Зарим сонгосон фонт санд байхгүй байна. Сонголтоос хасаж болно.</p>}
@@ -72,7 +70,6 @@ export default function LibraryPage({s, onChange: set}: {
       {failed && <div className="state" role="alert"><p>Фонтын жагсаалт ачаалагдсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
       {!loading && !failed && !filtered.length && <div className="state">
         <p>{fonts.length ? "Хайлт, шүүлтэд тохирох фонт алга." : "Фонтын сан одоогоор хоосон байна."}</p>
-        {(s.q || s.needs) && <button className="filter-reset" type="button" onClick={() => set({q: undefined, needs: undefined})}>Хайлт, шүүлт цэвэрлэх</button>}
       </div>}
       <div className={s.view === "grid" ? "is-grid" : undefined}>
         {CATEGORIES.map((category) => {
@@ -94,9 +91,8 @@ export default function LibraryPage({s, onChange: set}: {
                 </div>
                 <div className="card-actions">
                   <Link className="pill solid" to="/try" search={{...s, font: font.slug}} aria-label={`${font.name} турших`}>Турших ↗</Link>
-                  <Link className="pill" to="/font/$slug" params={{slug: font.slug}} search={{...s, font: font.slug}} aria-label={`${font.name} дэлгэрэнгүй`}>Дэлгэрэнгүй</Link>
-                  <button className="sample-choice" type="button" aria-pressed={picks.includes(font.slug)}
-                    onClick={() => set({cmp: togglePick(picks, font.slug)})}>{picks.includes(font.slug) ? "Сонгосон · Хасах" : "Харьцуулахад сонгох"}</button>
+                  {picks.includes(font.slug) ? <span className="tool-note">Сонгосон</span> : <button className="sample-choice" type="button"
+                    onClick={() => set({cmp: togglePick(picks, font.slug)})}>Харьцуулахад сонгох</button>}
                 </div>
               </article>)}
             </div>}

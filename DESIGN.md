@@ -53,14 +53,14 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 - Нэмэгдсэн token: `--ink-soft #2A2A2A` (хар товчны hover), `--photo-dark`, `--photo-mid` (зураг ачаалахаас өмнөх дэвсгэр), `--t-meta 15px`, `--t-ui 16px`, `--t-input 18px`, `--t-brand 22px`, `--t-abc 56/32px` (цагаан толгой), `--card-pad 22/14px`, `--line-w 1px`, `--control-h 44px`, `--control-h-lg 48px`, `--control-h-xl 56px`.
 - Аварга үг: `FitWord` бүрэлдэхүүн — үгийг өргөнд тааруулж, фонт солигдоход үсэг үсгээр шилжинэ. Харьцуулах хуудсанд бүх мөр ИЖИЛ хэмжээтэй (хамгийн урт мөрөнд тааруулна).
 - Цэсний одоогийн хэсэг `--ink` дэвсгэр, `--bg` бичвэртэй. Бусад холбоос хүрээтэй; hover нь `--press`. «Үгээр турших» холбоос зөвхөн `/try` дээр идэвхтэй.
-- Хуудсууд: нүүр (танилцуулга, ажлын зам, сангийн жишээ, лиценз/илгээх урилга), `/try` (бүтэн туршигч), `/fonts` (каталог/шүүлт), `/compare`, `/font/<slug>`, `/submit`, `/login`, `/admin`.
+- Хуудсууд: нүүр (танилцуулга, ажлын зам, сангийн жишээ), `/try` (бүтэн туршигч), `/fonts` (каталог/шүүлт), `/compare`, `/font/<slug>`, `/submit`, `/login`, `/admin`.
 
 - Дээд болон доод цэсний зургаан холбоос тус бүр өөрийн хуудас нээнэ: «Фонтын сан» `/fonts`, «Үгээр турших» `/try`, «Харьцуулах» `/compare`, «Лиценз» `/license`, «Фонт илгээх» `/submit`, «Холбоо барих» `/contact`. Брэндийн нэр нүүр рүү буцаана.
 - Шинэ хуудсууд одоогийн үсэг, өнгө, зайны token-уудыг хэрэглэнэ. Сан ба турших хуудас тусдаа бүрэлдэхүүнтэй; үг, фонт, хайлт, харагдах байдал, харьцуулах сонголт, нээлттэй ангилал (`cats`) URL-д хадгалагдана. Цэсээр шилжихэд үг ба сонголтууд дамжина.
 
 
 ## Цэгэн бичигтэй футер
-- Хуудасны нийтлэг хөл хэсэг `HalftoneWordmarkFooter`: студийн мөр, гурван холбоосын багана, нарийн зураас, «Дээш буцах ↑» товч, доод ирмэгээрээ тайрагдсан аварга «Дармал» цэгэн бичиг. Монгол нэрийг хэрэглэж, жижиг мөрөнд «Дармал · Darmal» гэж бичнэ.
+- Хуудасны нийтлэг хөл хэсэг `HalftoneWordmarkFooter`: хотын мөр, холбоо барих мэдээлэл, нарийн зураас, «Дээш буцах ↑» товч, доод ирмэгээрээ тайрагдсан аварга «Дармал» цэгэн бичиг. Том бичигт Монгол нэрийг хэрэглэнэ; жижиг мөрөнд хотыг л бичнэ.
 - Дэвсгэр `--bg`, цэг ба бичвэр `--ink`, түлхэгдсэн цэгийн дулаан өнгө `--accent`. Энэ хэсэгт хэвлэлийн нарийн ширхэг болон цэгийн хөдөлгөөнт өнгийг хэрэглэнэ.
 - Нэмэгдсэн token: `--footer-height: 560px` (хамгийн бага өндөр), `--footer-word-space: 420px` (доод бичигт нөөцлөх зайны дээд хэмжээ), `--t-footer: 12px`, `--footer-tracking: .12em`, `--footer-rule-opacity: 24%`. Зай, фонт, хүрээ нь одоогийн token-ууд.
 - Canvas цэг бүрийг үсгийн бүрхэлтийн хэмжээгээр зурна; заагч ойртоход сарниж буцаж тогтоно, дарахад долгион тархана. Харагдахгүй үед болон амарсан үед хөдөлгөөн зогсоно. Хөдөлгөөн багасгах тохиргоотой үед хөдөлгөөнгүй бичиг ба шууд дээш шилжилт хэрэглэнэ.
@@ -94,21 +94,21 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 
 
 ## Шүүлт ба цэсний ялгаа
-- Нийтийн цэс бүтэн дугуй холбоос хэвээр. Дэмжлэгийн шүүлт бол саарал гадаргуутай, нимгэн хүрээтэй нэг fieldset: дөрвөн дугуй тэмдэгтэй checkbox сонголт, Unicode/дэмжлэгийн жижиг тайлбар, сонгосны тэмдэг, текстэн «Цэвэрлэх» үйлдэл. Дугуй цэсний chip-ээр дүрслэхгүй. Reset нь сонголтгүй үед disabled, сонгосон үед арилгах тоогоо харуулна.
+- Нийтийн цэс бүтэн дугуй холбоос хэвээр. Дэмжлэгийн шүүлт бол саарал гадаргуутай, нимгэн хүрээтэй нэг fieldset: дөрвөн дугуй тэмдэгтэй checkbox сонголт, Unicode/дэмжлэгийн жижиг тайлбар, сонгосны тэмдэг, текстэн «Цэвэрлэх» үйлдэл. Дугуй цэсний chip-ээр дүрслэхгүй. Reset нь зөвхөн сонгосон шүүлттэй үед харагдана.
 - Сорьцын тохиргоо нь шошготой, зураасаар тусгаарласан мөрүүд. Чиглэл болон хэл дугуйрсан сонголт, OpenType нь switch дүрслэлтэй toggle, сорилын бичвэр дугуйрсан товч. Тохиргоо, навигацын үүргийг харагдах байдлаар ялгана.
 - Desktop-д дөрвөн checkbox нэг мөр, утсанд 2×2. OpenType-ийн гурван switch нэг track definition-тэй, утсанд босоо; keyboard focus болон native checkbox semantics хадгалагдана. URL төлөв болон шүүлтийн логик хэвээр.
 - Шинэ token: `--filter-checkbox-size` 20px, `--setting-label-width` 112px, `--feature-switch-width` 34px, `--feature-switch-height` 20px, `--feature-switch-inset` 3px. Өнгө, зай, самбарын радиус болон хяналтын өндөр одоогийн token-уудтай.
 
 
 ## Нүүр: нээж олох ба чиглэл сонгох
-- `/` нь `HomePage.tsx` тусдаа танилцуулга/нээлтийн хуудас. Гол өгүүлбэр «Монгол үгэнд таарах фонт.»; эхний дэлгэцэд Дармал юунд зориулсан, ₮/Ө/Ү зэрэг бодит дэмжлэг яагаад чухал, сан болон турших хэрэгсэл рүү орох хоёр замыг харуулна. Нүүрт редакторын input, шүүлт, OpenType switch, глифийн inspector байхгүй.
+- `/` нь `HomePage.tsx` тусдаа танилцуулга/нээлтийн хуудас. Гол өгүүлбэр «Монгол үгэнд таарах фонт.»; эхний дэлгэцэд Дармалын зорилго, ₮/Ө/Ү дэмжлэгийн ач холбогдлыг харуулна. Сан болон турших хэрэгсэл дээд цэсэнд нэг удаа байна. Нүүрт редакторын input, шүүлт, OpenType switch, глифийн inspector байхгүй.
 - «Ажлаасаа эхэл»: дэлгэц/санхүү → ₮ + №, хэвлэл/редакц → « », Монгол бичиг/брэнд → traditional + vertical гэсэн бодит шүүлт ба сорьцын бичвэртэй холбоосууд. Эдгээр нь хэрэглэх ажлын зам, фонтын шинэ ангилал биш.
-- «Сангаас нэг харц» нь сангийн өөрийн дарааллаас эх/дунд/сүүлийн давхцаагүй гурван нийтлэгдсэн фонтыг харуулна. Нэр, native ₮ болон Ө/Ү дэмжлэг нь бодит мөрөөс; алдартай/шинэ/кураторын сонголт гэж зохиохгүй. Хоёр кирилл ангиллын шууд холбоос, лиценз ба фонт илгээх урилга дагалдана. Хоосон/алдаатай санг бодит төлөвөөр харуулна.
+- «Сангаас нэг харц» нь сангийн өөрийн дарааллаас эх/дунд/сүүлийн давхцаагүй гурван нийтлэгдсэн фонтыг харуулна. Нэр, native ₮ болон Ө/Ү дэмжлэг нь бодит мөрөөс; алдартай/шинэ/кураторын сонголт гэж зохиохгүй. Хоёр кирилл ангиллын шууд холбоос дагалдана. Лиценз ба илгээх холбоос дээд цэсэнд байна. Хоосон/алдаатай санг бодит төлөвөөр харуулна.
 - Нүүрийн санхүү/хашилтын бичвэр нь интерфэйсийн Onest жишээ, Өө/Үү/₮ тууз нь гурван глиф нь өөрт нь байдаг Inter 900 лавлах, Монгол бичгийн мөр нь Noto Sans Mongolian лавлах. Сан дахь фонтын дэмжлэг гэж ойлгуулахгүй. Фонтын гурван жишээнд суурь кирилл «Монгол» үгийг өөрийн фонтоор харуулна.
 - `/try` нь бүтэн үг туршигч, `/fonts` нь каталог/шүүлт. `LibraryPage` ба `TesterPage` тус тусдаа дэлгэц бөгөөд жижиг сорьцын бүрэлдэхүүнүүдийг хуваалцана. Цэсээр өмнөх URL тохиргоо дамжина; нүүрийн ерөнхий танилцуулга тэр тохиргооноос өөрчлөгдөхгүй.
 - Саарал дэвсгэр, хэвлэлийн хар, аварга үг, нарийн зааг, proportional editor-style мөрүүд хэвээр. Шинэ token: `--t-home-hero: clamp(64px,8.5vw,144px)`, `--t-home-signature: clamp(64px,9vw,144px)`, `--t-home-sample: clamp(24px,3vw,44px)`, `--home-project-action-width: 208px` (давтагдсан мөрийн үйлдлийг нэг шугамд барина). Утсанд баганууд нэг мөрийн урсгалд орно. Гол гарчиг ба хэсгийн нэрүүд proximity эффектийг хадгална.
 
-- Нүүрийн hero нь өөрийн `--home-title-weight-rest: 400` суурьтай, proximity үед 900 хүрнэ. `--font-home-signature` нь Inter. Үндсэн үйлдлүүд тайлбарын яг доор байрлана; утсанд хоёулаа ижил бүтэн өргөнтэй. Нүүрт навигацын зургаан холбоос энгийн хүрээтэй байж, «Санг нээх» үндсэн үйлдлийг тодруулна; нүүрт одоо байгаа хэрэгслийг идэвхтэй мэт харагдуулахгүй.
+- Нүүрийн hero нь өөрийн `--home-title-weight-rest: 400` суурьтай, proximity үед 900 хүрнэ. `--font-home-signature` нь Inter. Үндсэн хуудсуудын холбоос дээд цэсэнд нэг удаа байрлана. Нүүрт навигацын зургаан холбоос энгийн хүрээтэй; нүүрт одоо байгаа хэрэгслийг идэвхтэй мэт харагдуулахгүй.
 
 ## Distinct page responsibilities
 
@@ -124,7 +124,7 @@ controls, text editor, specimen settings and glyph inspection. It has no
 catalogue filters or duplicate font list. `/font/<slug>` is a reference sheet
 with static specimens, weights, alphabet, coverage and source/license actions.
 `/compare` uses only explicitly selected families and links to the library
-for additions. Each page explains its purpose in one short introduction.
+for additions. Page titles and control labels establish each page’s purpose without repeated instructions.
 
 The library search, shortlist, selected-family row and reference spacing use
 existing type, spacing, border, surface and control tokens. No new palette,
@@ -133,8 +133,7 @@ size tokens or photographic sections are introduced.
 Navigation state follows the page structure: each top-menu link uses the
 same filled current-section style. Font references belong to the library
 section (`aria-current=location`); exact page matches use `aria-current=page`.
-Search parameters do not affect the active section. Footer links follow the
-same section rules with an underline. Home leaves all six section links
+Search parameters do not affect the active section. The footer contains contact information and the halftone wordmark, without a second navigation menu. Home leaves all six section links
 outlined. Navigation color transitions use the existing pill behavior.
 
 ## Compact controls
@@ -175,8 +174,8 @@ glyph changes. The halftone footer adds sparse low plucks near moving dots
 and a deeper falling spring tone on ripple clicks or taps. Sounds are
 synthesized with Web Audio; there are no downloaded samples or ambient loops.
 
-A rounded «Дуу» control sits beside the brand and in the footer. Both controls
-share one state, remember the visitor's device preference, and stop active
+One rounded speaker icon sits beside the brand, with an accessible mute/unmute
+label and pressed state. It remembers the visitor's device preference and stops active
 voices immediately when muted. Sound starts only after a trusted click, tap
 or key gesture; initial page rendering and pointer movement cannot unlock it.
 Hidden tabs suspend audio; static reduced-motion title/footer effects do not
@@ -187,3 +186,22 @@ rate limits prevent bursts; ripple clicks take priority over pointer sounds.
 Finished voices disconnect, and the root provider closes audio on cleanup.
 The identity row and sound controls use existing rounded shape, spacing,
 control-height and typography tokens, including on phones.
+
+## Concise content and single actions
+
+The header is the only global navigation and contains the single sound
+control. The speaker icon has no visible on/off sentence. The footer keeps
+contact information, back-to-top and the animated wordmark without repeating
+the menu, sound control or a small brand descriptor.
+
+Home has no brand/category eyebrow, repeated generic library/test buttons,
+or repeated license/contribution promotions. Project searches and category
+links retain distinct filtered destinations. Font preview names link directly
+to their references without a second generic “view” action.
+
+Within a font row, the name opens details once. Testing and shortlist actions
+remain specific to that font. The header comparison link owns entry into the
+shortlist comparison; pages do not repeat it. Selected library rows show a
+status, with removal available once in the shortlist. Reference-page shortlisting is
+an in-place toggle. Essential input labels, support information, unavailable
+states and glyph/fallback explanations remain.

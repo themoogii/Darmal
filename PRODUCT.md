@@ -5,10 +5,10 @@ symbols, compare candidates, then check its license and source.
 
 | Page | Primary question | Actions and next steps |
 | --- | --- | --- |
-| Home `/` | What is Darmal and where should I start? | Project-specific library searches, catalogue previews, tester and contribution links. |
+| Home `/` | What is Darmal and where should I start? | Project-specific library searches, catalogue previews; primary routes live in the header. |
 | Library `/fonts` | Which fonts meet my requirements? | Name search, verified support filters, two Cyrillic groups, fixed specimens, shortlist. Open a font in the tester or its reference sheet. |
 | Tester `/try` | Does this one font work for my text? | Edit text, change OpenType/language/direction settings, inspect glyphs, step through actual published fonts. Return to the library to browse. |
-| Font `/font/<slug>` | What does this family include and how can I use it? | Family, coverage, weights, alphabet, license and source. Continue to testing, or add it to the shortlist and return to the library. |
+| Font `/font/<slug>` | What does this family include and how can I use it? | Family, coverage, weights, alphabet, license and source. Use the header to continue testing; toggle shortlist selection in place. |
 | Compare `/compare` | Which of my candidates works best? | Display explicitly selected fonts with the same text, settings and size. Remove candidates, test one further, or return to the library to add more. Share the URL. |
 | License `/license` | What usage rights should I check? | General guidance; the chosen font's source remains authoritative. |
 | Submit `/submit` | How do I contribute a font? | Submit a font for review. |
@@ -41,7 +41,7 @@ Pages share data and small components, not one screen with mode branches.
   `smcp`, `lang`, `glyph`, `zoom`, `settings=on` (expanded advanced controls).
   `#glyphs` opens the tester at inspection. Collapsed panels preserve choices
   and show their active filters or nondefault settings.
-- Menus and action links carry context across pages. Library previews use a
+- The header menu and contextual links carry state across pages. Library previews use a
   fixed common sample and do not overwrite the tester's text or OpenType choices.
 - Name and specimen typing replace the current history entry; deliberate
   filter, category, font and shortlist changes create history entries.
@@ -52,3 +52,12 @@ Support filters only accept verified positive metadata. An unchecked font
 is not presented as supported. The two groups remain Cyrillic with full
 Ө/ө/Ү/ү support and Cyrillic without full support; traditional Mongolian
 is a separate capability, not a third catalogue group.
+
+## Content and actions
+
+One global header menu provides page navigation. The footer has contact
+information and back-to-top, without another menu or sound toggle. A single
+speaker icon controls animation sound. Body actions appear once for each
+purpose; repeated record controls act on different font families. The header
+comparison link uses the current shortlist. Labels and essential support/error
+messages remain accessible while repeated instructional copy is omitted.

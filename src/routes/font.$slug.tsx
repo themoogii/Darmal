@@ -1,9 +1,9 @@
 import {useEffect}             from "react";
-import {Link, createFileRoute} from "@tanstack/react-router";
+import {createFileRoute} from "@tanstack/react-router";
 import {FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
 import {specimenStyle} from "../lib/specimen";
 import {explorerSearch} from "../lib/explorer";
-import {comparisonPicks} from "../lib/workflow";
+import {comparisonPicks, togglePick} from "../lib/workflow";
 import {ProximityTitle} from "../components/ProximityTitle";
 import {SiteFoot, SiteNav}     from "../components/Site";
 import {
@@ -38,11 +38,10 @@ function useAllWeights(font: Font | undefined) {
 function FontPage() {
   const {slug}   = Route.useParams();
   const s        = Route.useSearch();
+  const navigate = Route.useNavigate();
   const {fonts, loading, failed, retry} = useFonts();
   const font  = fonts.find((f) => f.slug === slug);
-  const state = {...s, font: slug};
-  const picks = comparisonPicks(s);
-  const shortlist = [...new Set([...picks, slug])].join(",");
+  const picks = comparisonPicks({cmp: s.cmp});
   const word = "Монгол";
   useAllWeights(font);
 
@@ -64,8 +63,6 @@ function FontPage() {
           {!loading && !failed && (
             <div className="state">
               Ийм фонт санд алга.
-              <br />
-              <Link className="pill" to="/fonts" search={state}>Фонтын сан</Link>
             </div>
           )}
         </main>
@@ -79,14 +76,12 @@ function FontPage() {
       <SiteNav />
       <main>
         <div className="wrap hero reference-page">
-          <Link className="home-text-link" to="/fonts" search={state}>← Фонтын сан</Link>
           <ProximityTitle as="h1" className="h2">{font.name}</ProximityTitle>
-          <p className="category-intro">Гэр бүл, зузаан, үсгийн дэмжлэг, лицензийн мэдээлэл.</p>
           <FontSpecimen font={font} text={word} state={{}} hero />
           <CapabilityBadges font={font} />
           <div className="fact">
             <span>
-              {font.name} · {catLabel(font.category)} ·{" "}
+              {catLabel(font.category)} ·{" "}
               <a href="#zuzaan">{font.weights.length} зузаан</a>
             </span>
             <span className="now">
@@ -97,23 +92,17 @@ function FontPage() {
           </div>
           {font.category === "cyrillic" && <p className="coverage-note">{FALLBACK_NOTE}</p>}
           <div className="acts">
-            <Link className="pill solid big" to="/try" search={state}>Өөрийн үгээр турших ↗</Link>
-            <Link className="pill big" to="/try" search={state} hash="glyphs">Глиф шалгах</Link>
             <a
-              className = "pill big"
+              className = "pill solid big"
               href      = {font.sourceUrl}
               target    = "_blank"
               rel       = "noopener noreferrer"
             >
               {font.name} татах
             </a>
-            <Link
-              className = "pill big"
-              to        = "/fonts"
-              search    = {{...state, cmp: shortlist}}
-            >
-              {picks.includes(slug) ? "Харьцуулах сонголтоо үзэх" : "Харьцуулахад сонгох"}
-            </Link>
+            <button className="pill big" type="button" aria-pressed={picks.includes(slug)} onClick={() => void navigate({
+              search: (prev) => ({...prev, cmp: togglePick(picks, slug)}), resetScroll: false,
+            })}>{picks.includes(slug) ? "Сонголтоос хасах" : "Харьцуулахад сонгох"}</button>
           </div>
         </div>
 
