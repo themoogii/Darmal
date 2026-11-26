@@ -65,7 +65,7 @@ export function SiteNav(props: Props) {
 export function SiteFoot(props: Props & {hideContact?: boolean}) {
   return (
     <HalftoneWordmarkFooter>
-      {!props.hideContact && <nav className="hwf-col hwf-contact" aria-label="Холбогдох утас">
+      {!props.hideContact && <nav className="hwf-col" aria-label="Холбогдох утас">
         <ul>
           <li><a href="tel:+97677112046">7711-2046</a></li>
           <li><a href="tel:+97699113582">9911-3582</a></li>
