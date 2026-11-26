@@ -48,6 +48,13 @@
   --control-h-lg: 48px;
   --control-h-xl: 56px;
 
+  /* In-page filters and specimen settings */
+  --filter-checkbox-size: 20px;
+  --setting-label-width: 112px;
+  --feature-switch-width: 34px;
+  --feature-switch-height: 20px;
+  --feature-switch-inset: 3px;
+
   /* Cursor-proximity section titles */
   --title-weight-rest: 100;
   --title-weight-near: 900;
