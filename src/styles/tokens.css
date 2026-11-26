@@ -41,7 +41,8 @@
   --card-pad: 22px;
 
   /* shape */
-  --radius: 10px;
+  --radius: 24px;
+  --radius-inset: calc(var(--radius) - var(--s2));
   --pill: 999px;
   --line-w: 1px;
   --control-h: 44px;

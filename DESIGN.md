@@ -20,7 +20,7 @@ Motion: kinetic type — фонт солиход аварга үгийн үсэ�
 Type desktop: аварга үг өргөнд тааруулна (эхлэл 300px, дээд тал 460px) · h2 64px · ангиллын мөр 44px · сорьц 72px · лицензийн мөр 40px · «Ө Ү» хос 280px · хаалтын нэр 300px эхлэл, өргөнд тааруулна · lead 20px · body 17px · label 14–16px/500
 Type phone (≤760px): аварга үг эхлэл 110px, өргөнд тааруулна · h2 40px · ангиллын мөр 28px · сорьц 44px · лицензийн мөр 24px · хос 150px · хаалтын нэр 96px эхлэл
 Space: 4 · 8 · 12 · 16 · 24 · 32 · 48 · 64 · 96; хуудасны зах 24px (утсанд 14px); хэсгийн дээд зай 96px, доод 64px
-Radius: самбар 10px · товч, оролт, тооны дугуй 999px
+Radius: самбар 24px · товч, оролт, тооны дугуй 999px
 Shadow: flat — сүүдэргүй, зөвхөн 1px хар зураас
 
 ## Components
@@ -29,7 +29,7 @@ button-secondary: тунгалаг, 1px хар хүрээ, бүтэн дугуй
 input: дэвсгэр #C8C8C8, 1px хар хүрээ, бүтэн дугуй, 48px өндөр, 18px/500
 nav: брэндийн нэр зүүн талд 22px/800, баруун талд зургаан дугуй товч; идэвхтэй хэсэг нь хар дүүргэлттэй; утсанд нэг мөрөөр хөндлөн гүйнэ
 item (фонтын мөр): сорьц үг өөрийн фонтоор том, доор нь нэр 20px/600 · Ө/Ү дэмжлэгийн тэмдэглэгээ · 0₮ · «Харьцуулалтад нэмэх»; мөр хооронд 1px хар зураас, өөрийн дэвсгэргүй
-category row: #C8C8C8 самбар, 10px булан, том үсгээр 44px/400, баруун талд тооны дугуй (нээгдсэн үед хар)
+category row: #C8C8C8 самбар, 24px булан, том үсгээр 44px/400, баруун талд тооны дугуй (нээгдсэн үед хар)
 toggle: 1px хүрээтэй дугуй сав, дотор нь хоёр сонголт, идэвхтэй нь #A9A9A9
 chip (бэлэн үг, фонтын нэр): button-secondary-тай адил
 price: tabular тоо, ₮ тэмдэг тооны ард, лицензийн мөрөнд 800 зузаан
@@ -43,7 +43,7 @@ price: tabular тоо, ₮ тэмдэг тооны ард, лицензийн м
 6. Хаалт — «Дармал» бүтэн өргөнөөр, «Үгээр турших», дараа нь хаяг, утас, цагийн энгийн мөрүүд
 
 ## Do / Don't
-Do: үгийг үргэлж өргөнд нь тааруул; өнгийг зөвхөн ✓ тэмдэгт; хүрээ 1px хар; самбар нэг л булантай (10px); үнэ бүрт ₮.
+Do: үгийг үргэлж өргөнд нь тааруул; өнгийг зөвхөн ✓ тэмдэгт; хүрээ 1px хар; самбарын булан 24px; үнэ бүрт ₮.
 Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэглэл; Inter, Roboto-г интерфэйсийн фонт болгох; хүснэгт, үнийн карт; хоёр фонтыг баганаар зэрэгцүүлсэн нүүр; зохиомол тоо, үнэлгээ, лого.
 
 
@@ -94,8 +94,8 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 
 
 ## Шүүлт ба цэсний ялгаа
-- Нийтийн цэс бүтэн дугуй холбоос хэвээр. Дэмжлэгийн шүүлт бол саарал гадаргуутай, нимгэн хүрээтэй нэг fieldset: дөрвөн тэгш checkbox сонголт, Unicode/дэмжлэгийн жижиг тайлбар, сонгосны тэмдэг, текстэн «Цэвэрлэх» үйлдэл. Дугуй цэсний chip-ээр дүрслэхгүй. Reset нь сонголтгүй үед disabled, сонгосон үед арилгах тоогоо харуулна.
-- Сорьцын тохиргоо нь шошготой, зураасаар тусгаарласан мөрүүд. Чиглэл болон хэл доогуур зураастай сонголт, OpenType нь switch дүрслэлтэй toggle, сорилын бичвэр тэгш товч. Тохиргоо, навигацын үүргийг харагдах байдлаар ялгана.
+- Нийтийн цэс бүтэн дугуй холбоос хэвээр. Дэмжлэгийн шүүлт бол саарал гадаргуутай, нимгэн хүрээтэй нэг fieldset: дөрвөн дугуй тэмдэгтэй checkbox сонголт, Unicode/дэмжлэгийн жижиг тайлбар, сонгосны тэмдэг, текстэн «Цэвэрлэх» үйлдэл. Дугуй цэсний chip-ээр дүрслэхгүй. Reset нь сонголтгүй үед disabled, сонгосон үед арилгах тоогоо харуулна.
+- Сорьцын тохиргоо нь шошготой, зураасаар тусгаарласан мөрүүд. Чиглэл болон хэл дугуйрсан сонголт, OpenType нь switch дүрслэлтэй toggle, сорилын бичвэр дугуйрсан товч. Тохиргоо, навигацын үүргийг харагдах байдлаар ялгана.
 - Desktop-д дөрвөн checkbox нэг мөр, утсанд 2×2. OpenType-ийн гурван switch нэг track definition-тэй, утсанд босоо; keyboard focus болон native checkbox semantics хадгалагдана. URL төлөв болон шүүлтийн логик хэвээр.
 - Шинэ token: `--filter-checkbox-size` 20px, `--setting-label-width` 112px, `--feature-switch-width` 34px, `--feature-switch-height` 20px, `--feature-switch-inset` 3px. Өнгө, зай, самбарын радиус болон хяналтын өндөр одоогийн token-уудтай.
 
@@ -115,7 +115,7 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 `PRODUCT.md` defines the page map and navigation contract. `/fonts` is a
 library with a labeled name search, the existing checkbox support panel,
 fixed common specimens and a removable comparison shortlist. Its search
-field and shortlist actions have square corners; round pills connect pages.
+field and shortlist actions have rounded corners, as do the navigation pills.
 The library offers Cyrillic or vertical traditional-script card previews,
 but no text editor, OpenType controls or glyph inspector.
 
@@ -142,7 +142,7 @@ outlined. Navigation color transitions use the existing pill behavior.
 The library groups name search, the support-filter disclosure and specimen
 direction into one wrapping toolbar. Filters open with `filters=on`; the
 checkbox panel retains its Unicode details and verification note. When the
-panel is closed, applied filters stay visible as removable square actions.
+panel is closed, applied filters stay visible as removable rounded actions.
 The comparison shortlist uses the smaller existing spacing tokens.
 
 Tester and comparison controls keep direction visible. OpenType, language,
@@ -154,3 +154,16 @@ state. All controls retain the existing minimum 44px touch target.
 The new `--library-search-width: 260px` token is the search field's flex basis;
 it can grow or wrap without creating a fixed page column. Remaining layout,
 padding, type and borders use existing tokens. No smaller text is introduced.
+
+## Rounded shapes throughout
+
+Every button, input, checkbox marker and bounded surface uses rounded
+corners. Controls use `--pill`; panels, images, textareas and filled sections
+use `--radius: 24px`. Filter option cards inset by `--s2` use
+`--radius-inset: calc(var(--radius) - var(--s2))` for concentric corners.
+The fieldset clips its interior to the outer rounded boundary.
+
+Filters remain distinct through native checkbox semantics, circular checked
+markers, labels and grouped panels. Direction and language choices use
+rounded selected fills and borders. Compact toolbars, disclosure behavior,
+44px touch targets and current-page navigation states are preserved.
