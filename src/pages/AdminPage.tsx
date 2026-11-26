@@ -1,7 +1,8 @@
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {listSubmissions, setSubmissionStatus}  from "../server/submissions";
 import {useAuth}                               from "../lib/auth";
-import type {FontCategory, Submission, SubmissionStatus} from "../server/types";
+import {catLabel} from "../lib/catalog";
+import type {Submission, SubmissionStatus} from "../server/types";
 
 type Filter = SubmissionStatus | "all";
 
@@ -15,12 +16,6 @@ const FILTERS: {value: Filter; label: string}[] = [
 
 const STATUSES = FILTERS.filter(
   (f): f is {value: SubmissionStatus; label: string} => f.value !== "all");
-
-const CATEGORY: Record<FontCategory, string> = {
-  grotesk : "Гротеск",
-  serif   : "Сериф",
-  mono    : "Моно",
-};
 
 const pad = (n: number) => String(n).padStart(2, "0");
 function when(iso: string): string {
@@ -136,7 +131,7 @@ function Row({s, saving, onChange}: {
       <div className="adm-cell">
         <span className="adm-k">Фонт</span>
         <strong className="adm-font">{s.fontName}</strong>
-        <span className="adm-sub">{CATEGORY[s.category] ?? s.category}</span>
+        <span className="adm-sub">{s.category ? catLabel(s.category) : "Ангилаагүй"}</span>
       </div>
       <div className="adm-cell">
         <span className="adm-k">Дизайнер</span>

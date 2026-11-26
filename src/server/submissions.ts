@@ -4,7 +4,7 @@ import type {Submission, SubmissionStatus, FontCategory} from "./types";
 
 // Fonts designers send in to be checked. ⛔ Loaded by the browser too —
 // server modules are imported INSIDE the handlers.
-const Category = z.enum(["grotesk", "serif", "mono"], {
+const Category = z.enum(["cyrillic", "mongolian"], {
   message: "Төрлөө сонгоно уу",
 });
 const Status = z.enum(["new", "checking", "accepted", "rejected"], {
@@ -33,7 +33,7 @@ interface SubmissionRow {
   email         : string;
   phone         : string;
   font_name     : string;
-  category      : string;
+  font_group    : FontCategory | null;
   file_url      : string;
   note          : string;
   status        : string;
@@ -46,7 +46,7 @@ const shownSubmission = (r: SubmissionRow): Submission => ({
   email        : r.email,
   phone        : r.phone,
   fontName     : r.font_name,
-  category     : r.category as FontCategory,
+  category     : r.font_group,
   fileUrl      : r.file_url,
   note         : r.note,
   status       : r.status as SubmissionStatus,
@@ -70,6 +70,7 @@ export const submitFont = createServerFn({method: "POST"})
       phone         : data.phone,
       font_name     : data.fontName,
       category      : data.category,
+      font_group    : data.category,
       file_url      : data.fileUrl,
       note          : data.note,
       status        : "new",

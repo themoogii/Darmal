@@ -7,7 +7,7 @@ interface FontRow {
   id             : number;
   slug           : string;
   name           : string;
-  category       : string;
+  font_group     : FontCategory;
   weights        : unknown;
   display_weight : number | string;
   license        : string;
@@ -23,14 +23,14 @@ const weightsOf = (w: unknown): number[] => {
 export const listFonts = createServerFn({method: "GET"})
   .handler(async (): Promise<Font[]> => {
     const {db} = await import("./db");
-    const rows = await db()<FontRow>("fonts").orderBy([
+    const rows = await db()<FontRow>("fonts").whereNotNull("font_group").orderBy([
       {column: "sort", order: "asc"}, {column: "id", order: "asc"},
     ]);
     return rows.map((r) => ({
       id            : Number(r.id),
       slug          : r.slug,
       name          : r.name,
-      category      : r.category as FontCategory,
+      category      : r.font_group,
       weights       : weightsOf(r.weights),
       displayWeight : Number(r.display_weight),
       license       : r.license,

@@ -12,13 +12,22 @@ export const PRESETS      = [
 ];
 
 export const CATEGORIES: {id: FontCategory; label: string}[] = [
-  {id: "grotesk", label: "Гротеск"},
-  {id: "serif",   label: "Сериф"},
-  {id: "mono",    label: "Моно"},
+  {id: "cyrillic", label: "Кирилл · Ө/Ү-гүй"},
+  {id: "mongolian", label: "Кирилл · Ө/Ү-тэй"},
 ];
 
 export const catLabel = (c: FontCategory): string =>
   CATEGORIES.find((x) => x.id === c)?.label ?? c;
+
+export const coverageLabel = (category: FontCategory): string =>
+  category === "mongolian" ? "Ө/Ү дэмждэг" : "Ө/Ү бүрэн дэмждэггүй";
+
+export const coverageNote = (category: FontCategory): string =>
+  category === "mongolian"
+    ? "Ө, ө, Ү, ү үсгийг дэмждэг кирилл фонтууд."
+    : "Кирилл үсэгтэй боловч Ө, ө, Ү, ү үсгийг бүрэн дэмждэггүй фонтууд.";
+
+export const FALLBACK_NOTE = "Дутуу үсгийг хөтөч өөр фонтоор орлуулж харуулж болно.";
 
 /** What a specimen needs to be drawn. */
 export type Face = Pick<Font, "name" | "displayWeight">;
@@ -28,7 +37,7 @@ export const FALLBACK_FONT: Font = {
   id            : 0,
   slug          : "inter",
   name          : "Inter",
-  category      : "grotesk",
+  category      : "mongolian",
   weights       : [100, 200, 300, 400, 500, 600, 700, 800, 900],
   displayWeight : 900,
   license       : "Нээлттэй лиценз",

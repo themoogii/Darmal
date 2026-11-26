@@ -1,20 +1,15 @@
 import {useState, type FormEvent} from "react";
 import {useMutation}                from "@tanstack/react-query";
 import {submitFont}                 from "../server/submissions";
-import type {FontCategory, SubmissionInput} from "../server/types";
-
-const CATEGORIES: {value: FontCategory; label: string}[] = [
-  {value: "grotesk", label: "Гротеск"},
-  {value: "serif",   label: "Сериф"},
-  {value: "mono",    label: "Моно"},
-];
+import {CATEGORIES} from "../lib/catalog";
+import type {SubmissionInput} from "../server/types";
 
 const EMPTY: SubmissionInput = {
   designerName : "",
   email        : "",
   phone        : "",
   fontName     : "",
-  category     : "grotesk",
+  category     : "mongolian",
   fileUrl      : "",
   note         : "",
 };
@@ -112,9 +107,8 @@ export default function SubmitPage() {
       <header className="f-head">
         <h1 className="f-title">Зурсан фонтоо илгээ</h1>
         <p className="f-lead">
-          Монгол кириллээ бүрэн зурсан бол илгээгээрэй. Ө, Ү-г нь шалгаад, засах
-          зүйлийг сорилын хуудсан дээр тэмдэглэж буцаана. Тэнцсэн фонт таны нэр,
-          таны сонгосон лицензтэй санд гарна.
+          Кирилл фонтоо илгээгээрэй. Ө, ө, Ү, ү үсгийг дэмждэг эсэхээр нь
+          хоёр ангиллын аль нэгийг сонгоно. Ө/Ү үсэггүй кирилл фонт ч илгээж болно.
         </p>
       </header>
 
@@ -154,11 +148,11 @@ export default function SubmitPage() {
               <div className="f-choices" role="group" aria-labelledby="f-cat-label">
                 {CATEGORIES.map((c) => (
                   <button
-                    key          = {c.value}
+                    key          = {c.id}
                     type         = "button"
                     className    = "pill"
-                    aria-pressed = {form.category === c.value}
-                    onClick      = {() => set("category", c.value)}
+                    aria-pressed = {form.category === c.id}
+                    onClick      = {() => set("category", c.id)}
                   >
                     {c.label}
                   </button>

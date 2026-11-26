@@ -4,7 +4,7 @@ import {FitWord}               from "../components/FitWord";
 import {SiteFoot, SiteNav}     from "../components/Site";
 import {
   CATEGORIES, DEFAULT_WORD, FALLBACK_FONT, MAX_WORD, PRESETS, catLabel,
-  family, money, motionOK, parseList, shownWord, useFonts, wordParam,
+  coverageLabel, coverageNote, FALLBACK_NOTE, family, money, motionOK, parseList, shownWord, useFonts, wordParam,
   type Face,
 } from "../lib/catalog";
 import type {Font} from "../server/types";
@@ -31,7 +31,7 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
   const view  = s.view === "grid" ? "grid" : "list";
   const input = useRef<HTMLInputElement>(null);
   const pills = useRef<HTMLDivElement>(null);
-  const open = s.cats === undefined ? ["grotesk"] : parseList(s.cats);
+  const open = s.cats === undefined ? ["cyrillic", "mongolian"] : parseList(s.cats);
   const setOpen = (cats: string[]) => onChange({cats: cats.join(",")});
 
   const set = onChange;
@@ -174,8 +174,7 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
               {fonts.length > 0 && (
                 <><Link to="/fonts" search={s}>{fonts.length} фонт</Link> · </>
               )}
-              Ө, Ү бүрийг шалгасан{" "}
-              <span className="chk" aria-hidden="true">✓</span>
+              Кирилл фонт · Ө/Ү дэмжлэгээр хоёр ангилал
             </span>
             <span className="now">
               <Link
@@ -193,6 +192,7 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
               нь зэрэгцүүлж хар — зүүн, баруун сумаар фонт солигдоно.
             </p>
           </div>
+          {font.category === "cyrillic" && <p className="coverage-note" role="note">{FALLBACK_NOTE}</p>}
         </div>}
 
         {mode !== "try" && <section className={mode === "fonts" ? "wrap san catalogue-page" : "wrap san"} id="san">
@@ -215,6 +215,8 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
               </button>
             </div>
           </div>
+          <p className="category-intro">Кирилл фонтуудыг Ө/Ү үсгийг дэмждэг эсэхээр нь ангилна.
+            Inter, Roboto зэрэг өргөн хэрэглээний кирилл фонтууд ч энэ санд багтана.</p>
           {mode === "fonts" && <form className="type catalogue-input" onSubmit={(e) => e.preventDefault()}>
             <label className="sr" htmlFor="catalogue-word">Өөрийн үгээ бич</label>
             <input id="catalogue-word" value={typed} maxLength={MAX_WORD}
@@ -234,7 +236,7 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
           <div className={view === "grid" ? "is-grid" : undefined}>
             {CATEGORIES.map((c) => {
               const items = fonts.filter((f) => f.category === c.id);
-              if (!items.length) return null;
+
               const isOpen = open.includes(c.id);
               return (
                 <div className="cat" key={c.id}>
@@ -251,6 +253,8 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
                   </button>
                   {isOpen && (
                     <div className="cat-b">
+                      <p className="category-note">{coverageNote(c.id)}</p>
+                      {!loading && !failed && !items.length && <p className="category-note">Энэ ангилалд одоогоор фонт алга.</p>}
                       {items.map((f) => (
                         <FontRow
                           key      = {f.slug}
@@ -283,15 +287,12 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
           <div className="wrap in">
             <div>
               <Pair font={font} />
-              <h2>Ө, Ү шалгалт</h2>
+              <h2>Кирилл ба Ө, Ү</h2>
               <p>
-                Фонт бүрийг санд оруулахын өмнө Ө, Ү-г том, жижиг үсгээр, бүх
-                зузаанаар нь хэвлэж, О, У-тай нь зэрэгцүүлэн тавьж шалгадаг.
+                Кирилл үсэгтэй фонт бүр Ө, ө, Ү, ү үсэгтэй байдаггүй. Санд
+                эдгээр үсгийг дэмждэг болон бүрэн дэмждэггүй фонтууд хоёулаа багтана.
               </p>
-              <p>
-                Хөндлөн зураас нь дутуу, муруй эсвэл өөр фонтоос орлож гарсан
-                бол тэр фонт санд орохгүй.
-              </p>
+              <p>{coverageLabel(font.category)}. {font.category === "cyrillic" ? FALLBACK_NOTE : "Ө, ө, Ү, ү үсгийн хэлбэрийг өөрийн үгээр туршаарай."}</p>
             </div>
             <figure>
               <img
@@ -320,10 +321,9 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
               <h2>Зурсан фонтоо илгээ</h2>
               <div>
                 <p>
-                  Монгол кириллээ бүрэн зурсан бол илгээгээрэй. Ө, Ү-г нь
-                  шалгаад, засах зүйлийг сорилын хуудсан дээр тэмдэглэж
-                  буцаана. Тэнцсэн фонт таны нэр, таны сонгосон лицензтэй
-                  санд гарна.
+                  Кирилл фонтоо илгээгээрэй. Ө/Ү үсгийг дэмждэг эсэхээс
+                  үл хамааран хүлээн авна. Фонтын дэмжлэгт тохирох хоёр
+                  ангиллын аль нэгийг сонгоорой.
                 </p>
                 <Link className="pill solid" to="/submit">Фонт илгээх</Link>
               </div>
@@ -360,7 +360,7 @@ function FontRow({font, word, picked, onToggle}: {
         >
           {font.name}
         </Link>
-        <span className="ok">Ө <b>✓</b> Ү <b>✓</b></span>
+        <span className="ok">{coverageLabel(font.category)}</span>
         <span className="price">{money(font.price)}</span>
       </div>
       <button

@@ -3,7 +3,7 @@ import {Link, createFileRoute} from "@tanstack/react-router";
 import {FitWord}               from "../components/FitWord";
 import {SiteFoot, SiteNav}     from "../components/Site";
 import {
-  DEFAULT_WORD, MAX_WORD, PRESETS, catLabel, family, money, shownWord, str,
+  coverageLabel, FALLBACK_NOTE, DEFAULT_WORD, MAX_WORD, PRESETS, catLabel, family, money, shownWord, str,
   useFonts, wordParam,
 } from "../lib/catalog";
 import type {Font} from "../server/types";
@@ -133,12 +133,12 @@ function FontPage() {
               <a href="#zuzaan">{font.weights.length} зузаан</a>
             </span>
             <span className="now">
-              Ө <span className="chk" aria-hidden="true">✓</span>{" "}
-              Ү <span className="chk" aria-hidden="true">✓</span>
+              {coverageLabel(font.category)}
               {" · "}{font.license}{" · "}
               <span className="price">{money(font.price)}</span>
             </span>
           </div>
+          {font.category === "cyrillic" && <p className="coverage-note">{FALLBACK_NOTE}</p>}
           <div className="acts">
             <a
               className = "pill solid big"
@@ -179,6 +179,7 @@ function FontPage() {
             style     = {{fontFamily: family(font), fontWeight: 400}}
           >
             <h2 style={{fontFamily: "var(--font-display)"}}>Цагаан толгой</h2>
+            {font.category === "cyrillic" && <p className="abc-note">{FALLBACK_NOTE}</p>}
             <p>{UPPER}</p>
             <p>{LOWER}</p>
             <p>{DIGITS}</p>

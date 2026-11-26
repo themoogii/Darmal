@@ -34,7 +34,7 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
       {
         name    : "description",
         content : "Дармал — Улаанбаатарын Монгол кирилл фонтын сан. Үгээ " +
-          "бичээд фонт бүрээр харьцуулж үз. Ө, Ү бүрийг шалгасан.",
+          "бичээд фонт бүрээр харьцуулж үз. Ө/Ү дэмжлэгээр хоёр ангилал.",
       },
     ],
     links : [

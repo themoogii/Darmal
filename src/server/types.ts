@@ -6,9 +6,9 @@ export interface User {
   role  : "admin" | "user";
 }
 
-export type FontCategory = "grotesk" | "serif" | "mono";
+export type FontCategory = "cyrillic" | "mongolian";
 
-/** A font of the catalogue. Listed only after its Ө and Ү were checked. */
+/** Cyrillic fonts, grouped by whether they fully support Ө/ө and Ү/ү. */
 export interface Font {
   id            : number;
   slug          : string;          // "ibm-plex-sans"
@@ -30,7 +30,7 @@ export interface Submission {
   email        : string;
   phone        : string;
   fontName     : string;
-  category     : FontCategory;
+  category     : FontCategory | null; // null for older, unclassified submissions
   fileUrl      : string;           // a link to the font files
   note         : string;
   status       : SubmissionStatus;

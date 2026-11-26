@@ -3,7 +3,7 @@ import {Link, createFileRoute, useRouterState} from "@tanstack/react-router";
 import {useRefit}          from "../components/FitWord";
 import {SiteFoot, SiteNav} from "../components/Site";
 import {
-  DEFAULT_WORD, MAX_WORD, PRESETS, catLabel, family, money, parseList,
+  coverageLabel, FALLBACK_NOTE, DEFAULT_WORD, MAX_WORD, PRESETS, catLabel, family, money, parseList,
   shownWord, str, useFonts, wordParam,
 } from "../lib/catalog";
 import type {Font} from "../server/types";
@@ -203,6 +203,7 @@ function Rows({word, fonts, onRemove}: {
           >
             <span className="fitin">{word}</span>
           </p>
+          {f.category === "cyrillic" && <p className="coverage-note">{FALLBACK_NOTE}</p>}
           <div className="meta">
             <Link
               className = "name"
@@ -213,7 +214,7 @@ function Rows({word, fonts, onRemove}: {
               {f.name}
             </Link>
             <span>{catLabel(f.category)}</span>
-            <span className="ok">Ө <b>✓</b> Ү <b>✓</b></span>
+            <span className="ok">{coverageLabel(f.category)}</span>
             <span className="price">{money(f.price)}</span>
             <button
               className = "pill"

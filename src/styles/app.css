@@ -243,3 +243,10 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
   .hwf-brand { grid-column: 1 / -1; }
   .hwf-col a { min-height: var(--control-h); }
 }
+
+/* Кирилл фонтын Ө/Ү дэмжлэг */
+.category-intro { margin-bottom: var(--s5); color: var(--ink-muted); }
+.category-note { padding-block: var(--s4); font-size: var(--t-body); color: var(--ink-muted); }
+.coverage-note { padding-bottom: var(--s5); font-size: var(--t-body); color: var(--ink-muted); }
+.abc .abc-note { font-family: var(--font-body); font-size: var(--t-body); margin-bottom: var(--s5); }
+.cat-h > span:first-child { min-width: 0; overflow-wrap: anywhere; }
