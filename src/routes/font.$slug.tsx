@@ -1,6 +1,7 @@
 import {useEffect}             from "react";
 import {Link, createFileRoute} from "@tanstack/react-router";
-import {FitWord}               from "../components/FitWord";
+import {SpecimenControls, FontSpecimen, GlyphInspector, CapabilityBadges} from "../components/SpecimenTools";
+import {specimenSearch, specimenStyle, specimenWord, type SpecimenSearch} from "../lib/specimen";
 import {SiteFoot, SiteNav}     from "../components/Site";
 import {
   coverageLabel, FALLBACK_NOTE, DEFAULT_WORD, MAX_WORD, PRESETS, catLabel, family, money, shownWord, str,
@@ -9,12 +10,13 @@ import {
 import type {Font} from "../server/types";
 
 // One font: your word in it, every weight, the whole Mongolian alphabet.
-interface FontSearch {
+interface FontSearch extends SpecimenSearch {
   ug? : string;
 }
 
 export const Route = createFileRoute("/font/$slug")({
   validateSearch : (s: Record<string, unknown>): FontSearch => ({
+    ...specimenSearch(s),
     ug: str(s.ug),
   }),
   component      : FontPage,
@@ -23,10 +25,6 @@ export const Route = createFileRoute("/font/$slug")({
 const UPPER  = "АБВГДЕЁЖЗИЙКЛМНОӨПРСТУҮФХЦЧШЩЪЫЬЭЮЯ";
 const LOWER  = "абвгдеёжзийклмноөпрстуүфхцчшщъыьэюя";
 const DIGITS = "0123456789 ₮ № « » — ?!";
-
-const wordMax = () => window.innerWidth < 760
-  ? 240
-  : Math.min(460, window.innerHeight * .56);
 
 /** Bring in every weight of this one family; the site loads one of each. */
 function useAllWeights(font: Font | undefined) {
@@ -48,15 +46,14 @@ function FontPage() {
   const navigate = Route.useNavigate();
   const {fonts, loading, failed, retry} = useFonts();
   const font  = fonts.find((f) => f.slug === slug);
-  const typed = (s.ug ?? DEFAULT_WORD).slice(0, MAX_WORD);
-  const word  = shownWord(s.ug);
+  const typed = specimenWord(s, s.ug, DEFAULT_WORD).slice(0, MAX_WORD);
+  const word  = shownWord(typed);
   useAllWeights(font);
 
-  const setWord = (w: string) => void navigate({
-    search      : () => ({ug: wordParam(w)}),
-    replace     : true,
-    resetScroll : false,
+  const set = (patch: FontSearch, replace = false) => void navigate({
+    search: (prev) => ({...prev, ...patch}), replace, resetScroll: false,
   });
+  const setWord = (w: string) => set({ug: wordParam(w)}, true);
 
   if (!font) {
     return (
@@ -92,13 +89,7 @@ function FontPage() {
       <SiteNav word={word} />
       <main>
         <div className="wrap hero">
-          <FitWord
-            tag       = "h1"
-            className = "word"
-            text      = {word}
-            font      = {font}
-            maxSize   = {wordMax}
-          />
+          <FontSpecimen font={font} text={word} state={s} hero tag="h1" />
           <div className="controls">
             <form className="type" onSubmit={(e) => e.preventDefault()}>
               <label className="sr" htmlFor="ug">Өөрийн үгээ бич</label>
@@ -127,6 +118,8 @@ function FontPage() {
               ))}
             </div>
           </div>
+          <SpecimenControls state={s} onChange={set} font={font} />
+          <CapabilityBadges font={font} />
           <div className="fact">
             <span>
               {font.name} · {catLabel(font.category)} ·{" "}
@@ -151,24 +144,22 @@ function FontPage() {
             <Link
               className = "pill big"
               to        = "/compare"
-              search    = {{ug: wordParam(word), f: `${slug},${other}`}}
+              search    = {{...s, ug: wordParam(word), f: `${slug},${other}`}}
             >
               Харьцуулалтад нэмэх
             </Link>
           </div>
         </div>
 
+        <div className="wrap"><GlyphInspector font={font} state={s} onChange={set} /></div>
+
         <section className="wrap weights" id="zuzaan">
           <h2>Зузаанууд</h2>
+          <p className="tool-note">{font.capabilities ? `Дэмжлэгийн шалгалт ${font.capabilities.weight} зузаанд хийгдсэн. Бусад зузааныг харагдах байдлаар нь харьцуулна.` : "Энэ фонтын дэмжлэгийг хараахан шалгаагүй."}</p>
           {font.weights.map((w) => (
             <div className="wrow" key={w}>
               <span className="w">{w}</span>
-              <div
-                className = "spec"
-                style     = {{fontFamily: family(font), fontWeight: w}}
-              >
-                {word}
-              </div>
+              <FontSpecimen font={font} text={word} state={s} weight={w} />
             </div>
           ))}
         </section>
@@ -176,7 +167,7 @@ function FontPage() {
         <section className="abc">
           <div
             className = "wrap"
-            style     = {{fontFamily: family(font), fontWeight: 400}}
+            style     = {{...specimenStyle(s), fontFamily: family(font), fontWeight: 400}}
           >
             <h2 style={{fontFamily: "var(--font-display)"}}>Цагаан толгой</h2>
             {font.category === "cyrillic" && <p className="abc-note">{FALLBACK_NOTE}</p>}

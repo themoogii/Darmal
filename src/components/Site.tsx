@@ -1,4 +1,4 @@
-import {Link, useSearch} from "@tanstack/react-router";
+import {Link, useSearch, useParams} from "@tanstack/react-router";
 import HalftoneWordmarkFooter from "./HalftoneWordmarkFooter";
 import {parseList, str, wordParam} from "../lib/catalog";
 import {explorerSearch} from "../lib/explorer";
@@ -15,10 +15,11 @@ interface Props {
 function useLinks({word, cmp}: Props) {
   const current = useSearch({strict: false}) as Record<string, unknown>;
   const state = explorerSearch(current);
+  const route = useParams({strict: false}) as {slug?: string};
   const ug = word === undefined ? state.ug : wordParam(word);
   const picks = cmp ?? parseList(str(current.cmp) ?? str(current.f));
-  const shared = {...state, ug, cmp: picks.length ? picks.join(",") : undefined};
-  const compare = {ug, f: picks.length ? picks.join(",") : undefined};
+  const shared = {...state, font: route.slug ?? state.font, ug, cmp: picks.length ? picks.join(",") : undefined};
+  const compare = {...state, ug, f: picks.length ? picks.join(",") : undefined};
   return {shared, compare, count: picks.length};
 }
 

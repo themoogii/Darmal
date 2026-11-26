@@ -1,3 +1,4 @@
+import {useEffect} from "react";
 import {useQuery}  from "@tanstack/react-query";
 import {listFonts} from "../server/fonts";
 import type {Font, FontCategory} from "../server/types";
@@ -43,6 +44,7 @@ export const FALLBACK_FONT: Font = {
   license       : "Нээлттэй лиценз",
   price         : 0,
   sourceUrl     : "https://fonts.google.com/specimen/Inter",
+  capabilities  : null,
 };
 
 export const family = (f: Pick<Font, "name">): string =>
@@ -80,6 +82,16 @@ export function useFonts() {
     queryFn   : () => listFonts(),
     staleTime : 5 * 60_000,
   });
+  const faces = (q.data ?? []).filter((f) => f.sourceUrl.startsWith("https://fonts.google.com/specimen/"))
+    .map((f) => `family=${encodeURIComponent(f.name)}:wght@${f.displayWeight}`).join("&");
+  useEffect(() => {
+    if (!faces) return;
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = `https://fonts.googleapis.com/css2?${faces}&display=swap`;
+    document.head.appendChild(link);
+    return () => link.remove();
+  }, [faces]);
   return {
     fonts   : q.data ?? [],
     loading : q.isPending,

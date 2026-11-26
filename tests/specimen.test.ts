@@ -1,0 +1,62 @@
+import {test} from "node:test";
+import assert from "node:assert/strict";
+import type {Font, FontCapabilities} from "../src/server/types";
+import {
+  featureSupport, matchesNeeds, MONGOLIAN_SAMPLE, specimenSearch,
+  specimenStyle, specimenWord, support,
+} from "../src/lib/specimen";
+
+const capabilities: FontCapabilities = {
+  version: 1, checkedAt: "2026-11-26T00:00:00.000Z", weight: 400,
+  glyphs: {"₮": false, "№": true, "«": true, "»": true, "Ө": true, "Ү": true},
+  traditional: false, sourceHash: "fixture",
+  features: {locl: true, tnum: true, smcp: false},
+  featuresByLanguage: {
+    mn: {locl: false, tnum: true, smcp: false},
+    bg: {locl: true, tnum: true, smcp: false},
+  },
+};
+const font: Font = {
+  id: 0, slug: "test", name: "Test", category: "mongolian", weights: [400],
+  displayWeight: 400, license: "Test", price: 0, sourceUrl: "", capabilities,
+};
+
+test("Ө/Ү coverage does not imply native tugrik or traditional script support", () => {
+  assert.equal(matchesNeeds(font, {}), true);
+  assert.equal(matchesNeeds(font, {needs: "tugrik"}), false);
+  assert.equal(matchesNeeds(font, {needs: "numero,quotes"}), true);
+  assert.equal(matchesNeeds(font, {needs: "traditional"}), false);
+  assert.equal(matchesNeeds({...font, capabilities: null}, {needs: "numero"}), false);
+});
+
+test("partial guillemet audits remain unknown unless a missing glyph is verified", () => {
+  assert.equal(support({...font, capabilities: {...capabilities, glyphs: {"«": true}}}, "quotes"), null);
+  assert.equal(support({...font, capabilities: {...capabilities, glyphs: {"«": false}}}, "quotes"), false);
+});
+
+test("localized Cyrillic features are checked for the selected language", () => {
+  assert.equal(featureSupport(capabilities, "locl", {}), false);
+  assert.equal(featureSupport(capabilities, "locl", {lang: "bg"}), true);
+  assert.equal(featureSupport(capabilities, "locl", {lang: "sr"}), null);
+  assert.equal(featureSupport(null, "tnum"), null);
+});
+
+test("invalid shared-link values cannot inject CSS or unexpected glyph selections", () => {
+  const s = specimenSearch({needs: "tugrik,unknown,quotes,tugrik", lang: "x; color:red", tnum: true,
+    smcp: "on", locl: "off", glyph: "<script>", vertical: "on", zoom: "arbitrary"});
+  assert.equal(s.needs, "tugrik,quotes");
+  assert.equal(s.lang, undefined);
+  assert.equal(s.glyph, undefined);
+  assert.equal(s.zoom, undefined);
+  assert.equal(s.tnum, undefined);
+  assert.equal(specimenStyle(s).fontSynthesis, "none");
+  assert.equal(specimenStyle(s).fontFeatureSettings, '"locl" 0, "tnum" 0, "smcp" 1');
+});
+
+test("vertical mode supplies a real traditional-script sample and preserves entered text", () => {
+  assert.equal(specimenWord({vertical: "on"}, undefined, "Өгөөж"), MONGOLIAN_SAMPLE);
+  assert.equal(specimenWord({vertical: "on"}, "ᠮᠣᠩᠭᠣᠯ", "Өгөөж"), "ᠮᠣᠩᠭᠣᠯ");
+  const f = {...font, capabilities: {...capabilities, traditional: true}};
+  assert.equal(matchesNeeds(f, {needs: "traditional,quotes"}), true);
+  assert.equal(matchesNeeds(f, {needs: "traditional,tugrik"}), false);
+});

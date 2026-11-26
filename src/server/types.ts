@@ -8,6 +8,17 @@ export interface User {
 
 export type FontCategory = "cyrillic" | "mongolian";
 
+export interface FontCapabilities {
+  version: 1;
+  checkedAt: string;
+  weight: number;
+  glyphs: Record<string, boolean>;
+  traditional: boolean;
+  features: {locl: boolean; tnum: boolean; smcp: boolean};
+  featuresByLanguage: Record<string, {locl: boolean; tnum: boolean; smcp: boolean}>;
+  sourceHash: string;
+}
+
 /** Cyrillic fonts, grouped by whether they fully support Ө/ө and Ү/ү. */
 export interface Font {
   id            : number;
@@ -18,6 +29,7 @@ export interface Font {
   displayWeight : number;          // the weight a specimen is set in
   license       : string;          // «Нээлттэй лиценз»
   price         : number;          // ₮, 0 for an open licence
+  capabilities  : FontCapabilities | null;
   sourceUrl     : string;          // where the files are downloaded from
 }
 

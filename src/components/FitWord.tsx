@@ -1,5 +1,5 @@
 import {
-  useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState,
+  useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties,
 } from "react";
 import {family, motionOK, type Face} from "../lib/catalog";
 
@@ -47,10 +47,13 @@ interface Props {
   /** Pass the word through three fonts when it first appears. */
   entrance? : boolean;
   hidden?   : boolean;
+  continuous?: boolean;
+  lang?: string;
+  style?: CSSProperties;
 }
 
 export function FitWord({
-  text, font, maxSize, tag: Tag = "p", className, entrance, hidden,
+  text, font, maxSize, tag: Tag = "p", className, entrance, hidden, continuous, lang, style,
 }: Props) {
   const box     = useRef<HTMLElement | null>(null);
   const chars   = useMemo(() => Array.from(text), [text]);
@@ -80,6 +83,7 @@ export function FitWord({
     const prev = last.current;
     last.current = {text, key};
     clear();
+    if (continuous) return;
     if (!prev) {
       if (entrance && motionOK()) {
         setFaces(chars.map(() => ENTRANCE[0]));
@@ -106,7 +110,7 @@ export function FitWord({
       live = false;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [text, key]);
+  }, [text, key, continuous]);
 
   // Leaving the page: nothing may fire afterwards, and a remount starts new.
   useEffect(() => () => {
@@ -135,11 +139,13 @@ export function FitWord({
         box.current = el;
       }}
       className   = {className}
+      lang        = {lang}
+      style       = {style}
       aria-live   = {Tag === "h1" ? "polite" : undefined}
       aria-hidden = {hidden || undefined}
     >
       <span className="fitin">
-        {chars.map((ch, i) => {
+        {continuous || /[\u1800-\u18af]/.test(text) ? text : chars.map((ch, i) => {
           const f = faces[i] ?? font;
           return (
             <span

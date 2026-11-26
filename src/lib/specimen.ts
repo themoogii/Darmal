@@ -1,0 +1,64 @@
+import type {CSSProperties} from "react";
+import type {Font, FontCapabilities} from "../server/types";
+
+export const GLYPHS = ["₮", "№", "«", "»", "Ө", "ө", "Ү", "ү", "0", "1", "ᠮ", "ᠣ", "ᠩ", "ᠭ", "ᠯ"];
+export const MONGOLIAN_SAMPLE = "ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ";
+export const FEATURE_TAGS = ["locl", "tnum", "smcp"] as const;
+export type FeatureTag = typeof FEATURE_TAGS[number];
+export type CapabilityFilter = "tugrik" | "numero" | "quotes" | "traditional";
+export interface SpecimenSearch {
+  needs?: string;
+  vertical?: "on";
+  locl?: "off";
+  tnum?: "on";
+  smcp?: "on";
+  lang?: "ru" | "bg" | "sr";
+  glyph?: string;
+  zoom?: "large";
+}
+export const FILTERS: {id: CapabilityFilter; label: string}[] = [
+  {id: "tugrik", label: "₮ дэмждэг"}, {id: "numero", label: "№ дэмждэг"},
+  {id: "quotes", label: "« » дэмждэг"}, {id: "traditional", label: "Монгол бичиг"},
+];
+export const needed = (s: SpecimenSearch): string[] => (s.needs ?? "").split(",").filter(Boolean);
+export function specimenSearch(s: Record<string, unknown>): SpecimenSearch {
+  const need = typeof s.needs === "string" ? s.needs.split(",") : [];
+  return {
+    needs: FILTERS.filter((f) => need.includes(f.id)).map((f) => f.id).join(",") || undefined,
+    vertical: s.vertical === "on" ? "on" : undefined,
+    locl: s.locl === "off" ? "off" : undefined,
+    tnum: s.tnum === "on" ? "on" : undefined,
+    smcp: s.smcp === "on" ? "on" : undefined,
+    lang: s.lang === "ru" || s.lang === "bg" || s.lang === "sr" ? s.lang : undefined,
+    glyph: typeof s.glyph === "string" && GLYPHS.includes(s.glyph) ? s.glyph : undefined,
+    zoom: s.zoom === "large" ? "large" : undefined,
+  };
+}
+export function support(font: Pick<Font, "capabilities">, key: CapabilityFilter): boolean | null {
+  const c = font.capabilities;
+  if (!c) return null;
+  if (key === "traditional") return c.traditional;
+  if (key === "quotes") {
+    const left = c.glyphs["«"], right = c.glyphs["»"];
+    return left === false || right === false ? false : left === true && right === true ? true : null;
+  }
+  return c.glyphs[key === "tugrik" ? "₮" : "№"] ?? null;
+}
+export function matchesNeeds(font: Font, s: SpecimenSearch) {
+  return needed(s).every((key) => support(font, key as CapabilityFilter) === true);
+}
+export function featureSupport(c: FontCapabilities | null, tag: FeatureTag, s: SpecimenSearch = {}): boolean | null {
+  if (!c) return null;
+  if (s.vertical === "on") return null;
+  return c.featuresByLanguage?.[s.lang ?? "mn"]?.[tag] ?? null;
+}
+export const statusText = (value: boolean | null | undefined): string =>
+  value === true ? "Дэмждэг" : value === false ? "Дэмждэггүй" : "Шалгаагүй";
+export function specimenStyle(s: SpecimenSearch): CSSProperties {
+  return {fontFeatureSettings: `"locl" ${s.locl === "off" ? 0 : 1}, "tnum" ${s.tnum === "on" ? 1 : 0}, "smcp" ${s.smcp === "on" ? 1 : 0}`,
+    fontSynthesis: "none"};
+}
+export function specimenWord(s: SpecimenSearch, typed: string | undefined, fallback: string) {
+  return typed ?? (s.vertical === "on" ? MONGOLIAN_SAMPLE : fallback);
+}
+export const specimenLang = (s: SpecimenSearch) => s.vertical === "on" ? "mn-Mong" : s.lang ?? "mn";

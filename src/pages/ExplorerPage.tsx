@@ -1,6 +1,7 @@
 import {useEffect, useRef, useState, type FormEvent} from "react";
 import {Link, useNavigate} from "@tanstack/react-router";
-import {FitWord}               from "../components/FitWord";
+import {CapabilityFilters, SpecimenControls, FontSpecimen, GlyphInspector, CapabilityBadges} from "../components/SpecimenTools";
+import {matchesNeeds, specimenWord, type SpecimenSearch} from "../lib/specimen";
 import {SiteFoot, SiteNav}     from "../components/Site";
 import {
   CATEGORIES, DEFAULT_WORD, FALLBACK_FONT, MAX_WORD, PRESETS, catLabel,
@@ -11,22 +12,20 @@ import type {Font} from "../server/types";
 import type {ExplorerSearch} from "../lib/explorer";
 import {LicenseSection} from "../components/LicenseSection";
 
-const wordMax = () => window.innerWidth < 760
-  ? 240
-  : Math.min(460, window.innerHeight * .56);
-
 export default function ExplorerPage({s, onChange, mode = "home"}: {
   s: ExplorerSearch;
   onChange: (patch: ExplorerSearch, replace?: boolean) => void;
   mode?: "home" | "fonts" | "try";
 }) {
   const navigate = useNavigate();
-  const {fonts, loading, failed, retry} = useFonts();
+  const {fonts: allFonts, loading, failed, retry} = useFonts();
+  const fonts = allFonts.filter((f) => matchesNeeds(f, s));
+  const hasPreview = fonts.length > 0;
   const list  = fonts.length ? fonts : [FALLBACK_FONT];
   const fi    = Math.max(0, list.findIndex((f) => f.slug === s.font));
   const font  = list[fi];
-  const typed = (s.ug ?? DEFAULT_WORD).slice(0, MAX_WORD);
-  const word  = shownWord(s.ug);
+  const typed = specimenWord(s, s.ug, DEFAULT_WORD).slice(0, MAX_WORD);
+  const word  = shownWord(typed);
   const cmp   = parseList(s.cmp);
   const view  = s.view === "grid" ? "grid" : "list";
   const input = useRef<HTMLInputElement>(null);
@@ -93,16 +92,11 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
     <>
       <SiteNav word={word} cmp={cmp} />
       <main>
+        <div className="wrap preview-head"><CapabilityFilters state={s} onChange={(patch) => onChange({...patch, font: undefined})} /></div>
         {mode !== "fonts" && <div className="wrap hero" id="turshih">
           {mode === "try" && <h1 className="h2 explorer-title">Үгээр турших</h1>}
-          <FitWord
-            tag       = {mode === "home" ? "h1" : "p"}
-            className = "word"
-            text      = {word}
-            font      = {font}
-            maxSize   = {wordMax}
-            entrance
-          />
+          {hasPreview ? <FontSpecimen font={font} text={word} state={s} hero tag={mode === "home" ? "h1" : "p"} /> :
+            <p className="state">{loading ? "Фонтуудыг ачаалж байна…" : "Шүүлтэд тохирох фонт алга."}</p>}
 
           <div className="controls">
             <form className="type" onSubmit={onSubmit}>
@@ -143,11 +137,12 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
                 className  = "pill"
                 type       = "button"
                 aria-label = "Өмнөх фонт"
+                disabled   = {!hasPreview}
                 onClick    = {() => setFont(fi - 1)}
               >
                 ←
               </button>
-              {list.map((f, i) => (
+              {fonts.map((f, i) => (
                 <button
                   key          = {f.slug}
                   className    = "pill"
@@ -162,6 +157,7 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
                 className  = "pill"
                 type       = "button"
                 aria-label = "Дараагийн фонт"
+                disabled   = {!hasPreview}
                 onClick    = {() => setFont(fi + 1)}
               >
                 →
@@ -169,7 +165,9 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
             </div>
           </div>
 
-          <div className="fact">
+          <SpecimenControls state={s} onChange={set} font={hasPreview ? font : undefined} />
+          {hasPreview && <CapabilityBadges font={font} />}
+          {hasPreview && <div className="fact">
             <span>
               {fonts.length > 0 && (
                 <><Link to="/fonts" search={s}>{fonts.length} фонт</Link> · </>
@@ -180,7 +178,7 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
               <Link
                 to     = "/font/$slug"
                 params = {{slug: font.slug}}
-                search = {{ug: wordParam(word)}}
+                search = {{...s, ug: wordParam(word)}}
               >
                 {font.name}
               </Link>
@@ -191,9 +189,11 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
               Монгол кирилл фонтын сан, Улаанбаатар. Үгээ бичээд фонт бүрээр
               нь зэрэгцүүлж хар — зүүн, баруун сумаар фонт солигдоно.
             </p>
-          </div>
-          {font.category === "cyrillic" && <p className="coverage-note" role="note">{FALLBACK_NOTE}</p>}
+          </div>}
+          {hasPreview && font.category === "cyrillic" && <p className="coverage-note" role="note">{FALLBACK_NOTE}</p>}
         </div>}
+
+        {mode === "try" && hasPreview && <div className="wrap"><GlyphInspector font={font} state={s} onChange={set} /></div>}
 
         {mode !== "try" && <section className={mode === "fonts" ? "wrap san catalogue-page" : "wrap san"} id="san">
           <div className="san-head">
@@ -223,6 +223,7 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
               placeholder="Үгээ энд бич" autoComplete="off" spellCheck={false}
               onChange={(e) => setWord(e.target.value)} />
           </form>}
+          {mode === "fonts" && <SpecimenControls state={s} onChange={set} />}
           {loading && <p className="state">Фонтуудыг ачаалж байна…</p>}
           {failed && (
             <div className="state" role="alert">
@@ -262,6 +263,8 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
                           word     = {word}
                           picked   = {cmp.includes(f.slug)}
                           onToggle = {() => toggleCmp(f.slug)}
+                          state    = {s}
+                          onChange = {set}
                         />
                       ))}
                     </div>
@@ -275,7 +278,7 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
               <Link
                 className = "pill solid big"
                 to        = "/compare"
-                search    = {{ug: wordParam(word), f: cmp.join(",")}}
+                search    = {{...s, ug: wordParam(word), f: cmp.join(",")}}
               >
                 Сонгосон {cmp.length} фонтыг харьцуулах
               </Link>
@@ -283,7 +286,7 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
           )}
         </section>}
 
-        {mode !== "fonts" && <section className="check" id="shalgalt">
+        {mode !== "fonts" && hasPreview && <section className="check" id="shalgalt">
           <div className="wrap in">
             <div>
               <Pair font={font} />
@@ -337,32 +340,34 @@ export default function ExplorerPage({s, onChange, mode = "home"}: {
   );
 }
 
-function FontRow({font, word, picked, onToggle}: {
+function FontRow({font, word, picked, onToggle, state, onChange}: {
   font     : Font;
   word     : string;
   picked   : boolean;
   onToggle : () => void;
+  state    : SpecimenSearch;
+  onChange : (patch: SpecimenSearch) => void;
 }) {
   return (
     <div className="fnt">
-      <div
-        className = "spec"
-        style     = {{fontFamily: family(font), fontWeight: font.displayWeight}}
-      >
-        {word}
-      </div>
+      <FontSpecimen font={font} text={word} state={state} />
+      <CapabilityBadges font={font} />
       <div className="meta">
         <Link
           className = "name"
           to        = "/font/$slug"
           params    = {{slug: font.slug}}
-          search    = {{ug: wordParam(word)}}
+          search    = {{...state, ug: wordParam(word)}}
         >
           {font.name}
         </Link>
         <span className="ok">{coverageLabel(font.category)}</span>
         <span className="price">{money(font.price)}</span>
       </div>
+      <div className="card-actions">
+      <button className="pill" type="button" aria-pressed={state.vertical === "on"}
+        onClick={() => onChange({vertical: state.vertical === "on" ? undefined : "on"})}>Босоо сорьц</button>
+      <Link className="pill" to="/font/$slug" params={{slug: font.slug}} search={{...state, ug: wordParam(word)}} hash="glyphs">Глиф шалгах</Link>
       <button
         className    = "pill"
         type         = "button"
@@ -371,6 +376,7 @@ function FontRow({font, word, picked, onToggle}: {
       >
         {picked ? "Харьцуулалтад нэмсэн" : "Харьцуулалтад нэмэх"}
       </button>
+      </div>
     </div>
   );
 }

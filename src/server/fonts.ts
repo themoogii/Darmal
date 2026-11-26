@@ -1,5 +1,6 @@
+import {z} from "zod";
 import {createServerFn} from "@tanstack/react-start";
-import type {Font, FontCategory} from "./types";
+import type {Font, FontCategory, FontCapabilities} from "./types";
 
 // The catalogue. ⛔ Loaded by the browser too — server modules are imported
 // INSIDE the handler.
@@ -13,6 +14,7 @@ interface FontRow {
   license        : string;
   price          : number | string;
   source_url     : string;
+  capabilities   : FontCapabilities | null;
 }
 
 const weightsOf = (w: unknown): number[] => {
@@ -36,5 +38,24 @@ export const listFonts = createServerFn({method: "GET"})
       license       : r.license,
       price         : Number(r.price),
       sourceUrl     : r.source_url,
+      capabilities  : r.capabilities,
     }));
+  });
+
+export const auditFont = createServerFn({method: "POST"})
+  .inputValidator(z.object({id: z.number().int().positive()}))
+  .handler(async ({data}) => {
+    const user = await (await import("./session")).requireUser();
+    if (user.role !== "admin") throw new Error("Зөвхөн админ");
+    const {db} = await import("./db");
+    const row = await db()<FontRow>("fonts").where({id: data.id}).first();
+    if (!row) throw new Error("Фонт олдсонгүй.");
+    if (row.source_url !== `https://fonts.google.com/specimen/${row.name.replace(/ /g, "+")}`)
+      throw new Error("Энэ фонтыг шалгахын тулд эх файлын дэмжлэгийн мэдээллийг оруулна уу.");
+    const {inspectGoogleFont} = await import("./font-inspection");
+    const capabilities = await inspectGoogleFont(row.name, Number(row.display_weight)).catch(() => {
+      throw new Error("Дэмжлэгийг шалгаж чадсангүй. Түр хүлээгээд дахин оролдоно уу.");
+    });
+    await db()("fonts").where({id: row.id}).update({capabilities: JSON.stringify(capabilities)});
+    return {ok: true};
   });

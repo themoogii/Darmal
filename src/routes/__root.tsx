@@ -18,7 +18,7 @@ const FONTS = "https://fonts.googleapis.com/css2" +
   "&family=IBM+Plex+Sans:wght@700&family=PT+Sans:wght@700" +
   "&family=PT+Serif:wght@700&family=Noto+Serif:wght@900" +
   "&family=Literata:wght@900&family=JetBrains+Mono:wght@800&family=PT+Mono" +
-  "&display=swap";
+  "&family=Noto+Sans+Mongolian:wght@400&display=swap";
 
 // ssr: false — the page is drawn in the browser. The server only answers
 // server functions, so production stays light and nothing renders twice.
@@ -33,8 +33,8 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
       {property: "og:site_name", content: "Дармал (Darmal)"},
       {
         name    : "description",
-        content : "Дармал — Улаанбаатарын Монгол кирилл фонтын сан. Үгээ " +
-          "бичээд фонт бүрээр харьцуулж үз. Ө/Ү дэмжлэгээр хоёр ангилал.",
+        content : "Дармал — Монгол дизайнерын фонтын сан. Үгээ туршиж, Ө/Ү, ₮, №, « » " +
+          "болон Монгол бичгийн дэмжлэгийг шалга. OpenType болон босоо сорьцоор харьцуул.",
       },
     ],
     links : [

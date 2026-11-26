@@ -1,6 +1,8 @@
 import {CATEGORIES, parseList, str} from "./catalog";
 
-export interface ExplorerSearch {
+import {specimenSearch, type SpecimenSearch} from "./specimen";
+
+export interface ExplorerSearch extends SpecimenSearch {
   ug?: string;
   font?: string;
   view?: "grid";
@@ -12,6 +14,7 @@ export function explorerSearch(s: Record<string, unknown>): ExplorerSearch {
   const raw = str(s.cats);
   const valid = parseList(raw).filter((id) => CATEGORIES.some((c) => c.id === id));
   return {
+    ...specimenSearch(s),
     ug: str(s.ug),
     font: str(s.font),
     view: s.view === "grid" ? "grid" : undefined,

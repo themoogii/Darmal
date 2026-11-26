@@ -16,6 +16,7 @@
   /* type */
   --font-display: "Onest", system-ui, sans-serif;
   --font-body: "Onest", system-ui, sans-serif;
+  --font-mongolian-reference: "Noto Sans Mongolian", serif;
   --t-small: 14px;
   --t-meta: 15px;
   --t-ui: 16px;
@@ -47,6 +48,17 @@
   --control-h-lg: 48px;
   --control-h-xl: 56px;
 
+  /* Glyph inspection and vertical specimens */
+  --t-glyph: 192px;
+  --t-glyph-large: 256px;
+  --t-glyph-context: 32px;
+  --t-vertical: 48px;
+  --glyph-height: 320px;
+  --vertical-height: 360px;
+  --vertical-hero-height: 500px;
+  --glyph-baseline: 25%;
+  --inspection-line: color-mix(in srgb, var(--ink) 18%, transparent);
+
   /* Halftone footer */
   --footer-height: 560px;
   --footer-word-space: 420px;
@@ -69,5 +81,10 @@
     --t-pair: 150px;
     --t-close: 96px;
     --t-abc: 32px;
+    --t-glyph: 144px;
+    --t-glyph-large: 216px;
+    --t-glyph-context: 24px;
+    --glyph-height: 280px;
+    --vertical-hero-height: 420px;
   }
 }

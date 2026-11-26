@@ -250,3 +250,52 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 .coverage-note { padding-bottom: var(--s5); font-size: var(--t-body); color: var(--ink-muted); }
 .abc .abc-note { font-family: var(--font-body); font-size: var(--t-body); margin-bottom: var(--s5); }
 .cat-h > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+
+/* Mongolian specimen workbench */
+.preview-head { padding-top: var(--s5); }
+.specimen-filters, .tool-row, .glyph-options, .card-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); }
+.specimen-filters { padding-bottom: var(--s5); }
+.tool-label { font-size: var(--t-small); font-weight: 600; margin-right: var(--s2); }
+.specimen-tools { display: grid; gap: var(--s3); padding-block: var(--s5); }
+.tool-note { color: var(--ink-muted); font: 400 var(--t-small)/1.6 var(--font-body); }
+.feature-toggle { flex-wrap: wrap; white-space: normal; padding-block: var(--s2); line-height: 1.4; }
+.feature-status { font-size: var(--t-small); }
+.capability-badges { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); font: 500 var(--t-small)/1.6 var(--font-body); }
+.capability-badges [data-support="false"] { text-decoration: underline; text-decoration-style: dotted; }
+.capability-badges [data-support="null"] { color: var(--ink-muted); }
+.fnt .capability-badges, .fnt .vertical-stage { grid-column: 1 / -1; }
+.fnt .card-actions { grid-column: 1 / -1; }
+.is-grid .category-note { grid-column: 1 / -1; }
+.is-grid .card-actions { align-items: start; }
+.glyph-inspector { padding-block: var(--s7); }
+.glyph-options { margin-bottom: var(--s5); }
+.glyph-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s6); }
+.glyph-closeup {
+  position: relative; display: flex; align-items: center; justify-content: center;
+  min-height: var(--glyph-height); background: var(--surface); border: var(--line-w) solid var(--ink);
+  border-radius: var(--radius); font-size: var(--t-glyph); line-height: 1; overflow: hidden;
+}
+.glyph-large { font-size: var(--t-glyph-large); }
+.glyph-closeup::before { content: ""; position: absolute; left: 0; right: 0; bottom: var(--glyph-baseline); border-bottom: var(--line-w) solid var(--inspection-line); }
+.glyph-closeup::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; border-left: var(--line-w) solid var(--inspection-line); }
+.glyph-closeup span { position: relative; z-index: 1; }
+.glyph-facts { display: grid; align-content: start; gap: var(--s3); min-width: 0; }
+.glyph-context { font-size: var(--t-glyph-context); line-height: 1.7; white-space: pre-wrap; }
+.vertical-stage { display: flex; flex-direction: column; align-items: start; gap: var(--s4); min-height: var(--vertical-height); max-width: 100%; overflow: auto; padding-block: var(--s4); }
+.vertical-hero { min-height: var(--vertical-hero-height); }
+.vertical-specimen { writing-mode: vertical-lr; text-orientation: mixed; height: var(--vertical-height); font-size: var(--t-vertical); line-height: 1.7; white-space: normal; text-wrap: wrap; overflow-wrap: normal; word-break: normal; }
+.vertical-status, .missing-script { font: 500 var(--t-body)/1.6 var(--font-body); }
+.missing-script { padding-block: var(--s6); }
+.vertical-status { color: var(--ink-muted); }
+.weights .tool-note { margin-bottom: var(--s5); }
+@media (max-width: 760px) {
+  .glyph-layout { grid-template-columns: 1fr; }
+  .specimen-filters .pill, .tool-row .pill { white-space: normal; line-height: 1.4; padding-block: var(--s2); }
+  .is-grid .cat-b { grid-template-columns: 1fr; }
+}
+
+.native-missing { grid-column: 1 / -1; font: 500 var(--t-small)/1.6 var(--font-body); padding-block: var(--s2); color: var(--ink-muted); }
+
+.filter-note { flex-basis: 100%; }
+
+.glyph-script-choice { font: 400 var(--t-h3)/1 var(--font-mongolian-reference); writing-mode: vertical-lr; }

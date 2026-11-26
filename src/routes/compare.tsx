@@ -1,5 +1,7 @@
 import {useCallback, useLayoutEffect, useRef, useState} from "react";
 import {Link, createFileRoute, useRouterState} from "@tanstack/react-router";
+import {SpecimenControls, FontSpecimen, CapabilityBadges, MissingGlyphNotice} from "../components/SpecimenTools";
+import {specimenSearch, specimenStyle, specimenWord, type SpecimenSearch} from "../lib/specimen";
 import {useRefit}          from "../components/FitWord";
 import {SiteFoot, SiteNav} from "../components/Site";
 import {
@@ -11,7 +13,7 @@ import type {Font} from "../server/types";
 // Харьцуулах: one word in the chosen fonts, one under another at the SAME
 // size, so the difference is the fonts' own. The address holds the word and
 // the fonts — that address is the link a person sends.
-interface CompareSearch {
+interface CompareSearch extends SpecimenSearch {
   ug? : string;
   f?  : string;
 }
@@ -20,6 +22,7 @@ const DEFAULT_PICK = ["inter", "literata"];
 
 export const Route = createFileRoute("/compare")({
   validateSearch : (s: Record<string, unknown>): CompareSearch => ({
+    ...specimenSearch(s),
     ug : str(s.ug),
     f  : str(s.f),
   }),
@@ -34,8 +37,8 @@ function Compare() {
   const s        = Route.useSearch();
   const navigate = Route.useNavigate();
   const {fonts, loading, failed, retry} = useFonts();
-  const typed = (s.ug ?? DEFAULT_WORD).slice(0, MAX_WORD);
-  const word  = shownWord(s.ug);
+  const typed = specimenWord(s, s.ug, DEFAULT_WORD).slice(0, MAX_WORD);
+  const word  = shownWord(typed);
   const picks = s.f === undefined ? DEFAULT_PICK : parseList(s.f);
   const shown = picks
     .map((slug) => fonts.find((f) => f.slug === slug))
@@ -46,9 +49,9 @@ function Compare() {
     : window.location.origin + href;
   const [said, setSaid] = useState("");
 
-  const set = (patch: CompareSearch) => void navigate({
+  const set = (patch: CompareSearch, replace = false) => void navigate({
     search      : (prev) => ({...prev, ...patch}),
-    replace     : true,
+    replace,
     resetScroll : false,
   });
   const toggle = (slug: string) => {
@@ -84,7 +87,7 @@ function Compare() {
                 placeholder  = "Үгээ энд бич"
                 autoComplete = "off"
                 spellCheck   = {false}
-                onChange     = {(e) => set({ug: wordParam(e.target.value)})}
+                onChange     = {(e) => set({ug: wordParam(e.target.value)}, true)}
               />
             </form>
             <div className="pills words" role="group" aria-label="Бэлэн үгс">
@@ -121,6 +124,7 @@ function Compare() {
         </div>
 
         <div className="wrap">
+          <SpecimenControls state={s} onChange={set} />
           {loading && <p className="state">Фонтуудыг ачаалж байна…</p>}
           {failed && (
             <div className="state" role="alert">
@@ -136,7 +140,7 @@ function Compare() {
               Дээрх фонтуудаас хоёрыг сонгоход энд зэрэгцэж гарна.
             </p>
           )}
-          <Rows word={word} fonts={shown} onRemove={toggle} />
+          <Rows word={word} fonts={shown} onRemove={toggle} state={s} />
 
           {shown.length > 0 && (
             <div className="share">
@@ -166,10 +170,11 @@ function Compare() {
   );
 }
 
-function Rows({word, fonts, onRemove}: {
+function Rows({word, fonts, onRemove, state}: {
   word     : string;
   fonts    : Font[];
   onRemove : (slug: string) => void;
+  state    : SpecimenSearch;
 }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -197,19 +202,17 @@ function Rows({word, fonts, onRemove}: {
     <div className="cmp-rows" ref={root}>
       {fonts.map((f) => (
         <article className="cmp-row" key={f.slug}>
-          <p
-            className = "cmp-word"
-            style     = {{fontFamily: family(f), fontWeight: f.displayWeight}}
-          >
-            <span className="fitin">{word}</span>
-          </p>
+          {state.vertical === "on" ? <FontSpecimen font={f} text={word} state={state} /> :
+            <p className="cmp-word" lang={state.lang ?? "mn"} style={{...specimenStyle(state), fontFamily: family(f), fontWeight: f.displayWeight}}><span className="fitin">{word}</span></p>}
+          {state.vertical !== "on" && <MissingGlyphNotice font={f} text={word} />}
+          <CapabilityBadges font={f} />
           {f.category === "cyrillic" && <p className="coverage-note">{FALLBACK_NOTE}</p>}
           <div className="meta">
             <Link
               className = "name"
               to        = "/font/$slug"
               params    = {{slug: f.slug}}
-              search    = {{ug: wordParam(word)}}
+              search    = {{...state, ug: wordParam(word)}}
             >
               {f.name}
             </Link>
