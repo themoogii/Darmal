@@ -15,6 +15,7 @@ export interface SpecimenSearch {
   lang?: "ru" | "bg" | "sr";
   glyph?: string;
   zoom?: "large";
+  settings?: "on";
 }
 export const FILTERS: {id: CapabilityFilter; label: string}[] = [
   {id: "tugrik", label: "₮ дэмждэг"}, {id: "numero", label: "№ дэмждэг"},
@@ -32,6 +33,7 @@ export function specimenSearch(s: Record<string, unknown>): SpecimenSearch {
     lang: s.lang === "ru" || s.lang === "bg" || s.lang === "sr" ? s.lang : undefined,
     glyph: typeof s.glyph === "string" && GLYPHS.includes(s.glyph) ? s.glyph : undefined,
     zoom: s.zoom === "large" ? "large" : undefined,
+    settings: s.settings === "on" ? "on" : undefined,
   };
 }
 export function support(font: Pick<Font, "capabilities">, key: CapabilityFilter): boolean | null {

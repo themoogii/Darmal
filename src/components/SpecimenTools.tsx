@@ -1,4 +1,4 @@
-import {useEffect} from "react";
+import {useEffect, useId} from "react";
 import {useRouterState} from "@tanstack/react-router";
 import {useMutation, useQueryClient} from "@tanstack/react-query";
 import {useAuth} from "../lib/auth";
@@ -43,47 +43,58 @@ export function CapabilityFilters({state, onChange}: {state: SpecimenSearch; onC
 }
 
 export function SpecimenControls({state, onChange, font}: {state: SpecimenSearch; onChange: Change; font?: Font}) {
+  const panelId = useId();
+  const expanded = state.settings === "on";
+  const summary = [state.locl === "off" && "locl унтраалттай", state.tnum === "on" && "tnum", state.smcp === "on" && "smcp",
+    state.lang && {ru: "Орос", bg: "Болгар", sr: "Серб"}[state.lang]].filter(Boolean).join(" · ");
   return <div className="specimen-tools" role="group" aria-label="Сорьцын тохиргоо">
-    <div className="setting-row" role="group" aria-label="Сорьцын чиглэл">
-      <span className="setting-label">Чиглэл</span>
-      <div className="setting-options">
-        <button className="setting-choice" type="button" aria-pressed={!state.vertical} onClick={() => onChange({vertical: undefined})}>Хэвтээ</button>
-        <button className="setting-choice" type="button" aria-pressed={state.vertical === "on"} onClick={() => onChange({vertical: "on"})}>Босоо · Монгол бичиг</button>
+    <div className="specimen-toolbar">
+      <div className="setting-options specimen-direction" role="group" aria-label="Сорьцын чиглэл">
+        <span className="setting-label">Чиглэл</span>
+        <div className="setting-options">
+          <button className="setting-choice" type="button" aria-pressed={!state.vertical} onClick={() => onChange({vertical: undefined})}>Хэвтээ</button>
+          <button className="setting-choice" type="button" aria-pressed={state.vertical === "on"} onClick={() => onChange({vertical: "on"})}>Босоо · Монгол бичиг</button>
+        </div>
       </div>
+      <button className="sample-choice disclosure-toggle" type="button" aria-expanded={expanded} aria-controls={panelId}
+        onClick={() => onChange({settings: expanded ? undefined : "on"})}>Нэмэлт тохиргоо<span aria-hidden="true">{expanded ? "−" : "+"}</span></button>
     </div>
-    <div className="setting-row" role="group" aria-label="OpenType боломжууд">
-      <span className="setting-label">OpenType</span>
-      <div className="setting-options feature-options">
-        {FEATURE_TAGS.map((tag) => {
-          const available = font ? featureSupport(font.capabilities, tag, state) : null;
-          const on = tag === "locl" ? state.locl !== "off" : state[tag] === "on";
-          return <button className="feature-control" type="button" key={tag} aria-pressed={on && available !== false}
-            disabled={available === false} onClick={() => onChange(tag === "locl" ? {locl: on ? "off" : undefined} : {[tag]: on ? undefined : "on"})}>
-            <span className="feature-copy"><span>{FEATURE_NAMES[tag]} <span className="feature-tag">{tag}</span></span>
-              {font && <span className="feature-status">{statusText(available)}</span>}
-            </span>
-            <span className="feature-switch" aria-hidden="true" />
-          </button>;
-        })}
+    {!expanded && summary && <p className="tool-note settings-summary">Сонголт: {summary}</p>}
+    <div id={panelId} hidden={!expanded}>
+      <div className="setting-row" role="group" aria-label="OpenType боломжууд">
+        <span className="setting-label">OpenType</span>
+        <div className="setting-options feature-options">
+          {FEATURE_TAGS.map((tag) => {
+            const available = font ? featureSupport(font.capabilities, tag, state) : null;
+            const on = tag === "locl" ? state.locl !== "off" : state[tag] === "on";
+            return <button className="feature-control" type="button" key={tag} aria-pressed={on && available !== false}
+              disabled={available === false} onClick={() => onChange(tag === "locl" ? {locl: on ? "off" : undefined} : {[tag]: on ? undefined : "on"})}>
+              <span className="feature-copy"><span>{FEATURE_NAMES[tag]} <span className="feature-tag">{tag}</span></span>
+                {font && <span className="feature-status">{statusText(available)}</span>}
+              </span>
+              <span className="feature-switch" aria-hidden="true" />
+            </button>;
+          })}
+        </div>
       </div>
-    </div>
-    <div className="setting-row" role="group" aria-label="Кирилл хэлний хувилбар">
-      <span className="setting-label">Кирилл хэл</span>
-      <div className="setting-options">
-        {([['mn', 'Монгол'], ['ru', 'Орос'], ['bg', 'Болгар'], ['sr', 'Серб']] as const).map(([lang, label]) =>
-          <button className="setting-choice" key={lang} type="button" aria-pressed={(state.lang ?? "mn") === lang}
-            onClick={() => onChange({lang: lang === "mn" ? undefined : lang})}>{label}</button>)}
+      <div className="setting-row" role="group" aria-label="Кирилл хэлний хувилбар">
+        <span className="setting-label">Кирилл хэл</span>
+        <div className="setting-options">
+          {([['mn', 'Монгол'], ['ru', 'Орос'], ['bg', 'Болгар'], ['sr', 'Серб']] as const).map(([lang, label]) =>
+            <button className="setting-choice" key={lang} type="button" aria-pressed={(state.lang ?? "mn") === lang}
+              onClick={() => onChange({lang: lang === "mn" ? undefined : lang})}>{label}</button>)}
+        </div>
       </div>
-    </div>
-    <div className="setting-row" role="group" aria-label="Турших бичвэр">
-      <span className="setting-label">Сорил</span>
-      <div className="setting-options">
-        <button className="sample-choice" type="button" onClick={() => onChange({vertical: undefined, ug: "1 111,00 ₮ № 25"})}>₮ · Тоо</button>
-        <button className="sample-choice" type="button" onClick={() => onChange({vertical: undefined, ug: "«Өвөл» бгдпт Аа"})}>« » · Кирилл</button>
-        <button className="sample-choice" type="button" onClick={() => onChange({vertical: "on", ug: MONGOLIAN_SAMPLE})}>Монгол бичиг</button>
+      <div className="setting-row" role="group" aria-label="Турших бичвэр">
+        <span className="setting-label">Сорил</span>
+        <div className="setting-options">
+          <button className="sample-choice" type="button" onClick={() => onChange({vertical: undefined, ug: "1 111,00 ₮ № 25"})}>₮ · Тоо</button>
+          <button className="sample-choice" type="button" onClick={() => onChange({vertical: undefined, ug: "«Өвөл» бгдпт Аа"})}>« » · Кирилл</button>
+          <button className="sample-choice" type="button" onClick={() => onChange({vertical: "on", ug: MONGOLIAN_SAMPLE})}>Монгол бичиг</button>
+        </div>
       </div>
+      <p className="tool-note">locl нь сонгосон хэлээс хамаарна. Боломжгүй feature-ийг хөтөч дуурайлган үүсгэхгүй. Шалгаагүй дэмжлэг баталгаатай гэсэн үг биш.</p>
     </div>
-    <p className="tool-note">locl нь сонгосон хэлээс хамаарна. Боломжгүй feature-ийг хөтөч дуурайлган үүсгэхгүй. Шалгаагүй дэмжлэг баталгаатай гэсэн үг биш.</p>
   </div>;
 }
 

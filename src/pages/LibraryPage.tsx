@@ -4,7 +4,7 @@ import {SiteFoot, SiteNav} from "../components/Site";
 import {CapabilityFilters, FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
 import {CATEGORIES, coverageLabel, coverageNote, money, parseList, useFonts} from "../lib/catalog";
 import type {ExplorerSearch} from "../lib/explorer";
-import {matchesNeeds, MONGOLIAN_SAMPLE} from "../lib/specimen";
+import {FILTERS, matchesNeeds, MONGOLIAN_SAMPLE, needed} from "../lib/specimen";
 import {comparisonPicks, togglePick} from "../lib/workflow";
 
 export default function LibraryPage({s, onChange: set}: {
@@ -19,6 +19,8 @@ export default function LibraryPage({s, onChange: set}: {
   const open = s.cats === undefined ? CATEGORIES.map((c) => c.id) : parseList(s.cats);
   const specimen = s.vertical === "on" ? {vertical: "on" as const} : {};
   const sample = s.vertical === "on" ? MONGOLIAN_SAMPLE : "Монгол";
+  const activeFilters = needed(s);
+  const filtersOpen = s.filters === "on";
 
   return <>
     <SiteNav />
@@ -31,17 +33,28 @@ export default function LibraryPage({s, onChange: set}: {
         </div>
       </div>
       <p className="category-intro">Фонтоо хайж, дэмжлэгээр нь шүүгээд сонго. Өөрийн бичвэр болон үсгийн тохиргоог «Үгээр турших» хуудсанд шалгана.</p>
-      <form className="library-search" role="search" onSubmit={(e) => e.preventDefault()}>
-        <label htmlFor="font-search">Фонтын нэрээр хайх</label>
-        <div className="type"><input id="font-search" type="search" value={s.q ?? ""} maxLength={100}
-          placeholder="Фонтын нэр" autoComplete="off" onChange={(e) => set({q: e.target.value || undefined}, true)} /></div>
-      </form>
-      <CapabilityFilters state={s} onChange={set} />
-      <div className="library-preview-choice setting-options" role="group" aria-label="Каталогийн сорьц">
-        <span className="setting-label">Сорьц</span>
-        <button className="setting-choice" type="button" aria-pressed={!s.vertical} onClick={() => set({vertical: undefined})}>Кирилл</button>
-        <button className="setting-choice" type="button" aria-pressed={s.vertical === "on"} onClick={() => set({vertical: "on"})}>Босоо · Монгол бичиг</button>
+      <div className="library-toolbar">
+        <form className="library-search" role="search" onSubmit={(e) => e.preventDefault()}>
+          <label className="sr" htmlFor="font-search">Фонтын нэрээр хайх</label>
+          <div className="type"><input id="font-search" type="search" value={s.q ?? ""} maxLength={100}
+            placeholder="Фонтын нэрээр хайх" autoComplete="off" onChange={(e) => set({q: e.target.value || undefined}, true)} /></div>
+        </form>
+        <button className="sample-choice disclosure-toggle" type="button" aria-expanded={filtersOpen} aria-controls="library-filters"
+          onClick={() => set({filters: filtersOpen ? undefined : "on"})}>
+          Дэмжлэгээр шүүх{activeFilters.length ? ` (${activeFilters.length})` : ""}<span aria-hidden="true">{filtersOpen ? "−" : "+"}</span>
+        </button>
+        <div className="library-preview-choice setting-options" role="group" aria-label="Каталогийн сорьц">
+          <span className="setting-label">Сорьц</span>
+          <button className="setting-choice" type="button" aria-pressed={!s.vertical} onClick={() => set({vertical: undefined})}>Кирилл</button>
+          <button className="setting-choice" type="button" aria-pressed={s.vertical === "on"} onClick={() => set({vertical: "on"})}>Босоо · Монгол бичиг</button>
+        </div>
       </div>
+      <div id="library-filters" hidden={!filtersOpen}><CapabilityFilters state={s} onChange={set} /></div>
+      {!filtersOpen && activeFilters.length > 0 && <div className="active-filter-summary" aria-label="Сонгосон шүүлт">
+        {FILTERS.filter((f) => activeFilters.includes(f.id)).map((filter) => <button key={filter.id} className="sample-choice" type="button"
+          aria-label={`${filter.label} шүүлт хасах`} onClick={() => set({needs: activeFilters.filter((id) => id !== filter.id).join(",") || undefined})}>{filter.label} ×</button>)}
+        <button className="filter-reset" type="button" onClick={() => set({needs: undefined})}>Цэвэрлэх</button>
+      </div>}
       {picks.length > 0 && <section className="shortlist" aria-label="Харьцуулах сонголт">
         <h2>Харьцуулах сонголт</h2>
         <div className="card-actions">
@@ -71,8 +84,7 @@ export default function LibraryPage({s, onChange: set}: {
               <span>{category.label}</span><span className="count">{items.length}</span>
             </button>
             {expanded && <div className="cat-b" id={`category-${category.id}`}>
-              <p className="category-note">{coverageNote(category.id)}</p>
-              {!loading && !failed && !items.length && <p className="category-note">Энэ ангилалд тохирох фонт алга.</p>}
+              <p className="category-note">{!loading && !failed && !items.length ? "Энэ ангилалд тохирох фонт алга." : coverageNote(category.id)}</p>
               {items.map((font) => <article className="fnt" key={font.slug}>
                 <FontSpecimen font={font} text={sample} state={specimen} />
                 <CapabilityBadges font={font} />

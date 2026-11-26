@@ -28,7 +28,8 @@ Pages share data and small components, not one screen with mode branches.
 ## URL and navigation contract
 
 - Library context: `q` (name query, at most 100 characters), `needs`
-  (verified capabilities), `cats` (expanded groups), `view=grid`.
+  (verified capabilities), `cats` (expanded groups), `view=grid`,
+  `filters=on` (expanded support-filter panel).
 - Selected font: `font=<slug>` on the tester; the path slug on font details.
   An explicit unavailable slug produces an unavailable state. Without a slug,
   the tester uses the first actual published font. Library filters never
@@ -37,7 +38,9 @@ Pages share data and small components, not one screen with mode branches.
   `f=slug,slug` for shareable links; on that page it takes precedence over
   `cmp`, and both are synchronized after removals. No seed families are assumed.
 - Tester/comparison: `ug` (up to 24 characters), `vertical`, `locl`, `tnum`,
-  `smcp`, `lang`, `glyph`, `zoom`. `#glyphs` opens the tester at inspection.
+  `smcp`, `lang`, `glyph`, `zoom`, `settings=on` (expanded advanced controls).
+  `#glyphs` opens the tester at inspection. Collapsed panels preserve choices
+  and show their active filters or nondefault settings.
 - Menus and action links carry context across pages. Library previews use a
   fixed common sample and do not overwrite the tester's text or OpenType choices.
 - Name and specimen typing replace the current history entry; deliberate

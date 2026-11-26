@@ -136,3 +136,21 @@ section (`aria-current=location`); exact page matches use `aria-current=page`.
 Search parameters do not affect the active section. Footer links follow the
 same section rules with an underline. Home leaves all six section links
 outlined. Navigation color transitions use the existing pill behavior.
+
+## Compact controls
+
+The library groups name search, the support-filter disclosure and specimen
+direction into one wrapping toolbar. Filters open with `filters=on`; the
+checkbox panel retains its Unicode details and verification note. When the
+panel is closed, applied filters stay visible as removable square actions.
+The comparison shortlist uses the smaller existing spacing tokens.
+
+Tester and comparison controls keep direction visible. OpenType, language,
+special sample actions and their explanations open with `settings=on`.
+Closing the panel preserves all choices and displays a short summary of
+nondefault settings. Expansion survives refresh and navigation through URL
+state. All controls retain the existing minimum 44px touch target.
+
+The new `--library-search-width: 260px` token is the search field's flex basis;
+it can grow or wrap without creating a fixed page column. Remaining layout,
+padding, type and borders use existing tokens. No smaller text is introduced.

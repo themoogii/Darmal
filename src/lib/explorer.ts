@@ -9,6 +9,7 @@ export interface ExplorerSearch extends SpecimenSearch {
   cmp?: string;
   cats?: string;
   q?: string;
+  filters?: "on";
 }
 
 export function explorerSearch(s: Record<string, unknown>): ExplorerSearch {
@@ -19,6 +20,7 @@ export function explorerSearch(s: Record<string, unknown>): ExplorerSearch {
     ug: str(s.ug),
     font: str(s.font) || undefined,
     q: str(s.q)?.slice(0, 100) || undefined,
+    filters: s.filters === "on" ? "on" : undefined,
     view: s.view === "grid" ? "grid" : undefined,
     cmp: str(s.cmp),
     cats: raw === undefined || (raw !== "" && !valid.length) ? undefined : valid.join(","),
