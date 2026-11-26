@@ -1,3 +1,4 @@
+import {CompareToggle} from "../components/CompareToggle";
 import {Link} from "@tanstack/react-router";
 import {ProximityTitle} from "../components/ProximityTitle";
 import {ScriptSwitch} from "../components/ui/ScriptSwitch";
@@ -64,18 +65,6 @@ export default function LibraryPage({s, onChange: set}: {
           aria-label={`${filter.label} шүүлт хасах`} onClick={() => set({needs: activeFilters.filter((id) => id !== filter.id).join(",") || undefined})}>{filter.label} ×</button>)}
         <button className="filter-reset" type="button" onClick={() => set({needs: undefined})}>Цэвэрлэх</button>
       </div>}
-      {picks.length > 0 && <section className="shortlist" aria-label="Харьцуулах сонголт">
-        <h2>Харьцуулах сонголт</h2>
-        <div className="card-actions">
-          {picks.map((slug) => <button className="sample-choice" type="button" key={slug}
-            onClick={() => set({cmp: togglePick(picks, slug)})} aria-label={`${fonts.find((f) => f.slug === slug)?.name ?? "Олдохгүй фонт"} хасах`}>
-            {fonts.find((f) => f.slug === slug)?.name ?? "Олдохгүй фонт"} ×
-          </button>)}
-          <button className="filter-reset" type="button" onClick={() => set({cmp: undefined})}>Бүгдийг цэвэрлэх</button>
-        </div>
-        {available.length < 2 && <p className="tool-note">Харьцуулахын тулд сангаас дор хаяж хоёр фонт сонгоно уу.</p>}
-        {!loading && !failed && picks.length !== available.length && <p className="tool-note">Зарим сонгосон фонт санд байхгүй байна. Сонголтоос хасаж болно.</p>}
-      </section>}
       {loading && <p className="state" role="status">Фонтуудыг ачаалж байна…</p>}
       {failed && <div className="state" role="alert"><p>Фонтын жагсаалт ачаалагдсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
       {!loading && !failed && !filtered.length && <div className="state">
@@ -108,8 +97,8 @@ export default function LibraryPage({s, onChange: set}: {
                   <span className="price">{money(font.price)}</span>
                   <div className="card-actions">
                     <Link className="pill solid" to="/try" search={{...s, font: font.slug}} aria-label={`${font.name} турших`}>Турших ↗</Link>
-                    {picks.includes(font.slug) ? <span className="tool-note">Сонгосон</span> : <button className="sample-choice" type="button"
-                      onClick={() => set({cmp: togglePick(picks, font.slug)})}>Харьцуулахад сонгох</button>}
+                    <CompareToggle name={font.name} selected={picks.includes(font.slug)}
+                      onToggle={() => set({cmp: togglePick(picks, font.slug)})} />
                   </div>
                 </div>
               </article>)}
@@ -117,6 +106,18 @@ export default function LibraryPage({s, onChange: set}: {
           </div>;
         })}
       </div>
+      {picks.length > 0 && <section className="shortlist" aria-label="Харьцуулах сонголт">
+        <h2>Харьцуулах сонголт</h2>
+        <div className="card-actions">
+          {picks.map((slug) => <button className="sample-choice" type="button" key={slug}
+            onClick={() => set({cmp: togglePick(picks, slug)})} aria-label={`${fonts.find((f) => f.slug === slug)?.name ?? "Олдохгүй фонт"} хасах`}>
+            {fonts.find((f) => f.slug === slug)?.name ?? "Олдохгүй фонт"} ×
+          </button>)}
+          <button className="filter-reset" type="button" onClick={() => set({cmp: undefined})}>Бүгдийг цэвэрлэх</button>
+        </div>
+        {available.length < 2 && <p className="tool-note">Харьцуулахын тулд сангаас дор хаяж хоёр фонт сонгоно уу.</p>}
+        {!loading && !failed && picks.length !== available.length && <p className="tool-note">Зарим сонгосон фонт санд байхгүй байна. Сонголтоос хасаж болно.</p>}
+      </section>}
     </main>
     <SiteFoot />
   </>;

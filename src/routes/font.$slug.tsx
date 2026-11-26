@@ -1,3 +1,4 @@
+import {CompareToggle} from "../components/CompareToggle";
 import {useEffect}             from "react";
 import {createFileRoute} from "@tanstack/react-router";
 import {FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
@@ -100,9 +101,9 @@ function FontPage() {
             >
               {font.name} татах
             </a>
-            <button className="pill big" type="button" aria-pressed={picks.includes(slug)} onClick={() => void navigate({
+            <CompareToggle name={font.name} selected={picks.includes(slug)} onToggle={() => void navigate({
               search: (prev) => ({...prev, cmp: togglePick(picks, slug)}), resetScroll: false,
-            })}>{picks.includes(slug) ? "Сонголтоос хасах" : "Харьцуулахад сонгох"}</button>
+            })} />
           </div>
         </div>
 

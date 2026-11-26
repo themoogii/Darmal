@@ -264,10 +264,16 @@ to their references without a second generic “view” action.
 
 Within a font row, the name opens details once. Testing and shortlist actions
 remain specific to that font. The header comparison link owns entry into the
-shortlist comparison; pages do not repeat it. Selected library rows show a
-status, with removal available once in the shortlist. Reference-page shortlisting is
-an in-place toggle. Essential input labels, support information, unavailable
-states and glyph/fallback explanations remain.
+shortlist comparison; pages do not repeat it. Comparison selection uses a
+stable 44px circular icon button in the library,
+tester and reference sheet, with 20px artwork (`--compare-icon-size`). Two
+panels and a plus become a check on orange when selected. The same button
+adds or removes in place, retains keyboard focus and exposes a font-specific
+accessible name, pressed state and custom hover/focus hint. The library's
+removable shortlist follows the catalogue so its first appearance does not
+shift the font rows. The header retains the comparison entry and count.
+Essential input labels, support information, unavailable states and
+glyph/fallback explanations remain.
 
 ## Soft cursor blob and clearer footer audio
 

@@ -230,7 +230,7 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 .active-filter-summary { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-bottom: var(--s4); }
 .disclosure-toggle { display: inline-flex; align-items: center; justify-content: space-between; gap: var(--s3); }
 .disclosure-toggle[aria-expanded="true"] { background: var(--press); border-color: var(--ink); }
-.shortlist { padding: var(--s4); border: var(--line-w) solid var(--ink); border-radius: var(--radius); margin-bottom: var(--s4); }
+.shortlist { margin-top: var(--s5); padding: var(--s4); border: var(--line-w) solid var(--ink); border-radius: var(--radius); margin-bottom: var(--s4); }
 .shortlist h2 { font-size: var(--t-lead); margin-bottom: var(--s4); }
 .shortlist .tool-note { margin-top: var(--s3); }
 .tester-page { padding-block: var(--s6) var(--s7); }
@@ -478,3 +478,40 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
   .home-category-links { gap: var(--s5); }
   .home-notes { gap: var(--s7); }
 }
+
+/* A stable, reversible comparison action shared by all font surfaces. */
+.compare-toggle {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 var(--control-h);
+  width: var(--control-h);
+  height: var(--control-h);
+  padding: 0;
+  border: var(--line-w) solid var(--ink);
+  border-radius: var(--pill);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+.compare-toggle:hover { background: var(--surface); }
+.compare-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.compare-toggle svg { width: var(--compare-icon-size); height: var(--compare-icon-size); flex: none; }
+.compare-toggle-hint {
+  position: absolute;
+  top: calc(100% + var(--s2));
+  right: 0;
+  z-index: 2;
+  width: max-content;
+  max-width: calc(100vw - var(--s7));
+  padding: var(--s1) var(--s3);
+  border-radius: var(--pill);
+  background: var(--ink);
+  color: var(--accent-ink);
+  font: 500 var(--t-small)/1.4 var(--font-body);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+.compare-toggle:is(:hover, :focus-visible) .compare-toggle-hint { opacity: 1; visibility: visible; }

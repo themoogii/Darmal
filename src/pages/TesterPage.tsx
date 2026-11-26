@@ -1,3 +1,4 @@
+import {CompareToggle} from "../components/CompareToggle";
 import {useEffect} from "react";
 import {Link} from "@tanstack/react-router";
 import {ProximityTitle} from "../components/ProximityTitle";
@@ -65,8 +66,8 @@ export default function TesterPage({s, onChange: set}: {
           <p className="coverage-note">{coverageLabel(font.category)}{font.category === "cyrillic" ? `. ${FALLBACK_NOTE}` : ""}</p>
           <div className="acts">
             <Link className="pill" to="/font/$slug" params={{slug: font.slug}} search={state}>Фонтын мэдээлэл, лиценз ↗</Link>
-            <button className="sample-choice" type="button" aria-pressed={picks.includes(font.slug)}
-              onClick={() => set({cmp: togglePick(picks, font.slug)})}>{picks.includes(font.slug) ? "Харьцуулалтаас хасах" : "Харьцуулахад сонгох"}</button>
+            <CompareToggle name={font.name} selected={picks.includes(font.slug)}
+              onToggle={() => set({cmp: togglePick(picks, font.slug)})} />
           </div>
         </>}
       </section>
