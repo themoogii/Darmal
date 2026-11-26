@@ -6,6 +6,7 @@ import forms              from "../styles/forms.css?url";
 import {AuthProvider}     from "../lib/auth";
 import {SiteNav}          from "../components/Site";
 import {SoundProvider} from "../components/SoundControls";
+import {CursorBlob} from "../components/CursorBlob";
 import {
   HeadContent, Link, Outlet, Scripts, createRootRouteWithContext,
 } from "@tanstack/react-router";
@@ -53,7 +54,7 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
   }),
   shellComponent    : Document,
   // The site is open to everyone: sign-in is only asked for on /admin.
-  component         : () => <SoundProvider><AuthProvider><Outlet /></AuthProvider></SoundProvider>,
+  component         : () => <SoundProvider><AuthProvider><Outlet /><CursorBlob /></AuthProvider></SoundProvider>,
   notFoundComponent : () => (
     <>
       <SiteNav />

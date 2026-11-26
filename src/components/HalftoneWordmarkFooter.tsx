@@ -225,7 +225,10 @@ export default function HalftoneWordmarkFooter({
       if (!interactive || reduced || !visible || document.hidden || (e.target as Element).closest("a,button")) return;
       const [x, y] = local(e);
       ring = {x, y, t: performance.now()};
-      if (e.isTrusted) interactionAudio.play("footer-ripple", x / w);
+      if (e.isTrusted) {
+        interactionAudio.activate();
+        interactionAudio.play("footer-ripple", x / w);
+      }
       wake();
     };
     const onMotion = () => {

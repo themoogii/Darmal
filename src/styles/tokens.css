@@ -72,6 +72,17 @@
   --title-proximity-radius: 80px;
   --title-proximity-response: .2;
 
+  /* Soft pointer follower */
+  --cursor-size: 18px;
+  --cursor-fill: #FFFFFF;
+  --cursor-opacity: .75;
+  --cursor-layer: 50;
+  --cursor-response: .2;
+  --cursor-hover-scale: 1.8;
+  --cursor-footer-scale: 2.4;
+  --cursor-press-scale: .75;
+  --cursor-max-stretch: .35;
+
   /* Glyph inspection and vertical specimens */
   --t-glyph: 192px;
   --t-glyph-large: 256px;
