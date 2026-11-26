@@ -227,3 +227,11 @@ range, with 110ms hover plucks and 320ms falling ripple tones. Title ticks
 remain unchanged. Direct footer taps also unlock audio within that gesture,
 while the existing speaker preference, rate limits and background suspension
 continue to apply.
+
+The speaker icon reflects actual audio readiness rather than only the saved
+preference: it offers enable while audio is locked or suspended. Pressing it
+first unlocks audio and plays a distinct 180ms rising confirmation tone;
+pressing again while audio is running mutes it. The global gesture-unlock
+listener skips this button so it cannot unlock and immediately mute on the
+same click. The saved preference still controls automatic reactivation on
+other trusted gestures. Confirmation waits briefly for slower device startup.
