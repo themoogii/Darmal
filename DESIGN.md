@@ -62,9 +62,10 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 ## Цэгэн бичигтэй футер
 - Хуудасны нийтлэг хөл хэсэг `HalftoneWordmarkFooter`: хотын мөр, холбоо барих мэдээлэл, нарийн зураас, «Дээш буцах ↑» товч, доод ирмэгээрээ тайрагдсан аварга «Дармал» цэгэн бичиг. Том бичигт Монгол нэрийг хэрэглэнэ; жижиг мөрөнд хотыг л бичнэ.
 - Дэвсгэр `--bg`, цэг ба бичвэр `--ink`, түлхэгдсэн цэгийн дулаан өнгө `--accent`. Энэ хэсэгт хэвлэлийн нарийн ширхэг болон цэгийн хөдөлгөөнт өнгийг хэрэглэнэ.
-- Нэмэгдсэн token: `--footer-height: 560px` (хамгийн бага өндөр), `--footer-word-space: 420px` (доод бичигт нөөцлөх зайны дээд хэмжээ), `--t-footer: 12px`, `--footer-tracking: .12em`, `--footer-rule-opacity: 24%`. Зай, фонт, хүрээ нь одоогийн token-ууд.
+- Footer height follows its content, with `--footer-word-space: 18vw` (at least `--s8`) reserved for the cropped wordmark. The city, compact phone/hours group and back-to-top button share one desktop row above a thin rule. On phones the city and button share the first row, with contact details directly below. All links retain 44px touch targets; spacing uses existing tokens. `--t-footer: 12px`, `--footer-tracking: .12em`, `--footer-rule-opacity: 24%` remain.
 - Canvas цэг бүрийг үсгийн бүрхэлтийн хэмжээгээр зурна; заагч ойртоход сарниж буцаж тогтоно, дарахад долгион тархана. Харагдахгүй үед болон амарсан үед хөдөлгөөн зогсоно. Хөдөлгөөн багасгах тохиргоотой үед хөдөлгөөнгүй бичиг ба шууд дээш шилжилт хэрэглэнэ.
-- Жижиг дэлгэцэд студийн мөр бүтэн өргөн, холбоосууд хоёр баганатай; футер агуулгадаа тохирч өндөрсөх бөгөөд том бичиг холбоосуудыг халхлахгүй. Хуучин аварга нэртэй хөл хэсгийг орлоно.
+- Contact details wrap as needed on narrow screens; the footer grows with its content and the wordmark stays below the controls.
+- The home library ends with `--s5` bottom spacing to keep the transition into the footer compact.
 
 
 ## Кирилл фонтын хоёр ангилал

@@ -282,11 +282,11 @@ export default function HalftoneWordmarkFooter({
             <ul>{col.links.map((link) => <li key={link.label}><a href={link.href}>{link.label}</a></li>)}</ul>
           </nav>
         ))}
-      </div>
-      <div className="hwf-rule">
-        {backToTop && <button type="button" className="hwf-up" onClick={() => window.scrollTo({
-          top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        })}>Дээш буцах ↑</button>}
+        {backToTop && <div className="hwf-rule">
+          <button type="button" className="hwf-up" onClick={() => window.scrollTo({
+            top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+          })}>Дээш буцах ↑</button>
+        </div>}
       </div>
     </footer>
   );

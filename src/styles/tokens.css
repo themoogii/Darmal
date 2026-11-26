@@ -92,8 +92,7 @@
   --inspection-line: color-mix(in srgb, var(--ink) 18%, transparent);
 
   /* Halftone footer */
-  --footer-height: 560px;
-  --footer-word-space: 420px;
+  --footer-word-space: 18vw;
   --t-footer: 12px;
   --footer-tracking: .12em;
   --footer-rule-opacity: 24%;
