@@ -290,13 +290,15 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 .hwf-brand span { display: block; margin-top: var(--s2); color: var(--ink-muted); }
 .hwf-col h3 { margin: 0 0 var(--s2); font: inherit; font-weight: 500; text-transform: uppercase; color: var(--ink-muted); }
 .hwf-col ul { list-style: none; margin: 0; padding: 0; }
-.hwf-col a, .hwf-up {
+.hwf-col a, .hwf-secondary a, .hwf-up {
   display: inline-flex; align-items: center; min-height: var(--s6); color: inherit;
   text-decoration: none; background: none; border: 0; padding: 0;
   font: inherit; letter-spacing: inherit; cursor: pointer;
 }
-.hwf-col a:hover, .hwf-up:hover { text-decoration: underline; }
-.hwf-col a[aria-current] { text-decoration: underline; font-weight: 600; }
+.hwf-col a:hover, .hwf-secondary a:hover, .hwf-up:hover { text-decoration: underline; }
+.hwf-col a[aria-current], .hwf-secondary a[aria-current] { text-decoration: underline; font-weight: 600; }
+.hwf-secondary { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); font-size: var(--t-small); letter-spacing: normal; }
+.hwf-secondary a { min-height: var(--control-h); border-radius: var(--pill); }
 .hwf-hours { margin-top: var(--s2); color: var(--ink-muted); }
 .hwf-rule {
   position: relative; z-index: 1; display: flex; justify-content: flex-end; align-items: center; gap: var(--s3);

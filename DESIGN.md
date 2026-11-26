@@ -54,7 +54,7 @@ Shadow: flat — сүүдэргүй, зөвхөн 1px хар зураас
 button-primary: хар дэвсгэр #0A0A0A, бичвэр #BEBEBE, 44px өндөр (хаалтад 56px), бүтэн дугуй / hover #2A2A2A / focus 2px #D93A12 хүрээ, 2px зайтай
 button-secondary: тунгалаг, 1px хар хүрээ, бүтэн дугуй / hover дэвсгэр #A9A9A9 / сонгогдсон: хар дэвсгэр, саарал бичвэр
 input: дэвсгэр #C8C8C8, 1px хар хүрээ, бүтэн дугуй, 48px өндөр, 18px/500
-nav: брэндийн нэр зүүн талд 22px/800, баруун талд зургаан дугуй товч; идэвхтэй хэсэг нь хар дүүргэлттэй; утсанд нэг мөрөөр хөндлөн гүйнэ
+nav: брэндийн нэр зүүн талд 22px/800, баруун талд гурван үндсэн дугуй товч; идэвхтэй хэсэг нь хар дүүргэлттэй; утсанд нэг мөрөөр хөндлөн гүйнэ
 item (фонтын мөр): сорьц үг өөрийн фонтоор том, доор нь нэр 20px/600 · Ө/Ү дэмжлэгийн тэмдэглэгээ · 0₮ · «Харьцуулалтад нэмэх»; мөр хооронд 1px хар зураас, өөрийн дэвсгэргүй
 category row: #C8C8C8 самбар, 24px булан, том үсгээр 44px/400, баруун талд тооны дугуй (нээгдсэн үед хар)
 toggle: 1px хүрээтэй дугуй сав, дотор нь хоёр сонголт, идэвхтэй нь #A9A9A9
@@ -82,7 +82,7 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 - Цэсний одоогийн хэсэг `--ink` дэвсгэр, `--bg` бичвэртэй. Бусад холбоос хүрээтэй; hover нь `--press`. «Үгээр турших» холбоос зөвхөн `/try` дээр идэвхтэй.
 - Хуудсууд: нүүр (танилцуулга, ажлын зам, сангийн жишээ), `/try` (бүтэн туршигч), `/fonts` (каталог/шүүлт), `/compare`, `/font/<slug>`, `/submit`, `/login`, `/admin`.
 
-- Дээд болон доод цэсний зургаан холбоос тус бүр өөрийн хуудас нээнэ: «Фонтын сан» `/fonts`, «Үгээр турших» `/try`, «Харьцуулах» `/compare`, «Лиценз» `/license`, «Фонт илгээх» `/submit`, «Холбоо барих» `/contact`. Брэндийн нэр нүүр рүү буцаана.
+- Үндсэн ба нэмэлт цэсний холбоосууд тус бүр өөрийн хуудас нээнэ: «Фонтын сан» `/fonts`, «Үгээр турших» `/try`, «Харьцуулах» `/compare`, «Лиценз» `/license`, «Фонт илгээх» `/submit`, «Холбоо барих» `/contact`. Брэндийн нэр нүүр рүү буцаана.
 - Шинэ хуудсууд одоогийн үсэг, өнгө, зайны token-уудыг хэрэглэнэ. Сан ба турших хуудас тусдаа бүрэлдэхүүнтэй; үг, фонт, хайлт, харагдах байдал, харьцуулах сонголт, нээлттэй ангилал (`cats`) URL-д хадгалагдана. Цэсээр шилжихэд үг ба сонголтууд дамжина.
 
 
@@ -136,7 +136,7 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 - `/try` нь бүтэн үг туршигч, `/fonts` нь каталог/шүүлт. `LibraryPage` ба `TesterPage` тус тусдаа дэлгэц бөгөөд жижиг сорьцын бүрэлдэхүүнүүдийг хуваалцана. Цэсээр өмнөх URL тохиргоо дамжина; нүүрийн ерөнхий танилцуулга тэр тохиргооноос өөрчлөгдөхгүй.
 - Саарал дэвсгэр, хэвлэлийн хар, аварга үг, нарийн зааг, proportional editor-style мөрүүд хэвээр. Шинэ token: `--t-home-hero: clamp(64px,8.5vw,144px)`, `--t-home-signature: clamp(64px,9vw,144px)`, `--t-home-sample: clamp(24px,3vw,44px)`, `--home-project-action-width: 208px` (давтагдсан мөрийн үйлдлийг нэг шугамд барина). Утсанд баганууд нэг мөрийн урсгалд орно. Гол гарчиг ба хэсгийн нэрүүд proximity эффектийг хадгална.
 
-- Нүүрийн hero нь өөрийн `--home-title-weight-rest: 400` суурьтай, proximity үед 900 хүрнэ. `--font-home-signature` нь Inter. Үндсэн хуудсуудын холбоос дээд цэсэнд нэг удаа байрлана. Нүүрт навигацын зургаан холбоос энгийн хүрээтэй; нүүрт одоо байгаа хэрэгслийг идэвхтэй мэт харагдуулахгүй.
+- Нүүрийн hero нь өөрийн `--home-title-weight-rest: 400` суурьтай, proximity үед 900 хүрнэ. `--font-home-signature` нь Inter. Үндсэн хуудсуудын холбоос дээд цэсэнд нэг удаа байрлана. Нүүрт үндсэн цэсний гурван холбоос энгийн хүрээтэй; нүүрт одоо байгаа хэрэгслийг идэвхтэй мэт харагдуулахгүй.
 
 ## Distinct page responsibilities
 
@@ -166,7 +166,7 @@ size tokens or photographic sections are introduced.
 Navigation state follows the page structure: each top-menu link uses the
 same filled current-section style. Font references belong to the library
 section (`aria-current=location`); exact page matches use `aria-current=page`.
-Search parameters do not affect the active section. The footer contains contact information and the halftone wordmark, without a second navigation menu. Home leaves all six section links
+Search parameters do not affect the active section. The footer contains contact information, the halftone wordmark and the secondary license/submission/contact links. Home leaves all three primary links
 outlined. Navigation color transitions use the existing pill behavior.
 
 ## Compact controls
@@ -252,10 +252,14 @@ control-height and typography tokens, including on phones.
 
 ## Concise content and single actions
 
-The header is the only global navigation. The single sound control lives
-in the footer, with no visible on/off sentence. The footer keeps contact
-information, back-to-top and the animated wordmark without repeating
-the menu or a small brand descriptor.
+The public header contains three primary links: library, tester and comparison.
+License, font submission and contact links live once in a compact wrapping
+footer row, using existing spacing, `--t-small` type and 44px link targets.
+Both navigation areas retain URL context and mark their current page.
+The logo returns home; the administration link remains admin-only.
+The single sound control stays in the footer rule row, with no visible on/off
+sentence. Contact information, back-to-top, halftone wordmark and established
+footer height/reserve tokens remain.
 
 Home has no brand/category eyebrow, repeated generic library/test buttons,
 or repeated license/contribution promotions. Project searches and category

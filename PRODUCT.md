@@ -58,9 +58,12 @@ is a separate capability, not a third catalogue group.
 
 ## Content and actions
 
-One global header menu provides page navigation. The footer has contact
-information and back-to-top, without another menu or sound toggle. A single
-speaker icon controls animation sound. Body actions appear once for each
+The header contains the library, tester and comparison links; the logo
+returns home. License, font submission and contact live in a compact footer
+navigation row. Each destination appears in one navigation area. Both areas
+carry the current public font/editor/shortlist context. The administration
+link is visible only to admins. The footer retains contact information,
+back-to-top and its single speaker icon for animation sound. Body actions appear once for each
 purpose; repeated record controls act on different font families. The header
 comparison link uses the current shortlist. Labels and essential support/error
 messages remain accessible while repeated instructional copy is omitted.

@@ -53,11 +53,6 @@ export function SiteNav(props: Props) {
         <Link activeOptions={pageActiveOptions} className="pill page" to="/compare" search={compare}>
           Харьцуулах{n > 0 && <span className="n">· {n}</span>}
         </Link>
-        <Link activeOptions={pageActiveOptions} className="pill page" to="/license" search={shared}>
-          Лиценз
-        </Link>
-        <Link activeOptions={pageActiveOptions} className="pill page" to="/submit" search={shared}>Фонт илгээх</Link>
-        <Link activeOptions={pageActiveOptions} className="pill page" to="/contact" search={shared}>Холбоо барих</Link>
         {user?.role === "admin" && <Link activeOptions={pageActiveOptions} className="pill page" to="/admin" search={{}}>Удирдлага</Link>}
       </nav>
     </header>
@@ -65,6 +60,7 @@ export function SiteNav(props: Props) {
 }
 
 export function SiteFoot(props: Props & {hideContact?: boolean}) {
+  const {shared} = useLinks(props);
   return (
     <HalftoneWordmarkFooter actions={<SoundToggle />}>
       {!props.hideContact && <nav className="hwf-col" aria-label="Холбогдох утас">
@@ -74,6 +70,11 @@ export function SiteFoot(props: Props & {hideContact?: boolean}) {
         </ul>
         <p className="hwf-hours">Даваа–Баасан<br />10:00–19:00</p>
       </nav>}
+      <nav className="hwf-secondary" aria-label="Нэмэлт цэс">
+        <Link activeOptions={pageActiveOptions} to="/license" search={shared}>Лиценз</Link>
+        <Link activeOptions={pageActiveOptions} to="/submit" search={shared}>Фонт илгээх</Link>
+        <Link activeOptions={pageActiveOptions} to="/contact" search={shared}>Холбоо барих</Link>
+      </nav>
     </HalftoneWordmarkFooter>
   );
 }
