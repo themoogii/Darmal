@@ -71,8 +71,8 @@
   --script-switch-thumb-size: 26px;
   --script-switch-travel: 85px;
   --script-switch-off: #3C3C3C;
-  --script-switch-on: #0E6EB8;
-  --script-switch-focus: #2196F3;
+  --script-switch-on: var(--accent);
+  --script-switch-focus: var(--accent);
   --script-switch-duration: .4s;
   --font-script-switch: Verdana, sans-serif;
   --t-script-switch: 10px;
