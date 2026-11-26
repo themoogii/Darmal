@@ -1,5 +1,5 @@
 import {createFileRoute} from "@tanstack/react-router";
-import ExplorerPage from "../pages/ExplorerPage";
+import TesterPage from "../pages/TesterPage";
 import {explorerSearch, type ExplorerSearch} from "../lib/explorer";
 
 export const Route = createFileRoute("/try")({
@@ -16,5 +16,5 @@ function Page() {
     replace,
     resetScroll: false,
   });
-  return <ExplorerPage s={s} onChange={set} mode="try" />;
+  return <TesterPage s={s} onChange={set} />;
 }

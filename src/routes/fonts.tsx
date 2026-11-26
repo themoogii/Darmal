@@ -1,5 +1,5 @@
 import {createFileRoute} from "@tanstack/react-router";
-import ExplorerPage from "../pages/ExplorerPage";
+import LibraryPage from "../pages/LibraryPage";
 import {explorerSearch, type ExplorerSearch} from "../lib/explorer";
 
 export const Route = createFileRoute("/fonts")({
@@ -16,5 +16,5 @@ function Page() {
     replace,
     resetScroll: false,
   });
-  return <ExplorerPage s={s} onChange={set} mode="fonts" />;
+  return <LibraryPage s={s} onChange={set} />;
 }

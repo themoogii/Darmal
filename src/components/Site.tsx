@@ -1,7 +1,8 @@
 import {Link, useSearch, useParams, useRouterState} from "@tanstack/react-router";
 import HalftoneWordmarkFooter from "./HalftoneWordmarkFooter";
-import {parseList, str, wordParam} from "../lib/catalog";
+import {str, wordParam} from "../lib/catalog";
 import {explorerSearch} from "../lib/explorer";
+import {comparisonPicks} from "../lib/workflow";
 
 // The menu at the top and the close at the foot — the same on every page.
 
@@ -17,9 +18,9 @@ function useLinks({word, cmp}: Props) {
   const state = explorerSearch(current);
   const route = useParams({strict: false}) as {slug?: string};
   const ug = word === undefined ? state.ug : wordParam(word);
-  const picks = cmp ?? parseList(str(current.cmp) ?? str(current.f));
+  const picks = cmp ?? comparisonPicks({cmp: state.cmp, f: str(current.f)});
   const shared = {...state, font: route.slug ?? state.font, ug, cmp: picks.length ? picks.join(",") : undefined};
-  const compare = {...state, ug, f: picks.length ? picks.join(",") : undefined};
+  const compare = {...shared, f: picks.join(",")};
   return {shared, compare, count: picks.length};
 }
 

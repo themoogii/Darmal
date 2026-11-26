@@ -12,7 +12,7 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
   // ranking, popularity claims or hardcoded families when the owner replaces it.
   const preview = [...new Set([0, Math.floor(fonts.length / 2), fonts.length - 1])]
     .map((i) => fonts[i]).filter(Boolean);
-  const browse = {...state, needs: undefined, cats: undefined};
+  const browse = {...state, q: undefined, needs: undefined, cats: undefined};
 
   return <>
     <SiteNav />

@@ -1,24 +1,19 @@
 import {useEffect}             from "react";
 import {Link, createFileRoute} from "@tanstack/react-router";
-import {SpecimenControls, FontSpecimen, GlyphInspector, CapabilityBadges} from "../components/SpecimenTools";
-import {specimenSearch, specimenStyle, specimenWord, type SpecimenSearch} from "../lib/specimen";
+import {FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
+import {specimenStyle} from "../lib/specimen";
+import {explorerSearch} from "../lib/explorer";
+import {comparisonPicks} from "../lib/workflow";
+import {ProximityTitle} from "../components/ProximityTitle";
 import {SiteFoot, SiteNav}     from "../components/Site";
 import {
-  coverageLabel, FALLBACK_NOTE, DEFAULT_WORD, MAX_WORD, PRESETS, catLabel, family, money, shownWord, str,
-  useFonts, wordParam,
+  coverageLabel, FALLBACK_NOTE, catLabel, family, money, useFonts,
 } from "../lib/catalog";
 import type {Font} from "../server/types";
 
-// One font: your word in it, every weight, the whole Mongolian alphabet.
-interface FontSearch extends SpecimenSearch {
-  ug? : string;
-}
-
+// Reference sheet. Editing and glyph inspection live on /try.
 export const Route = createFileRoute("/font/$slug")({
-  validateSearch : (s: Record<string, unknown>): FontSearch => ({
-    ...specimenSearch(s),
-    ug: str(s.ug),
-  }),
+  validateSearch : explorerSearch,
   component      : FontPage,
 });
 
@@ -29,7 +24,7 @@ const DIGITS = "0123456789 ₮ № « » — ?!";
 /** Bring in every weight of this one family; the site loads one of each. */
 function useAllWeights(font: Font | undefined) {
   useEffect(() => {
-    if (!font || font.weights.length < 2) return;
+    if (!font || font.weights.length < 2 || !font.sourceUrl.startsWith("https://fonts.google.com/specimen/")) return;
     const link = document.createElement("link");
     link.rel   = "stylesheet";
     link.href  = "https://fonts.googleapis.com/css2?family=" +
@@ -43,22 +38,18 @@ function useAllWeights(font: Font | undefined) {
 function FontPage() {
   const {slug}   = Route.useParams();
   const s        = Route.useSearch();
-  const navigate = Route.useNavigate();
   const {fonts, loading, failed, retry} = useFonts();
   const font  = fonts.find((f) => f.slug === slug);
-  const typed = specimenWord(s, s.ug, DEFAULT_WORD).slice(0, MAX_WORD);
-  const word  = shownWord(typed);
+  const state = {...s, font: slug};
+  const picks = comparisonPicks(s);
+  const shortlist = [...new Set([...picks, slug])].join(",");
+  const word = "Монгол";
   useAllWeights(font);
-
-  const set = (patch: FontSearch, replace = false) => void navigate({
-    search: (prev) => ({...prev, ...patch}), replace, resetScroll: false,
-  });
-  const setWord = (w: string) => set({ug: wordParam(w)}, true);
 
   if (!font) {
     return (
       <>
-        <SiteNav word={word} />
+        <SiteNav />
         <main className="wrap">
           {loading && <p className="state">Фонтыг ачаалж байна…</p>}
           {failed && (
@@ -74,51 +65,24 @@ function FontPage() {
             <div className="state">
               Ийм фонт санд алга.
               <br />
-              <Link className="pill" to="/fonts">Фонтын сан</Link>
+              <Link className="pill" to="/fonts" search={state}>Фонтын сан</Link>
             </div>
           )}
         </main>
-        <SiteFoot word={word} />
+        <SiteFoot />
       </>
     );
   }
 
-  const other = slug === "inter" ? "literata" : "inter";
   return (
     <>
-      <SiteNav word={word} />
+      <SiteNav />
       <main>
-        <div className="wrap hero">
-          <FontSpecimen font={font} text={word} state={s} hero tag="h1" />
-          <div className="controls">
-            <form className="type" onSubmit={(e) => e.preventDefault()}>
-              <label className="sr" htmlFor="ug">Өөрийн үгээ бич</label>
-              <input
-                id           = "ug"
-                type         = "text"
-                value        = {typed}
-                maxLength    = {MAX_WORD}
-                placeholder  = "Үгээ энд бич"
-                autoComplete = "off"
-                spellCheck   = {false}
-                onChange     = {(e) => setWord(e.target.value)}
-              />
-            </form>
-            <div className="pills words" role="group" aria-label="Бэлэн үгс">
-              {PRESETS.map((w) => (
-                <button
-                  key          = {w}
-                  className    = "pill"
-                  type         = "button"
-                  aria-pressed = {w === word}
-                  onClick      = {() => setWord(w)}
-                >
-                  {w}
-                </button>
-              ))}
-            </div>
-          </div>
-          <SpecimenControls state={s} onChange={set} font={font} />
+        <div className="wrap hero reference-page">
+          <Link className="home-text-link" to="/fonts" search={state}>← Фонтын сан</Link>
+          <ProximityTitle as="h1" className="h2">{font.name}</ProximityTitle>
+          <p className="category-intro">Гэр бүл, зузаан, үсгийн дэмжлэг, лицензийн мэдээлэл.</p>
+          <FontSpecimen font={font} text={word} state={{}} hero />
           <CapabilityBadges font={font} />
           <div className="fact">
             <span>
@@ -133,8 +97,10 @@ function FontPage() {
           </div>
           {font.category === "cyrillic" && <p className="coverage-note">{FALLBACK_NOTE}</p>}
           <div className="acts">
+            <Link className="pill solid big" to="/try" search={state}>Өөрийн үгээр турших ↗</Link>
+            <Link className="pill big" to="/try" search={state} hash="glyphs">Глиф шалгах</Link>
             <a
-              className = "pill solid big"
+              className = "pill big"
               href      = {font.sourceUrl}
               target    = "_blank"
               rel       = "noopener noreferrer"
@@ -143,15 +109,13 @@ function FontPage() {
             </a>
             <Link
               className = "pill big"
-              to        = "/compare"
-              search    = {{...s, ug: wordParam(word), f: `${slug},${other}`}}
+              to        = "/fonts"
+              search    = {{...state, cmp: shortlist}}
             >
-              Харьцуулалтад нэмэх
+              {picks.includes(slug) ? "Харьцуулах сонголтоо үзэх" : "Харьцуулахад сонгох"}
             </Link>
           </div>
         </div>
-
-        <div className="wrap"><GlyphInspector font={font} state={s} onChange={set} /></div>
 
         <section className="wrap weights" id="zuzaan">
           <h2>Зузаанууд</h2>
@@ -159,7 +123,7 @@ function FontPage() {
           {font.weights.map((w) => (
             <div className="wrow" key={w}>
               <span className="w">{w}</span>
-              <FontSpecimen font={font} text={word} state={s} weight={w} />
+              <FontSpecimen font={font} text={word} state={{}} weight={w} />
             </div>
           ))}
         </section>
@@ -167,7 +131,7 @@ function FontPage() {
         <section className="abc">
           <div
             className = "wrap"
-            style     = {{...specimenStyle(s), fontFamily: family(font), fontWeight: 400}}
+            style     = {{...specimenStyle({}), fontFamily: family(font), fontWeight: font.displayWeight}}
           >
             <h2 style={{fontFamily: "var(--font-display)"}}>Цагаан толгой</h2>
             {font.category === "cyrillic" && <p className="abc-note">{FALLBACK_NOTE}</p>}
@@ -177,7 +141,7 @@ function FontPage() {
           </div>
         </section>
 
-        <SiteFoot word={word} />
+        <SiteFoot />
       </main>
     </>
   );

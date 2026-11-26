@@ -1,0 +1,51 @@
+# Darmal page structure
+
+Darmal helps designers discover a font, verify it with Mongolian text and
+symbols, compare candidates, then check its license and source.
+
+| Page | Primary question | Actions and next steps |
+| --- | --- | --- |
+| Home `/` | What is Darmal and where should I start? | Project-specific library searches, catalogue previews, tester and contribution links. |
+| Library `/fonts` | Which fonts meet my requirements? | Name search, verified support filters, two Cyrillic groups, fixed specimens, shortlist. Open a font in the tester or its reference sheet. |
+| Tester `/try` | Does this one font work for my text? | Edit text, change OpenType/language/direction settings, inspect glyphs, step through actual published fonts. Return to the library to browse. |
+| Font `/font/<slug>` | What does this family include and how can I use it? | Family, coverage, weights, alphabet, license and source. Continue to testing, or add it to the shortlist and return to the library. |
+| Compare `/compare` | Which of my candidates works best? | Display explicitly selected fonts with the same text, settings and size. Remove candidates, test one further, or return to the library to add more. Share the URL. |
+| License `/license` | What usage rights should I check? | General guidance; the chosen font's source remains authoritative. |
+| Submit `/submit` | How do I contribute a font? | Submit a font for review. |
+| Contact `/contact` | How do I contact Darmal? | Contact information. |
+
+## Main journeys
+
+- Home → project search → library → tester → font reference → source.
+- Library → shortlist at least two fonts → compare → test a candidate → reference.
+- Home → submit a font → review by the administrator.
+
+Discovery controls belong to the library. Editing and close-up inspection
+belong to the tester. Reference content belongs to the font page. Comparison
+shares editing primitives with the tester, applying them to every chosen row.
+Pages share data and small components, not one screen with mode branches.
+
+## URL and navigation contract
+
+- Library context: `q` (name query, at most 100 characters), `needs`
+  (verified capabilities), `cats` (expanded groups), `view=grid`.
+- Selected font: `font=<slug>` on the tester; the path slug on font details.
+  An explicit unavailable slug produces an unavailable state. Without a slug,
+  the tester uses the first actual published font. Library filters never
+  change which font an explicit tester link opens.
+- Shortlist: `cmp=slug,slug`, retained across public pages. Comparison accepts
+  `f=slug,slug` for shareable links; on that page it takes precedence over
+  `cmp`, and both are synchronized after removals. No seed families are assumed.
+- Tester/comparison: `ug` (up to 24 characters), `vertical`, `locl`, `tnum`,
+  `smcp`, `lang`, `glyph`, `zoom`. `#glyphs` opens the tester at inspection.
+- Menus and action links carry context across pages. Library previews use a
+  fixed common sample and do not overwrite the tester's text or OpenType choices.
+- Name and specimen typing replace the current history entry; deliberate
+  filter, category, font and shortlist changes create history entries.
+- Refresh and shared links restore the same state. Unknown filter values
+  are ignored. Missing shortlist entries are explained and removable.
+
+Support filters only accept verified positive metadata. An unchecked font
+is not presented as supported. The two groups remain Cyrillic with full
+Ө/ө/Ү/ү support and Cyrillic without full support; traditional Mongolian
+is a separate capability, not a third catalogue group.

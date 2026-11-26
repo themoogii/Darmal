@@ -2,11 +2,13 @@ import {ProximityTitle} from "../components/ProximityTitle";
 import {useCallback, useLayoutEffect, useRef, useState} from "react";
 import {Link, createFileRoute, useRouterState} from "@tanstack/react-router";
 import {SpecimenControls, FontSpecimen, CapabilityBadges, MissingGlyphNotice} from "../components/SpecimenTools";
-import {specimenSearch, specimenStyle, specimenWord, type SpecimenSearch} from "../lib/specimen";
+import {specimenStyle, specimenWord} from "../lib/specimen";
+import {explorerSearch, type ExplorerSearch} from "../lib/explorer";
+import {comparisonPicks, togglePick} from "../lib/workflow";
 import {useRefit}          from "../components/FitWord";
 import {SiteFoot, SiteNav} from "../components/Site";
 import {
-  coverageLabel, FALLBACK_NOTE, DEFAULT_WORD, MAX_WORD, PRESETS, catLabel, family, money, parseList,
+  coverageLabel, FALLBACK_NOTE, DEFAULT_WORD, MAX_WORD, PRESETS, catLabel, family, money,
   shownWord, str, useFonts, wordParam,
 } from "../lib/catalog";
 import type {Font} from "../server/types";
@@ -14,19 +16,17 @@ import type {Font} from "../server/types";
 // Харьцуулах: one word in the chosen fonts, one under another at the SAME
 // size, so the difference is the fonts' own. The address holds the word and
 // the fonts — that address is the link a person sends.
-interface CompareSearch extends SpecimenSearch {
-  ug? : string;
+interface CompareSearch extends ExplorerSearch {
   f?  : string;
 }
 
-const DEFAULT_PICK = ["inter", "literata"];
-
 export const Route = createFileRoute("/compare")({
-  validateSearch : (s: Record<string, unknown>): CompareSearch => ({
-    ...specimenSearch(s),
-    ug : str(s.ug),
-    f  : str(s.f),
-  }),
+  validateSearch : (raw: Record<string, unknown>): CompareSearch => {
+    const state = explorerSearch(raw);
+    const csv = comparisonPicks({f: str(raw.f), cmp: state.cmp}).join(",");
+    return {...state, cmp: csv || undefined, f: csv};
+  },
+  head: () => ({meta: [{title: "Харьцуулах — Дармал (Darmal)"}]}),
   component      : Compare,
 });
 
@@ -40,7 +40,7 @@ function Compare() {
   const {fonts, loading, failed, retry} = useFonts();
   const typed = specimenWord(s, s.ug, DEFAULT_WORD).slice(0, MAX_WORD);
   const word  = shownWord(typed);
-  const picks = s.f === undefined ? DEFAULT_PICK : parseList(s.f);
+  const picks = comparisonPicks(s);
   const shown = picks
     .map((slug) => fonts.find((f) => f.slug === slug))
     .filter((f): f is Font => !!f);
@@ -55,11 +55,9 @@ function Compare() {
     replace,
     resetScroll : false,
   });
-  const toggle = (slug: string) => {
-    const next = picks.includes(slug)
-      ? picks.filter((x) => x !== slug)
-      : [...picks, slug];
-    set({f: next.join(",")});
+  const remove = (slug: string) => {
+    const csv = togglePick(picks, slug);
+    set({f: csv ?? "", cmp: csv});
   };
   const copy = async () => {
     try {
@@ -73,11 +71,13 @@ function Compare() {
 
   return (
     <>
-      <SiteNav word={word} cmp={picks} />
+      <SiteNav cmp={picks} />
       <main>
         <div className="wrap page-head">
           <ProximityTitle as="h1" className="h2">Харьцуулах</ProximityTitle>
-          <div className="controls">
+          <p className="category-intro">Сангаас сонгосон фонтуудаа ижил бичвэр, ижил хэмжээгээр харьцуул.</p>
+          <div className="acts"><Link className="pill" to="/fonts" search={s}>Сангаас фонт нэмэх ↗</Link></div>
+          {shown.length > 0 && <div className="controls">
             <form className="type" onSubmit={(e) => e.preventDefault()}>
               <label className="sr" htmlFor="ug">Өөрийн үгээ бич</label>
               <input
@@ -104,28 +104,11 @@ function Compare() {
                 </button>
               ))}
             </div>
-            <div
-              className  = "pills fonts"
-              role       = "group"
-              aria-label = "Харьцуулах фонтууд"
-            >
-              {fonts.map((f) => (
-                <button
-                  key          = {f.slug}
-                  className    = "pill"
-                  type         = "button"
-                  aria-pressed = {picks.includes(f.slug)}
-                  onClick      = {() => toggle(f.slug)}
-                >
-                  {f.name}
-                </button>
-              ))}
-            </div>
-          </div>
+          </div>}
         </div>
 
         <div className="wrap">
-          <SpecimenControls state={s} onChange={set} />
+          {shown.length > 0 && <SpecimenControls state={s} onChange={set} />}
           {loading && <p className="state">Фонтуудыг ачаалж байна…</p>}
           {failed && (
             <div className="state" role="alert">
@@ -136,12 +119,19 @@ function Compare() {
               </button>
             </div>
           )}
-          {!loading && !failed && shown.length === 0 && (
+          {!loading && !failed && shown.length < 2 && (
             <p className="state">
-              Дээрх фонтуудаас хоёрыг сонгоход энд зэрэгцэж гарна.
+              Харьцуулахын тулд сангаас дор хаяж хоёр фонт сонгоно уу.
             </p>
           )}
-          <Rows word={word} fonts={shown} onRemove={toggle} state={s} />
+          {!loading && !failed && picks.length > shown.length && <div className="state">
+            <p>Зарим сонгосон фонт санд байхгүй байна.</p>
+            <button className="filter-reset" type="button" onClick={() => {
+              const csv = shown.map((f) => f.slug).join(",");
+              set({f: csv, cmp: csv || undefined});
+            }}>Олдохгүй сонголтыг хасах</button>
+          </div>}
+          <Rows word={word} fonts={shown} onRemove={remove} state={s} />
 
           {shown.length > 0 && (
             <div className="share">
@@ -165,7 +155,7 @@ function Compare() {
           )}
         </div>
 
-        <SiteFoot word={word} cmp={picks} />
+        <SiteFoot cmp={picks} />
       </main>
     </>
   );
@@ -175,7 +165,7 @@ function Rows({word, fonts, onRemove, state}: {
   word     : string;
   fonts    : Font[];
   onRemove : (slug: string) => void;
-  state    : SpecimenSearch;
+  state    : CompareSearch;
 }) {
   const root = useRef<HTMLDivElement>(null);
 
@@ -213,13 +203,14 @@ function Rows({word, fonts, onRemove, state}: {
               className = "name"
               to        = "/font/$slug"
               params    = {{slug: f.slug}}
-              search    = {{...state, ug: wordParam(word)}}
+              search    = {{...state, font: f.slug}}
             >
               {f.name}
             </Link>
             <span>{catLabel(f.category)}</span>
             <span className="ok">{coverageLabel(f.category)}</span>
             <span className="price">{money(f.price)}</span>
+            <Link className="pill" to="/try" search={{...state, font: f.slug}}>Турших ↗</Link>
             <button
               className = "pill"
               type      = "button"

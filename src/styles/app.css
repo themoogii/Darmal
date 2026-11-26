@@ -199,7 +199,22 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 /* Цэсний тусдаа хуудсууд */
 .explorer-title { padding-top: var(--s6); margin-bottom: var(--s4); }
 .catalogue-page, .license-page { padding-top: var(--s6); }
-.catalogue-input { margin-bottom: var(--s5); }
+.catalogue-page { padding-bottom: var(--s8); }
+.library-search { display: grid; gap: var(--s2); margin-block: var(--s5); }
+.library-search label { font-size: var(--t-small); font-weight: 500; }
+.library-search .type input { border-radius: 0; padding-inline: var(--s4); }
+.library-preview-choice { padding-block: var(--s4) var(--s5); }
+.shortlist { padding: var(--s5); border: var(--line-w) solid var(--ink); margin-bottom: var(--s5); }
+.shortlist h2 { font-size: var(--t-lead); margin-bottom: var(--s4); }
+.shortlist .tool-note { margin-top: var(--s3); }
+.tester-page { padding-block: var(--s6) var(--s7); }
+.tester-page .explorer-title { padding-top: 0; }
+.tester-selection { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s4); padding-block: var(--s5); border-bottom: var(--line-w) solid var(--ink); margin-bottom: var(--s5); }
+.tester-selection h2 { font-size: var(--t-row); margin-top: var(--s2); }
+.reference-page { padding-top: var(--s6); }
+.reference-page h1 { margin-top: var(--s5); }
+.catalogue-page .fnt { min-width: 0; }
+.catalogue-page .card-actions > * { white-space: normal; line-height: 1.3; padding-block: var(--s2); }
 .license-page h1 { margin-bottom: var(--s6); }
 .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6); }
 @media (max-width: 760px) {

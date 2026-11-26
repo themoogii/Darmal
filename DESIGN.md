@@ -56,7 +56,7 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 - Хуудсууд: нүүр (танилцуулга, ажлын зам, сангийн жишээ, лиценз/илгээх урилга), `/try` (бүтэн туршигч), `/fonts` (каталог/шүүлт), `/compare`, `/font/<slug>`, `/submit`, `/login`, `/admin`.
 
 - Дээд болон доод цэсний зургаан холбоос тус бүр өөрийн хуудас нээнэ: «Фонтын сан» `/fonts`, «Үгээр турших» `/try`, «Харьцуулах» `/compare`, «Лиценз» `/license`, «Фонт илгээх» `/submit`, «Холбоо барих» `/contact`. Брэндийн нэр нүүр рүү буцаана.
-- Шинэ хуудсууд одоогийн үсэг, өнгө, зайны token-уудыг хэрэглэнэ. Сан ба турших хуудас нүүртэй ижил сорьцын бүрэлдэхүүнтэй; үг, фонт, харагдах байдал, харьцуулах сонголт, нээлттэй ангилал (`cats`) URL-д хадгалагдана. Цэсээр шилжихэд үг ба сонголтууд дамжина.
+- Шинэ хуудсууд одоогийн үсэг, өнгө, зайны token-уудыг хэрэглэнэ. Сан ба турших хуудас тусдаа бүрэлдэхүүнтэй; үг, фонт, хайлт, харагдах байдал, харьцуулах сонголт, нээлттэй ангилал (`cats`) URL-д хадгалагдана. Цэсээр шилжихэд үг ба сонголтууд дамжина.
 
 
 ## Цэгэн бичигтэй футер
@@ -105,7 +105,27 @@ Don't: өнгөт талбар, градиент, сүүдэр, хээ чимэ�
 - «Ажлаасаа эхэл»: дэлгэц/санхүү → ₮ + №, хэвлэл/редакц → « », Монгол бичиг/брэнд → traditional + vertical гэсэн бодит шүүлт ба сорьцын бичвэртэй холбоосууд. Эдгээр нь хэрэглэх ажлын зам, фонтын шинэ ангилал биш.
 - «Сангаас нэг харц» нь сангийн өөрийн дарааллаас эх/дунд/сүүлийн давхцаагүй гурван нийтлэгдсэн фонтыг харуулна. Нэр, native ₮ болон Ө/Ү дэмжлэг нь бодит мөрөөс; алдартай/шинэ/кураторын сонголт гэж зохиохгүй. Хоёр кирилл ангиллын шууд холбоос, лиценз ба фонт илгээх урилга дагалдана. Хоосон/алдаатай санг бодит төлөвөөр харуулна.
 - Нүүрийн санхүү/хашилтын бичвэр нь интерфэйсийн Onest жишээ, Өө/Үү/₮ тууз нь гурван глиф нь өөрт нь байдаг Inter 900 лавлах, Монгол бичгийн мөр нь Noto Sans Mongolian лавлах. Сан дахь фонтын дэмжлэг гэж ойлгуулахгүй. Фонтын гурван жишээнд суурь кирилл «Монгол» үгийг өөрийн фонтоор харуулна.
-- `/try` нь бүтэн үг туршигч, `/fonts` нь каталог/шүүлт. `ExplorerPage` зөвхөн энэ хоёр хэрэгслийн хуудсыг хуваалцана. Цэсээр өмнөх URL тохиргоо дамжина; нүүрийн ерөнхий танилцуулга тэр тохиргооноос өөрчлөгдөхгүй.
+- `/try` нь бүтэн үг туршигч, `/fonts` нь каталог/шүүлт. `LibraryPage` ба `TesterPage` тус тусдаа дэлгэц бөгөөд жижиг сорьцын бүрэлдэхүүнүүдийг хуваалцана. Цэсээр өмнөх URL тохиргоо дамжина; нүүрийн ерөнхий танилцуулга тэр тохиргооноос өөрчлөгдөхгүй.
 - Саарал дэвсгэр, хэвлэлийн хар, аварга үг, нарийн зааг, proportional editor-style мөрүүд хэвээр. Шинэ token: `--t-home-hero: clamp(64px,8.5vw,144px)`, `--t-home-signature: clamp(64px,9vw,144px)`, `--t-home-sample: clamp(24px,3vw,44px)`, `--home-project-action-width: 208px` (давтагдсан мөрийн үйлдлийг нэг шугамд барина). Утсанд баганууд нэг мөрийн урсгалд орно. Гол гарчиг ба хэсгийн нэрүүд proximity эффектийг хадгална.
 
 - Нүүрийн hero нь өөрийн `--home-title-weight-rest: 400` суурьтай, proximity үед 900 хүрнэ. `--font-home-signature` нь Inter. Үндсэн үйлдлүүд тайлбарын яг доор байрлана; утсанд хоёулаа ижил бүтэн өргөнтэй. Нүүрт навигацын «Үгээр турших» холбоос энгийн хүрээтэй байж, «Санг нээх» үндсэн үйлдлийг тодруулна; нүүрт одоо байгаа хэрэгслийг идэвхтэй мэт харагдуулахгүй.
+
+## Distinct page responsibilities
+
+`PRODUCT.md` defines the page map and navigation contract. `/fonts` is a
+library with a labeled name search, the existing checkbox support panel,
+fixed common specimens and a removable comparison shortlist. Its search
+field and shortlist actions have square corners; round pills connect pages.
+The library offers Cyrillic or vertical traditional-script card previews,
+but no text editor, OpenType controls or glyph inspector.
+
+`/try` is a single-font workbench: a prominent selected family, previous/next
+controls, text editor, specimen settings and glyph inspection. It has no
+catalogue filters or duplicate font list. `/font/<slug>` is a reference sheet
+with static specimens, weights, alphabet, coverage and source/license actions.
+`/compare` uses only explicitly selected families and links to the library
+for additions. Each page explains its purpose in one short introduction.
+
+The library search, shortlist, selected-family row and reference spacing use
+existing type, spacing, border, surface and control tokens. No new palette,
+size tokens or photographic sections are introduced.
