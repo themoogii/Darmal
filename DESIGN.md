@@ -167,3 +167,23 @@ Filters remain distinct through native checkbox semantics, circular checked
 markers, labels and grouped panels. Direction and language choices use
 rounded selected fills and borders. Compact toolbars, disclosure behavior,
 44px touch targets and current-page navigation states are preserved.
+
+## Interaction sounds
+
+Title proximity uses a short, quiet type-like tick when the nearest active
+glyph changes. The halftone footer adds sparse low plucks near moving dots
+and a deeper falling spring tone on ripple clicks or taps. Sounds are
+synthesized with Web Audio; there are no downloaded samples or ambient loops.
+
+A rounded «Дуу» control sits beside the brand and in the footer. Both controls
+share one state, remember the visitor's device preference, and stop active
+voices immediately when muted. Sound starts only after a trusted click, tap
+or key gesture; initial page rendering and pointer movement cannot unlock it.
+Hidden tabs suspend audio; static reduced-motion title/footer effects do not
+emit animation cues. Enabling sound explicitly plays one short confirmation.
+
+Cue envelopes last 55–240ms with a low master level. Per-effect and shared
+rate limits prevent bursts; ripple clicks take priority over pointer sounds.
+Finished voices disconnect, and the root provider closes audio on cleanup.
+The identity row and sound controls use existing rounded shape, spacing,
+control-height and typography tokens, including on phones.

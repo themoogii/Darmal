@@ -1,4 +1,5 @@
 import {useEffect, useMemo, useRef, type RefObject} from "react";
+import {interactionAudio} from "../../lib/interaction-audio";
 
 type Axis = {tag: string; from: number; to: number};
 interface Props {
@@ -52,6 +53,7 @@ export function VariableFontCursorProximity({
     let raf = 0, lastTime = 0;
     let cursor: {x: number; y: number} | null = null;
     let centres: {x: number; y: number}[] = [];
+    let soundLetter = -1;
     const current = letters.map(() => 0);
     const targets = letters.map(() => 0);
 
@@ -62,7 +64,7 @@ export function VariableFontCursorProximity({
     };
     const stop = () => {cancelAnimationFrame(raf); raf = 0; lastTime = 0;};
     const reset = () => {
-      stop(); cursor = null;
+      stop(); cursor = null; soundLetter = -1;
       current.fill(0); targets.fill(0);
       glyphs.forEach((el) => el.style.removeProperty("font-variation-settings"));
     };
@@ -92,10 +94,21 @@ export function VariableFontCursorProximity({
     const move = (e: PointerEvent) => {
       if (!enabled || !visible || e.pointerType === "touch") return;
       cursor = {x: e.clientX, y: e.clientY};
+      if (dirty) measure();
+      let nearest = -1, proximity = 0;
+      centres.forEach((p, i) => {
+        const amount = Math.max(0, 1 - Math.hypot(e.clientX - p.x, e.clientY - p.y) / distance);
+        if (amount > proximity) {nearest = i; proximity = amount;}
+      });
+      if (e.isTrusted && proximity > .25 && nearest !== soundLetter) {
+        interactionAudio.play("title", nearest / Math.max(1, letters.length - 1), proximity);
+        soundLetter = nearest;
+      }
+      if (proximity <= .25) soundLetter = -1;
       updateTargets = true;
       wake();
     };
-    const leave = () => {cursor = null; updateTargets = true; wake();};
+    const leave = () => {cursor = null; soundLetter = -1; updateTargets = true; wake();};
     const configure = () => {
       enabled = !motion.matches && pointer.matches;
       root.dataset.proximity = enabled ? "active" : "static";

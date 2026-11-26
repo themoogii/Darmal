@@ -1,4 +1,6 @@
 import * as React from "react";
+import {interactionAudio} from "../lib/interaction-audio";
+import {SoundToggle} from "./SoundControls";
 
 export interface FooterLink { label: string; href: string; }
 export interface FooterColumn { title: string; links: FooterLink[]; }
@@ -86,6 +88,7 @@ export default function HalftoneWordmarkFooter({
     let w = 0, h = 0, dpr = 1, px = -1e5, py = -1e5, raf = 0;
     let visible = false, awake = true, alive = true;
     let ring = {x: 0, y: 0, t: -1};
+    let soundX = -1e5, soundY = -1e5;
     // x, y, vx, vy, home x, home y, radius per dot.
     let dots = new Float32Array(0);
     let grainTile: HTMLCanvasElement | null = null;
@@ -207,15 +210,23 @@ export default function HalftoneWordmarkFooter({
       return [e.clientX - b.left, e.clientY - b.top];
     };
     const onMove = (e: PointerEvent) => {
-      if (!interactive || reduced || e.pointerType === "touch") return;
+      if (!interactive || reduced || !visible || document.hidden || e.pointerType === "touch") return;
       [px, py] = local(e);
+      if (e.isTrusted && !(e.target as Element).closest("a,button") && Math.hypot(px - soundX, py - soundY) > dotGap * 4) {
+        let nearDot = false;
+        for (let i = 0; i < dots.length; i += 7) {
+          if (Math.hypot(dots[i + 4] - px, dots[i + 5] - py) < radius) {nearDot = true; break;}
+        }
+        if (nearDot) {interactionAudio.play("footer-hover", px / w, .5); soundX = px; soundY = py;}
+      }
       wake();
     };
-    const onLeave = () => {px = py = -1e5; wake();};
+    const onLeave = () => {px = py = soundX = soundY = -1e5; wake();};
     const onDown = (e: PointerEvent) => {
-      if (!interactive || reduced || (e.target as Element).closest("a,button")) return;
+      if (!interactive || reduced || !visible || document.hidden || (e.target as Element).closest("a,button")) return;
       const [x, y] = local(e);
       ring = {x, y, t: performance.now()};
+      if (e.isTrusted) interactionAudio.play("footer-ripple", x / w);
       wake();
     };
     const onMotion = () => {
@@ -271,6 +282,7 @@ export default function HalftoneWordmarkFooter({
         ))}
       </div>
       <div className="hwf-rule">
+        <SoundToggle />
         {backToTop && <button type="button" className="hwf-up" onClick={() => window.scrollTo({
           top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         })}>Дээш буцах ↑</button>}

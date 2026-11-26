@@ -3,6 +3,7 @@ import HalftoneWordmarkFooter from "./HalftoneWordmarkFooter";
 import {str, wordParam} from "../lib/catalog";
 import {explorerSearch} from "../lib/explorer";
 import {comparisonPicks} from "../lib/workflow";
+import {SoundToggle} from "./SoundControls";
 
 // The menu at the top and the close at the foot — the same on every page.
 
@@ -32,7 +33,10 @@ export function SiteNav(props: Props) {
   const {shared, compare, count: n, libraryInactiveProps} = useLinks(props);
   return (
     <header className="wrap top">
-      <Link activeOptions={pageActiveOptions} className="brand" to="/" search={shared}>Дармал</Link>
+      <div className="site-identity">
+        <Link activeOptions={pageActiveOptions} className="brand" to="/" search={shared}>Дармал</Link>
+        <SoundToggle />
+      </div>
       <nav aria-label="Үндсэн цэс">
         <Link activeOptions={pageActiveOptions} inactiveProps={libraryInactiveProps} className="pill page" to="/fonts" search={shared}>
           Фонтын сан

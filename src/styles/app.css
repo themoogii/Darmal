@@ -49,6 +49,11 @@ input, select, textarea { font-size: max(var(--t-ui), 1em); }
 .top { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; padding-block: var(--s4) var(--s2); }
 .top .brand { font: 800 var(--t-brand)/1 var(--font-display); text-decoration: none; margin-right: auto; padding: 11px 0; }
 .top nav { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.site-identity { display: flex; align-items: center; gap: var(--s3); margin-right: auto; }
+.sound-toggle { display: inline-flex; align-items: center; justify-content: center; gap: var(--s2); flex-shrink: 0; min-height: var(--control-h); padding: var(--s2) var(--s3); border: var(--line-w) solid var(--ink); border-radius: var(--pill); background: transparent; font: 500 var(--t-small)/1.2 var(--font-body); cursor: pointer; white-space: nowrap; }
+.sound-toggle:hover, .sound-toggle[aria-pressed="true"] { background: var(--surface); }
+.sound-indicator { width: var(--s2); height: var(--s2); border: var(--line-w) solid var(--ink); border-radius: var(--pill); }
+.sound-toggle[aria-pressed="true"] .sound-indicator { background: var(--ink); }
 .word {
   font-size: var(--t-word); line-height: 1; white-space: nowrap; overflow-wrap: normal; hyphens: none; text-wrap: nowrap;
   margin: 0; padding-block: .02em .06em; overflow: hidden; letter-spacing: 0;
@@ -183,6 +188,8 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
   .controls { grid-template-columns: 1fr; }
   .top { padding-bottom: 0; }
   .top .brand { flex-basis: 100%; padding-bottom: 6px; }
+  .site-identity { flex-basis: 100%; justify-content: space-between; }
+  .site-identity .brand { flex-basis: auto; }
   .top nav { flex-wrap: nowrap; overflow-x: auto; margin-inline: calc(var(--pad) * -1); padding-inline: var(--pad); scrollbar-width: none; max-width: 100vw; }
   .top nav .pill { padding: 0 14px; font-size: var(--t-meta); }
   .type { flex-wrap: wrap; }
@@ -252,7 +259,7 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 .hwf-col a[aria-current] { text-decoration: underline; font-weight: 600; }
 .hwf-hours { margin-top: var(--s2); color: var(--ink-muted); }
 .hwf-rule {
-  position: relative; z-index: 1; display: flex; justify-content: flex-end; align-items: center;
+  position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: var(--s3); justify-content: space-between; align-items: center;
   margin: var(--s5) var(--pad) 0; padding-top: var(--s3);
   border-top: var(--line-w) solid color-mix(in srgb, var(--hwf-ink) var(--footer-rule-opacity), transparent);
   font: 500 var(--t-footer)/1.75 var(--font-body); letter-spacing: var(--footer-tracking);
