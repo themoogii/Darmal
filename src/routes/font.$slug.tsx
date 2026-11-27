@@ -15,6 +15,7 @@ import type {Font} from "../server/types";
 // Reference sheet. Editing and glyph inspection live on /try.
 export const Route = createFileRoute("/font/$slug")({
   validateSearch : explorerSearch,
+  head: () => ({meta: [{title: "Фонтын мэдээлэл — Дармал (Darmal)"}]}),
   component      : FontPage,
 });
 
@@ -45,6 +46,10 @@ function FontPage() {
   const picks = comparisonPicks({cmp: s.cmp});
   const word = "Монгол";
   useAllWeights(font);
+  useEffect(() => {
+    document.title = font ? `${font.name} — Дармал (Darmal)`
+      : !loading && !failed ? "Фонт олдсонгүй — Дармал (Darmal)" : "Фонтын мэдээлэл — Дармал (Darmal)";
+  }, [font?.name, loading, failed]);
 
   if (!font) {
     return (

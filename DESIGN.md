@@ -343,3 +343,15 @@ contact page or navigation link. Old `/contact` bookmarks redirect to the
 home footer (`#holboo`) with public URL context preserved. Address styling
 uses existing footer type, muted ink and `--s3` spacing; the established
 footer height and wordmark reserve tokens remain.
+
+## Browser identity
+
+The favicon repeats the existing six-spoke orange ink mark on the neutral
+grey brand background, with rounded corners. `public/favicon.svg` uses the
+same paths and stroke as editorial headings, `--accent`, `--bg` and the
+existing 8px spacing for its corner radius. ICO and 180px Apple touch-icon
+variants are raster exports of that SVG; no new palette or logo is added.
+The default/home browser title is “Дармал (Darmal) — Монгол фонтын сан”.
+Section tabs retain their page names; font references display the actual
+family name and sign-in has its own title. Icons are declared once in the
+root metadata and shared across routes.

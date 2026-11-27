@@ -5,6 +5,7 @@ import {useAuth}           from "../lib/auth";
 
 // Sign-in is for the people who run the collection; visitors never need it.
 export const Route = createFileRoute("/login")({
+  head: () => ({meta: [{title: "Нэвтрэх — Дармал (Darmal)"}]}),
   component: Login,
 });
 

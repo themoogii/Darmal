@@ -4,6 +4,6 @@ import {explorerSearch} from "../lib/explorer";
 
 export const Route = createFileRoute("/")({
   validateSearch: explorerSearch,
-  head: () => ({meta: [{title: "Дармал (Darmal) — Монгол дизайнерын фонтын сан"}]}),
+  head: () => ({meta: [{title: "Дармал (Darmal) — Монгол фонтын сан"}]}),
   component: () => <HomePage state={Route.useSearch()} />,
 });
