@@ -110,6 +110,14 @@
   --cursor-press-scale: .9;
 
   /* Glyph inspection and vertical specimens */
+  --t-sample-headline: clamp(44px, 6.5vw, 112px);
+  --t-sample-poster: clamp(48px, 12vw, 216px);
+  --t-sample-numbers: clamp(24px, 4.5vw, 64px);
+  --t-sample-body: 20px;
+  --sample-body-measure: 66ch;
+  --sample-body-leading: 1.75;
+  --sample-sheet-height: 360px;
+  --sample-poster-height: 480px;
   --t-glyph: 192px;
   --t-glyph-large: 256px;
   --t-glyph-context: 32px;

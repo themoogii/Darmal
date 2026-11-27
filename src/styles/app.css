@@ -243,6 +243,27 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 .tester-page .explorer-title { padding-top: 0; }
 .tester-selection { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--s4); padding-block: var(--s5); border-bottom: var(--line-w) solid var(--ink); margin-bottom: var(--s5); }
 .tester-selection h2 { font-size: var(--t-row); }
+.sample-layout-picker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-bottom: var(--s5); }
+.sample-layout-name { font-size: var(--t-small); color: var(--ink-muted); }
+.real-specimen { padding: var(--s6); border: var(--line-w) solid var(--ink); border-radius: var(--radius); background: var(--surface); margin-bottom: var(--s5); min-width: 0; }
+.sample-sheet { min-height: var(--sample-sheet-height); display: flex; flex-direction: column; justify-content: center; gap: var(--s5); }
+.sample-content { white-space: pre-wrap; font-size: var(--t-sample-headline); line-height: 1.08; text-wrap: initial; }
+.sample-paragraph .sample-content { max-inline-size: var(--sample-body-measure); font-size: var(--t-sample-body); line-height: var(--sample-body-leading); }
+.sample-poster .sample-sheet { min-height: var(--sample-poster-height); justify-content: space-between; }
+.sample-poster .sample-content { font-size: var(--t-sample-poster); line-height: 1; }
+.sample-poster-meta { font-size: var(--t-small); }
+.sample-poster-note { font-size: var(--t-h3); }
+.sample-numbers .sample-content { font-size: var(--t-sample-numbers); line-height: 1.4; text-align: right; }
+.sample-vertical { overflow: auto; }
+.sample-vertical .sample-sheet { writing-mode: vertical-lr; height: var(--vertical-hero-height); min-height: 0; min-width: 100%; justify-content: start; }
+.sample-vertical .sample-content { overflow-wrap: normal; }
+.sample-vertical.sample-poster .sample-sheet { min-height: 0; }
+.sample-editor { display: grid; justify-items: start; gap: var(--s2); margin-block: var(--s4) var(--s5); }
+.sample-editor label { font-size: var(--t-small); font-weight: 500; }
+.sample-editor textarea { width: 100%; min-height: var(--control-h-xl); padding: var(--s4); border: var(--line-w) solid var(--ink); border-radius: var(--radius); background: var(--surface); font: 400 var(--t-body)/1.55 var(--font-body); resize: vertical; }
+@media (max-width: 760px) {
+  .real-specimen { padding: var(--s4); }
+}
 .reference-page { padding-top: var(--s6); }
 .catalogue-page .fnt { min-width: 0; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr) var(--library-actions-width); padding-block: var(--s3); }
 .library-specimen { min-width: 0; --vertical-height: var(--library-vertical-height); }

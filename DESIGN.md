@@ -372,3 +372,27 @@ purpose; published font pages use the real family, public description,
 designer credit and license. Canonical/share URLs retain supported library,
 editor and comparison parameters so shared selections still work. Private,
 missing and unpublished locations are not promoted or indexed.
+
+## Real-world tester specimens
+
+The tester retains its fitted short-word view and adds headline, paragraph,
+poster and number layouts. One compact five-icon selector uses existing
+44px view controls, orange selection and custom hints. Specimens use neutral
+ink on the existing surface with a rounded border. The poster is a type
+composition, without invented events, dates or commercial claims.
+
+New type tokens: `--t-sample-headline` clamp(44px, 6.5vw, 112px),
+`--t-sample-poster` clamp(48px, 12vw, 216px), `--t-sample-numbers`
+clamp(24px, 4.5vw, 64px), `--t-sample-body` 20px. Paragraph measure is
+`--sample-body-measure` 66ch with `--sample-body-leading` 1.75. Sheet minimum
+height is `--sample-sheet-height` 360px; poster minimum is
+`--sample-poster-height` 480px. Spacing, borders and radii reuse existing tokens.
+
+Layout (`sample`) and separate `headline`, `body`, `poster`, `numbers` and
+traditional-script `mongol` text live in public URL state. Switching layouts
+preserves the original short word and other drafts. Paragraphs use the real
+available face closest to 400; uploaded single-weight fonts retain their
+actual weight. Selected Google families load that reading face explicitly.
+Text stays in native whole runs with OpenType settings. Traditional layouts
+use vertical writing with internal scrolling, independent script copy and
+the existing verified-unsupported state. Footer spacing remains unchanged.

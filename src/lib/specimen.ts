@@ -1,5 +1,6 @@
 import type {CSSProperties} from "react";
 import type {Font, FontCapabilities} from "../server/types";
+import {SAMPLE_LAYOUTS, SAMPLE_LIMITS, type SampleLayout} from "./real-specimen";
 
 export const GLYPHS = ["₮", "№", "«", "»", "Ө", "ө", "Ү", "ү", "0", "1", "ᠮ", "ᠣ", "ᠩ", "ᠭ", "ᠯ"];
 export const MONGOLIAN_SAMPLE = "ᠮᠣᠩᠭᠣᠯ ᠪᠢᠴᠢᠭ";
@@ -16,6 +17,12 @@ export interface SpecimenSearch {
   glyph?: string;
   zoom?: "large";
   settings?: "on";
+  sample?: Exclude<SampleLayout, "word">;
+  headline?: string;
+  body?: string;
+  poster?: string;
+  numbers?: string;
+  mongol?: string;
 }
 export const FILTERS: {id: CapabilityFilter; label: string}[] = [
   {id: "tugrik", label: "₮ дэмждэг"}, {id: "numero", label: "№ дэмждэг"},
@@ -25,6 +32,10 @@ export const needed = (s: SpecimenSearch): string[] => (s.needs ?? "").split(","
 export function specimenSearch(s: Record<string, unknown>): SpecimenSearch {
   const need = typeof s.needs === "string" ? s.needs.split(",") : [];
   return {
+    ...Object.fromEntries(Object.entries(SAMPLE_LIMITS).map(([key, limit]) => [key,
+      typeof s[key] === "string" || typeof s[key] === "number" ? String(s[key]).slice(0, limit) : undefined])),
+    sample: SAMPLE_LAYOUTS.some((layout) => layout.id !== "word" && layout.id === s.sample)
+      ? s.sample as SpecimenSearch["sample"] : undefined,
     needs: FILTERS.filter((f) => need.includes(f.id)).map((f) => f.id).join(",") || undefined,
     vertical: s.vertical === "on" ? "on" : undefined,
     locl: s.locl === "off" ? "off" : undefined,

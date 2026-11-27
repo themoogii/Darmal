@@ -1,4 +1,5 @@
 import {CompareToggle} from "../components/CompareToggle";
+import {RealSpecimen, SampleLayoutPicker, SampleTextEditor} from "../components/RealSpecimen";
 import {useEffect} from "react";
 import {Link} from "@tanstack/react-router";
 import {ProximityTitle} from "../components/ProximityTitle";
@@ -49,8 +50,9 @@ export default function TesterPage({s, onChange: set}: {
         {failed && <div className="state" role="alert"><p>Фонт ачаалагдсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
         {!loading && !failed && !font && <p className="state">{s.font ? "Сонгосон фонт санд байхгүй байна. Сангаас өөр фонт сонгоно уу." : "Фонтын сан одоогоор хоосон байна."}</p>}
         {font && <>
-          <FontSpecimen font={font} text={word} state={s} hero />
-          <div className="controls">
+          <SampleLayoutPicker state={s} onChange={set} />
+          {s.sample ? <RealSpecimen font={font} state={s} /> : <FontSpecimen font={font} text={word} state={s} hero />}
+          {s.sample ? <SampleTextEditor state={s} onChange={set} /> : <div className="controls">
             <form className="type" onSubmit={(e) => e.preventDefault()}>
               <label className="sr" htmlFor="ug">Өөрийн үгээ бич</label>
               <input id="ug" type="text" value={typed} maxLength={MAX_WORD} placeholder="Үгээ энд бич" autoComplete="off" spellCheck={false}
@@ -60,8 +62,8 @@ export default function TesterPage({s, onChange: set}: {
               {PRESETS.map((w) => <button key={w} className="sample-choice" type="button" aria-pressed={w === word}
                 onClick={() => set({ug: wordParam(w)})}>{w}</button>)}
             </div>
-          </div>
-          <SpecimenControls state={s} onChange={set} font={font} />
+          </div>}
+          <SpecimenControls state={s} onChange={(patch) => set({...patch, ...("ug" in patch ? {sample: undefined} : {})})} font={font} />
           <CapabilityBadges font={font} />
           <p className="coverage-note">{coverageLabel(font.category)}{font.category === "cyrillic" ? `. ${FALLBACK_NOTE}` : ""}</p>
           <div className="acts">
