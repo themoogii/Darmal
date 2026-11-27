@@ -82,3 +82,13 @@ cannot bypass publication or reject a still-published font.
 Admin locations use `tab=catalogue`, `status`, `visibility`, `q`, `edit` and
 `submission`; refresh preserves the open record and filters. Private notes
 and contact details are never stored in URLs or public catalogue responses.
+
+## Sharing
+
+Initial HTML contains public sharing metadata even when JavaScript does not
+run. Request middleware enriches the existing shell without server-rendering
+page components. Only published, classified font metadata can appear in a
+font preview; private review data is never queried. Client navigation refreshes
+the matching metadata and canonical URL. The shared card is a static 1200×630
+PNG, served with the app. Public workflow parameters remain in shared URLs;
+unrecognized parameters and fragments are omitted from metadata URLs.

@@ -6,6 +6,7 @@ import forms              from "../styles/forms.css?url";
 import {AuthProvider}     from "../lib/auth";
 import {SiteNav}          from "../components/Site";
 import {SoundProvider} from "../components/SoundControls";
+import {ShareMetadata} from "../components/ShareMetadata";
 import {CursorBlob} from "../components/CursorBlob";
 import {
   HeadContent, Link, Outlet, Scripts, createRootRouteWithContext,
@@ -32,7 +33,6 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
       {name: "viewport", content: "width=device-width, initial-scale=1"},
       {title: "Дармал (Darmal) — Монгол фонтын сан"},
       {name: "application-name", content: "Дармал"},
-      {property: "og:site_name", content: "Дармал (Darmal)"},
       {
         name    : "description",
         content : "Дармал — Монгол дизайнерын фонтын сан. Үгээ туршиж, Ө/Ү, ₮, №, « » " +
@@ -57,7 +57,7 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
   }),
   shellComponent    : Document,
   // The site is open to everyone: sign-in is only asked for on /admin.
-  component         : () => <SoundProvider><AuthProvider><Outlet /><CursorBlob /></AuthProvider></SoundProvider>,
+  component         : () => <SoundProvider><AuthProvider><ShareMetadata /><Outlet /><CursorBlob /></AuthProvider></SoundProvider>,
   notFoundComponent : () => (
     <>
       <SiteNav />

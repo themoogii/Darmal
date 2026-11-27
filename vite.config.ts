@@ -9,7 +9,7 @@ const SERVER_ONLY = ["knex", "pg"];
 export default defineConfig({
   optimizeDeps : {exclude: SERVER_ONLY},
   ssr          : {external: SERVER_ONLY},
-  plugins      : [tanstackStart(), react()],
+  plugins      : [tanstackStart({start: {entry: "start"}}), react()],
   server       : {
     host         : "0.0.0.0",
     allowedHosts : true,

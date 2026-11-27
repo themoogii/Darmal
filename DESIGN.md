@@ -355,3 +355,20 @@ The default/home browser title is “Дармал (Darmal) — Монгол фо
 Section tabs retain their page names; font references display the actual
 family name and sign-in has its own title. Icons are declared once in the
 root metadata and shared across routes.
+
+## Shared-link previews
+
+Shared links use one 1200×630 PNG card: neutral grey, large black Дармал
+lettering, the orange ink mark, a short library label and real Ө/Ү, ₮, №,
+« » glyphs. `public/share-card.svg` is the self-contained outlined source;
+`public/share-card.png` is the social-compatible export. Lettering uses
+Onest, with verified Noto Sans glyphs for the symbol row. Colors match
+`--bg`, `--ink` and `--accent`; the card contains no preview-specific domain,
+invented counts or third-party logos.
+
+Public pages provide Open Graph and large-image Twitter cards with absolute
+image URLs, image dimensions and alt text. Section descriptions reflect their
+purpose; published font pages use the real family, public description,
+designer credit and license. Canonical/share URLs retain supported library,
+editor and comparison parameters so shared selections still work. Private,
+missing and unpublished locations are not promoted or indexed.
