@@ -60,8 +60,19 @@ Panels use 6px corners, push keys 3px, and display insets 2px. Round actuators
 and existing circular icon controls use 50%. Small highlights and a 2px
 physical lower edge make controls feel seated in a faceplate. Recessed
 fields and switch tracks use a shallow inset; panels only have an inner
-highlight. There are no floating card shadows, glass effects or decorative
-gradients.
+highlight. Panels have no floating shadows or glass effects.
+
+Icon-only controls adapt the circular button supplied from Uiverse.io by
+Yaya12085: a dark 145-degree face, graphite rim and shallow bevel, all at the
+existing 44px target size. Shared `--icon-*` tokens define the face, rim,
+highlights, text, border and raised/pressed shadows. The icon uses light grey
+at rest; selected, expanded and pressed controls use an orange rim and icon.
+There is no repeating blink. Press travel remains 1px, keyboard focus stays
+visible, and forced colors use system button/highlight colors. Comparison,
+view, sample-layout, filter and footer sound controls share this treatment;
+text buttons keep their existing push-key style. The small filter count sits
+on the rim, preserving the centered icon. The original attribution remains
+beside the adapted CSS.
 
 Physical treatment tokens: `--control-fill: #F7F6F2`,
 `--control-edge: #B8B6AD`, `--control-highlight: #FFFFFF`,

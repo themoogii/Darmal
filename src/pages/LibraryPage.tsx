@@ -30,14 +30,14 @@ export default function LibraryPage({s, onChange: set}: {
       <div className="san-head">
         <ProximityTitle as="h1" className="h2">Фонтын сан</ProximityTitle>
         <div className="toggle view-toggle" role="group" aria-label="Харагдах байдал">
-          <button type="button" aria-label="Тор" aria-pressed={s.view === "grid"} onClick={() => set({view: "grid"})}>
+          <button className="hardware-icon" type="button" aria-label="Тор" aria-pressed={s.view === "grid"} onClick={() => set({view: "grid"})}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
               <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" />
               <rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
             </svg>
             <span className="view-toggle-hint" aria-hidden="true">Тор</span>
           </button>
-          <button type="button" aria-label="Жагсаалт" aria-pressed={!s.view} onClick={() => set({view: undefined})}>
+          <button className="hardware-icon" type="button" aria-label="Жагсаалт" aria-pressed={!s.view} onClick={() => set({view: undefined})}>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
               <path d="M9 6h12M9 12h12M9 18h12" /><circle cx="4" cy="6" r="1" /><circle cx="4" cy="12" r="1" /><circle cx="4" cy="18" r="1" />
             </svg>
@@ -51,7 +51,7 @@ export default function LibraryPage({s, onChange: set}: {
           <div className="type"><input id="font-search" type="search" value={s.q ?? ""} maxLength={100}
             placeholder="Фонтын нэрээр хайх" autoComplete="off" onChange={(e) => set({q: e.target.value || undefined}, true)} /></div>
         </form>
-        <button className="sample-choice library-filter-toggle" type="button" aria-expanded={filtersOpen} aria-controls="library-filters"
+        <button className="sample-choice library-filter-toggle hardware-icon" type="button" aria-expanded={filtersOpen} aria-controls="library-filters"
           aria-label={`Дэмжлэгээр шүүх${activeFilters.length ? ` · ${activeFilters.length} сонгосон` : ""}`} data-active={activeFilters.length > 0}
           onPointerEnter={(e) => positionHint(e.currentTarget, ".view-toggle-hint")} onFocus={(e) => positionHint(e.currentTarget, ".view-toggle-hint")}
           onClick={() => set({filters: filtersOpen ? undefined : "on"})}>

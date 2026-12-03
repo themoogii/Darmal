@@ -27,6 +27,21 @@
   --switch-well-shadow: inset 0 2px 4px rgb(0 0 0 / 20%);
   --module-edge: inset 0 1px 0 var(--control-highlight);
   --control-travel: 1px;
+  /* Circular icon actuators, adapted from Uiverse.io by Yaya12085. */
+  --icon-face-dark: #171717;
+  --icon-face-light: #444245;
+  --icon-rim-dark: #090909;
+  --icon-rim-light: #606060;
+  --icon-highlight: #7D7C7E;
+  --icon-lowlight: #1C1C1C;
+  --icon-ink: #D7D6D2;
+  --icon-border-width: 3px;
+  --icon-bevel-width: 1px;
+  --icon-gradient-angle: 145deg;
+  --icon-face: linear-gradient(var(--icon-gradient-angle), var(--icon-face-dark), var(--icon-face-light));
+  --icon-rim: linear-gradient(var(--icon-gradient-angle), var(--icon-rim-dark), var(--icon-rim-light));
+  --icon-shadow: inset var(--icon-bevel-width) var(--icon-bevel-width) 0 var(--icon-highlight), inset calc(-1 * var(--icon-bevel-width)) calc(-1 * var(--icon-bevel-width)) 0 var(--icon-lowlight), 0 2px 3px rgb(0 0 0 / 24%);
+  --icon-pressed-shadow: inset var(--icon-bevel-width) var(--icon-bevel-width) 2px var(--icon-lowlight), inset calc(-1 * var(--icon-bevel-width)) calc(-1 * var(--icon-bevel-width)) 0 var(--icon-highlight);
   --hardware-accent-width: 48px;
   --hardware-accent-height: 6px;
   --photo-dark: #2B2B2B;

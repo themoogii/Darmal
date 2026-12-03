@@ -28,16 +28,9 @@ section { padding-block: var(--catalogue-section-gap); }
 .pill.solid:hover { background: var(--accent-hover); }
 .pill.big, .f-btn-lg { font-size: var(--t-ui); }
 .glyph-options .pill { text-transform: none; letter-spacing: 0; }
-.compare-toggle, .sound-toggle {
-  border: var(--line-w) solid var(--control-edge); background: var(--control-fill); color: var(--ink);
-  border-radius: var(--radius-round); box-shadow: var(--control-shadow);
-}
-.compare-toggle:hover, .sound-toggle:hover { background: var(--surface); }
-.compare-toggle[aria-pressed="true"], .sound-toggle[aria-pressed="true"] { background: var(--accent); border-color: var(--accent-hover); color: var(--accent-ink); box-shadow: var(--control-pressed-shadow); }
 .view-toggle-hint, .compare-toggle-hint { background: var(--carbon); color: var(--on-ink); font: 400 var(--t-small)/1.5 var(--font-body); border-radius: var(--pill); box-shadow: none; }
 .toggle { padding: var(--s1); gap: var(--s1); background: var(--press); border: var(--line-w) solid var(--line); border-radius: var(--radius); box-shadow: var(--well-shadow); }
 .toggle button { border-radius: var(--pill); }
-.view-toggle button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .cursor-blob { border-radius: var(--radius-round); }
 
 /* Printed labels and real numeric readouts, kept off specimen text runs. */
@@ -82,8 +75,7 @@ input[type="range"]::-moz-range-progress { height: var(--range-track-height); ba
 input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: var(--range-thumb-size); border: 0; border-radius: var(--radius-inset); background: var(--accent); }
 .library-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0; margin-block: var(--s5); border: var(--line-w) solid var(--line); border-radius: var(--radius); background: var(--press); box-shadow: var(--module-edge); }
 .library-search { padding: var(--s4); }
-.library-toolbar .library-filter-toggle { margin: var(--s4); background: var(--control-fill); }
-.library-toolbar .library-filter-toggle[data-active="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-hover); }
+.library-toolbar .library-filter-toggle { margin: var(--s4); }
 .library-filter-toggle .view-toggle-hint { left: auto; right: 0; }
 .library-preview-choice { height: 100%; display: flex; align-items: center; padding: var(--s4); border-inline-start: var(--line-w) solid var(--line); }
 .font-filter-panel { border-color: var(--line); border-radius: var(--radius); background: var(--paper); }
@@ -250,8 +242,43 @@ input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: 
 .hwf-col a { min-height: var(--control-h); }
 .hwf-up { padding-inline: var(--s4); border: var(--line-w) solid var(--line); border-radius: var(--pill); background: var(--control-fill); color: var(--ink); box-shadow: var(--control-shadow); }
 .hwf-up:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-hover); text-decoration: none; }
-.hwf-rule .sound-toggle { border-color: var(--control-edge); color: var(--ink); }
-.hwf-rule .sound-toggle:hover, .hwf-rule .sound-toggle[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-hover); }
+
+/* From Uiverse.io by Yaya12085 — compact Rams-style icon actuators.
+   Keep native buttons, accessible names and the existing URL-driven states. */
+button.hardware-icon, .library-toolbar button.hardware-icon {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  flex: 0 0 var(--control-h); width: var(--control-h); height: var(--control-h);
+  min-height: var(--control-h); padding: 0;
+  border: var(--icon-border-width) solid transparent; border-radius: var(--radius-round);
+  background: var(--icon-face) padding-box, var(--icon-rim) border-box;
+  color: var(--icon-ink); box-shadow: var(--icon-shadow); cursor: pointer;
+}
+button.hardware-icon:hover {
+  background: var(--icon-face) padding-box, var(--icon-rim) border-box; color: var(--on-ink);
+}
+button.hardware-icon:is([aria-pressed="true"], [aria-expanded="true"], [data-active="true"], :active),
+.library-toolbar button.hardware-icon:is([aria-expanded="true"], [data-active="true"], :active) {
+  background: var(--icon-face) padding-box, var(--icon-rim) border-box;
+  border-color: var(--accent); color: var(--accent); box-shadow: var(--icon-pressed-shadow);
+}
+button.hardware-icon:active { transform: translateY(var(--control-travel)); }
+button.hardware-icon > svg { width: var(--nav-icon-size); height: var(--nav-icon-size); flex: none; }
+.hardware-icon:is(:hover, :focus-visible) .compare-toggle-hint { opacity: 1; visibility: visible; }
+.hardware-icon .library-filter-count {
+  position: absolute; top: calc(-1 * var(--s2)); right: calc(-1 * var(--s2));
+  display: grid; place-items: center; min-width: var(--nav-icon-size); height: var(--nav-icon-size);
+  padding-inline: var(--s1); border-radius: var(--radius-round);
+  background: var(--accent); color: var(--accent-ink); font: 500 var(--t-small)/1 var(--font-technical);
+}
+@media (forced-colors: active) {
+  button.hardware-icon, .library-toolbar button.hardware-icon {
+    background: ButtonFace; border-color: ButtonText; color: ButtonText; box-shadow: none;
+  }
+  button.hardware-icon:is([aria-pressed="true"], [aria-expanded="true"], [data-active="true"], :active),
+  .library-toolbar button.hardware-icon:is([aria-expanded="true"], [data-active="true"], :active) {
+    background: ButtonFace; border-color: Highlight; color: Highlight; box-shadow: none;
+  }
+}
 
 @media (max-width: 1100px) {
   .home-intro { max-width: 100%; }

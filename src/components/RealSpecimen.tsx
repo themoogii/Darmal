@@ -18,7 +18,7 @@ const ICONS = {
 export function SampleLayoutPicker({state, onChange}: {state: SpecimenSearch; onChange: Change}) {
   return <div className="sample-layout-picker">
     <div className="toggle view-toggle" role="group" aria-label="Сорьцын загвар">
-      {SAMPLE_LAYOUTS.map(({id, label}) => <button key={id} type="button" aria-label={label}
+      {SAMPLE_LAYOUTS.map(({id, label}) => <button className="hardware-icon" key={id} type="button" aria-label={label}
         aria-pressed={(state.sample ?? "word") === id} onClick={() => onChange({sample: id === "word" ? undefined : id})}
         onPointerEnter={(e) => positionHint(e.currentTarget, ".view-toggle-hint")}
         onFocus={(e) => positionHint(e.currentTarget, ".view-toggle-hint")}>

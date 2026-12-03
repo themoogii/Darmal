@@ -13,7 +13,7 @@ export function CompareToggle({name, selected, onToggle}: {
   selected: boolean;
   onToggle: () => void;
 }) {
-  return <button className="compare-toggle" type="button"
+  return <button className="compare-toggle hardware-icon" type="button"
     aria-label={`${name} харьцуулахад сонгох`} aria-pressed={selected} onClick={onToggle}
     onPointerEnter={(e) => positionHint(e.currentTarget)} onFocus={(e) => positionHint(e.currentTarget)}>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6"
