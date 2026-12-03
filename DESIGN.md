@@ -141,7 +141,9 @@ gaps are 24px, element gaps 12px and section gaps 80px. The header is about
   orange primary actions and real status indicators. Upload, review, save,
   revision and publication behavior are unchanged.
 - **Footer:** matte grey rear panel, carbon halftone lettering, orange
-  interaction warmth and the existing sound/back-to-top controls. Existing
+  interaction warmth and two right-aligned circular icon controls: back to
+  top, then sound at the far right. Both have accessible labels and custom
+  keyboard/hover hints. The footer and action row have no divider lines. Existing
   contact links and secondary navigation remain. The 560px height and 420px
   wordmark reserve stay intact.
 

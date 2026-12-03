@@ -238,18 +238,16 @@ input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: 
 .admin-badge[data-published="true"]::before { content: ""; display: inline-block; width: var(--status-size); height: var(--status-size); margin-inline-end: var(--s2); background: var(--accent); border-radius: var(--radius-round); }
 .admin-details { padding-block: var(--s4); border-block: var(--line-w) solid var(--line-soft); }
 
-/* Grey rear panel with an orange service line and unchanged halftone/sound behavior. */
-.hwf-root { --hwf-bg: var(--press); --hwf-ink: var(--ink); --hwf-warm: var(--accent); border-radius: 0; border-top: var(--line-w) solid var(--line); }
+/* Grey rear panel with grouped icon controls and unchanged halftone/sound behavior. */
+.hwf-root { --hwf-bg: var(--press); --hwf-ink: var(--ink); --hwf-warm: var(--accent); border-radius: 0; }
 .hwf-top { width: 100%; max-width: var(--page-max-width); margin-inline: auto; padding-top: var(--s6); font-family: var(--font-body); font-weight: 400; }
 .hwf-brand strong { font-weight: 500; text-transform: none; }
 .hwf-brand span, .hwf-address, .hwf-hours { color: var(--ink-muted); }
-.hwf-rule { max-width: calc(var(--page-max-width) - var(--pad) * 2); margin-inline: max(var(--pad), calc((100vw - var(--page-max-width)) / 2 + var(--pad))); padding-top: var(--s4); border-color: var(--line); font-weight: 400; }
+.hwf-rule { max-width: calc(var(--page-max-width) - var(--pad) * 2); margin-inline: max(var(--pad), calc((100vw - var(--page-max-width)) / 2 + var(--pad))); padding-top: var(--s4); font-weight: 400; }
 .hwf-secondary { gap: var(--s3); font-size: var(--t-control); }
 .hwf-secondary a { min-height: var(--control-h); padding-inline: var(--s3); border: var(--line-w) solid var(--line); border-radius: var(--pill); background: var(--control-fill); color: var(--ink); box-shadow: var(--control-shadow); }
 .hwf-secondary a:hover, .hwf-secondary a[aria-current] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-hover); text-decoration: none; }
 .hwf-col a { min-height: var(--control-h); }
-.hwf-up { padding-inline: var(--s4); border: var(--line-w) solid var(--line); border-radius: var(--pill); background: var(--control-fill); color: var(--ink); box-shadow: var(--control-shadow); }
-.hwf-up:hover { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-hover); text-decoration: none; }
 
 /* From Uiverse.io by Yaya12085 — compact Rams-style icon actuators.
    Keep native buttons, accessible names and the existing URL-driven states. */
