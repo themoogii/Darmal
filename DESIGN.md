@@ -74,6 +74,18 @@ text buttons keep their existing push-key style. The small filter count sits
 on the rim, preserving the centered icon. The original attribution remains
 beside the adapted CSS.
 
+Three- and four-choice text groups use mechanical keycaps adapted from
+Uiverse.io by santhosh_2608. Warm grey bases, inset faces, 4px selection
+travel and a steady orange LED identify the active choice. `--keycap-*`
+tokens define the 56px minimum height, 112px column measure, bevel, insets,
+shadows and LED. Labels retain readable JetBrains Mono with Cyrillic support.
+Language and sample-text choices, catalogue visibility and submission review
+states share `KeycapButton`. Groups wrap into two columns on phones. Native
+button semantics, visible focus and existing URL/form state remain intact;
+reduced motion removes travel, and forced colors retain a selected outline.
+The circular icon controls, binary switches and long preset lists retain
+their established treatments. Selection lights are steady, with no pulsing.
+
 Physical treatment tokens: `--control-fill: #F7F6F2`,
 `--control-edge: #B8B6AD`, `--control-highlight: #FFFFFF`,
 `--control-shadow`, `--control-pressed-shadow`, `--well-shadow`, and

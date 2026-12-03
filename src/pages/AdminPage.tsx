@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState, type FormEvent, type ReactNode} from "react";
 import {LoadingState} from "../components/LoadingState";
+import {KeycapButton} from "../components/KeycapButton";
 import {Link} from "@tanstack/react-router";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {listSubmissions, setSubmissionStatus} from "../server/submissions";
@@ -61,9 +62,9 @@ export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange:
         <input className="f-input" type="search" value={s.q ?? ""} maxLength={100} onChange={(e) => set({q: e.target.value || undefined}, true)} /></label>
       {catalogue && <button className="pill solid" type="button" onClick={() => {setNotice("");set({edit: "new"});}}>Фонт нэмэх</button>}
     </div>
-    <div className="adm-filters" role="group" aria-label="Жагсаалт шүүх">
+    <div className={catalogue ? "adm-filters keycap-group" : "adm-filters"} data-choices={catalogue ? "3" : undefined} role="group" aria-label="Жагсаалт шүүх">
       {catalogue ? [{id: undefined, label: "Бүгд"}, {id: "published" as const, label: "Нийтэлсэн"}, {id: "draft" as const, label: "Ноорог"}].map((v) =>
-        <button key={v.id ?? "all"} className="pill" type="button" aria-pressed={s.visibility === v.id} onClick={() => set({visibility: v.id})}>{v.label}</button>)
+        <KeycapButton key={v.id ?? "all"} aria-pressed={s.visibility === v.id} onClick={() => set({visibility: v.id})}>{v.label}</KeycapButton>)
         : [{value: undefined, label: "Бүгд"}, ...SUBMISSION_STATES].map((v) =>
           <button key={v.value ?? "all"} className="pill" type="button" aria-pressed={s.status === v.value} onClick={() => set({status: v.value})}>{v.label}</button>)}
     </div>
@@ -123,8 +124,8 @@ function SubmissionReview({s, linked, busy, onDraft, onClose, onSaved, onEdit}: 
     {s.note && <p className="admin-description">{s.note}</p>}
     <a className="pill" href={s.fileUrl} target="_blank" rel="noopener noreferrer">{s.fileName || "Илгээсэн холбоос нээх"} ↗</a>
     {linked?.published ? <p>Фонт санд нийтлэгдсэн байна.</p> : <form className="f-form" onSubmit={(e) => {e.preventDefault();save.mutate();}}>
-      <fieldset className="admin-fieldset"><legend className="f-label">Шалгалтын төлөв</legend><div className="f-choices">
-        {SUBMISSION_STATES.filter((v) => v.value !== "accepted").map((v) => <button className="pill" type="button" key={v.value} aria-pressed={status === v.value} onClick={() => setStatus(v.value)}>{v.label}</button>)}
+      <fieldset className="admin-fieldset"><legend className="f-label">Шалгалтын төлөв</legend><div className="f-choices keycap-group" data-choices="3">
+        {SUBMISSION_STATES.filter((v) => v.value !== "accepted").map((v) => <KeycapButton key={v.value} aria-pressed={status === v.value} onClick={() => setStatus(v.value)}>{v.label}</KeycapButton>)}
       </div></fieldset>
       <Field label="Дотоод тэмдэглэл"><textarea className="f-input f-textarea" value={note} maxLength={4000} onChange={(e) => setNote(e.target.value)} /></Field>
       <p className="f-hint">Энэ тэмдэглэл нийтэд харагдахгүй.</p>

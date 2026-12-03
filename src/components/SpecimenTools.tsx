@@ -7,6 +7,7 @@ import type {CSSProperties} from "react";
 import type {Font} from "../server/types";
 import {family} from "../lib/catalog";
 import {FitWord} from "./FitWord";
+import {KeycapButton} from "./KeycapButton";
 import {
   FILTERS, FEATURE_TAGS, GLYPHS, MONGOLIAN_SAMPLE, featureSupport, needed,
   specimenLang, specimenStyle, statusText, support, type SpecimenSearch,
@@ -41,7 +42,7 @@ export function CapabilityFilters({state, onChange}: {state: SpecimenSearch; onC
   </fieldset>;
 }
 
-export function SpecimenControls({state, onChange, font}: {state: SpecimenSearch; onChange: Change; font?: Font}) {
+export function SpecimenControls({state, onChange, font}: {state: SpecimenSearch & {ug?: string}; onChange: Change; font?: Font}) {
   const panelId = useId();
   const expanded = state.settings === "on";
   const summary = [state.locl === "off" && "locl унтраалттай", state.tnum === "on" && "tnum", state.smcp === "on" && "smcp",
@@ -78,18 +79,18 @@ export function SpecimenControls({state, onChange, font}: {state: SpecimenSearch
       </div>
       <div className="setting-row" role="group" aria-label="Кирилл хэлний хувилбар">
         <span className="setting-label">Кирилл хэл</span>
-        <div className="setting-options">
+        <div className="setting-options keycap-group" data-choices="4">
           {([['mn', 'Монгол'], ['ru', 'Орос'], ['bg', 'Болгар'], ['sr', 'Серб']] as const).map(([lang, label]) =>
-            <button className="setting-choice" key={lang} type="button" aria-pressed={(state.lang ?? "mn") === lang}
-              onClick={() => onChange({lang: lang === "mn" ? undefined : lang})}>{label}</button>)}
+            <KeycapButton key={lang} aria-pressed={(state.lang ?? "mn") === lang}
+              onClick={() => onChange({lang: lang === "mn" ? undefined : lang})}>{label}</KeycapButton>)}
         </div>
       </div>
       <div className="setting-row" role="group" aria-label="Турших бичвэр">
         <span className="setting-label">Сорил</span>
-        <div className="setting-options">
-          <button className="sample-choice" type="button" onClick={() => onChange({vertical: undefined, ug: "1 111,00 ₮ № 25"})}>₮ · Тоо</button>
-          <button className="sample-choice" type="button" onClick={() => onChange({vertical: undefined, ug: "«Өвөл» бгдпт Аа"})}>« » · Кирилл</button>
-          <button className="sample-choice" type="button" onClick={() => onChange({vertical: "on", ug: MONGOLIAN_SAMPLE})}>Монгол бичиг</button>
+        <div className="setting-options keycap-group" data-choices="3">
+          <KeycapButton aria-pressed={!state.vertical && state.ug === "1 111,00 ₮ № 25"} onClick={() => onChange({vertical: undefined, ug: "1 111,00 ₮ № 25"})}>₮ · Тоо</KeycapButton>
+          <KeycapButton aria-pressed={!state.vertical && state.ug === "«Өвөл» бгдпт Аа"} onClick={() => onChange({vertical: undefined, ug: "«Өвөл» бгдпт Аа"})}>« » · Кирилл</KeycapButton>
+          <KeycapButton aria-pressed={state.vertical === "on" && state.ug === MONGOLIAN_SAMPLE} onClick={() => onChange({vertical: "on", ug: MONGOLIAN_SAMPLE})}>Монгол бичиг</KeycapButton>
         </div>
       </div>
       <p className="tool-note">locl нь сонгосон хэлээс хамаарна. Боломжгүй feature-ийг хөтөч дуурайлган үүсгэхгүй. Шалгаагүй дэмжлэг баталгаатай гэсэн үг биш.</p>
