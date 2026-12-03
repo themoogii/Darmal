@@ -85,7 +85,7 @@ function createRenderer(canvas: HTMLCanvasElement, root: HTMLElement) {
   };
 }
 
-/** The supplied gooey bead motion, with static SVG before JS or reduced motion. */
+/** The supplied gooey bead motion, with a CSS-animated SVG while JS loads. */
 export function MetaballLoader({size, color = "currentColor", speed = 1, label = "Ачааллаж байна…", className = "", style, ...props}: MetaballLoaderProps) {
   const rootRef = useRef<HTMLDivElement>(null), canvasRef = useRef<HTMLCanvasElement>(null);
   const releaseRef = useRef<(() => void) | null>(null);
@@ -144,7 +144,7 @@ export function MetaballLoader({size, color = "currentColor", speed = 1, label =
   const custom: CSSProperties = {"--loader-speed": rate || 1,
     ...(size !== undefined && Number.isFinite(size) && size > 0 ? {width: size, height: size} : {}),
     ...style, ...(color !== "currentColor" ? {color} : {})} as CSSProperties;
-  return <div {...props} ref={rootRef} role="status" aria-label={label}
+  return <div {...props} ref={rootRef} role="status" aria-label={label} data-running={rate === 0 ? "false" : undefined}
     className={`metaball-loader ${className}`} style={custom}>
     <canvas ref={canvasRef} aria-hidden="true" />
     <StaticBeads />

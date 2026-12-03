@@ -56,8 +56,12 @@ input, select, textarea { font-size: max(var(--t-ui), 1em); }
 .metaball-loader > canvas { display: none; }
 .metaball-loader[data-renderer="webgl"] > canvas { display: block; }
 .metaball-loader[data-renderer="webgl"] > svg { display: none; }
-.metaball-loader-fallback { animation: metaball-loader-turn calc(var(--loader-fallback-duration) / var(--loader-speed, 1)) linear infinite; animation-play-state: paused; }
-.metaball-loader[data-running="true"] > .metaball-loader-fallback { animation-play-state: running; }
+/* Start in CSS: the root pending page is visible before React can mount. */
+.metaball-loader-fallback { animation: metaball-loader-turn calc(var(--loader-fallback-duration) / var(--loader-speed, 1)) linear infinite; }
+.metaball-loader[data-running="false"] > .metaball-loader-fallback { animation-play-state: paused; }
+@media (forced-colors: active) {
+  .metaball-loader-fallback { animation: none; }
+}
 @keyframes metaball-loader-turn { to { transform: rotate(360deg); } }
 
 /* 1 — screen one */

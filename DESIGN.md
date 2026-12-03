@@ -113,6 +113,9 @@ Browser identity and static shared-link artwork keep their existing assets.
 The supplied Louis Studios metaball loader retains credit, original motion,
 SVG fallback, reduced-motion and visibility-pausing behavior; it follows the
 orange accent on neutral backgrounds.
+The initial SVG rotates in CSS before application JavaScript loads. Explicit
+zero speed, reduced motion and forced colors keep it static; mounted visibility
+handlers can pause and resume it.
 
 ## Implementation boundary
 
