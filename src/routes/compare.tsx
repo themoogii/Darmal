@@ -1,4 +1,5 @@
 import {ProximityTitle} from "../components/ProximityTitle";
+import {LoadingState} from "../components/LoadingState";
 import {useCallback, useLayoutEffect, useRef, useState} from "react";
 import {Link, createFileRoute, useRouterState} from "@tanstack/react-router";
 import {SpecimenControls, FontSpecimen, CapabilityBadges, MissingGlyphNotice} from "../components/SpecimenTools";
@@ -107,7 +108,7 @@ function Compare() {
 
         <div className="wrap">
           {shown.length > 0 && <SpecimenControls state={s} onChange={set} />}
-          {loading && <p className="state">Фонтуудыг ачаалж байна…</p>}
+          {loading && <LoadingState label="Фонтуудыг ачаалж байна…" />}
           {failed && (
             <div className="state" role="alert">
               Фонтын жагсаалт ачаалагдсангүй.

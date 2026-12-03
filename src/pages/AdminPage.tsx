@@ -1,4 +1,5 @@
 import {useEffect, useRef, useState, type FormEvent, type ReactNode} from "react";
+import {LoadingState} from "../components/LoadingState";
 import {Link} from "@tanstack/react-router";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {listSubmissions, setSubmissionStatus} from "../server/submissions";
@@ -68,7 +69,7 @@ export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange:
     </div>
     <div className="admin-workspace" data-open={Boolean(catalogue ? s.edit : s.submission)}>
       <section aria-label={catalogue ? "Фонтын жагсаалт" : "Илгээлтийн жагсаалт"}>
-        {(catalogue ? fonts : submissions).isPending ? <p className="adm-state" role="status">Ачааллаж байна…</p>
+        {(catalogue ? fonts : submissions).isPending ? <LoadingState />
           : (catalogue ? fonts : submissions).isError ? <div className="adm-state"><p role="alert">Жагсаалтыг ачаалж чадсангүй.</p><button className="pill" type="button" onClick={() => void (catalogue ? fonts : submissions).refetch()}>Дахин оролдох</button></div>
           : <>
             {(catalogue ? visibleFonts : visibleSubmissions).length === 0 && <p className="adm-state">{s.q || s.status || s.visibility ? "Шүүлтэд тохирох үр дүн алга." : catalogue ? "Фонт одоогоор алга." : "Илгээлт одоогоор алга."}</p>}

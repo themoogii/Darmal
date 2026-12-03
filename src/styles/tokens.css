@@ -48,6 +48,9 @@
   --control-h: 44px;
   --control-h-lg: 48px;
   --control-h-xl: 56px;
+  --loader-size: 160px;
+  --loader-size-inline: 96px;
+  --loader-fallback-duration: 4s;
 
   /* Discovery home page */
   --t-home-hero: clamp(64px, 8.5vw, 144px);

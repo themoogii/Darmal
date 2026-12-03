@@ -1,4 +1,5 @@
 import {Link, createFileRoute} from "@tanstack/react-router";
+import {LoadingState} from "../components/LoadingState";
 import AdminPage           from "../pages/AdminPage";
 import LoginPage           from "../pages/LoginPage";
 import {SiteNav}           from "../components/Site";
@@ -18,7 +19,7 @@ function Admin() {
 
   let body;
   if (loading) {
-    body = <main className="wrap"><p className="state">Ачааллаж байна…</p></main>;
+    body = <main className="wrap"><LoadingState /></main>;
   } else if (!user) {
     body = <LoginPage />;
   } else if (user.role !== "admin") {

@@ -1,4 +1,5 @@
 import {CompareToggle} from "../components/CompareToggle";
+import {LoadingState} from "../components/LoadingState";
 import {useEffect}             from "react";
 import {createFileRoute} from "@tanstack/react-router";
 import {FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
@@ -56,7 +57,7 @@ function FontPage() {
       <>
         <SiteNav />
         <main className="wrap">
-          {loading && <p className="state">Фонтыг ачаалж байна…</p>}
+          {loading && <LoadingState label="Фонтыг ачаалж байна…" />}
           {failed && (
             <div className="state" role="alert">
               Фонт ачаалагдсангүй.

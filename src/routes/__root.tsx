@@ -8,6 +8,7 @@ import {SiteNav}          from "../components/Site";
 import {SoundProvider} from "../components/SoundControls";
 import {ShareMetadata} from "../components/ShareMetadata";
 import {CursorBlob} from "../components/CursorBlob";
+import {PageLoading} from "../components/LoadingState";
 import {
   HeadContent, Link, Outlet, Scripts, createRootRouteWithContext,
 } from "@tanstack/react-router";
@@ -27,6 +28,7 @@ const FONTS = "https://fonts.googleapis.com/css2" +
 // server functions, so production stays light and nothing renders twice.
 export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
   ssr               : false,
+  pendingComponent  : PageLoading,
   head              : () => ({
     meta  : [
       {charSet: "utf-8"},

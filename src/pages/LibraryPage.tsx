@@ -1,4 +1,5 @@
 import {CompareToggle, positionHint} from "../components/CompareToggle";
+import {LoadingState} from "../components/LoadingState";
 import {Link} from "@tanstack/react-router";
 import {ProximityTitle} from "../components/ProximityTitle";
 import {ScriptSwitch} from "../components/ui/ScriptSwitch";
@@ -70,7 +71,7 @@ export default function LibraryPage({s, onChange: set}: {
           aria-label={`${filter.label} шүүлт хасах`} onClick={() => set({needs: activeFilters.filter((id) => id !== filter.id).join(",") || undefined})}>{filter.label} ×</button>)}
         <button className="filter-reset" type="button" onClick={() => set({needs: undefined})}>Цэвэрлэх</button>
       </div>}
-      {loading && <p className="state" role="status">Фонтуудыг ачаалж байна…</p>}
+      {loading && <LoadingState label="Фонтуудыг ачаалж байна…" />}
       {failed && <div className="state" role="alert"><p>Фонтын жагсаалт ачаалагдсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
       {!loading && !failed && !filtered.length && <div className="state">
         <p>{!fonts.length ? "Фонтын сан одоогоор хоосон байна." : s.vertical === "on" && !fonts.some((font) => support(font, "traditional") === true)

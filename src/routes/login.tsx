@@ -1,4 +1,5 @@
 import {Navigate, createFileRoute} from "@tanstack/react-router";
+import {LoadingState} from "../components/LoadingState";
 import LoginPage           from "../pages/LoginPage";
 import {SiteFoot, SiteNav} from "../components/Site";
 import {useAuth}           from "../lib/auth";
@@ -16,7 +17,7 @@ function Login() {
     <>
       <SiteNav />
       {loading
-        ? <main className="wrap"><p className="state">Ачааллаж байна…</p></main>
+        ? <main className="wrap"><LoadingState /></main>
         : <LoginPage />}
       <SiteFoot />
     </>

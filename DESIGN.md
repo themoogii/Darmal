@@ -396,3 +396,26 @@ actual weight. Selected Google families load that reading face explicitly.
 Text stays in native whole runs with OpenType settings. Traditional layouts
 use vertical writing with internal scrolling, independent script copy and
 the existing verified-unsupported state. Footer spacing remains unchanged.
+
+## Metaball loading animation
+
+Loading states use the owner-supplied Metaball Loader by Louis Studios
+(https://studios.lou15.com/?ref=21st-code), with credit retained in the source.
+Eight ink beads travel the tilted elliptical track, merging and separating
+over the original seamless 12-second loop. Color uses the existing orange
+`--accent`; the background remains the site's grey. No loading percentages,
+sound or artificial minimum waiting time are added.
+
+`--loader-size` is 160px for the initial page fallback;
+`--loader-size-inline` is 96px for catalogue, tester, reference, comparison,
+sign-in and admin loading regions. `--loader-fallback-duration` is 4s for
+the simple SVG rotation when WebGL is unavailable. Layout spacing reuses
+existing tokens. Labels remain available to screen readers without adding
+visible loading captions.
+
+The initial shell includes a static SVG pose before JavaScript. Reduced
+motion and forced colors retain that static pose. Live preference changes
+are respected; off-screen and hidden-tab animation pauses. WebGL setup or
+context loss falls back to SVG, and canvas/shader resources are released
+when the loader unmounts. The component retains size, color, speed and
+accessible-label props for later customization.

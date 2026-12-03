@@ -48,6 +48,17 @@ input, select, textarea { font-size: max(var(--t-ui), 1em); }
 .pill.big { min-height: var(--control-h-xl); padding: 0 28px; font-size: var(--t-input); }
 .state { padding-block: var(--s5); font-size: var(--t-lead); font-weight: 500; }
 .state .pill { margin-top: var(--s4); }
+.loading-state { display: grid; place-items: center; padding-block: var(--s6); color: var(--accent); }
+.loading-state .metaball-loader { --loader-size: var(--loader-size-inline); }
+.loading-page { min-height: 100svh; display: grid; place-items: center; padding: var(--pad); color: var(--accent); }
+.metaball-loader { position: relative; width: var(--loader-size); height: var(--loader-size); max-width: 100%; }
+.metaball-loader > canvas, .metaball-loader > svg { width: 100%; height: 100%; display: block; }
+.metaball-loader > canvas { display: none; }
+.metaball-loader[data-renderer="webgl"] > canvas { display: block; }
+.metaball-loader[data-renderer="webgl"] > svg { display: none; }
+.metaball-loader-fallback { animation: metaball-loader-turn calc(var(--loader-fallback-duration) / var(--loader-speed, 1)) linear infinite; animation-play-state: paused; }
+.metaball-loader[data-running="true"] > .metaball-loader-fallback { animation-play-state: running; }
+@keyframes metaball-loader-turn { to { transform: rotate(360deg); } }
 
 /* 1 — screen one */
 .top { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; padding-block: var(--s4) var(--s2); }

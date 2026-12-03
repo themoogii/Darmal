@@ -1,4 +1,5 @@
 import {Link} from "@tanstack/react-router";
+import {LoadingState} from "../components/LoadingState";
 import {ProximityTitle} from "../components/ProximityTitle";
 import {SiteFoot, SiteNav} from "../components/Site";
 import {CATEGORIES, coverageLabel, coverageNote, family, useFonts} from "../lib/catalog";
@@ -55,7 +56,7 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
         <div className="home-section-head">
           <div id="home-library-title"><ProximityTitle>Сангаас нэг харц.</ProximityTitle></div>
         </div>
-        {loading && <p className="state" role="status">Фонтуудыг ачаалж байна…</p>}
+        {loading && <LoadingState label="Фонтуудыг ачаалж байна…" />}
         {failed && <div className="state" role="alert"><p>Фонтын санг ачаалж чадсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
         {!loading && !failed && !fonts.length && <p className="state">Фонтын сан одоогоор хоосон байна.</p>}
         <div className="home-font-grid">

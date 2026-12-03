@@ -1,4 +1,5 @@
 import {CompareToggle} from "../components/CompareToggle";
+import {LoadingState} from "../components/LoadingState";
 import {RealSpecimen, SampleLayoutPicker, SampleTextEditor} from "../components/RealSpecimen";
 import {useEffect} from "react";
 import {Link} from "@tanstack/react-router";
@@ -46,7 +47,7 @@ export default function TesterPage({s, onChange: set}: {
             <button className="setting-choice" type="button" disabled={!font || fonts.length < 2} onClick={() => step(1)}>Дараах →</button>
           </div>
         </div>
-        {loading && <p className="state" role="status">Фонтыг ачаалж байна…</p>}
+        {loading && <LoadingState label="Фонтыг ачаалж байна…" />}
         {failed && <div className="state" role="alert"><p>Фонт ачаалагдсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
         {!loading && !failed && !font && <p className="state">{s.font ? "Сонгосон фонт санд байхгүй байна. Сангаас өөр фонт сонгоно уу." : "Фонтын сан одоогоор хоосон байна."}</p>}
         {font && <>
