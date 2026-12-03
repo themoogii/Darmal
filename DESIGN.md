@@ -192,3 +192,45 @@ or removable filter chip. Filter-panel and collapsed-summary resets are
 mutually exclusive. Forms keep one submit/save action; changing mode,
 opening an editor, choosing a file and saving remain separate actions.
 A font's license link is omitted when it opens the exact download/source URL.
+
+## Phone experience — 72pt reference
+
+At widths up to 760px, the current reference is **Fonts for Designers: 72pt**
+(https://apps.apple.com/us/app/fonts-for-designers-72pt/id6759483127).
+Its official screens show full-screen native type over a cream/peach/olive
+canvas, small metadata, direct text/size/spacing editing, and a compact dark
+font browser. The phone version adapts these patterns with Darmal's real
+catalogue and comparison selection; desktop retains the instrument layout.
+No app branding, proprietary assets, fake fonts, subscriptions or cloud saves
+are introduced.
+
+Home becomes one live family at a time. Vertical swipes and arrow controls
+browse the available catalogue; a left swipe or the family-name link opens
+its reference sheet. Double-tap and the comparison toggle change the same
+existing comparison selection. The sample uses native text, actual family
+weight and existing OpenType settings. Editable word (`ug`), family (`font`),
+size (`size`, 24–128px, default 72) and spacing (`tracking`, −.08–.2em,
+default 0) live in the URL. Continuous adjustments replace history entries;
+default values are omitted. Existing glyph `zoom` remains independent.
+No-match/loading/error states use the actual query and filters.
+
+Phone navigation is a single fixed bottom row: Discover, Library, Tester,
+Compare. It reuses the site's links and query context. The header's phone
+wordmark is plain text to avoid a second Home link; admin entry appears once
+in the header. Desktop keeps its original navigation. The bottom row reserves
+space including safe-area insets; all controls retain 44px targets, visible
+focus and labels. Contact/footer links remain available below the content.
+
+Library uses a charcoal list with family/metadata on the left and native
+sample on the right, plus existing per-family tester/comparison actions.
+Hover, filter and form surfaces retain light text on charcoal. Native tester,
+comparison and reference specimens retain white backgrounds with carbon ink.
+Detailed support badges stay available in the reference and tester; the
+phone list keeps filtering and script switching. Grid/list controls are
+hidden on phones because this viewport has one compact list presentation.
+Tester layouts, zoom, forms, reference/license data and admin flows remain.
+
+All phone styling is scoped to `phone.css`, loaded after `industrial.css`.
+`--phone-*` tokens define the dark canvas/panels/ink/lines, warm gradient,
+56px header, 76px bottom navigation, 96px minimum specimen stage, and
+12/11px supporting labels. Native type is never rendered as an image.

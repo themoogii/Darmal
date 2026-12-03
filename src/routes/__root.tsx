@@ -4,6 +4,7 @@ import tokens             from "../styles/tokens.css?url";
 import css                from "../styles/app.css?url";
 import forms              from "../styles/forms.css?url";
 import industrial         from "../styles/industrial.css?url";
+import phone              from "../styles/phone.css?url";
 import {AuthProvider}     from "../lib/auth";
 import {SiteNav}          from "../components/Site";
 import {SoundProvider} from "../components/SoundControls";
@@ -57,6 +58,7 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
       {rel: "stylesheet", href: css},
       {rel: "stylesheet", href: forms},
       {rel: "stylesheet", href: industrial},
+      {rel: "stylesheet", href: phone},
     ],
   }),
   shellComponent    : Document,

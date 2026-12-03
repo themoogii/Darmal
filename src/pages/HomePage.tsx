@@ -5,15 +5,20 @@ import {SiteFoot, SiteNav} from "../components/Site";
 import {CATEGORIES, coverageLabel, coverageNote, family, useFonts} from "../lib/catalog";
 import {MONGOLIAN_SAMPLE, statusText, support} from "../lib/specimen";
 import type {ExplorerSearch} from "../lib/explorer";
+import {usePhoneLayout} from "../lib/phone-layout";
+import {PhoneFontFeed} from "../components/PhoneFontFeed";
 
 /** Discover the library and choose a workflow. Editing lives on /try. */
 export default function HomePage({state}: {state: ExplorerSearch}) {
   const {fonts, loading, failed, retry} = useFonts();
+  const phone = usePhoneLayout();
   // Spread a small preview across the catalogue's own ordering. No editorial
   // ranking, popularity claims or hardcoded families when the owner replaces it.
   const preview = [...new Set([0, Math.floor(fonts.length / 2), fonts.length - 1])]
     .map((i) => fonts[i]).filter(Boolean);
   const browse = {...state, q: undefined, needs: undefined, cats: undefined};
+
+  if (phone) return <PhoneFontFeed state={state} fonts={fonts} loading={loading} failed={failed} retry={retry} />;
 
   return <>
     <SiteNav />

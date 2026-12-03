@@ -4,6 +4,15 @@ import {previewFontSlug, previewTags, socialPreview} from "../src/lib/social-pre
 import {enrichPreviewResponse, withPreviewHead} from "../src/server/social-preview";
 
 const origin = "https://darmal.example";
+test("mobile discovery links retain their selected family, text, size and spacing", () => {
+  const preview = socialPreview(new URL("/?font=inter&ug=Монгол&size=96&tracking=0.12&cmp=inter,pt-serif", origin));
+  const shared = new URL(preview.url);
+  assert.equal(shared.searchParams.get("font"), "inter");
+  assert.equal(shared.searchParams.get("ug"), "Монгол");
+  assert.equal(shared.searchParams.get("size"), "96");
+  assert.equal(shared.searchParams.get("tracking"), "0.12");
+  assert.equal(shared.searchParams.get("cmp"), "inter,pt-serif");
+});
 test("shared URLs retain comparison and editor context while omitting unrelated parameters", () => {
   const url = new URL('/compare?f=inter,roboto&ug=Өгөөж&lang=mn&token=private&email=hidden#glyphs',origin);
   const preview = socialPreview(url);

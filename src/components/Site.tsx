@@ -36,9 +36,15 @@ export function SiteNav(props: Props) {
   return (
     <header className="wrap top">
       <div className="site-identity">
-        <Link activeOptions={pageActiveOptions} className="brand" to="/" search={shared} aria-label="Дармал · Нүүр хуудас">Дармал</Link>
+        <Link activeOptions={pageActiveOptions} className="brand desktop-brand" to="/" search={shared} aria-label="Дармал · Нүүр хуудас">Дармал</Link>
+        <span className="brand phone-only">Дармал</span>
       </div>
+      {user?.role === "admin" && <Link className="pill phone-only phone-admin" to="/admin" search={{}}>Удирдлага</Link>}
       <nav aria-label="Үндсэн цэс">
+        <Link activeOptions={pageActiveOptions} className="pill page phone-only phone-discover" to="/" search={shared}>
+          <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" /></svg>
+          Нээх
+        </Link>
         <Link activeOptions={pageActiveOptions} inactiveProps={libraryInactiveProps} className="pill page" to="/fonts" search={shared}>
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg>
           Фонтын сан
@@ -56,7 +62,7 @@ export function SiteNav(props: Props) {
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M3 4h7v16H3zM14 4h7v16h-7z" /></svg>
           <span>Харьцуулах{n > 0 && <span className="n"> · {n}</span>}</span>
         </Link>
-        {user?.role === "admin" && <Link activeOptions={pageActiveOptions} className="pill page" to="/admin" search={{}}>
+        {user?.role === "admin" && <Link activeOptions={pageActiveOptions} className="pill page desktop-admin" to="/admin" search={{}}>
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M9 9v12" /></svg>
           Удирдлага
         </Link>}

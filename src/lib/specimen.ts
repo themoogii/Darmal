@@ -16,6 +16,8 @@ export interface SpecimenSearch {
   lang?: "ru" | "bg" | "sr";
   glyph?: string;
   zoom?: number;
+  size?: number;
+  tracking?: number;
   settings?: "on";
   sample?: Exclude<SampleLayout, "word">;
   headline?: string;
@@ -30,6 +32,14 @@ export const FILTERS: {id: CapabilityFilter; label: string}[] = [
 ];
 export const needed = (s: SpecimenSearch): string[] => (s.needs ?? "").split(",").filter(Boolean);
 export const GLYPH_ZOOM = {min: 50, max: 200, default: 100} as const;
+export const FEED_TYPE = {minSize: 24, maxSize: 128, size: 72, minTracking: -.08, maxTracking: .2, tracking: 0} as const;
+function feedNumber(value: unknown, min: number, max: number, fallback: number, precision = 1) {
+  if (typeof value !== "number" && (typeof value !== "string" || !value.trim())) return undefined;
+  const number = Number(value);
+  if (!Number.isFinite(number)) return undefined;
+  const bounded = Math.round(Math.max(min, Math.min(max, number)) * precision) / precision;
+  return bounded === fallback ? undefined : bounded;
+}
 function parseZoom(value: unknown): number | undefined {
   // Keep old shared links close to their former 256/192 enlargement.
   if (value === "large") return 133;
@@ -54,6 +64,8 @@ export function specimenSearch(s: Record<string, unknown>): SpecimenSearch {
     lang: s.lang === "ru" || s.lang === "bg" || s.lang === "sr" ? s.lang : undefined,
     glyph: typeof s.glyph === "string" && GLYPHS.includes(s.glyph) ? s.glyph : undefined,
     zoom: parseZoom(s.zoom),
+    size: feedNumber(s.size, FEED_TYPE.minSize, FEED_TYPE.maxSize, FEED_TYPE.size),
+    tracking: feedNumber(s.tracking, FEED_TYPE.minTracking, FEED_TYPE.maxTracking, FEED_TYPE.tracking, 100),
     settings: s.settings === "on" ? "on" : undefined,
   };
 }

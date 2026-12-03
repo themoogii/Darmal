@@ -92,3 +92,18 @@ test("glyph zoom accepts bounded percentages and preserves older shared links", 
     assert.equal(specimenSearch({zoom}).zoom, undefined);
   }
 });
+
+test("phone specimen controls keep bounded, shareable text settings", () => {
+  assert.equal(specimenSearch({size: "96", tracking: "0.12"}).size, 96);
+  assert.equal(specimenSearch({size: "96", tracking: "0.12"}).tracking, .12);
+  assert.equal(specimenSearch({size: 999, tracking: -1}).size, 128);
+  assert.equal(specimenSearch({size: 0, tracking: 1}).tracking, .2);
+  assert.equal(specimenSearch({size: 0, tracking: -1}).size, 24);
+  assert.equal(specimenSearch({size: 0, tracking: -1}).tracking, -.08);
+  assert.equal(specimenSearch({size: 72, tracking: 0}).size, undefined);
+  assert.equal(specimenSearch({size: 72, tracking: 0}).tracking, undefined);
+  for (const invalid of ["", " ", "red", Infinity, NaN, {}, true]) {
+    assert.equal(specimenSearch({size: invalid, tracking: invalid}).size, undefined);
+    assert.equal(specimenSearch({size: invalid, tracking: invalid}).tracking, undefined);
+  }
+});

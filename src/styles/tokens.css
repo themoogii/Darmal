@@ -206,6 +206,25 @@
   --footer-tracking: var(--label-tracking);
   --footer-rule-opacity: 24%;
 
+  /* Phone experience, inspired by 72pt's specimen canvas and dark browser. */
+  --phone-bg: #111112;
+  --phone-panel: #242425;
+  --phone-ink: #F5F3ED;
+  --phone-muted: #B8B5AE;
+  --phone-line: #414142;
+  --phone-canvas-top: #F7EDD9;
+  --phone-canvas-mid: #F7C9B0;
+  --phone-canvas-bottom: #C1AF72;
+  --phone-canvas: linear-gradient(145deg, var(--phone-canvas-top), var(--phone-canvas-mid) 55%, var(--phone-canvas-bottom));
+  --phone-control: rgb(255 255 255 / 65%);
+  --phone-header-height: 56px;
+  --phone-nav-height: 76px;
+  --phone-nav-layer: 100;
+  --phone-stage-min: 96px;
+  --phone-label-size: 12px;
+  --phone-tab-size: 11px;
+  --phone-list-size: 32px;
+
   --ease: cubic-bezier(.2, 0, .2, 1);
 }
 
