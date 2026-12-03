@@ -94,6 +94,11 @@ export default function LibraryPage({s, onChange: set}: {
                 </div>
                 <div className="library-font-identity">
                   <h2 className="library-font-name"><Link className="name" to="/font/$slug" params={{slug: font.slug}} search={{...s, font: font.slug}}>{font.name}</Link></h2>
+                  <div className="library-font-details">
+                    {font.designerName && <span>{font.designerName}</span>}
+                    <span>{font.weights.length} зузаан</span>
+                    <span className="library-license-tag">{font.license}</span>
+                  </div>
                   <div className="library-stickers">
                     <span className="library-coverage-sticker" data-support={String(font.category === "mongolian")}>{coverageLabel(font.category)}</span>
                     <CapabilityBadges font={font} compact />

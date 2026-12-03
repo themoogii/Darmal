@@ -36,7 +36,7 @@ MIT License, Copyright (c) victoryamaykin (Victor Yamaykin) */
   width: var(--script-switch-thumb-size);
   left: var(--s1);
   bottom: var(--s1);
-  background-color: var(--accent-ink);
+  background-color: var(--on-ink);
   transition: var(--script-switch-duration);
   border-radius: var(--pill);
 }
@@ -53,7 +53,7 @@ MIT License, Copyright (c) victoryamaykin (Victor Yamaykin) */
 }
 .darmal-script-switch__slider::after {
   content: attr(data-label);
-  color: var(--accent-ink);
+  color: var(--on-ink);
   display: block;
   position: absolute;
   transform: translate(-50%, -50%);
@@ -65,6 +65,7 @@ MIT License, Copyright (c) victoryamaykin (Victor Yamaykin) */
 }
 .darmal-script-switch input:checked + .darmal-script-switch__slider::after {
   left: var(--script-switch-label-active-position);
+  color: var(--accent-ink);
 }
 @media (prefers-reduced-motion: reduce) {
   .darmal-script-switch__slider, .darmal-script-switch__slider::before { transition: none; }

@@ -3,6 +3,7 @@ import type {QueryClient} from "@tanstack/react-query";
 import tokens             from "../styles/tokens.css?url";
 import css                from "../styles/app.css?url";
 import forms              from "../styles/forms.css?url";
+import industrial         from "../styles/industrial.css?url";
 import {AuthProvider}     from "../lib/auth";
 import {SiteNav}          from "../components/Site";
 import {SoundProvider} from "../components/SoundControls";
@@ -13,15 +14,15 @@ import {
   HeadContent, Link, Outlet, Scripts, createRootRouteWithContext,
 } from "@tanstack/react-router";
 
-// The site's own type (Onest) and one weight of every font in the
+// UI fonts plus one display weight of every specimen family in the
 // collection — the weight its specimen is set in. A font's own page brings
 // in the rest of its weights.
 const FONTS = "https://fonts.googleapis.com/css2" +
   "?family=Onest:wght@100..900" +
-  "&family=Inter:wght@900&family=Roboto:wght@900&family=Noto+Sans:wght@900" +
+  "&family=Inter:wght@100..900&family=Roboto:wght@900&family=Noto+Sans:wght@900" +
   "&family=IBM+Plex+Sans:wght@700&family=PT+Sans:wght@700" +
   "&family=PT+Serif:wght@700&family=Noto+Serif:wght@900" +
-  "&family=Literata:wght@900&family=JetBrains+Mono:wght@800&family=PT+Mono" +
+  "&family=Literata:wght@900&family=JetBrains+Mono:wght@400;500;600;800&family=PT+Mono" +
   "&family=Noto+Sans+Mongolian:wght@400&display=swap";
 
 // ssr: false — the page is drawn in the browser. The server only answers
@@ -55,6 +56,7 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
       {rel: "stylesheet", href: tokens},
       {rel: "stylesheet", href: css},
       {rel: "stylesheet", href: forms},
+      {rel: "stylesheet", href: industrial},
     ],
   }),
   shellComponent    : Document,

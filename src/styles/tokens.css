@@ -1,31 +1,43 @@
-/* Дармал · «Том үг» — the design's values. Every page styles through these. */
+/* Дармал · Studio instrument — shared visual values. */
 :root {
   /* colour */
-  --bg: #BEBEBE;
-  --surface: #C8C8C8;
-  --press: #A9A9A9;
-  --ink: #0A0A0A;
-  --ink-soft: #2A2A2A;
-  --ink-muted: #3A3A3A;
-  --line: #0A0A0A;
-  --accent: #D93A12;
-  --accent-ink: #FFFFFF;
+  --bg: #F4F4F0;
+  --surface: #FFFFFF;
+  --press: #EAEAE4;
+  --ink: #141414;
+  --ink-soft: #30302C;
+  --ink-muted: #666660;
+  --line: #141414;
+  --line-soft: #D0D0C8;
+  --accent: #FF4D00;
+  --accent-ink: var(--ink);
+  --on-ink: #FFFFFF;
+  --accent-hover: #E84600;
   --photo-dark: #2B2B2B;
   --photo-mid: #9C9C9C;
 
   /* type */
-  --font-display: "Onest", system-ui, sans-serif;
-  --font-body: "Onest", system-ui, sans-serif;
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-technical: "JetBrains Mono", monospace;
+  --t-control: 12px;
+  --label-tracking: .05em;
+  --interaction-duration: 120ms;
+  --status-size: 8px;
+  --radius-round: 50%;
+  --module-preview-height: 176px;
+  --range-track-height: 4px;
+  --range-thumb-size: 18px;
   --font-mongolian-reference: "Noto Sans Mongolian", serif;
-  --t-small: 14px;
+  --t-small: 12px;
   --t-meta: 15px;
-  --t-ui: 16px;
-  --t-body: 17px;
+  --t-ui: 14px;
+  --t-body: 16px;
   --t-input: 18px;
   --t-lead: 20px;
   --t-brand: 22px;
   --t-h3: 24px;
-  --t-h2: 64px;
+  --t-h2: 48px;
   --t-word: 300px;
   --t-row: 44px;
   --t-spec: 72px;
@@ -41,9 +53,9 @@
   --card-pad: 22px;
 
   /* shape */
-  --radius: 24px;
-  --radius-inset: calc(var(--radius) - var(--s2));
-  --pill: 999px;
+  --radius: 6px;
+  --radius-inset: 2px;
+  --pill: 4px;
   --line-w: 1px;
   --control-h: 44px;
   --control-h-lg: 48px;
@@ -53,10 +65,10 @@
   --loader-fallback-duration: 4s;
 
   /* Discovery home page */
-  --t-home-hero: clamp(64px, 8.5vw, 144px);
+  --t-home-hero: clamp(40px, 5.7vw, 88px);
   --t-home-signature: clamp(64px, 9vw, 144px);
   --font-home-signature: "Inter", var(--font-body);
-  --home-title-weight-rest: 400;
+  --home-title-weight-rest: 600;
   --t-home-sample: clamp(24px, 3vw, 44px);
   --home-project-action-width: 208px;
 
@@ -64,23 +76,23 @@
   --library-search-width: 260px;
   --library-actions-width: 208px;
   --library-grid-width: 360px;
-  --t-library-name: 32px;
+  --t-library-name: 24px;
   --library-vertical-height: 192px;
-  --library-sticker-tilt: -3deg;
-  --library-sticker-counter-tilt: 2deg;
-  --library-sticker-fill: var(--accent-ink);
-  --script-switch-width: 120px;
+  --library-sticker-tilt: 0deg;
+  --library-sticker-counter-tilt: 0deg;
+  --library-sticker-fill: var(--surface);
+  --script-switch-width: 160px;
   --script-switch-track-height: 34px;
   --script-switch-thumb-size: 26px;
-  --script-switch-travel: 85px;
-  --script-switch-off: #3C3C3C;
+  --script-switch-travel: 125px;
+  --script-switch-off: var(--ink);
   --script-switch-on: var(--accent);
   --script-switch-focus: var(--accent);
-  --script-switch-duration: .4s;
-  --font-script-switch: Verdana, sans-serif;
-  --t-script-switch: 10px;
+  --script-switch-duration: var(--interaction-duration);
+  --font-script-switch: var(--font-technical);
+  --t-script-switch: 11px;
   --script-switch-label-active-position: 40%;
-  --nav-accent-duration: .28s;
+  --nav-accent-duration: var(--interaction-duration);
   --view-toggle-icon-size: 20px;
   --filter-icon-size: 20px;
   --compare-icon-size: 20px;
@@ -95,14 +107,14 @@
   --admin-action-width: 88px;
 
   /* Cursor-proximity section titles */
-  --title-weight-rest: 100;
+  --title-weight-rest: 500;
   --title-weight-near: 900;
   --title-weight-static: 600;
   --title-proximity-radius: 240px;
   --title-proximity-response: .2;
   --title-ink-mark-size: clamp(16px, .4em, 32px);
   --title-ink-mark-stroke: 3;
-  --title-ink-mark-duration: .7s;
+  --title-ink-mark-duration: var(--interaction-duration);
 
   /* Title-only difference cursor */
   --cursor-size: 112px;
@@ -129,23 +141,23 @@
   --vertical-height: 360px;
   --vertical-hero-height: 500px;
   --glyph-baseline: 25%;
-  --inspection-line: color-mix(in srgb, var(--ink) 18%, transparent);
+  --inspection-line: var(--line-soft);
 
   /* Halftone footer */
   --footer-height: 560px;
   --footer-word-space: 420px;
   --t-footer: 12px;
-  --footer-tracking: .12em;
+  --footer-tracking: var(--label-tracking);
   --footer-rule-opacity: 24%;
 
-  --ease: cubic-bezier(.16, 1, .3, 1);
+  --ease: cubic-bezier(.2, 0, .2, 1);
 }
 
 @media (max-width: 760px) {
   :root {
     --pad: 14px;
     --card-pad: 14px;
-    --t-h2: 40px;
+    --t-h2: 32px;
     --t-word: 110px;
     --t-row: 28px;
     --t-spec: 44px;
@@ -158,7 +170,7 @@
     --t-glyph-context: 24px;
     --glyph-height: 280px;
     --vertical-hero-height: 420px;
-    --t-library-name: 28px;
+    --t-library-name: 22px;
     --library-vertical-height: 160px;
   }
 }
