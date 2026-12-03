@@ -1,40 +1,52 @@
-/* Дармал · Orange industrial catalogue — shared visual values. */
+/* Дармал · Rams instrument panel — shared visual values. */
 :root {
   /* colour */
-  --bg: var(--accent);
-  --paper: #F6F8F7;
+  --bg: #F3F2ED;
+  --paper: #F8F7F3;
   --surface: #FFFFFF;
-  --press: var(--paper);
-  --ink: #000000;
-  --ink-soft: #0F0E12;
-  --ink-muted: #0F0E12;
-  --line: #000000;
-  --line-soft: color-mix(in srgb, var(--ink) 28%, transparent);
+  --press: #E6E4DD;
+  --ink: #262626;
+  --ink-soft: #33332F;
+  --ink-muted: #65645E;
+  --line: #BDBBB2;
+  --line-soft: #D0CEC5;
   --graphite: #B2B2B2;
-  --carbon: #0F0E12;
+  --carbon: #262626;
   --accent: #FF4D00;
-  --accent-ink: var(--ink);
+  --accent-ink: #141414;
   --on-ink: #FFFFFF;
   --accent-hover: #E84600;
-  --focus: var(--ink);
+  --focus: var(--accent);
+  --control-fill: #F7F6F2;
+  --control-edge: #B8B6AD;
+  --control-highlight: #FFFFFF;
+  --control-shadow: inset 0 1px 0 var(--control-highlight), 0 2px 0 var(--control-edge);
+  --control-pressed-shadow: inset 0 1px 2px rgb(0 0 0 / 16%);
+  --well-shadow: inset 0 2px 3px rgb(0 0 0 / 14%);
+  --switch-well: #CECBC1;
+  --switch-well-shadow: inset 0 2px 4px rgb(0 0 0 / 20%);
+  --module-edge: inset 0 1px 0 var(--control-highlight);
+  --control-travel: 1px;
+  --hardware-accent-width: 48px;
+  --hardware-accent-height: 6px;
   --photo-dark: #2B2B2B;
   --photo-mid: #9C9C9C;
 
   /* type */
   --font-display: "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
-  --font-technical: var(--font-body);
+  --font-technical: "JetBrains Mono", monospace;
   --t-control: 13px;
-  --label-tracking: 0em;
-  --ui-weight-thin: 100;
-  --ui-weight-light: 300;
+  --label-tracking: .04em;
+  --ui-weight-thin: 400;
+  --ui-weight-light: 500;
   --page-max-width: 1200px;
-  --catalogue-gap: 22px;
-  --catalogue-element-gap: 15px;
-  --catalogue-section-gap: 66px;
-  --catalogue-band-pad: 66px;
-  --catalogue-footer-pad: 33px;
-  --header-height: 66px;
+  --catalogue-gap: 24px;
+  --catalogue-element-gap: 12px;
+  --catalogue-section-gap: 64px;
+  --catalogue-band-pad: 32px;
+  --catalogue-footer-pad: 32px;
+  --header-height: 80px;
   --nav-icon-size: 20px;
   --interaction-duration: 120ms;
   --status-size: 8px;
@@ -45,12 +57,12 @@
   --font-mongolian-reference: "Noto Sans Mongolian", serif;
   --t-small: 13px;
   --t-meta: 13px;
-  --t-ui: 13px;
-  --t-body: 13px;
+  --t-ui: 14px;
+  --t-body: 15px;
   --t-input: 16px;
-  --t-lead: 19px;
+  --t-lead: 18px;
   --t-brand: 24px;
-  --t-h3: 24px;
+  --t-h3: 22px;
   --t-h2: 40px;
   --t-word: 300px;
   --t-row: 44px;
@@ -63,13 +75,13 @@
   /* space */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
   --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
-  --pad: 22px;
-  --card-pad: 0px;
+  --pad: 24px;
+  --card-pad: 24px;
 
   /* shape */
-  --radius: 0px;
-  --radius-inset: 0px;
-  --pill: 0px;
+  --radius: 6px;
+  --radius-inset: 2px;
+  --pill: 3px;
   --line-w: 1px;
   --control-h: 44px;
   --control-h-lg: 48px;
@@ -79,10 +91,10 @@
   --loader-fallback-duration: 4s;
 
   /* Discovery home page */
-  --t-home-hero: 40px;
+  --t-home-hero: clamp(36px, 4vw, 56px);
   --t-home-signature: clamp(64px, 9vw, 144px);
   --font-home-signature: "Inter", var(--font-body);
-  --home-title-weight-rest: 200;
+  --home-title-weight-rest: 400;
   --t-home-sample: clamp(24px, 3vw, 44px);
   --home-project-action-width: 208px;
 
@@ -90,7 +102,7 @@
   --library-search-width: 260px;
   --library-actions-width: 208px;
   --library-grid-width: 360px;
-  --t-library-name: 19px;
+  --t-library-name: 20px;
   --library-vertical-height: 192px;
   --library-sticker-tilt: 0deg;
   --library-sticker-counter-tilt: 0deg;
@@ -99,8 +111,8 @@
   --script-switch-track-height: 34px;
   --script-switch-thumb-size: 26px;
   --script-switch-travel: 125px;
-  --script-switch-off: var(--surface);
-  --script-switch-on: var(--carbon);
+  --script-switch-off: var(--switch-well);
+  --script-switch-on: var(--accent);
   --script-switch-focus: var(--focus);
   --script-switch-duration: var(--interaction-duration);
   --font-script-switch: var(--font-technical);
@@ -121,9 +133,9 @@
   --admin-action-width: 88px;
 
   /* Cursor-proximity section titles */
-  --title-weight-rest: 200;
-  --title-weight-near: 300;
-  --title-weight-static: 300;
+  --title-weight-rest: 400;
+  --title-weight-near: 700;
+  --title-weight-static: 500;
   --title-proximity-radius: 240px;
   --title-proximity-response: .2;
   --title-ink-mark-size: clamp(16px, .4em, 32px);
@@ -169,9 +181,9 @@
 
 @media (max-width: 760px) {
   :root {
-    --pad: 15px;
-    --card-pad: 0px;
-    --t-h2: 40px;
+    --pad: 16px;
+    --card-pad: 16px;
+    --t-h2: 32px;
     --t-word: 110px;
     --t-row: 28px;
     --t-spec: 44px;
@@ -184,7 +196,7 @@
     --t-glyph-context: 24px;
     --glyph-height: 280px;
     --vertical-hero-height: 420px;
-    --t-library-name: 19px;
+    --t-library-name: 20px;
     --library-vertical-height: 160px;
   }
 }

@@ -1,107 +1,123 @@
-# Darmal — Orange industrial catalogue
+# Darmal — Rams instrument panels
 
-Дармал (Darmal) follows the supplied Teenage Engineering catalogue reference:
-quiet thin typography, hairline divisions and straight edges, with safety
-orange as the dominant page color. Orange covers the canvas, header, hero,
-section backgrounds and footer. Neutral specimen and form surfaces provide
-reading space within the orange field. Existing
-specimen families, weights, fitting, OpenType settings and joining remain
-independent of interface typography.
+Дармал (Darmal) is a font library treated as a working studio instrument.
+The visual reference is https://drams.framer.website/ and its Braun/Rams
+component gallery: warm neutral housings, clear printed labels, recessed
+tracks, compact push keys and a few orange actuators. This is an independent
+React/CSS interpretation; Framer assets or component code are not embedded.
 
-## Palette
+## Color balance: 60 / 30 / 10
+
+The ratio guides the overall composition, rather than an exact pixel count
+on every screen:
+
+- **60% base:** warm off-white `--bg: #F3F2ED`, including the page canvas and
+  header. Empty space stays quiet.
+- **30% secondary:** matte grey `--press: #E6E4DD` housings, near-white
+  `--paper: #F8F7F3`, white specimen displays and dark carbon structural ink.
+- **10% primary orange:** `--accent: #FF4D00` on primary actions, selected
+  controls, active indicators, the compact home information cap and small
+  hardware details. Orange is the primary action color, not the page fill.
 
 | Role | Token | Value |
 | --- | --- | --- |
-| Dominant orange canvas | `--bg` | `--accent` |
-| Neutral paper | `--paper`, `--press` | `#F6F8F7` |
-| Specimen surface | `--surface` | `#FFFFFF` |
-| Primary ink | `--ink`, `--line` | `#000000` |
-| Carbon showcase / footer | `--carbon`, `--ink-soft` | `#0F0E12` |
-| Hairline | `--line-soft` | Black at 28% opacity |
-| Graphite on dark surfaces | `--graphite` | `#B2B2B2` |
-| Readable secondary text | `--ink-muted` | `#0F0E12` |
-| Primary safety orange | `--accent` | `#FF4D00` |
-| Primary hover | `--accent-hover` | `#E84600` |
+| Main canvas | `--bg` | `#F3F2ED` |
+| Paper faceplate | `--paper` | `#F8F7F3` |
+| Font/input display | `--surface` | `#FFFFFF` |
+| Housing | `--press` | `#E6E4DD` |
+| Primary ink / carbon | `--ink`, `--carbon` | `#262626` |
+| Secondary text | `--ink-muted` | `#65645E` |
+| Structural line | `--line` | `#BDBBB2` |
+| Quiet divider | `--line-soft` | `#D0CEC5` |
+| Primary action | `--accent` | `#FF4D00` |
+| Action hover | `--accent-hover` | `#E84600` |
 
-Orange is the main visible field, rather than a small action accent. On
-orange, selected controls and primary actions use carbon with orange labels;
-on white form panels, primary actions remain orange with black labels.
-Focus outlines, heading marks and loader beads use black on orange so they
-remain visible. The footer wordmark is black on orange with white warmth on
-interaction. No gradients or shadows are used.
+Orange controls use deep carbon `--accent-ink: #141414` labels for contrast,
+including their hover state. Grey, paper and white surfaces use carbon
+text with restrained secondary labels. Focus and the metaball loader use
+orange again, with neutral surroundings to make the state clear.
 
-## Type
+## Typography
 
-Inter substitutes for the reference's te-20 and te-40. UI body copy uses
-`--ui-weight-thin: 100`; controls, headings and metadata use
-`--ui-weight-light: 300`. Reading introductions also use 300 for clarity.
-Body/captions/control labels are 13px,
-subheadings 19px, small headings/brand 24px and main headings 40px with
-1.11 leading. Normal case and normal tracking replace uppercase monospace.
-Input text remains 16px for comfortable phone editing. Supporting text on
-the orange canvas stays dark enough to read. Native font samples stay black
-on neutral white reading surfaces.
+Inter provides readable 400-weight body text and 500-weight headings and
+control labels. Body is 15px, controls 13px, inputs 16px, lead copy 18px,
+small headings 22px, page headings 40px (32px on phones). The home heading
+uses `clamp(36px, 4vw, 56px)`.
 
-Heading proximity retains its existing interaction with visual weights
-200–300 and a 240px radius so thin headings stay readable on orange. The existing title cursor remains a 112px
-circular difference cursor. UI type styling never overrides actual font
-specimens, glyph context, real reading weights or native vertical runs.
-Glyph choices retain their case.
+JetBrains Mono provides printed technical labels, weights, prices, license
+metadata and status readouts at 13px with `.04em` tracking. Navigation,
+body text and family names retain normal case. No decorative telemetry or
+fabricated numbers are added; readouts use existing real catalogue values.
 
-## Layout and shape
+Actual specimens retain their own inline font family, weight, fitting,
+feature settings, language, glyph case and native joining. Heading proximity
+retains its existing behavior with 400–700 weights, 240px radius and a static
+500 state. The title-only 112px difference cursor remains circular.
 
-The content column uses `--page-max-width: 1200px`, centered with 22px outer
-padding (15px on phones). Catalogue gutters use `--catalogue-gap: 22px`,
-row/element gaps `--catalogue-element-gap: 15px`, section spacing
-`--catalogue-section-gap: 66px`. Full-width showcase padding uses
-`--catalogue-band-pad: 66px`; footer top padding uses
-`--catalogue-footer-pad: 33px`. The header is approximately 66px tall.
+## Materials and controls
 
-All bounded interface corners are square: `--radius`, `--radius-inset` and
-`--pill` are zero. There are no filled container plates around cards and no
-shadows. One-pixel steel-grey rules divide catalogue columns and sections.
-White specimen cells fill their available width without inner padding.
-Existing 44px touch targets, accessible labels and keyboard focus remain.
-Transitions stay fast at 120ms; reduced motion remains static.
+Panels use 6px corners, push keys 3px, and display insets 2px. Round actuators
+and existing circular icon controls use 50%. Small highlights and a 2px
+physical lower edge make controls feel seated in a faceplate. Recessed
+fields and switch tracks use a shallow inset; panels only have an inner
+highlight. There are no floating card shadows, glass effects or decorative
+gradients.
 
-## Components
+Physical treatment tokens: `--control-fill: #F7F6F2`,
+`--control-edge: #B8B6AD`, `--control-highlight: #FFFFFF`,
+`--control-shadow`, `--control-pressed-shadow`, `--well-shadow`, and
+`--module-edge`. Switch tracks use `--switch-well: #CECBC1` and
+`--switch-well-shadow` for a clearly recessed neutral rail. Press travel is
+`--control-travel: 1px`. Hover and state
+changes take 120ms. Reduced motion remains static. Touch targets remain at
+least 44px, with accessible labels and keyboard focus.
 
-- Navigation is a quiet wordmark plus hairline 20px icons above labels.
-  Existing links and comparison counts remain. Current-page icons and
-  underlines use black on the orange header; links have no filled pill backgrounds.
-- Home introduces the library with a 40px light headline and small body
-  copy. Its existing signature glyphs occupy a full-width orange showcase,
-  replacing photographed hardware with the library's actual medium.
-  Project searches and font previews remain in open ruled sections.
-- Library grid uses three columns on desktop, two on intermediate screens
-  and one on phones. Native specimens come first, then real family,
-  designer (when available), style count, license and support information.
-  List mode remains a distinct row layout. Existing tester and comparison
-  actions remain, with contrasting carbon controls against the orange canvas.
-- Search, script filtering, capability filters and tester settings sit in
-  open hairline bands. Inputs are flat, white and square. Active selections
-  use carbon with orange detail. Native switch semantics and URL state remain unchanged.
-- Tester layouts, glyph inspector, comparisons and font reference pages
-  use the same fine rules. All sample content and download destinations
-  remain owned by their existing components.
-- Forms and admin editors retain every existing field and explicit action
-  label, using square white surfaces and light borders. Review, upload,
-  save and publication behavior are unchanged.
-- Footer is orange with black thin text and black halftone lettering.
-  The existing halftone wordmark, sound control, contact information and
-  back-to-top remain. The established 560px height / 420px wordmark reserve
-  remain; only colors, type and wrapper styling change.
+The existing native script switch becomes a recessed track with a circular
+actuator. Its callback, checkbox semantics, label text, 160px width and
+125px thumb travel stay the same. Orange indicates the checked state.
+Parent-qualified selectors keep pseudo-element styling stable when its
+component stylesheet loads. Its original Uiverse attribution remains.
 
-The owner-supplied Louis Studios metaball loader retains its credit,
-original motion, 160px page / 96px region sizes, SVG fallback and visibility
-pausing. Its black beads contrast against the orange field. Browser identity and static
-shared-link artwork retain their existing assets. No product photography,
-fake designer credits or decorative marketing content is added.
+## Layout and components
 
-## Implementation
+A centered 1200px column uses 24px outer padding (16px on phones). Module
+gaps are 24px, element gaps 12px and section gaps 64px. The header is about
+80px. There is no new sidebar, route or navigation destination.
 
-Values live in `src/styles/tokens.css`; the reference treatment lives in
-`industrial.css`, loaded after existing structural styles. UI-only icon and
-metadata wrappers preserve links and events. Public URL state, catalogue
-queries, font rendering, downloads and admin data flows remain independent
-of the visual treatment.
+- **Header:** compact wordmark with an orange tab, existing icon/text links,
+  light selected housing and an orange index line.
+- **Home:** a calm headline and compact orange information cap. Existing
+  signature glyphs sit inside a white display window in a grey housing,
+  with a small 48×6px orange index strip. Project searches, font links and
+  category searches retain their existing destinations.
+- **Catalogue:** grey category housings and three/two/one-column specimen
+  cassettes. Real family/credits/style/license/support metadata appears on
+  the housing; actual type appears in the white display. Existing tester
+  and reversible comparison actions remain. List mode is still distinct.
+  Shared subgrid rows align display and action boundaries when metadata wraps.
+- **Tester:** selected family, sample-layout keys, original word editor,
+  presets, direction and advanced feature controls form coherent faceplates.
+  All word/headline/paragraph/poster/number views and independent URL drafts
+  retain their behavior. No decorative nonfunctional knobs are added.
+- **Reference and comparison:** native samples remain neutral, with readable
+  license/weight information, existing sharing and orange download actions.
+- **Forms/admin:** paper panels, recessed inputs, explicit action labels,
+  orange primary actions and real status indicators. Upload, review, save,
+  revision and publication behavior are unchanged.
+- **Footer:** matte grey rear panel, carbon halftone lettering, orange
+  interaction warmth and the existing sound/back-to-top controls. Existing
+  contact links and secondary navigation remain. The 560px height and 420px
+  wordmark reserve stay intact.
+
+Browser identity and static shared-link artwork keep their existing assets.
+The supplied Louis Studios metaball loader retains credit, original motion,
+SVG fallback, reduced-motion and visibility-pausing behavior; it follows the
+orange accent on neutral backgrounds.
+
+## Implementation boundary
+
+Visual values live in `src/styles/tokens.css`; `industrial.css` supplies the
+Rams hardware treatment after existing structural CSS. This change styles
+existing controls; it does not introduce new data, query logic, routes,
+preview algorithms or download behavior. Public URL state and authenticated
+admin boundaries remain independent of visual presentation.
