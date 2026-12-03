@@ -89,9 +89,23 @@ least 44px, with accessible labels and keyboard focus.
 
 The existing native script switch becomes a recessed track with a circular
 actuator. Its callback, checkbox semantics, label text, 160px width and
-125px thumb travel stay the same. Orange indicates the checked state.
+derived thumb travel stay aligned. Orange indicates the checked state.
 Parent-qualified selectors keep pseudo-element styling stable when its
 component stylesheet loads. Its original Uiverse attribution remains.
+
+Nested control curves are concentric: the outer radius equals the inner
+radius plus the visible gap and border. The script track radius is half
+its 34px height (17px), with a centered 26px thumb and equal 4px end gaps.
+Its travel is derived from width minus track height. Circular 44px buttons
+sit in 27px-radius trays (22px + 4px padding + 1px border); the tester rail
+adds its own padding and border to that radius. The library toolbar uses
+21px corners around the inset search field and 41px end caps around the
+rounded controls. On phones the lower script row retains those rounded
+bottom corners. Feature switches use pill tracks and circular thumbs.
+The derived tokens are `--control-tray-radius`, `--control-rail-radius`,
+`--library-toolbar-radius-start`, `--library-toolbar-radius-end`,
+`--library-control-end-inset`,
+`--script-switch-radius` and `--script-switch-inset`.
 
 ## Layout and components
 

@@ -30,7 +30,7 @@ section { padding-block: var(--catalogue-section-gap); }
 .pill.big, .f-btn-lg { font-size: var(--t-ui); }
 .glyph-options .pill { text-transform: none; letter-spacing: 0; }
 .view-toggle-hint, .compare-toggle-hint { background: var(--carbon); color: var(--on-ink); font: 400 var(--t-small)/1.5 var(--font-body); border-radius: var(--pill); box-shadow: none; }
-.toggle { padding: var(--s1); gap: var(--s1); background: var(--press); border: var(--line-w) solid var(--line); border-radius: var(--radius); box-shadow: var(--well-shadow); }
+.toggle { padding: var(--s1); gap: var(--s1); background: var(--press); border: var(--line-w) solid var(--line); border-radius: var(--control-tray-radius); box-shadow: var(--well-shadow); }
 .toggle button { border-radius: var(--pill); }
 .cursor-blob { border-radius: var(--radius-round); }
 
@@ -74,11 +74,11 @@ input[type="range"]::-webkit-slider-thumb { appearance: none; width: var(--range
 input[type="range"]::-moz-range-track { height: var(--range-track-height); border-radius: var(--pill); background: var(--control-edge); }
 input[type="range"]::-moz-range-progress { height: var(--range-track-height); background: var(--accent); }
 input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: var(--range-thumb-size); border: 0; border-radius: var(--radius-inset); background: var(--accent); }
-.library-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0; margin-block: var(--s5); border: var(--line-w) solid var(--line); border-radius: var(--radius); background: var(--press); box-shadow: var(--module-edge); }
+.library-toolbar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 0; margin-block: var(--s5); border: var(--line-w) solid var(--line); border-radius: var(--library-toolbar-radius-start) var(--library-toolbar-radius-end) var(--library-toolbar-radius-end) var(--library-toolbar-radius-start); background: var(--press); box-shadow: var(--module-edge); }
 .library-search { padding: var(--s4); }
 .library-toolbar .library-filter-toggle { margin: var(--s4); }
 .library-filter-toggle .view-toggle-hint { left: auto; right: 0; }
-.library-preview-choice { height: 100%; display: flex; align-items: center; padding: var(--s4); border-inline-start: var(--line-w) solid var(--line); }
+.library-preview-choice { height: 100%; display: flex; align-items: center; padding: var(--s4) var(--library-control-end-inset); border-inline-start: var(--line-w) solid var(--line); border-start-end-radius: calc(var(--library-toolbar-radius-end) - var(--line-w)); border-end-end-radius: calc(var(--library-toolbar-radius-end) - var(--line-w)); }
 .font-filter-panel { border-color: var(--line); border-radius: var(--radius); background: var(--paper); }
 .filter-heading { background: var(--press); }
 .filter-options { padding: var(--s2); gap: var(--s2); }
@@ -104,16 +104,16 @@ input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: 
 .feature-control { padding: var(--s3); border: var(--line-w) solid var(--line-soft); border-radius: var(--pill); background: var(--control-fill); }
 .feature-control:hover { background: var(--surface); }
 .feature-copy > span:first-child { font-size: var(--t-control); font-weight: 500; }
-.feature-switch { border-color: var(--control-edge); border-radius: var(--pill); background: var(--press); box-shadow: var(--well-shadow); }
-.feature-switch::before { border-radius: var(--radius-inset); }
+.feature-switch { border-color: var(--control-edge); border-radius: calc(var(--feature-switch-height) / 2); background: var(--press); box-shadow: var(--well-shadow); }
+.feature-switch::before { border-radius: var(--radius-round); }
 .feature-control[aria-pressed="true"] .feature-switch { background: var(--accent); border-color: var(--accent-hover); }
 .feature-control[aria-pressed="true"] .feature-switch::before { background: var(--paper); }
 .specimen-tools > div:not(.specimen-toolbar):not([hidden]) > .tool-note { padding: var(--s4); border-top: var(--line-w) solid var(--line-soft); }
 .settings-summary { padding: var(--s3) var(--s4); }
 
 /* The existing native switch becomes a recessed slider with a round actuator. */
-.library-preview-choice .darmal-script-switch .darmal-script-switch__slider { border: var(--line-w) solid var(--control-edge); border-radius: var(--pill); box-shadow: var(--switch-well-shadow); }
-.library-preview-choice .darmal-script-switch .darmal-script-switch__slider::before { background: var(--paper); border: var(--line-w) solid var(--control-edge); border-radius: var(--radius-round); box-shadow: var(--control-shadow); }
+.library-preview-choice .darmal-script-switch .darmal-script-switch__slider { border: var(--line-w) solid var(--control-edge); border-radius: var(--script-switch-radius); box-shadow: var(--switch-well-shadow); }
+.library-preview-choice .darmal-script-switch .darmal-script-switch__slider::before { left: var(--script-switch-inset); bottom: var(--script-switch-inset); background: var(--paper); border: var(--line-w) solid var(--control-edge); border-radius: var(--radius-round); box-shadow: var(--control-shadow); }
 .library-preview-choice .darmal-script-switch .darmal-script-switch__slider::after { color: var(--ink); font: 500 var(--t-control)/1 var(--font-body); text-transform: none; letter-spacing: 0; }
 .library-preview-choice .darmal-script-switch input:checked + .darmal-script-switch__slider { background: var(--accent); border-color: var(--accent-hover); }
 .library-preview-choice .darmal-script-switch input:checked + .darmal-script-switch__slider::before { background: var(--paper); }
@@ -160,7 +160,7 @@ input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: 
 /* Workbench housings and neutral specimen windows. */
 .tester-selection { padding: var(--s4) var(--s5); margin-block: var(--s5); border: var(--line-w) solid var(--instrument-line); border-radius: var(--radius); background: var(--instrument-face); color: var(--instrument-ink); box-shadow: var(--instrument-shadow); }
 .tester-selection h2 { font-size: var(--t-h3); font-weight: 500; }
-.sample-layout-picker { padding: var(--s3) var(--s4); border: var(--line-w) solid var(--instrument-line); border-radius: var(--radius); background: var(--instrument-face); color: var(--instrument-ink); }
+.sample-layout-picker { padding: var(--s3); border: var(--line-w) solid var(--instrument-line); border-radius: var(--control-rail-radius); background: var(--instrument-face); color: var(--instrument-ink); }
 .sample-layout-picker .toggle { background: var(--instrument-screen); border-color: var(--instrument-line); }
 .sample-layout-name { padding-inline-start: var(--s3); font: 400 var(--t-small)/1.5 var(--font-technical); color: var(--instrument-muted); }
 .real-specimen { padding: var(--s6); border-color: var(--line); border-radius: var(--radius); background: var(--surface); }
@@ -310,8 +310,8 @@ button.hardware-icon > svg { width: var(--nav-icon-size); height: var(--nav-icon
   .home-signature::after { right: var(--s4); bottom: var(--s3); }
   .home-project { padding: var(--s4); }
   .home-project-link { justify-self: start; }
-  .library-toolbar { grid-template-columns: minmax(0, 1fr) auto; }
-  .library-preview-choice { grid-column: 1 / -1; border-inline-start: 0; border-top: var(--line-w) solid var(--line); }
+  .library-toolbar { grid-template-columns: minmax(0, 1fr) auto; border-end-start-radius: var(--library-toolbar-radius-end); }
+  .library-preview-choice { grid-column: 1 / -1; min-height: calc(var(--control-h-lg) + var(--s4) * 2 + var(--line-w)); border-inline-start: 0; border-top: var(--line-w) solid var(--line); border-start-end-radius: 0; border-end-start-radius: calc(var(--library-toolbar-radius-end) - var(--line-w)); }
   .controls > * + * { border-inline-start: 0; border-top: var(--line-w) solid var(--line); }
   .specimen-toolbar { padding: var(--s3); }
   .cat-h { padding: var(--s3) var(--s4); }

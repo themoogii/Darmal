@@ -110,6 +110,11 @@
   --control-h: 44px;
   --control-h-lg: 48px;
   --control-h-xl: 56px;
+  --control-tray-radius: calc(var(--control-h) / 2 + var(--s1) + var(--line-w));
+  --control-rail-radius: calc(var(--control-tray-radius) + var(--s3) + var(--line-w));
+  --library-toolbar-radius-start: calc(var(--radius-inset) + var(--s4) + var(--line-w));
+  --library-toolbar-radius-end: calc(var(--control-h-lg) / 2 + var(--s4) + var(--line-w));
+  --library-control-end-inset: calc(var(--s4) + (var(--control-h-lg) - var(--script-switch-track-height)) / 2);
   --loader-size: 160px;
   --loader-size-inline: 96px;
   --loader-fallback-duration: 4s;
@@ -134,7 +139,9 @@
   --script-switch-width: 160px;
   --script-switch-track-height: 34px;
   --script-switch-thumb-size: 26px;
-  --script-switch-travel: 125px;
+  --script-switch-radius: calc(var(--script-switch-track-height) / 2);
+  --script-switch-inset: calc((var(--script-switch-track-height) - var(--script-switch-thumb-size)) / 2 - var(--line-w));
+  --script-switch-travel: calc(var(--script-switch-width) - var(--script-switch-track-height));
   --script-switch-off: var(--switch-well);
   --script-switch-on: var(--accent);
   --script-switch-focus: var(--focus);
