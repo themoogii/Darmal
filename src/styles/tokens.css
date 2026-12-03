@@ -1,15 +1,15 @@
-/* Дармал · Rams instrument panel — shared visual values. */
+/* Дармал · quiet electronic instruments — shared visual values. */
 :root {
   /* colour */
-  --bg: #F3F2ED;
-  --paper: #F8F7F3;
+  --bg: #EBEBEB;
+  --paper: #F4F4F2;
   --surface: #FFFFFF;
-  --press: #E6E4DD;
+  --press: #DFDFDD;
   --ink: #262626;
   --ink-soft: #33332F;
-  --ink-muted: #65645E;
-  --line: #BDBBB2;
-  --line-soft: #D0CEC5;
+  --ink-muted: #626260;
+  --line: #BFBFBC;
+  --line-soft: #D0D0CD;
   --graphite: #B2B2B2;
   --carbon: #262626;
   --accent: #FF4D00;
@@ -17,15 +17,24 @@
   --on-ink: #FFFFFF;
   --accent-hover: #E84600;
   --focus: var(--accent);
-  --control-fill: #F7F6F2;
-  --control-edge: #B8B6AD;
+  --control-fill: #F7F7F5;
+  --control-edge: #B6B6B2;
   --control-highlight: #FFFFFF;
   --control-shadow: inset 0 1px 0 var(--control-highlight), 0 2px 0 var(--control-edge);
   --control-pressed-shadow: inset 0 1px 2px rgb(0 0 0 / 16%);
-  --well-shadow: inset 0 2px 3px rgb(0 0 0 / 14%);
-  --switch-well: #CECBC1;
+  --well-shadow: inset 0 1px 3px rgb(0 0 0 / 12%);
+  --switch-well: #CDCDCA;
   --switch-well-shadow: inset 0 2px 4px rgb(0 0 0 / 20%);
-  --module-edge: inset 0 1px 0 var(--control-highlight);
+  --module-edge: inset 0 1px 0 var(--control-highlight), 0 3px 8px rgb(0 0 0 / 5%);
+  --instrument-face: #303030;
+  --instrument-screen: #181819;
+  --instrument-ink: #F4F4F2;
+  --instrument-muted: #C7C7C4;
+  --instrument-line: #4D4D4C;
+  --instrument-screen-shadow: inset 0 2px 8px rgb(0 0 0 / 35%);
+  --instrument-shadow: inset 0 1px 0 rgb(255 255 255 / 15%), 0 12px 24px rgb(0 0 0 / 12%);
+  --instrument-caption-tracking: .08em;
+  --instrument-screen-height: 240px;
   --control-travel: 1px;
   /* Circular icon actuators, adapted from Uiverse.io by Yaya12085. */
   --icon-face-dark: #171717;
@@ -58,7 +67,7 @@
   --page-max-width: 1200px;
   --catalogue-gap: 24px;
   --catalogue-element-gap: 12px;
-  --catalogue-section-gap: 64px;
+  --catalogue-section-gap: 80px;
   --catalogue-band-pad: 32px;
   --catalogue-footer-pad: 32px;
   --header-height: 80px;
@@ -94,9 +103,9 @@
   --card-pad: 24px;
 
   /* shape */
-  --radius: 6px;
-  --radius-inset: 2px;
-  --pill: 3px;
+  --radius: 12px;
+  --radius-inset: 4px;
+  --pill: 6px;
   --line-w: 1px;
   --control-h: 44px;
   --control-h-lg: 48px;
@@ -106,8 +115,8 @@
   --loader-fallback-duration: 4s;
 
   /* Discovery home page */
-  --t-home-hero: clamp(36px, 4vw, 56px);
-  --t-home-signature: clamp(64px, 9vw, 144px);
+  --t-home-hero: clamp(36px, 4.5vw, 64px);
+  --t-home-signature: clamp(64px, 12vw, 176px);
   --font-home-signature: "Inter", var(--font-body);
   --home-title-weight-rest: 400;
   --t-home-sample: clamp(24px, 3vw, 44px);

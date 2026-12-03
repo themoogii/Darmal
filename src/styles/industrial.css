@@ -1,5 +1,6 @@
-/* Darmal · Rams instrument panels. 60% canvas / 30% modules / 10% orange.
-   Visual reference: https://drams.framer.website/ — independently styled React UI. */
+/* Darmal · quiet electronic instruments. 60% canvas / 30% modules / 10% orange.
+   Visual references: midlife.engineering and drams.framer.website.
+   Independent CSS adaptation; native specimens remain neutral. */
 body { font-weight: var(--ui-weight-thin); line-height: 1.55; }
 h1, h2, h3, h4, .h2, strong, b { font-weight: var(--ui-weight-light); }
 .wrap { width: 100%; max-width: var(--page-max-width); margin-inline: auto; }
@@ -45,8 +46,8 @@ section { padding-block: var(--catalogue-section-gap); }
 /* A quiet chassis header with orange selector indicators. */
 .top { min-height: var(--header-height); padding-block: var(--s4); gap: var(--s4); border-bottom: var(--line-w) solid var(--line-soft); background: var(--bg); }
 .site-identity { gap: var(--s3); }
-.site-identity::before { content: ""; width: var(--s3); height: var(--s3); background: var(--accent); border-radius: var(--radius-inset); }
-.top .brand { font-weight: 600; letter-spacing: -.025em; padding-block: var(--s2); }
+.site-identity::before { content: ""; width: var(--s4); height: var(--s4); background: var(--accent); border-radius: var(--radius-round); box-shadow: var(--control-pressed-shadow); }
+.top .brand { font-weight: 600; letter-spacing: -.04em; padding-block: var(--s2); }
 .top nav { align-items: center; gap: var(--s2); }
 .top nav .pill.page { position: relative; display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: var(--s2); padding-inline: var(--s3); border-color: transparent; background: transparent; box-shadow: none; color: var(--ink-muted); font-size: var(--t-control); }
 .top nav .pill.page::before { content: none; }
@@ -121,10 +122,11 @@ input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: 
 
 /* Specimen cassettes: real metadata on the chassis, untouched type in the display. */
 .cat { margin-bottom: var(--s5); border: var(--line-w) solid var(--line); border-radius: var(--radius); background: var(--press); box-shadow: var(--module-edge); }
-.cat-h { padding: var(--s4) var(--s5); font: 500 var(--t-ui)/1.4 var(--font-body); text-transform: none; }
+.cat-h { padding: var(--s4) var(--s5); font: 500 var(--t-ui)/1.4 var(--font-body); text-transform: none; background: var(--instrument-face); color: var(--instrument-ink); }
+.cat-h:hover { background: var(--instrument-line); }
 .cat-h[aria-expanded="true"] { border-bottom: var(--line-w) solid var(--line); }
-.cat-h .count { min-width: var(--control-h); height: var(--control-h); border-color: var(--line); border-radius: var(--radius-inset); background: var(--control-fill); font: 400 var(--t-control)/1 var(--font-technical); }
-.cat-h[aria-expanded="true"] .count { background: var(--carbon); color: var(--paper); }
+.cat-h .count { min-width: var(--control-h); height: var(--control-h); border-color: var(--line); border-radius: var(--radius-inset); background: var(--control-fill); color: var(--ink); font: 400 var(--t-control)/1 var(--font-technical); }
+.cat-h[aria-expanded="true"] .count { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 .cat-b { padding: var(--s5); }
 .cat-b:not(:has(.fnt)) { padding-block: var(--s4); }
 .category-note { margin-bottom: var(--s4); font-size: var(--t-control); }
@@ -156,13 +158,15 @@ input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: 
 .shortlist h2 { font: 500 var(--t-ui)/1.4 var(--font-body); }
 
 /* Workbench housings and neutral specimen windows. */
-.tester-selection { padding: var(--s4) var(--s5); margin-block: var(--s5); border: var(--line-w) solid var(--line); border-radius: var(--radius); background: var(--press); box-shadow: var(--module-edge); }
+.tester-selection { padding: var(--s4) var(--s5); margin-block: var(--s5); border: var(--line-w) solid var(--instrument-line); border-radius: var(--radius); background: var(--instrument-face); color: var(--instrument-ink); box-shadow: var(--instrument-shadow); }
 .tester-selection h2 { font-size: var(--t-h3); font-weight: 500; }
-.sample-layout-picker { padding: var(--s3) var(--s4); border: var(--line-w) solid var(--line); border-radius: var(--radius); background: var(--press); }
-.sample-layout-name { padding-inline-start: var(--s3); font: 400 var(--t-small)/1.5 var(--font-technical); color: var(--ink-muted); }
+.sample-layout-picker { padding: var(--s3) var(--s4); border: var(--line-w) solid var(--instrument-line); border-radius: var(--radius); background: var(--instrument-face); color: var(--instrument-ink); }
+.sample-layout-picker .toggle { background: var(--instrument-screen); border-color: var(--instrument-line); }
+.sample-layout-name { padding-inline-start: var(--s3); font: 400 var(--t-small)/1.5 var(--font-technical); color: var(--instrument-muted); }
 .real-specimen { padding: var(--s6); border-color: var(--line); border-radius: var(--radius); background: var(--surface); }
 .tester-page > .word, .reference-page > .word { margin-block: var(--s5); background: var(--surface); border-block: var(--line-w) solid var(--line-soft); }
-.tester-page > .vertical-stage, .reference-page > .vertical-stage, .cmp-word, .weights .wrow, .glyph-context { background: var(--surface); }
+.tester-page > .vertical-stage, .reference-page > .vertical-stage, .cmp-word, .weights .wrow { background: var(--surface); }
+.glyph-context { background: transparent; }
 .sample-editor { padding: var(--s4); border: var(--line-w) solid var(--line); border-radius: var(--radius); background: var(--press); }
 .sample-editor label { font: 400 var(--t-small)/1.5 var(--font-technical); letter-spacing: var(--label-tracking); }
 .coverage-note { font-size: var(--t-control); }
@@ -180,24 +184,29 @@ input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: 
 .lic li { font-weight: 400; border-color: var(--line-soft); }
 .lic li .price { font-weight: 500; }
 
-/* Home: a small orange information cap, then a grey instrument with a white display. */
-.home-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s6); padding-block: var(--s7) var(--s6); }
-.home-hero > #home-purpose { min-width: 0; align-self: center; }
-.home-title { margin: 0; font-size: var(--t-home-hero); line-height: 1.08; letter-spacing: -.035em; }
-.home-intro { padding: var(--s5); border: var(--line-w) solid var(--accent-hover); border-radius: var(--radius); background: var(--accent); justify-content: center; }
-.home-intro > p { font-size: var(--t-body); font-weight: 400; color: var(--accent-ink); max-width: 40ch; }
-.home-signature { position: relative; grid-column: 1 / -1; width: auto; margin: 0; padding: var(--s6); border: var(--line-w) solid var(--line); border-radius: var(--radius); background: var(--press); color: var(--ink); justify-content: center; box-shadow: var(--module-edge); }
-.home-signature::after { content: ""; position: absolute; right: var(--s5); bottom: var(--s4); width: var(--hardware-accent-width); height: var(--hardware-accent-height); border-radius: var(--radius-inset); background: var(--accent); }
-.home-signature-type { display: block; max-width: 100%; padding: var(--s5); border: var(--line-w) solid var(--line); border-radius: var(--radius-inset); background: var(--surface); }
+/* Home: a quiet introduction above a dark, framed typography instrument. */
+.home-hero { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s7) var(--s6); padding-block: var(--s8) var(--s6); }
+.home-hero > #home-purpose { min-width: 0; align-self: start; }
+.home-title { margin: 0; font-size: var(--t-home-hero); line-height: 1.04; letter-spacing: -.045em; }
+.home-intro { padding: 0; border: 0; background: transparent; justify-content: start; align-self: start; gap: var(--s5); }
+.home-intro > p { font-size: var(--t-lead); font-weight: 400; color: var(--ink-muted); max-width: 40ch; }
+.home-signature { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); grid-column: 1 / -1; width: 100%; margin: 0; padding: var(--s5); border: var(--line-w) solid var(--instrument-line); border-radius: var(--radius); background: var(--instrument-face); color: var(--instrument-ink); box-shadow: var(--instrument-shadow); }
+.home-signature::after { content: none; }
+.home-instrument-label, .home-instrument-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--s3); font: 400 var(--t-small)/1.5 var(--font-technical); letter-spacing: var(--instrument-caption-tracking); color: var(--instrument-muted); }
+.home-instrument-label > :first-child { display: inline-flex; align-items: center; gap: var(--s2); }
+.home-instrument-label > :first-child::before { content: ""; width: var(--status-size); height: var(--status-size); border-radius: var(--radius-round); background: var(--accent); flex: none; }
+.home-instrument-foot a { display: inline-flex; align-items: center; min-height: var(--control-h); color: var(--instrument-ink); text-decoration: none; letter-spacing: 0; }
+.home-instrument-foot a:is(:hover, :focus-visible) { color: var(--accent); }
+.home-signature-type { display: flex; align-items: center; justify-content: center; min-height: var(--instrument-screen-height); max-width: 100%; padding: var(--s6) var(--s4); border: var(--line-w) solid var(--instrument-line); border-radius: var(--radius-inset); background: var(--instrument-screen); color: var(--instrument-ink); box-shadow: var(--instrument-screen-shadow); font-weight: 500; letter-spacing: -.04em; white-space: nowrap; }
 .home-section-head { margin-bottom: var(--s5); }
 .home-section-head h2 { font-size: var(--t-h3); }
-.home-project-list { border: var(--line-w) solid var(--line); border-radius: var(--radius); background: var(--press); box-shadow: var(--module-edge); }
+.home-project-list { border: var(--line-w) solid var(--line); border-radius: var(--radius); background: var(--paper); box-shadow: var(--module-edge); overflow: hidden; }
 .home-project { padding: var(--s5); gap: var(--s5); border-color: var(--line); }
 .home-project:first-child { border-top: 0; }
 .home-project:last-child { border-bottom: 0; }
 .home-project h3 { font-size: var(--t-lead); font-weight: 500; }
 .home-project > div > p { color: var(--ink-muted); font-weight: 400; font-size: var(--t-control); }
-.home-project-sample:not(.home-mongolian-reference) { font-size: var(--t-h3); font-weight: 500; text-align: left; }
+.home-project-sample:not(.home-mongolian-reference) { font-size: var(--t-h3); font-weight: 500; text-align: left; letter-spacing: -.025em; }
 .home-project-link { display: inline-flex; justify-content: center; align-items: center; min-height: var(--control-h); padding: var(--s2) var(--s3); border: var(--line-w) solid var(--control-edge); border-radius: var(--pill); background: var(--control-fill); font-size: var(--t-control); text-decoration: none; box-shadow: var(--control-shadow); }
 .home-project:hover .home-project-link { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-hover); }
 .home-font-grid { gap: var(--s4); }
@@ -296,8 +305,8 @@ button.hardware-icon > svg { width: var(--nav-icon-size); height: var(--nav-icon
   .top { padding-block: var(--s3); gap: var(--s2); }
   .top nav .pill { padding-inline: var(--s3); }
   .home-hero { grid-template-columns: minmax(0, 1fr); padding-top: var(--s6); gap: var(--s5); }
-  .home-signature { padding: var(--s4) var(--s4) var(--s6); }
-  .home-signature-type { padding: var(--s2); }
+  .home-signature { padding: var(--s4); }
+  .home-signature-type { padding: var(--s5) var(--s2); min-height: var(--module-preview-height); }
   .home-signature::after { right: var(--s4); bottom: var(--s3); }
   .home-project { padding: var(--s4); }
   .home-project-link { justify-self: start; }
