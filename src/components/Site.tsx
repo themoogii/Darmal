@@ -40,6 +40,7 @@ export function SiteNav(props: Props) {
       </div>
       <nav aria-label="Үндсэн цэс">
         <Link activeOptions={pageActiveOptions} inactiveProps={libraryInactiveProps} className="pill page" to="/fonts" search={shared}>
+          <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg>
           Фонтын сан
         </Link>
         <Link
@@ -48,12 +49,17 @@ export function SiteNav(props: Props) {
           to        = "/try"
           search    = {shared}
         >
+          <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M4 4h16M12 4v16M8 20h8M4 4v3M20 4v3" /></svg>
           Үгээр турших
         </Link>
         <Link activeOptions={pageActiveOptions} className="pill page" to="/compare" search={compare}>
-          Харьцуулах{n > 0 && <span className="n">· {n}</span>}
+          <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M3 4h7v16H3zM14 4h7v16h-7z" /></svg>
+          <span>Харьцуулах{n > 0 && <span className="n"> · {n}</span>}</span>
         </Link>
-        {user?.role === "admin" && <Link activeOptions={pageActiveOptions} className="pill page" to="/admin" search={{}}>Удирдлага</Link>}
+        {user?.role === "admin" && <Link activeOptions={pageActiveOptions} className="pill page" to="/admin" search={{}}>
+          <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M9 9v12" /></svg>
+          Удирдлага
+        </Link>}
       </nav>
     </header>
   );

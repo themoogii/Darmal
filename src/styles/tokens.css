@@ -1,14 +1,16 @@
-/* Дармал · Studio instrument — shared visual values. */
+/* Дармал · Light industrial catalogue — shared visual values. */
 :root {
   /* colour */
-  --bg: #F4F4F0;
+  --bg: #F6F8F7;
   --surface: #FFFFFF;
-  --press: #EAEAE4;
-  --ink: #141414;
-  --ink-soft: #30302C;
+  --press: #E5E5E5;
+  --ink: #000000;
+  --ink-soft: #0F0E12;
   --ink-muted: #666660;
-  --line: #141414;
-  --line-soft: #D0D0C8;
+  --line: #000000;
+  --line-soft: #E5E5E5;
+  --graphite: #B2B2B2;
+  --carbon: #0F0E12;
   --accent: #FF4D00;
   --accent-ink: var(--ink);
   --on-ink: #FFFFFF;
@@ -19,9 +21,19 @@
   /* type */
   --font-display: "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
-  --font-technical: "JetBrains Mono", monospace;
-  --t-control: 12px;
-  --label-tracking: .05em;
+  --font-technical: var(--font-body);
+  --t-control: 13px;
+  --label-tracking: 0em;
+  --ui-weight-thin: 100;
+  --ui-weight-light: 300;
+  --page-max-width: 1200px;
+  --catalogue-gap: 22px;
+  --catalogue-element-gap: 15px;
+  --catalogue-section-gap: 66px;
+  --catalogue-band-pad: 66px;
+  --catalogue-footer-pad: 33px;
+  --header-height: 66px;
+  --nav-icon-size: 20px;
   --interaction-duration: 120ms;
   --status-size: 8px;
   --radius-round: 50%;
@@ -29,15 +41,15 @@
   --range-track-height: 4px;
   --range-thumb-size: 18px;
   --font-mongolian-reference: "Noto Sans Mongolian", serif;
-  --t-small: 12px;
-  --t-meta: 15px;
-  --t-ui: 14px;
-  --t-body: 16px;
-  --t-input: 18px;
-  --t-lead: 20px;
-  --t-brand: 22px;
+  --t-small: 13px;
+  --t-meta: 13px;
+  --t-ui: 13px;
+  --t-body: 13px;
+  --t-input: 16px;
+  --t-lead: 19px;
+  --t-brand: 24px;
   --t-h3: 24px;
-  --t-h2: 48px;
+  --t-h2: 40px;
   --t-word: 300px;
   --t-row: 44px;
   --t-spec: 72px;
@@ -49,13 +61,13 @@
   /* space */
   --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px; --s6: 32px;
   --s7: 48px; --s8: 64px; --s9: 96px; --s10: 128px;
-  --pad: 24px;
-  --card-pad: 22px;
+  --pad: 22px;
+  --card-pad: 0px;
 
   /* shape */
-  --radius: 6px;
-  --radius-inset: 2px;
-  --pill: 4px;
+  --radius: 0px;
+  --radius-inset: 0px;
+  --pill: 0px;
   --line-w: 1px;
   --control-h: 44px;
   --control-h-lg: 48px;
@@ -65,10 +77,10 @@
   --loader-fallback-duration: 4s;
 
   /* Discovery home page */
-  --t-home-hero: clamp(40px, 5.7vw, 88px);
+  --t-home-hero: 40px;
   --t-home-signature: clamp(64px, 9vw, 144px);
   --font-home-signature: "Inter", var(--font-body);
-  --home-title-weight-rest: 600;
+  --home-title-weight-rest: 100;
   --t-home-sample: clamp(24px, 3vw, 44px);
   --home-project-action-width: 208px;
 
@@ -76,7 +88,7 @@
   --library-search-width: 260px;
   --library-actions-width: 208px;
   --library-grid-width: 360px;
-  --t-library-name: 24px;
+  --t-library-name: 19px;
   --library-vertical-height: 192px;
   --library-sticker-tilt: 0deg;
   --library-sticker-counter-tilt: 0deg;
@@ -85,12 +97,12 @@
   --script-switch-track-height: 34px;
   --script-switch-thumb-size: 26px;
   --script-switch-travel: 125px;
-  --script-switch-off: var(--ink);
+  --script-switch-off: var(--bg);
   --script-switch-on: var(--accent);
   --script-switch-focus: var(--accent);
   --script-switch-duration: var(--interaction-duration);
   --font-script-switch: var(--font-technical);
-  --t-script-switch: 11px;
+  --t-script-switch: 13px;
   --script-switch-label-active-position: 40%;
   --nav-accent-duration: var(--interaction-duration);
   --view-toggle-icon-size: 20px;
@@ -107,9 +119,9 @@
   --admin-action-width: 88px;
 
   /* Cursor-proximity section titles */
-  --title-weight-rest: 500;
-  --title-weight-near: 900;
-  --title-weight-static: 600;
+  --title-weight-rest: 100;
+  --title-weight-near: 300;
+  --title-weight-static: 300;
   --title-proximity-radius: 240px;
   --title-proximity-response: .2;
   --title-ink-mark-size: clamp(16px, .4em, 32px);
@@ -146,7 +158,7 @@
   /* Halftone footer */
   --footer-height: 560px;
   --footer-word-space: 420px;
-  --t-footer: 12px;
+  --t-footer: 13px;
   --footer-tracking: var(--label-tracking);
   --footer-rule-opacity: 24%;
 
@@ -155,9 +167,9 @@
 
 @media (max-width: 760px) {
   :root {
-    --pad: 14px;
-    --card-pad: 14px;
-    --t-h2: 32px;
+    --pad: 15px;
+    --card-pad: 0px;
+    --t-h2: 40px;
     --t-word: 110px;
     --t-row: 28px;
     --t-spec: 44px;
@@ -170,7 +182,7 @@
     --t-glyph-context: 24px;
     --glyph-height: 280px;
     --vertical-hero-height: 420px;
-    --t-library-name: 22px;
+    --t-library-name: 19px;
     --library-vertical-height: 160px;
   }
 }
