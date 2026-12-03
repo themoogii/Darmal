@@ -156,6 +156,7 @@ input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: 
 .catalogue-page .is-grid .library-card-end { border-inline-start: 0; border-top: var(--line-w) solid var(--line-soft); }
 .shortlist { padding: var(--s5); border: var(--line-w) solid var(--line); border-radius: var(--radius); background: var(--paper); }
 .shortlist h2 { font: 500 var(--t-ui)/1.4 var(--font-body); }
+.shortlist-name { font: 400 var(--t-small)/1.5 var(--font-technical); color: var(--ink-muted); }
 
 /* Workbench housings and neutral specimen windows. */
 .tester-selection { padding: var(--s4) var(--s5); margin-block: var(--s5); border: var(--line-w) solid var(--instrument-line); border-radius: var(--radius); background: var(--instrument-face); color: var(--instrument-ink); box-shadow: var(--instrument-shadow); }
@@ -195,8 +196,6 @@ input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: 
 .home-instrument-label, .home-instrument-foot { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--s3); font: 400 var(--t-small)/1.5 var(--font-technical); letter-spacing: var(--instrument-caption-tracking); color: var(--instrument-muted); }
 .home-instrument-label > :first-child { display: inline-flex; align-items: center; gap: var(--s2); }
 .home-instrument-label > :first-child::before { content: ""; width: var(--status-size); height: var(--status-size); border-radius: var(--radius-round); background: var(--accent); flex: none; }
-.home-instrument-foot a { display: inline-flex; align-items: center; min-height: var(--control-h); color: var(--instrument-ink); text-decoration: none; letter-spacing: 0; }
-.home-instrument-foot a:is(:hover, :focus-visible) { color: var(--accent); }
 .home-signature-type { display: flex; align-items: center; justify-content: center; min-height: var(--instrument-screen-height); max-width: 100%; padding: var(--s6) var(--s4); border: var(--line-w) solid var(--instrument-line); border-radius: var(--radius-inset); background: var(--instrument-screen); color: var(--instrument-ink); box-shadow: var(--instrument-screen-shadow); font-weight: 500; letter-spacing: -.04em; white-space: nowrap; }
 .home-section-head { margin-bottom: var(--s5); }
 .home-section-head h2 { font-size: var(--t-h3); }

@@ -19,6 +19,7 @@ export default function LibraryPage({s, onChange: set}: {
   const picks = comparisonPicks({cmp: s.cmp});
   const available = picks.filter((slug) => fonts.some((f) => f.slug === slug));
   const open = s.cats === undefined ? CATEGORIES.map((c) => c.id) : parseList(s.cats);
+  const visibleSlugs = new Set(filtered.filter((font) => open.includes(font.category)).map((font) => font.slug));
   const specimen = s.vertical === "on" ? {vertical: "on" as const} : {};
   const sample = s.vertical === "on" ? MONGOLIAN_SAMPLE : "Монгол";
   const activeFilters = needed(s);
@@ -69,7 +70,7 @@ export default function LibraryPage({s, onChange: set}: {
       {!filtersOpen && activeFilters.length > 0 && <div className="active-filter-summary" aria-label="Сонгосон шүүлт">
         {FILTERS.filter((f) => activeFilters.includes(f.id)).map((filter) => <button key={filter.id} className="sample-choice" type="button"
           aria-label={`${filter.label} шүүлт хасах`} onClick={() => set({needs: activeFilters.filter((id) => id !== filter.id).join(",") || undefined})}>{filter.label} ×</button>)}
-        <button className="filter-reset" type="button" onClick={() => set({needs: undefined})}>Цэвэрлэх</button>
+        {activeFilters.length > 1 && <button className="filter-reset" type="button" onClick={() => set({needs: undefined})}>Цэвэрлэх</button>}
       </div>}
       {loading && <LoadingState label="Фонтуудыг ачаалж байна…" />}
       {failed && <div className="state" role="alert"><p>Фонтын жагсаалт ачаалагдсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
@@ -120,11 +121,13 @@ export default function LibraryPage({s, onChange: set}: {
       {picks.length > 0 && <section className="shortlist" aria-label="Харьцуулах сонголт">
         <h2>Харьцуулах сонголт</h2>
         <div className="card-actions">
-          {picks.map((slug) => <button className="sample-choice" type="button" key={slug}
+          {picks.map((slug) => visibleSlugs.has(slug)
+            ? <span className="shortlist-name" key={slug}>{fonts.find((f) => f.slug === slug)?.name}</span>
+            : <button className="sample-choice" type="button" key={slug}
             onClick={() => set({cmp: togglePick(picks, slug)})} aria-label={`${fonts.find((f) => f.slug === slug)?.name ?? "Олдохгүй фонт"} хасах`}>
             {fonts.find((f) => f.slug === slug)?.name ?? "Олдохгүй фонт"} ×
           </button>)}
-          <button className="filter-reset" type="button" onClick={() => set({cmp: undefined})}>Бүгдийг цэвэрлэх</button>
+          {picks.length > 1 && <button className="filter-reset" type="button" onClick={() => set({cmp: undefined})}>Бүгдийг цэвэрлэх</button>}
         </div>
         {available.length < 2 && <p className="tool-note">Харьцуулахын тулд сангаас дор хаяж хоёр фонт сонгоно уу.</p>}
         {!loading && !failed && picks.length !== available.length && <p className="tool-note">Зарим сонгосон фонт санд байхгүй байна. Сонголтоос хасаж болно.</p>}

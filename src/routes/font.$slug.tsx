@@ -103,7 +103,7 @@ function FontPage() {
           {(font.licenseNotes || font.licenseUrl) && <section className="reference-license" aria-label="Ашиглах эрх">
             <h2>{font.license}</h2>
             {font.licenseNotes && <p>{font.licenseNotes}</p>}
-            {font.licenseUrl && <a className="pill" href={font.licenseUrl} target="_blank" rel="noopener noreferrer">Лицензийн нөхцөл ↗</a>}
+            {font.licenseUrl && font.licenseUrl !== font.sourceUrl && <a className="pill" href={font.licenseUrl} target="_blank" rel="noopener noreferrer">Лицензийн нөхцөл ↗</a>}
           </section>}
           <div className="acts">
             <a

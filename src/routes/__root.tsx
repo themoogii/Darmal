@@ -11,7 +11,7 @@ import {ShareMetadata} from "../components/ShareMetadata";
 import {CursorBlob} from "../components/CursorBlob";
 import {PageLoading} from "../components/LoadingState";
 import {
-  HeadContent, Link, Outlet, Scripts, createRootRouteWithContext,
+  HeadContent, Outlet, Scripts, createRootRouteWithContext,
 } from "@tanstack/react-router";
 
 // UI fonts plus one display weight of every specimen family in the
@@ -68,8 +68,6 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
       <main className="wrap">
         <div className="state">
           Хуудас олдсонгүй.
-          <br />
-          <Link className="pill" to="/">Нүүр хуудас</Link>
         </div>
       </main>
     </>

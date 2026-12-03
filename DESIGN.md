@@ -115,10 +115,10 @@ gaps are 24px, element gaps 12px and section gaps 80px. The header is about
 
 - **Header:** compact wordmark with an orange tab, existing icon/text links,
   an orange round identity light, light selected housing and an orange index line.
-- **Home:** a quiet large headline and plain supporting copy with real library
-  and tester actions. Signature glyphs sit in a charcoal instrument with a
-  dark inset display, small printed labels and orange indicator. Its test
-  link opens the displayed glyph string in the real tester. Project searches,
+- **Home:** a quiet large headline and plain supporting copy. Main navigation
+  owns Library and Tester entry; the hero and decorative instrument have no
+  duplicate navigation actions. Signature glyphs sit in a charcoal instrument
+  with a dark inset display, small printed labels and orange indicator. Project searches,
   font links and category searches retain their existing destinations.
 - **Catalogue:** charcoal category headers, grey housings and three/two/one-column specimen
   cassettes. Real family/credits/style/license/support metadata appears on
@@ -171,3 +171,20 @@ interface housings only. Native font samples retain their selected font,
 weight, script shaping and neutral display surface. The approved circular
 icon controls, loader, zoom slider, footer reserves and no-keycap decision
 remain intact.
+
+## Action placement
+
+Keep one control for an action on a screen. Main destinations belong to the
+header; License and Submit font navigation belong to the footer. Home project
+and category links open specific filtered results, and each font's actions
+carry that font's identity. The brand link is the single Home navigation,
+including error and permission screens.
+
+The library shortlist shows plain names for selections already managed by
+visible card toggles. A selection hidden by search or a collapsed category
+gets its removal button in the shortlist instead. Bulk removal/reset appears
+only for multiple selections; a single choice uses its own toggle, checkbox
+or removable filter chip. Filter-panel and collapsed-summary resets are
+mutually exclusive. Forms keep one submit/save action; changing mode,
+opening an editor, choosing a file and saving remain separate actions.
+A font's license link is omitted when it opens the exact download/source URL.

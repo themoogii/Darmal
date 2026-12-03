@@ -486,7 +486,6 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 .home-title { --title-weight-rest: var(--home-title-weight-rest); font-size: var(--t-home-hero); line-height: 1.02; margin-block: var(--s5) var(--s6); text-wrap: balance; }
 .home-intro { display: flex; flex-direction: column; gap: var(--s5); align-items: start; }
 .home-intro > p { font-size: var(--t-lead); max-width: 48ch; }
-.home-actions { display: flex; flex-wrap: wrap; gap: var(--s3); justify-content: start; }
 .home-signature { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s7); margin-top: var(--s7); padding-top: var(--s5); border-top: var(--line-w) solid var(--ink); }
 .home-signature-type { font: 900 var(--t-home-signature)/1 var(--font-home-signature); letter-spacing: 0; }
 .home-signature > p { font-size: var(--t-body); color: var(--ink-muted); max-width: 38ch; }
@@ -517,8 +516,6 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 @media (max-width: 760px) {
   .home-hero { padding-top: var(--s6); }
   .home-intro { gap: var(--s5); }
-  .home-actions { width: 100%; flex-direction: column; align-items: stretch; }
-  .home-actions .pill { justify-content: center; white-space: normal; line-height: 1.4; padding-block: var(--s3); }
   .home-signature { margin-top: var(--s6); }
   .home-project { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
   .home-project-link { justify-self: start; }

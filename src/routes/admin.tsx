@@ -1,4 +1,4 @@
-import {Link, createFileRoute} from "@tanstack/react-router";
+import {createFileRoute} from "@tanstack/react-router";
 import {LoadingState} from "../components/LoadingState";
 import AdminPage           from "../pages/AdminPage";
 import LoginPage           from "../pages/LoginPage";
@@ -27,8 +27,6 @@ function Admin() {
       <main className="wrap">
         <div className="state">
           Энэ хуудсыг зөвхөн админ үзнэ.
-          <br />
-          <Link className="pill" to="/">Нүүр хуудас</Link>
         </div>
       </main>
     );

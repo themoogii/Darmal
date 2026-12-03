@@ -36,7 +36,7 @@ export function SiteNav(props: Props) {
   return (
     <header className="wrap top">
       <div className="site-identity">
-        <Link activeOptions={pageActiveOptions} className="brand" to="/" search={shared}>Дармал</Link>
+        <Link activeOptions={pageActiveOptions} className="brand" to="/" search={shared} aria-label="Дармал · Нүүр хуудас">Дармал</Link>
       </div>
       <nav aria-label="Үндсэн цэс">
         <Link activeOptions={pageActiveOptions} inactiveProps={libraryInactiveProps} className="pill page" to="/fonts" search={shared}>

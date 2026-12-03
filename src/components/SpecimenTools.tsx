@@ -20,7 +20,7 @@ export function CapabilityFilters({state, onChange}: {state: SpecimenSearch; onC
   const detail = {tugrik: "U+20AE", numero: "U+2116", quotes: "U+00AB · U+00BB", traditional: "Үндсэн үсэг · Залгалт"};
   return <fieldset className="font-filter-panel">
     <legend className="sr">Үсгийн дэмжлэгээр шүүх</legend>
-    {active.length > 0 && <div className="filter-heading">
+    {active.length > 1 && <div className="filter-heading">
       <button className="filter-reset" type="button" aria-label="Шүүлт цэвэрлэх"
         disabled={!active.length} onClick={() => onChange({needs: undefined})}>
         Цэвэрлэх{active.length > 0 ? ` (${active.length})` : ""}

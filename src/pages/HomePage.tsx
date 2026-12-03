@@ -23,15 +23,11 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
         <div className="home-intro">
           <p>Ө/Ү-тэй, Ө/Ү-гүй кирилл фонтуудыг нэг дор. ₮, №, « » болон
             Монгол бичгийн дэмжлэгээ нягтлаад, ажилдаа тохирох фонтоо ол.</p>
-          <div className="home-actions">
-            <Link className="pill solid" to="/fonts" search={browse}>Фонтын сан ↗</Link>
-            <Link className="pill" to="/try" search={state}>Үгээр турших ↗</Link>
-          </div>
         </div>
         <div className="home-signature">
           <div className="home-instrument-label"><span>Дармал · Монгол фонтын сан</span><span>Ө · Ү · ₮ · №</span></div>
           <span className="home-signature-type" aria-hidden="true">Өө Үү ₮</span>
-          <div className="home-instrument-foot"><span>Үсэг бүрийн дэмжлэгийг нягтал.</span><Link to="/try" search={{...state, ug: "Өө Үү ₮ №"}}>Өөрийн үгээр турших ↗</Link></div>
+          <div className="home-instrument-foot"><span>Үсэг бүрийн дэмжлэгийг нягтал.</span></div>
         </div>
       </section>
 
