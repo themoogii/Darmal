@@ -34,11 +34,12 @@ test("reading weight is an available face even for single-weight uploads", () =>
 
 test("canonical share links retain specimen layouts, line breaks and independent drafts", () => {
   const url = new URL("https://darmal.example/try");
-  for (const [key, value] of Object.entries({sample: "paragraph", body: SAMPLE_COPY.body, headline: "Миний\nгарчиг", ug: "Өвөлжөө", cmp: "inter,roboto"})) url.searchParams.set(key, value);
+  for (const [key, value] of Object.entries({sample: "paragraph", body: SAMPLE_COPY.body, headline: "Миний\nгарчиг", ug: "Өвөлжөө", cmp: "inter,roboto", zoom: "150"})) url.searchParams.set(key, value);
   const shared = new URL(socialPreview(url).url);
   assert.equal(shared.searchParams.get("body"), SAMPLE_COPY.body);
   assert.equal(shared.searchParams.get("headline"), "Миний\nгарчиг");
   assert.equal(shared.searchParams.get("sample"), "paragraph");
   assert.equal(shared.searchParams.get("ug"), "Өвөлжөө");
   assert.equal(shared.searchParams.get("cmp"), "inter,roboto");
+  assert.equal(shared.searchParams.get("zoom"), "150");
 });

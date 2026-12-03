@@ -80,3 +80,15 @@ test("vertical mode supplies a real traditional-script sample and preserves ente
   assert.equal(matchesNeeds(f, {needs: "traditional,quotes"}), true);
   assert.equal(matchesNeeds(f, {needs: "traditional,tugrik"}), false);
 });
+
+test("glyph zoom accepts bounded percentages and preserves older shared links", () => {
+  assert.equal(specimenSearch({zoom: "150"}).zoom, 150);
+  assert.equal(specimenSearch({zoom: 175}).zoom, 175);
+  assert.equal(specimenSearch({zoom: "124.6"}).zoom, 125);
+  assert.equal(specimenSearch({zoom: "large"}).zoom, 133);
+  assert.equal(specimenSearch({zoom: 9999}).zoom, 200);
+  assert.equal(specimenSearch({zoom: -10}).zoom, 50);
+  for (const zoom of [undefined, "", " ", "100", 100, NaN, Infinity, "NaN", "150%;color:red", {}, true]) {
+    assert.equal(specimenSearch({zoom}).zoom, undefined);
+  }
+});

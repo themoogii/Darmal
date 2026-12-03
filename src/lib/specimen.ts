@@ -15,7 +15,7 @@ export interface SpecimenSearch {
   smcp?: "on";
   lang?: "ru" | "bg" | "sr";
   glyph?: string;
-  zoom?: "large";
+  zoom?: number;
   settings?: "on";
   sample?: Exclude<SampleLayout, "word">;
   headline?: string;
@@ -29,6 +29,16 @@ export const FILTERS: {id: CapabilityFilter; label: string}[] = [
   {id: "quotes", label: "« » дэмждэг"}, {id: "traditional", label: "Монгол бичиг"},
 ];
 export const needed = (s: SpecimenSearch): string[] => (s.needs ?? "").split(",").filter(Boolean);
+export const GLYPH_ZOOM = {min: 50, max: 200, default: 100} as const;
+function parseZoom(value: unknown): number | undefined {
+  // Keep old shared links close to their former 256/192 enlargement.
+  if (value === "large") return 133;
+  if (typeof value !== "number" && (typeof value !== "string" || !value.trim())) return undefined;
+  const zoom = Number(value);
+  if (!Number.isFinite(zoom)) return undefined;
+  const bounded = Math.round(Math.max(GLYPH_ZOOM.min, Math.min(GLYPH_ZOOM.max, zoom)));
+  return bounded === GLYPH_ZOOM.default ? undefined : bounded;
+}
 export function specimenSearch(s: Record<string, unknown>): SpecimenSearch {
   const need = typeof s.needs === "string" ? s.needs.split(",") : [];
   return {
@@ -43,7 +53,7 @@ export function specimenSearch(s: Record<string, unknown>): SpecimenSearch {
     smcp: s.smcp === "on" ? "on" : undefined,
     lang: s.lang === "ru" || s.lang === "bg" || s.lang === "sr" ? s.lang : undefined,
     glyph: typeof s.glyph === "string" && GLYPHS.includes(s.glyph) ? s.glyph : undefined,
-    zoom: s.zoom === "large" ? "large" : undefined,
+    zoom: parseZoom(s.zoom),
     settings: s.settings === "on" ? "on" : undefined,
   };
 }

@@ -7,13 +7,12 @@ import type {CSSProperties} from "react";
 import type {Font} from "../server/types";
 import {family} from "../lib/catalog";
 import {FitWord} from "./FitWord";
-import {KeycapButton} from "./KeycapButton";
 import {
-  FILTERS, FEATURE_TAGS, GLYPHS, MONGOLIAN_SAMPLE, featureSupport, needed,
+  FILTERS, FEATURE_TAGS, GLYPHS, GLYPH_ZOOM, MONGOLIAN_SAMPLE, featureSupport, needed,
   specimenLang, specimenStyle, statusText, support, type SpecimenSearch,
 } from "../lib/specimen";
 
-type Change = (patch: SpecimenSearch & {ug?: string}) => void;
+type Change = (patch: SpecimenSearch & {ug?: string}, replace?: boolean) => void;
 const FEATURE_NAMES = {locl: "Нутгийн хэлбэр", tnum: "Ижил өргөнтэй тоо", smcp: "Жижиг капитель"};
 
 export function CapabilityFilters({state, onChange}: {state: SpecimenSearch; onChange: Change}) {
@@ -42,7 +41,7 @@ export function CapabilityFilters({state, onChange}: {state: SpecimenSearch; onC
   </fieldset>;
 }
 
-export function SpecimenControls({state, onChange, font}: {state: SpecimenSearch & {ug?: string}; onChange: Change; font?: Font}) {
+export function SpecimenControls({state, onChange, font}: {state: SpecimenSearch; onChange: Change; font?: Font}) {
   const panelId = useId();
   const expanded = state.settings === "on";
   const summary = [state.locl === "off" && "locl унтраалттай", state.tnum === "on" && "tnum", state.smcp === "on" && "smcp",
@@ -79,18 +78,18 @@ export function SpecimenControls({state, onChange, font}: {state: SpecimenSearch
       </div>
       <div className="setting-row" role="group" aria-label="Кирилл хэлний хувилбар">
         <span className="setting-label">Кирилл хэл</span>
-        <div className="setting-options keycap-group" data-choices="4">
+        <div className="setting-options">
           {([['mn', 'Монгол'], ['ru', 'Орос'], ['bg', 'Болгар'], ['sr', 'Серб']] as const).map(([lang, label]) =>
-            <KeycapButton key={lang} aria-pressed={(state.lang ?? "mn") === lang}
-              onClick={() => onChange({lang: lang === "mn" ? undefined : lang})}>{label}</KeycapButton>)}
+            <button className="setting-choice" key={lang} type="button" aria-pressed={(state.lang ?? "mn") === lang}
+              onClick={() => onChange({lang: lang === "mn" ? undefined : lang})}>{label}</button>)}
         </div>
       </div>
       <div className="setting-row" role="group" aria-label="Турших бичвэр">
         <span className="setting-label">Сорил</span>
-        <div className="setting-options keycap-group" data-choices="3">
-          <KeycapButton aria-pressed={!state.vertical && state.ug === "1 111,00 ₮ № 25"} onClick={() => onChange({vertical: undefined, ug: "1 111,00 ₮ № 25"})}>₮ · Тоо</KeycapButton>
-          <KeycapButton aria-pressed={!state.vertical && state.ug === "«Өвөл» бгдпт Аа"} onClick={() => onChange({vertical: undefined, ug: "«Өвөл» бгдпт Аа"})}>« » · Кирилл</KeycapButton>
-          <KeycapButton aria-pressed={state.vertical === "on" && state.ug === MONGOLIAN_SAMPLE} onClick={() => onChange({vertical: "on", ug: MONGOLIAN_SAMPLE})}>Монгол бичиг</KeycapButton>
+        <div className="setting-options">
+          <button className="sample-choice" type="button" onClick={() => onChange({vertical: undefined, ug: "1 111,00 ₮ № 25"})}>₮ · Тоо</button>
+          <button className="sample-choice" type="button" onClick={() => onChange({vertical: undefined, ug: "«Өвөл» бгдпт Аа"})}>« » · Кирилл</button>
+          <button className="sample-choice" type="button" onClick={() => onChange({vertical: "on", ug: MONGOLIAN_SAMPLE})}>Монгол бичиг</button>
         </div>
       </div>
       <p className="tool-note">locl нь сонгосон хэлээс хамаарна. Боломжгүй feature-ийг хөтөч дуурайлган үүсгэхгүй. Шалгаагүй дэмжлэг баталгаатай гэсэн үг биш.</p>
@@ -136,6 +135,8 @@ export function MissingGlyphNotice({font, text}: {font: Font; text: string}) {
 }
 
 export function GlyphInspector({font, state, onChange}: {font: Font; state: SpecimenSearch; onChange: Change}) {
+  const zoomId = useId();
+  const zoom = state.zoom ?? GLYPH_ZOOM.default;
   const hash = useRouterState({select: (r) => r.location.hash});
   useEffect(() => {
     if (hash !== "glyphs") return;
@@ -160,7 +161,7 @@ export function GlyphInspector({font, state, onChange}: {font: Font; state: Spec
         onClick={() => onChange({glyph: ch})}><span className={/[\u1800-\u18af]/.test(ch) ? "glyph-script-choice" : undefined}>{ch}</span></button>)}
     </div>
     <div className="glyph-layout">
-      <div className={`glyph-closeup ${state.zoom === "large" ? "glyph-large" : ""}`} aria-label={`${glyph} ${code}: ${statusText(checked)}`}>
+      <div className="glyph-closeup" style={{"--glyph-scale": zoom / 100} as CSSProperties} aria-label={`${glyph} ${code}: ${statusText(checked)}`}>
         <span style={checked === false ? undefined : style}>{checked === false ? "□" : glyph}</span>
       </div>
       <div className="glyph-facts">
@@ -168,9 +169,13 @@ export function GlyphInspector({font, state, onChange}: {font: Font; state: Spec
         {checked === false && <p>Фонтын файлд энэ глиф алга. Өөр фонтоор орлуулахгүй.</p>}
         {checked === undefined && <p>Өөр фонтын орлуулсан глиф харагдаж болох тул дэмжлэг гэж тооцохгүй.</p>}
         {font.capabilities && <p>Шалгасан зузаан: {font.capabilities.weight} · {new Date(font.capabilities.checkedAt).toLocaleDateString("mn-MN")}</p>}
-        <div className="tool-row" role="group" aria-label="Глифийн хэмжээ">
-          <button className="pill" type="button" aria-pressed={!state.zoom} onClick={() => onChange({zoom: undefined})}>Том</button>
-          <button className="pill" type="button" aria-pressed={state.zoom === "large"} onClick={() => onChange({zoom: "large"})}>Маш том</button>
+        <div className="glyph-zoom">
+          <div className="glyph-zoom-label"><label htmlFor={zoomId}>Глифийн хэмжээ</label><output htmlFor={zoomId}>{zoom}%</output></div>
+          <input id={zoomId} type="range" min={GLYPH_ZOOM.min} max={GLYPH_ZOOM.max} step={1} value={zoom}
+            aria-valuetext={`${zoom}%`} onChange={(e) => {
+              const value = Number(e.currentTarget.value);
+              onChange({zoom: value === GLYPH_ZOOM.default ? undefined : value}, true);
+            }} />
         </div>
         <p className="glyph-context" lang={state.lang ?? "mn"} style={style}>«Өвөлжөө» № 25<br />1 111,00 ₮<br />2 888,00 ₮<br />улаанбаатар бгдпт</p>
         <MissingGlyphNotice font={font} text="«Өвөлжөө» № 25 1 111,00 ₮ улаанбаатар бгдпт" />

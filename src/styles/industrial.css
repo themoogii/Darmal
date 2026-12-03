@@ -280,61 +280,6 @@ button.hardware-icon > svg { width: var(--nav-icon-size); height: var(--nav-icon
   }
 }
 
-/* From Uiverse.io by santhosh_2608 — three/four-choice mechanical keycaps.
-   Native button focus/Space/Enter and existing selection callbacks are retained. */
-.keycap-group {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--s3); align-items: stretch; width: 100%;
-  max-width: calc(var(--keycap-width) * 3 + var(--s3) * 2);
-  padding-bottom: var(--keycap-depth);
-}
-.keycap-group[data-choices="4"] {
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  max-width: calc(var(--keycap-width) * 4 + var(--s3) * 3);
-}
-button.keycap-button {
-  position: relative; display: flex; min-width: 0; min-height: var(--keycap-height);
-  padding: var(--keycap-inset) var(--keycap-inset) var(--keycap-bottom);
-  border: var(--line-w) solid var(--control-edge); border-radius: var(--radius);
-  background: var(--keycap-base); color: var(--ink); box-shadow: var(--keycap-shadow);
-  cursor: pointer; user-select: none; white-space: normal;
-}
-.keycap-top {
-  position: relative; display: flex; align-items: center; justify-content: center; flex: 1;
-  padding: var(--s3) var(--s2); min-width: 0;
-  border-radius: calc(var(--radius) - var(--keycap-inset));
-  background: var(--keycap-face); box-shadow: var(--keycap-face-shadow);
-}
-.keycap-char { font: 500 var(--t-control)/1.4 var(--font-technical); overflow-wrap: anywhere; }
-.keycap-led {
-  position: absolute; top: var(--keycap-inset); right: var(--keycap-inset);
-  width: var(--keycap-led-size); height: var(--keycap-led-size); border-radius: var(--radius-round);
-  background: var(--keycap-led-off); box-shadow: var(--keycap-led-shadow);
-}
-button.keycap-button:not(:disabled):not([aria-pressed="true"]):hover {
-  transform: translateY(var(--keycap-hover-travel)); box-shadow: var(--keycap-hover-shadow);
-}
-button.keycap-button[aria-pressed="true"], button.keycap-button:not(:disabled):active {
-  transform: translateY(var(--keycap-depth)); box-shadow: var(--keycap-pressed-shadow); border-color: var(--ink-muted);
-}
-.keycap-button[aria-pressed="true"] .keycap-top { box-shadow: var(--keycap-active-face-shadow); }
-.keycap-button[aria-pressed="true"] .keycap-led { background: var(--accent); }
-button.keycap-button:disabled { opacity: .55; cursor: default; }
-@media (prefers-reduced-motion: reduce) {
-  button.keycap-button { transform: none !important; }
-}
-@media (forced-colors: active) {
-  button.keycap-button { border-color: ButtonText; background: ButtonFace; color: ButtonText; box-shadow: none; }
-  .keycap-top { background: ButtonFace; box-shadow: none; }
-  button.keycap-button[aria-pressed="true"] { border-color: Highlight; outline: var(--line-w) solid Highlight; }
-  .keycap-button[aria-pressed="true"] .keycap-top { box-shadow: none; }
-  .keycap-button[aria-pressed="true"] .keycap-led { forced-color-adjust: none; background: Highlight; }
-}
-@media (max-width: 760px) {
-  .keycap-group, .keycap-group[data-choices="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .keycap-group[data-choices="3"] > :last-child { grid-column: 1 / -1; }
-}
-
 @media (max-width: 1100px) {
   .home-intro { max-width: 100%; }
   .home-intro > p { max-width: 60ch; }

@@ -74,18 +74,6 @@ text buttons keep their existing push-key style. The small filter count sits
 on the rim, preserving the centered icon. The original attribution remains
 beside the adapted CSS.
 
-Three- and four-choice text groups use mechanical keycaps adapted from
-Uiverse.io by santhosh_2608. Warm grey bases, inset faces, 4px selection
-travel and a steady orange LED identify the active choice. `--keycap-*`
-tokens define the 56px minimum height, 112px column measure, bevel, insets,
-shadows and LED. Labels retain readable JetBrains Mono with Cyrillic support.
-Language and sample-text choices, catalogue visibility and submission review
-states share `KeycapButton`. Groups wrap into two columns on phones. Native
-button semantics, visible focus and existing URL/form state remain intact;
-reduced motion removes travel, and forced colors retain a selected outline.
-The circular icon controls, binary switches and long preset lists retain
-their established treatments. Selection lights are steady, with no pulsing.
-
 Physical treatment tokens: `--control-fill: #F7F6F2`,
 `--control-edge: #B8B6AD`, `--control-highlight: #FFFFFF`,
 `--control-shadow`, `--control-pressed-shadow`, `--well-shadow`, and
@@ -122,6 +110,12 @@ gaps are 24px, element gaps 12px and section gaps 64px. The header is about
   presets, direction and advanced feature controls form coherent faceplates.
   All word/headline/paragraph/poster/number views and independent URL drafts
   retain their behavior. No decorative nonfunctional knobs are added.
+  Language and sample choices use compact standard buttons. The glyph
+  inspector has one zoom slider from 50–200% with a live percentage readout,
+  a recessed grey rail and orange thumb. It scales the native glyph from the
+  responsive `--t-glyph` base, expands its display vertically and allows
+  scrolling where needed. Zoom lives in the shared URL; 100% is the default
+  and legacy `zoom=large` links open at 133%. There are no keycap controls.
 - **Reference and comparison:** native samples remain neutral, with readable
   license/weight information, existing sharing and orange download actions.
 - **Forms/admin:** paper panels, recessed inputs, explicit action labels,

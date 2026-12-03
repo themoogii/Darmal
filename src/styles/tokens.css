@@ -27,23 +27,6 @@
   --switch-well-shadow: inset 0 2px 4px rgb(0 0 0 / 20%);
   --module-edge: inset 0 1px 0 var(--control-highlight);
   --control-travel: 1px;
-  /* Small choice groups, adapted from Uiverse.io by santhosh_2608. */
-  --keycap-height: 56px;
-  --keycap-width: 112px;
-  --keycap-inset: 3px;
-  --keycap-bottom: 7px;
-  --keycap-depth: 4px;
-  --keycap-hover-travel: 1px;
-  --keycap-led-size: 6px;
-  --keycap-base: var(--press);
-  --keycap-face: var(--control-fill);
-  --keycap-shadow: 0 3px 0 var(--control-edge), 0 4px 0 var(--ink-muted), 0 6px 8px rgb(0 0 0 / 16%);
-  --keycap-hover-shadow: 0 2px 0 var(--control-edge), 0 3px 0 var(--ink-muted), 0 4px 6px rgb(0 0 0 / 14%);
-  --keycap-pressed-shadow: 0 1px 2px rgb(0 0 0 / 20%);
-  --keycap-face-shadow: inset 0 1px 2px rgb(0 0 0 / 12%), inset 0 -1px 0 var(--control-highlight);
-  --keycap-active-face-shadow: inset 0 2px 3px rgb(0 0 0 / 18%);
-  --keycap-led-off: var(--control-edge);
-  --keycap-led-shadow: inset 0 1px 1px rgb(0 0 0 / 30%);
   /* Circular icon actuators, adapted from Uiverse.io by Yaya12085. */
   --icon-face-dark: #171717;
   --icon-face-light: #444245;
@@ -192,7 +175,6 @@
   --sample-sheet-height: 360px;
   --sample-poster-height: 480px;
   --t-glyph: 192px;
-  --t-glyph-large: 256px;
   --t-glyph-context: 32px;
   --t-vertical: 48px;
   --glyph-height: 320px;
@@ -224,7 +206,6 @@
     --t-close: 96px;
     --t-abc: 32px;
     --t-glyph: 144px;
-    --t-glyph-large: 216px;
     --t-glyph-context: 24px;
     --glyph-height: 280px;
     --vertical-hero-height: 420px;
