@@ -1,20 +1,22 @@
-/* Дармал · Light industrial catalogue — shared visual values. */
+/* Дармал · Orange industrial catalogue — shared visual values. */
 :root {
   /* colour */
-  --bg: #F6F8F7;
+  --bg: var(--accent);
+  --paper: #F6F8F7;
   --surface: #FFFFFF;
-  --press: #E5E5E5;
+  --press: var(--paper);
   --ink: #000000;
   --ink-soft: #0F0E12;
-  --ink-muted: #666660;
+  --ink-muted: #0F0E12;
   --line: #000000;
-  --line-soft: #E5E5E5;
+  --line-soft: color-mix(in srgb, var(--ink) 28%, transparent);
   --graphite: #B2B2B2;
   --carbon: #0F0E12;
   --accent: #FF4D00;
   --accent-ink: var(--ink);
   --on-ink: #FFFFFF;
   --accent-hover: #E84600;
+  --focus: var(--ink);
   --photo-dark: #2B2B2B;
   --photo-mid: #9C9C9C;
 
@@ -80,7 +82,7 @@
   --t-home-hero: 40px;
   --t-home-signature: clamp(64px, 9vw, 144px);
   --font-home-signature: "Inter", var(--font-body);
-  --home-title-weight-rest: 100;
+  --home-title-weight-rest: 200;
   --t-home-sample: clamp(24px, 3vw, 44px);
   --home-project-action-width: 208px;
 
@@ -97,9 +99,9 @@
   --script-switch-track-height: 34px;
   --script-switch-thumb-size: 26px;
   --script-switch-travel: 125px;
-  --script-switch-off: var(--bg);
-  --script-switch-on: var(--accent);
-  --script-switch-focus: var(--accent);
+  --script-switch-off: var(--surface);
+  --script-switch-on: var(--carbon);
+  --script-switch-focus: var(--focus);
   --script-switch-duration: var(--interaction-duration);
   --font-script-switch: var(--font-technical);
   --t-script-switch: 13px;
@@ -119,7 +121,7 @@
   --admin-action-width: 88px;
 
   /* Cursor-proximity section titles */
-  --title-weight-rest: 100;
+  --title-weight-rest: 200;
   --title-weight-near: 300;
   --title-weight-static: 300;
   --title-proximity-radius: 240px;
