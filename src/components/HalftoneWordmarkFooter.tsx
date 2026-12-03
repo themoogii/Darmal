@@ -12,6 +12,7 @@ export interface HalftoneWordmarkFooterProps {
   columns?: FooterColumn[];
   children?: React.ReactNode;
   actions?: React.ReactNode;
+  secondary?: React.ReactNode;
   backToTop?: boolean;
   dotGap?: number;
   radius?: number;
@@ -63,7 +64,7 @@ export function hwfFitSize(measured: number, width: number) {
 /** Coverage-based halftone lettering with pointer springs and click ripples. */
 export default function HalftoneWordmarkFooter({
   wordmark = "Дармал", label = "Дармал · Darmal", meta = "Улаанбаатар",
-  columns = [], children, actions, location, backToTop = true, dotGap = 6, radius = 80,
+  columns = [], children, actions, secondary, location, backToTop = true, dotGap = 6, radius = 80,
   crop = .2, grain = .5, interactive = true, fontFamily, fontWeight = 800, className = "",
 }: HalftoneWordmarkFooterProps) {
   const rootRef = React.useRef<HTMLElement>(null);
@@ -287,6 +288,7 @@ export default function HalftoneWordmarkFooter({
         ))}
       </div>
       <div className="hwf-rule">
+        {secondary}
         {backToTop && <button type="button" className="hwf-up hardware-icon" aria-label="Дээш буцах"
           onPointerEnter={(e) => positionHint(e.currentTarget)} onFocus={(e) => positionHint(e.currentTarget)} onClick={() => window.scrollTo({
           top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",

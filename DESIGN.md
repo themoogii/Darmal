@@ -143,8 +143,10 @@ gaps are 24px, element gaps 12px and section gaps 80px. The header is about
 - **Footer:** matte grey rear panel, carbon halftone lettering, orange
   interaction warmth and two right-aligned circular icon controls: back to
   top, then sound at the far right. Both have accessible labels and custom
-  keyboard/hover hints. The footer and action row have no divider lines. Existing
-  contact links and secondary navigation remain. The 560px height and 420px
+  keyboard/hover hints. License and Submit font sit at the left of that same
+  row, with the two icon controls on the right. Phone layouts reduce the gaps
+  and link padding to 8px to retain one row and 44px touch targets. The footer
+  and action row have no divider lines. Existing contact links remain. The 560px height and 420px
   wordmark reserve stay intact.
 
 Browser identity and static shared-link artwork keep their existing assets.

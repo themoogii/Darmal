@@ -70,17 +70,16 @@ export function SiteFoot(props: Props) {
   return (
     <HalftoneWordmarkFooter actions={<SoundToggle />} location={<address className="hwf-address">
       Сүхбаатар дүүрэг, 1-р хороо,<br />Сөүлийн гудамж 12, 3 давхар
-    </address>}>
+    </address>} secondary={<nav className="hwf-secondary" aria-label="Нэмэлт цэс">
+      <Link activeOptions={pageActiveOptions} to="/license" search={shared}>Лиценз</Link>
+      <Link activeOptions={pageActiveOptions} to="/submit" search={shared}>Фонт илгээх</Link>
+    </nav>}>
       <nav className="hwf-col" aria-label="Холбогдох утас">
         <ul>
           <li><a href="tel:+97677112046">7711-2046</a></li>
           <li><a href="tel:+97699113582">9911-3582</a></li>
         </ul>
         <p className="hwf-hours">Даваа–Баасан<br />10:00–19:00</p>
-      </nav>
-      <nav className="hwf-secondary" aria-label="Нэмэлт цэс">
-        <Link activeOptions={pageActiveOptions} to="/license" search={shared}>Лиценз</Link>
-        <Link activeOptions={pageActiveOptions} to="/submit" search={shared}>Фонт илгээх</Link>
       </nav>
     </HalftoneWordmarkFooter>
   );

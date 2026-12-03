@@ -340,7 +340,7 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 }
 .hwf-col a:hover, .hwf-secondary a:hover { text-decoration: underline; }
 .hwf-col a[aria-current], .hwf-secondary a[aria-current] { text-decoration: underline; font-weight: 600; }
-.hwf-secondary { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5); font-size: var(--t-small); letter-spacing: normal; }
+.hwf-secondary { display: flex; gap: var(--s2) var(--s5); margin-inline-end: auto; font-size: var(--t-small); letter-spacing: normal; }
 .hwf-secondary a { min-height: var(--control-h); border-radius: var(--pill); }
 .hwf-hours { margin-top: var(--s2); color: var(--ink-muted); }
 .hwf-rule {

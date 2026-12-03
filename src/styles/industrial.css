@@ -245,7 +245,7 @@ input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: 
 .hwf-brand span, .hwf-address, .hwf-hours { color: var(--ink-muted); }
 .hwf-rule { max-width: calc(var(--page-max-width) - var(--pad) * 2); margin-inline: max(var(--pad), calc((100vw - var(--page-max-width)) / 2 + var(--pad))); padding-top: var(--s4); font-weight: 400; }
 .hwf-secondary { gap: var(--s3); font-size: var(--t-control); }
-.hwf-secondary a { min-height: var(--control-h); padding-inline: var(--s3); border: var(--line-w) solid var(--line); border-radius: var(--pill); background: var(--control-fill); color: var(--ink); box-shadow: var(--control-shadow); }
+.hwf-secondary a { min-height: var(--control-h); padding-inline: var(--s3); border: var(--line-w) solid var(--line); border-radius: var(--pill); background: var(--control-fill); color: var(--ink); box-shadow: var(--control-shadow); white-space: nowrap; }
 .hwf-secondary a:hover, .hwf-secondary a[aria-current] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-hover); text-decoration: none; }
 .hwf-col a { min-height: var(--control-h); }
 
@@ -299,6 +299,8 @@ button.hardware-icon > svg { width: var(--nav-icon-size); height: var(--nav-icon
   .feature-options { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
+  .hwf-rule, .hwf-secondary { gap: var(--s2); }
+  .hwf-secondary a { padding-inline: var(--s2); }
   .top { padding-block: var(--s3); gap: var(--s2); }
   .top nav .pill { padding-inline: var(--s3); }
   .home-hero { grid-template-columns: minmax(0, 1fr); padding-top: var(--s6); gap: var(--s5); }
