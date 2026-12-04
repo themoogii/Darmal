@@ -5,6 +5,7 @@ import css                from "../styles/app.css?url";
 import forms              from "../styles/forms.css?url";
 import industrial         from "../styles/industrial.css?url";
 import phone              from "../styles/phone.css?url";
+import play               from "../styles/play.css?url";
 import loaderRuntime      from "../lib/metaball-runtime.js?url";
 import {AuthProvider}     from "../lib/auth";
 import {SiteNav}          from "../components/Site";
@@ -60,6 +61,7 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
       {rel: "stylesheet", href: forms},
       {rel: "stylesheet", href: industrial},
       {rel: "stylesheet", href: phone},
+      {rel: "stylesheet", href: play},
     ],
   }),
   shellComponent    : Document,

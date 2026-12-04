@@ -39,6 +39,7 @@ export function SiteNav(props: Props) {
         <Link activeOptions={pageActiveOptions} className="brand desktop-brand" to="/" search={shared} aria-label="Дармал · Нүүр хуудас">Дармал</Link>
         <span className="brand phone-only">Дармал</span>
       </div>
+      <Link activeOptions={pageActiveOptions} className="pill phone-only phone-play" to="/play" search={shared} aria-label="Стрессээ тайлах">Тайлах</Link>
       {user?.role === "admin" && <Link className="pill phone-only phone-admin" to="/admin" search={{}}>Удирдлага</Link>}
       <nav aria-label="Үндсэн цэс">
         <Link activeOptions={pageActiveOptions} className="pill page phone-only phone-discover" to="/" search={shared}>
@@ -61,6 +62,10 @@ export function SiteNav(props: Props) {
         <Link activeOptions={pageActiveOptions} className="pill page" to="/compare" search={compare}>
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M3 4h7v16H3zM14 4h7v16h-7z" /></svg>
           <span>Харьцуулах{n > 0 && <span className="n"> · {n}</span>}</span>
+        </Link>
+        <Link activeOptions={pageActiveOptions} className="pill page desktop-play" to="/play" search={shared}>
+          <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 12c0-6 8-9 8-3s8 3 8-3M4 18c0-6 8-9 8-3s8 3 8-3" /></svg>
+          Стрессээ тайлах
         </Link>
         {user?.role === "admin" && <Link activeOptions={pageActiveOptions} className="pill page desktop-admin" to="/admin" search={{}}>
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M9 9v12" /></svg>

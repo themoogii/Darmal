@@ -16,9 +16,10 @@ export function MetaballLoader({size, color = "currentColor", speed = 1, label =
   const custom: CSSProperties = {"--loader-speed": rate || 1,
     ...(size !== undefined && Number.isFinite(size) && size > 0 ? {width: size, height: size} : {}),
     ...style, ...(color !== "currentColor" ? {color} : {})} as CSSProperties;
-  return <div {...props} role="status" aria-label={label} data-speed={rate} data-running={rate === 0 ? "false" : undefined}
+  // The standalone startup renderer owns these attributes before hydration.
+  return <div {...props} suppressHydrationWarning role="status" aria-label={label} data-speed={rate} data-running={rate === 0 ? "false" : undefined}
     className={`metaball-loader ${className}`} style={custom}>
-    <canvas aria-hidden="true" />
+    <canvas suppressHydrationWarning aria-hidden="true" />
     <StaticBeads />
   </div>;
 }
@@ -29,7 +30,7 @@ function StaticBeads() {
   return <svg viewBox={`${-VIEW} ${-VIEW} ${VIEW * 2} ${VIEW * 2}`} aria-hidden="true" className="metaball-loader-fallback">
     {Array.from({length: N}, (_, i) => <ellipse key={i} cx={pos[i * 4]} cy={pos[i * 4 + 1]}
       rx={rad[i * 2]} ry={rad[i * 2 + 1]} fill="currentColor"
-      transform={`rotate(${Math.atan2(pos[i * 4 + 3], pos[i * 4 + 2]) * 180 / Math.PI} ${pos[i * 4]} ${pos[i * 4 + 1]})`} />)}
+      transform={`rotate(${(Math.atan2(pos[i * 4 + 3], pos[i * 4 + 2]) * 180 / Math.PI).toFixed(6)} ${pos[i * 4]} ${pos[i * 4 + 1]})`} />)}
   </svg>;
 }
 

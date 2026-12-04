@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as TryRouteImport } from './routes/try'
 import { Route as SubmitRouteImport } from './routes/submit'
+import { Route as PlayRouteImport } from './routes/play'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LicenseRouteImport } from './routes/license'
 import { Route as FontsRouteImport } from './routes/fonts'
@@ -28,6 +29,11 @@ const TryRoute = TryRouteImport.update({
 const SubmitRoute = SubmitRouteImport.update({
   id: '/submit',
   path: '/submit',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PlayRoute = PlayRouteImport.update({
+  id: '/play',
+  path: '/play',
   getParentRoute: () => rootRouteImport,
 } as any)
 const LoginRoute = LoginRouteImport.update({
@@ -79,6 +85,7 @@ export interface FileRoutesByFullPath {
   '/fonts': typeof FontsRoute
   '/license': typeof LicenseRoute
   '/login': typeof LoginRoute
+  '/play': typeof PlayRoute
   '/submit': typeof SubmitRoute
   '/try': typeof TryRoute
   '/font/$slug': typeof FontSlugRoute
@@ -91,6 +98,7 @@ export interface FileRoutesByTo {
   '/fonts': typeof FontsRoute
   '/license': typeof LicenseRoute
   '/login': typeof LoginRoute
+  '/play': typeof PlayRoute
   '/submit': typeof SubmitRoute
   '/try': typeof TryRoute
   '/font/$slug': typeof FontSlugRoute
@@ -104,6 +112,7 @@ export interface FileRoutesById {
   '/fonts': typeof FontsRoute
   '/license': typeof LicenseRoute
   '/login': typeof LoginRoute
+  '/play': typeof PlayRoute
   '/submit': typeof SubmitRoute
   '/try': typeof TryRoute
   '/font/$slug': typeof FontSlugRoute
@@ -118,6 +127,7 @@ export interface FileRouteTypes {
     | '/fonts'
     | '/license'
     | '/login'
+    | '/play'
     | '/submit'
     | '/try'
     | '/font/$slug'
@@ -130,6 +140,7 @@ export interface FileRouteTypes {
     | '/fonts'
     | '/license'
     | '/login'
+    | '/play'
     | '/submit'
     | '/try'
     | '/font/$slug'
@@ -142,6 +153,7 @@ export interface FileRouteTypes {
     | '/fonts'
     | '/license'
     | '/login'
+    | '/play'
     | '/submit'
     | '/try'
     | '/font/$slug'
@@ -155,6 +167,7 @@ export interface RootRouteChildren {
   FontsRoute: typeof FontsRoute
   LicenseRoute: typeof LicenseRoute
   LoginRoute: typeof LoginRoute
+  PlayRoute: typeof PlayRoute
   SubmitRoute: typeof SubmitRoute
   TryRoute: typeof TryRoute
   FontSlugRoute: typeof FontSlugRoute
@@ -174,6 +187,13 @@ declare module '@tanstack/react-router' {
       path: '/submit'
       fullPath: '/submit'
       preLoaderRoute: typeof SubmitRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/play': {
+      id: '/play'
+      path: '/play'
+      fullPath: '/play'
+      preLoaderRoute: typeof PlayRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/login': {
@@ -243,6 +263,7 @@ const rootRouteChildren: RootRouteChildren = {
   FontsRoute: FontsRoute,
   LicenseRoute: LicenseRoute,
   LoginRoute: LoginRoute,
+  PlayRoute: PlayRoute,
   SubmitRoute: SubmitRoute,
   TryRoute: TryRoute,
   FontSlugRoute: FontSlugRoute,

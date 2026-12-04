@@ -1,0 +1,37 @@
+/* A small type playground, using the existing instrument materials. */
+.relax-page { padding-block: var(--s6) var(--s7); }
+.relax-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s3) var(--s5); margin-bottom: var(--s5); }
+.relax-heading h1 { font-size: var(--t-h2); }
+.relax-heading > p { color: var(--ink-muted); font-size: var(--t-body); }
+.relax-editor { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); margin-bottom: var(--s4); }
+.relax-editor > label, .relax-family { font: 400 var(--t-small)/1.5 var(--font-technical); }
+.relax-editor .type { flex: 1; min-width: var(--relax-editor-min); }
+.relax-editor .type input { width: 100%; }
+.relax-family { max-width: 40%; padding: var(--s2) var(--s3); border: var(--line-w) solid var(--line); border-radius: var(--radius-inset); background: var(--paper); color: var(--ink-muted); overflow-wrap: anywhere; }
+.relax-instrument { padding: var(--s2); border: var(--line-w) solid var(--instrument-line); border-radius: var(--radius); background: var(--instrument-face); box-shadow: var(--instrument-shadow); }
+.relax-stage { position: relative; height: var(--relax-stage-height); overflow: hidden; border-radius: var(--relax-screen-radius); background-color: var(--instrument-screen); background-image: radial-gradient(var(--instrument-line) var(--line-w), transparent var(--line-w)); background-size: var(--s6) var(--s6); box-shadow: var(--instrument-screen-shadow); }
+.relax-letter { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: var(--relax-letter-size); height: var(--relax-letter-size); min-width: var(--control-h); min-height: var(--control-h); border: 0; border-radius: var(--radius-inset); padding: 0; background: transparent; color: var(--accent); font: inherit; font-size: var(--relax-letter-size); line-height: 1; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; transition: color var(--interaction-duration); }
+.relax-letter:hover, .relax-letter[data-held="true"] { color: var(--instrument-ink); }
+.relax-letter[data-held="true"] { cursor: grabbing; z-index: 1; }
+.relax-actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: var(--s3); padding: var(--s4) var(--s3) var(--s2); }
+.relax-actions > p { color: var(--instrument-muted); font: 400 var(--t-control)/1.5 var(--font-body); }
+.relax-actions > div { display: flex; gap: var(--s2); }
+.relax-actions .pill:not(.solid) { background: var(--instrument-screen); color: var(--instrument-ink); border-color: var(--instrument-line); }
+@media (max-width: 760px) {
+  .top nav .pill.page.desktop-play { display: none; }
+  .top .phone-play { font-size: var(--phone-label-size); padding-inline: var(--s3); }
+  .top .phone-play[aria-current] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-hover); }
+  .relax-page { padding-top: var(--s5); }
+  .relax-heading { gap: var(--s2); margin-bottom: var(--s4); }
+  .relax-heading h1 { font-size: var(--relax-title-phone); }
+  .relax-editor .type { flex-basis: 0; }
+  .relax-family { margin-left: auto; }
+  .relax-actions { padding-inline: var(--s2); }
+  .relax-actions > div { margin-left: auto; }
+  .relax-actions .pill { padding-inline: var(--s3); }
+}
+@media (forced-colors: active) {
+  .relax-stage { background: Canvas; border: var(--line-w) solid CanvasText; }
+  .relax-letter { color: ButtonText; }
+  .relax-letter:hover, .relax-letter[data-held="true"] { color: Highlight; }
+}

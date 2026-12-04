@@ -111,7 +111,7 @@ The derived tokens are `--control-tray-radius`, `--control-rail-radius`,
 
 A centered 1200px column uses 24px outer padding (16px on phones). Module
 gaps are 24px, element gaps 12px and section gaps 80px. The header is about
-80px. There is no new sidebar, route or navigation destination.
+80px. Public tools use the shared header and footer.
 
 - **Header:** compact wordmark with an orange tab, existing icon/text links,
   an orange round identity light, light selected housing and an orange index line.
@@ -238,3 +238,24 @@ All phone styling is scoped to `phone.css`, loaded after `industrial.css`.
 `--phone-*` tokens define the dark canvas/panels/ink/lines, warm gradient,
 56px header, 76px bottom navigation, 96px minimum specimen stage, and
 12/11px supporting labels. Native type is never rendered as an image.
+
+## Letter playground
+
+`/play`, titled “Стрессээ тайлах”, is a playful break built around native
+letters, with no scores or timers. Orange glyphs sit in the existing charcoal
+instrument screen. Visitors drag/stretch letters, tap or use arrow keys to
+nudge them, scatter the word, and restore its arrangement. Spring motion is
+transient; the edited word uses shared `ug` URL state and the selected `font`
+travels with the existing navigation. Default text is “АМАР” (rest). The family
+comes from the real catalogue, with Inter available while it loads.
+
+The page has one desktop header link. On phones the same destination appears
+once as “Тайлах” in the top header, preserving the four bottom tabs and the
+single-row footer. Sounds use the existing shared sound preference. Reduced
+motion keeps direct dragging, instant scattering/nudging and restoration without spring travel;
+hidden pages stop animating. Every letter is a keyboard-accessible button.
+
+`play.css` follows the phone styles and only styles the new playground and
+its navigation entry. The `--relax-*` tokens define 56–128px letter targets,
+a 300–560px responsive screen, the concentric inset radius, and 160px minimum
+editor width, and 24–32px phone heading; colors and other spacing use existing tokens.
