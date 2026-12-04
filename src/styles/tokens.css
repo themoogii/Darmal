@@ -231,6 +231,12 @@
   --relax-screen-radius: calc(var(--radius) - var(--s2) - var(--line-w));
   --relax-editor-min: 160px;
   --relax-title-phone: clamp(24px, 5vw, 32px);
+  /* Owner-supplied clear bubble-wrap material, from xevrion/ui-lab. */
+  --bubble-sheet-max: 440px;
+  --bubble-sheet-radius: 22px;
+  --bubble-ring-width: 1.5px;
+  --bubble-dome: radial-gradient(ellipse 24% 14% at 36% 25%, light-dark(oklch(1 0 0 / 0.95), oklch(1 0 0 / 0.55)), oklch(1 0 0 / 0) 100%), radial-gradient(ellipse 30% 9% at 58% 83%, light-dark(oklch(1 0 0 / 0.7), oklch(1 0 0 / 0.14)), oklch(1 0 0 / 0) 100%), radial-gradient(circle at 40% 35%, light-dark(oklch(1 0 0 / 0.6), oklch(1 0 0 / 0.08)), light-dark(oklch(0 0 0 / 0.05), oklch(1 0 0 / 0.02)) 78%);
+  --bubble-dome-edge: inset 0 0 0 1px light-dark(oklch(0 0 0 / 0.09), oklch(1 0 0 / 0.14)), inset -3px -5px 9px light-dark(oklch(0 0 0 / 0.1), oklch(0 0 0 / 0.55)), inset 2px 3px 5px light-dark(oklch(1 0 0 / 1), oklch(1 0 0 / 0.07)), 0 5px 9px -4px light-dark(oklch(0 0 0 / 0.22), oklch(0 0 0 / 0.8));
 
   --ease: cubic-bezier(.2, 0, .2, 1);
 }

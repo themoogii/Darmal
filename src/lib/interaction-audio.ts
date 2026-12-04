@@ -1,4 +1,4 @@
-export type InteractionCue = "title" | "footer-hover" | "footer-ripple" | "enable";
+export type InteractionCue = "title" | "footer-hover" | "footer-ripple" | "enable" | "bubble-pop";
 
 /** Short, synthesized cues. No files, autoplay, timers or continuous audio. */
 export class InteractionAudio {
@@ -7,7 +7,10 @@ export class InteractionAudio {
   private enabled = true;
   private last = -Infinity;
   private byCue = new Map<InteractionCue, number>();
-  private voices = new Map<OscillatorNode, () => void>();
+  private voices = new Map<AudioScheduledSourceNode, () => void>();
+  private popNoise: AudioBuffer | null = null;
+  private nextPopAt = 0;
+  private pendingPops: {position: number; strength: number; at: number}[] = [];
   private unlocking = false;
   private pending: {cue: InteractionCue; position: number; strength: number; at: number} | null = null;
   private listeners = new Set<() => void>();
@@ -47,7 +50,9 @@ export class InteractionAudio {
           const pending = this.pending;
           this.pending = null;
           if (pending && performance.now() - pending.at < (pending.cue === "enable" ? 2000 : 180)) this.play(pending.cue, pending.position, pending.strength);
-        }).catch(() => {this.unlocking = false; this.pending = null;});
+          const pops = this.pendingPops.splice(0);
+          for (const pop of pops) if (performance.now() - pop.at < 250) this.play("bubble-pop", pop.position, pop.strength);
+        }).catch(() => {this.unlocking = false; this.pending = null; this.pendingPops = [];});
       }
     } catch { /* Unsupported or blocked audio leaves the visual interactions intact. */ }
   }
@@ -58,9 +63,13 @@ export class InteractionAudio {
     const ctx = this.context;
     if (!this.enabled || !ctx || !this.master || document.hidden) return;
     if (ctx.state !== "running") {
-      if (this.unlocking) this.pending = {cue, position, strength, at: performance.now()};
+      if (this.unlocking) {
+        if (cue === "bubble-pop") this.pendingPops.push({position, strength, at: performance.now()});
+        else this.pending = {cue, position, strength, at: performance.now()};
+      }
       return;
     }
+    if (cue === "bubble-pop") {this.playBubblePop(ctx, position, strength); return;}
     const now = ctx.currentTime;
     // Shared throttles also prevent overlapping headings from making a burst.
     const confirmation = cue === "enable";
@@ -92,8 +101,56 @@ export class InteractionAudio {
     oscillator.start(now); oscillator.stop(now + duration + .01);
   }
 
+  /** A plastic snap: a short noise crack followed by a low pressure thump.
+   * Each real pop gets a voice; rapid sweeps form a short string of pops,
+   * rather than being swallowed by the decorative UI sound throttles.
+   */
+  private playBubblePop(ctx: AudioContext, position: number, strength: number) {
+    const now = ctx.currentTime;
+    const start = Math.max(now, this.nextPopAt);
+    if (start > now + .8) return;
+    this.nextPopAt = start + .028;
+    const amount = Math.max(0, Math.min(1, strength));
+    if (!this.popNoise) {
+      this.popNoise = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * .055), ctx.sampleRate);
+      const data = this.popNoise.getChannelData(0);
+      for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
+    }
+    const noise = ctx.createBufferSource(), thump = ctx.createOscillator();
+    const crack = ctx.createBiquadFilter(), crackGain = ctx.createGain(), thumpGain = ctx.createGain(), pan = ctx.createStereoPanner();
+    noise.buffer = this.popNoise; noise.playbackRate.value = .9 + Math.random() * .25;
+    crack.type = "highpass"; crack.frequency.value = 900 + Math.random() * 600;
+    crackGain.gain.setValueAtTime(.0001, start);
+    crackGain.gain.linearRampToValueAtTime(.7 * amount, start + .0007);
+    crackGain.gain.exponentialRampToValueAtTime(.035, start + .008);
+    crackGain.gain.linearRampToValueAtTime(.13 * amount, start + .011);
+    crackGain.gain.exponentialRampToValueAtTime(.0001, start + .034);
+    thump.type = "sine";
+    thump.frequency.setValueAtTime(240 + Math.random() * 110, start);
+    thump.frequency.exponentialRampToValueAtTime(65, start + .035);
+    thumpGain.gain.setValueAtTime(.0001, start);
+    thumpGain.gain.linearRampToValueAtTime(.4 * amount, start + .001);
+    thumpGain.gain.exponentialRampToValueAtTime(.0001, start + .05);
+    pan.pan.value = (Math.max(0, Math.min(1, position)) - .5) * .8;
+    noise.connect(crack); crack.connect(crackGain); crackGain.connect(pan);
+    thump.connect(thumpGain); thumpGain.connect(pan); pan.connect(this.master!);
+    let remaining = 2;
+    const watch = (source: AudioScheduledSourceNode, nodes: AudioNode[]) => {
+      let ended = false;
+      const cleanup = () => {
+        if (ended) return;
+        ended = true; source.disconnect(); nodes.forEach(node => node.disconnect());
+        this.voices.delete(source); if (--remaining === 0) pan.disconnect();
+      };
+      this.voices.set(source, cleanup); source.onended = cleanup;
+    };
+    watch(noise, [crack, crackGain]); watch(thump, [thumpGain]);
+    noise.start(start); noise.stop(start + .04); thump.start(start); thump.stop(start + .055);
+  }
+
   suspend() {
     this.pending = null;
+    this.pendingPops = []; this.nextPopAt = 0;
     this.last = -Infinity; this.byCue.clear();
     this.voices.forEach((cleanup, voice) => {
       try {voice.stop();} catch { /* Already ended. */ }
@@ -108,7 +165,7 @@ export class InteractionAudio {
       this.context.removeEventListener("statechange", this.notify);
       void this.context.close().catch(() => {});
     }
-    this.context = null; this.master = null; this.unlocking = false;
+    this.context = null; this.master = null; this.unlocking = false; this.popNoise = null;
     this.notify();
   }
 }

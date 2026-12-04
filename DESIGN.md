@@ -259,3 +259,29 @@ hidden pages stop animating. Every letter is a keyboard-accessible button.
 its navigation entry. The `--relax-*` tokens define 56–128px letter targets,
 a 300–560px responsive screen, the concentric inset radius, and 160px minimum
 editor width, and 24–32px phone heading; colors and other spacing use existing tokens.
+
+## Bubble wrap
+
+The primary `/play` activity uses the owner's xevrion/ui-lab BubbleWrap code
+with Motion: the same staggered hex sheet, dense swipe hit testing, quick
+squash, clear-plastic highlights, rotated creases, pop ring and diagonal
+spring refill. It sits alongside the letter playground on desktop and first
+in the phone stack. The supplied 4×6 sheet becomes 4×4 on phones so bubble
+targets remain at least 44px even at 320px width. Changing the layout across
+the phone breakpoint starts a fresh sheet. Pop/reset state is transient play.
+
+Labels are Mongolian. One refill action stays disabled until a bubble is
+popped; popping the entire sheet announces completion. Arrow/Home/End keys
+move focus and Enter/Space pop the focused bubble. Reduced motion retains
+instant squash and removes the expanding ring/refill delay.
+
+The supplied dome gradients and shadows live unchanged in `--bubble-dome`
+and `--bubble-dome-edge`. Other `--bubble-*` tokens retain the original
+440px maximum sheet width, 22px corners and 1.5px ring. Light/dark materials
+follow the desktop/phone theme. No Tailwind or replacement UI kit is added.
+
+Each newly popped bubble plays a dedicated short plastic crack and pressure
+thump through the existing sound system. Rapid swipes schedule closely spaced
+individual pops; already-popped bubbles and refill are silent. First-gesture
+audio unlock, shared footer mute, hidden-page suspension and voice cleanup
+remain shared with the rest of the site. No external audio assets or autoplay.
