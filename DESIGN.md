@@ -135,6 +135,14 @@ bottom navigation 12px. Native tester/reference/comparison specimens stay
 white with carbon ink; phone catalogue rows retain the dark theme. Grid/list
 controls are hidden because phone library has one compact list presentation.
 
+Glyph and feature status uses compact subject badges with a check, cross, or
+question mark. A dark circle with a check means present, an outlined circle
+with a cross means missing, and a dashed circle with a question mark means
+unchecked. Shape and accessible labels distinguish all three without relying
+on color. The glyph inspector has a short legend. Filters name the actual
+symbol or script; repeated support sentences are omitted. The icon size is
+`--support-mark-size` (20px).
+
 ## Footer, loader, and stress page
 
 The footer retains its halftone lettering, 560px height, 420px wordmark reserve,
@@ -148,10 +156,15 @@ pausing, reduced-motion, and forced-color behavior. The runtime owns its root
 attributes and canvas dimensions before React; hydration must tolerate those
 attributes and reuse its shared registry.
 
-`/play` stays footer-free and fills the dynamic viewport. Its real header,
-compact Хөөс/Үсэг tabs, and single sound control leave all remaining space for
-the active game. Phone bottom navigation and safe-area space are reserved.
-Tabs retain URL selection, arrow/Home/End keys, and mounted hidden panels.
+`/play` stays footer-free and fills the dynamic viewport. Хөөс/Үсэг selection
+lives in a dropdown on the Stress navigation button, available from every
+page. It opens on mouse hover or button activation; touch uses a tap. Arrow
+keys and Home/End navigate its links, Escape dismisses it and restores trigger
+focus, and outside clicks or leaving the disclosure dismiss it. The popup's
+160px width, stacking level, and concentric radius use `--nav-dropdown-*`
+tokens. Activity selection stays in the URL; there are no in-page activity
+tabs. Hidden game panels remain mounted so bubble progress survives a switch.
+The single sound control, phone bottom navigation, and safe-area reserves remain.
 
 The owner's xevrion/ui-lab BubbleWrap keeps its original hex geometry, clear
 plastic materials, swipe hit testing, squash, ring, creases, and diagonal

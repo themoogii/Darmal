@@ -2,8 +2,9 @@ import {Link} from "@tanstack/react-router";
 import {LoadingState} from "../components/LoadingState";
 import {ProximityTitle} from "../components/ProximityTitle";
 import {SiteFoot, SiteNav} from "../components/Site";
-import {CATEGORIES, coverageLabel, coverageNote, family, useFonts} from "../lib/catalog";
-import {MONGOLIAN_SAMPLE, statusText, support} from "../lib/specimen";
+import {CATEGORIES, coverageNote, family, useFonts} from "../lib/catalog";
+import {MONGOLIAN_SAMPLE, support} from "../lib/specimen";
+import {SupportBadge} from "../components/SupportBadge";
 import type {ExplorerSearch} from "../lib/explorer";
 import {usePhoneLayout} from "../lib/phone-layout";
 import {PhoneFontFeed} from "../components/PhoneFontFeed";
@@ -42,7 +43,7 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
           {preview.map((font) => <article className="home-font" key={font.slug}>
             <p className="home-font-word" lang="mn" style={{fontFamily: family(font), fontWeight: font.displayWeight}}>Монгол</p>
             <h3><Link to="/font/$slug" params={{slug: font.slug}} search={{...state, font: font.slug}}>{font.name} ↗</Link></h3>
-            <p className="home-font-support">{coverageLabel(font.category)} · ₮: {statusText(support(font, "tugrik"))}</p>
+            <p className="home-font-support"><SupportBadge label="Ө/Ү" value={font.category === "mongolian"} /><SupportBadge label="₮" value={support(font, "tugrik")} /></p>
           </article>)}
         </div>
         <div className="home-category-links">

@@ -195,7 +195,7 @@ function Rows({word, fonts, onRemove, state}: {
           {state.vertical === "on" ? <FontSpecimen font={f} text={word} state={state} /> :
             <p className="cmp-word" lang={state.lang ?? "mn"} style={{...specimenStyle(state), fontFamily: family(f), fontWeight: f.displayWeight}}><span className="fitin">{word}</span></p>}
           {state.vertical !== "on" && <MissingGlyphNotice font={f} text={word} />}
-          <CapabilityBadges font={f} compact />
+          <CapabilityBadges font={f} />
           {f.category === "cyrillic" && <p className="coverage-note">{FALLBACK_NOTE}</p>}
           <div className="meta">
             <Link

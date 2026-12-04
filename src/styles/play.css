@@ -4,9 +4,6 @@
 .relax-page { display: flex; flex-direction: column; flex: 1; min-height: 0; width: 100%; max-width: none; padding: var(--s3) var(--pad) var(--s4); }
 .relax-controls { display: flex; align-items: center; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s3); }
 .relax-controls > .sound-toggle { margin-left: auto; flex: none; }
-.relax-tabs { display: flex; flex-wrap: wrap; gap: var(--s2); }
-.relax-tabs .sample-choice { min-height: var(--control-h); padding: var(--s2) var(--s3); }
-.relax-tabs .sample-choice[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-hover); box-shadow: var(--control-pressed-shadow); }
 .relax-activities { display: flex; flex-direction: column; flex: 1; min-height: 0; }
 .relax-activities > section { min-width: 0; padding: 0; }
 .bubble-section:not([hidden]) { display: flex; flex-direction: column; flex: 1; min-height: 0; }

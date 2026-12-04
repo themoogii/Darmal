@@ -5,6 +5,7 @@ import {family} from "../lib/catalog";
 import {specimenLang, specimenStyle, support, type SpecimenSearch} from "../lib/specimen";
 import {readingWeight, SAMPLE_COPY, SAMPLE_LAYOUTS, SAMPLE_LIMITS, sampleText, sampleTextKey} from "../lib/real-specimen";
 import {FontSpecimen, MissingGlyphNotice} from "./SpecimenTools";
+import {SupportBadge} from "./SupportBadge";
 
 type Change = (patch: SpecimenSearch, replace?: boolean) => void;
 export function SampleLayoutPicker({state, onChange}: {state: SpecimenSearch; onChange: Change}) {
@@ -42,7 +43,7 @@ export function RealSpecimen({font, state}: {font: Font; state: SpecimenSearch})
         {state.sample === "poster" && posterNote && <p className="sample-poster-note" style={{fontWeight: bodyWeight}}>{posterNote}</p>}
       </div>
     </div>
-    {vertical && <p className="tool-note">Монгол бичиг · {support(font, "traditional") === true ? "Дэмждэг" : "Шалгаагүй"}</p>}
+    {vertical && <p className="tool-note"><SupportBadge label="Монгол бичиг" value={support(font, "traditional")} /></p>}
     <MissingGlyphNotice font={font} text={text + posterNote} />
   </>;
 }

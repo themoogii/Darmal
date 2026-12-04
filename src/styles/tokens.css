@@ -72,6 +72,10 @@
   --catalogue-footer-pad: 32px;
   --header-height: 72px;
   --nav-icon-size: 20px;
+  --nav-dropdown-width: 160px;
+  --nav-dropdown-layer: 120;
+  --nav-dropdown-radius: calc(var(--pill) + var(--s1) + var(--line-w));
+  --support-mark-size: 20px;
   --interaction-duration: 120ms;
   --status-size: 8px;
   --radius-round: 50%;

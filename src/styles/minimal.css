@@ -125,3 +125,32 @@
   .admin-workspace > .f-panel { scroll-margin-top: calc(var(--phone-header-height) + var(--s4)); }
   .hwf-secondary a { padding-inline: var(--s1); }
 }
+
+/* Activity navigation is a disclosure in the header, including touch layouts. */
+.stress-nav { position: relative; display: inline-flex; z-index: var(--nav-dropdown-layer); }
+.stress-chevron { width: var(--s3); height: var(--s3); flex: none; }
+.stress-nav > button[aria-expanded="true"] .stress-chevron { transform: rotate(180deg); }
+.stress-dropdown { position: absolute; top: 100%; right: 0; padding-top: var(--s2); }
+.stress-dropdown[hidden] { display: none; }
+.stress-options { display: grid; min-width: var(--nav-dropdown-width); padding: var(--s1); background: var(--paper); border: var(--line-w) solid var(--line); border-radius: var(--nav-dropdown-radius); }
+.stress-option { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: var(--control-h); padding: var(--s2) var(--s3); border-radius: var(--pill); color: var(--ink); font-size: var(--t-control); text-decoration: none; }
+.stress-option:hover, .stress-option:focus-visible { background: var(--press); }
+.stress-option[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+@media (max-width: 760px) {
+  .top .stress-nav.desktop-play { display: none; }
+}
+
+/* Glyph status uses the same three shapes throughout the catalogue. */
+.support-badge { display: inline-flex; align-items: center; gap: var(--s2); padding: var(--s1) var(--s2); border: var(--line-w) solid var(--line-soft); border-radius: var(--pill); background: var(--paper); color: var(--ink); font: 400 var(--t-small)/1.4 var(--font-body); letter-spacing: 0; vertical-align: middle; }
+.support-mark { display: inline-flex; width: var(--support-mark-size); height: var(--support-mark-size); flex: none; border: var(--line-w) solid var(--line); border-radius: var(--radius-round); color: var(--ink); }
+.support-mark svg { width: 100%; height: 100%; }
+.support-mark[data-status="present"] { color: var(--on-ink); background: var(--carbon); border-color: var(--carbon); }
+.support-mark[data-status="unknown"] { border-style: dashed; }
+.support-legend { display: flex; flex-wrap: wrap; gap: var(--s3); font-size: var(--t-small); color: var(--ink-muted); }
+.home-font-support { display: flex; flex-wrap: wrap; gap: var(--s2); }
+.reference-page > .capability-badges { margin-bottom: var(--s3); }
+.feature-copy > .support-badge { align-self: start; }
+.glyph-facts > .support-badge { justify-self: start; }
+@media (forced-colors: active) {
+  .support-mark[data-status="present"] { background: Highlight; color: HighlightText; border-color: Highlight; }
+}

@@ -7,6 +7,7 @@ import type {CSSProperties} from "react";
 import type {Font} from "../server/types";
 import {family} from "../lib/catalog";
 import {FitWord} from "./FitWord";
+import {SupportBadge} from "./SupportBadge";
 import {
   FILTERS, FEATURE_TAGS, GLYPHS, GLYPH_ZOOM, MONGOLIAN_SAMPLE, featureSupport, needed,
   specimenLang, specimenStyle, statusText, support, type SpecimenSearch,
@@ -28,7 +29,7 @@ export function CapabilityFilters({state, onChange}: {state: SpecimenSearch; onC
     </div>}
     <div className="filter-options">
       {FILTERS.map((f) => <label className="filter-option" key={f.id} data-checked={active.includes(f.id)}>
-        <input className="filter-input" type="checkbox" checked={active.includes(f.id)} aria-label={f.label}
+        <input className="filter-input" type="checkbox" checked={active.includes(f.id)} aria-label={`${f.label} бүхий фонт`}
           onChange={() => {
             const next = active.includes(f.id) ? active.filter((id) => id !== f.id) : [...active, f.id];
             onChange({needs: next.join(",") || undefined});
@@ -37,7 +38,7 @@ export function CapabilityFilters({state, onChange}: {state: SpecimenSearch; onC
         <span className="filter-copy"><strong>{f.label}</strong><span>{detail[f.id]}</span></span>
       </label>)}
     </div>
-    <p className="tool-note filter-note">Баталгаажсан дэмжлэгээр шүүнэ. Олон нөхцөл сонгож болно.</p>
+    <p className="tool-note filter-note">Сонгосон тэмдэг, бичигтэй фонтоор шүүнэ.</p>
   </fieldset>;
 }
 
@@ -68,7 +69,7 @@ export function SpecimenControls({state, onChange, font}: {state: SpecimenSearch
             return <button className="feature-control" type="button" key={tag} aria-pressed={on && available !== false}
               disabled={available === false} onClick={() => onChange(tag === "locl" ? {locl: on ? "off" : undefined} : {[tag]: on ? undefined : "on"})}>
               <span className="feature-copy"><span>{FEATURE_NAMES[tag]} <span className="feature-tag">{tag}</span></span>
-                {font && <span className="feature-status">{statusText(available)}</span>}
+                {font && <SupportBadge label={FEATURE_NAMES[tag]} value={available} iconOnly />}
               </span>
               <span className="feature-switch" aria-hidden="true" />
             </button>;
@@ -96,15 +97,12 @@ export function SpecimenControls({state, onChange, font}: {state: SpecimenSearch
   </div>;
 }
 
-export function CapabilityBadges({font, compact = false}: {font: Font; compact?: boolean}) {
+export function CapabilityBadges({font}: {font: Font}) {
   return <div className="capability-badges" aria-label={`${font.name} дэмжлэг`}>
     {FILTERS.map((f) => {
       const available = support(font, f.id);
       const symbol = f.id === "tugrik" ? "₮" : f.id === "numero" ? "№" : f.id === "quotes" ? "« »" : "Монгол бичиг";
-      const description = `${symbol}: ${statusText(available)}`;
-      return <span key={f.id} data-support={String(available)} aria-label={description}>
-        {compact ? `${symbol} ${available === true ? "✓" : available === false ? "×" : "?"}` : description}
-      </span>;
+      return <SupportBadge key={f.id} label={symbol} value={available} />;
     })}
   </div>;
 }
@@ -121,9 +119,9 @@ export function FontSpecimen({font, text, state, hero = false, tag = "p", classN
     const supported = support(font, "traditional");
     return <div className={`vertical-stage ${hero ? "vertical-hero" : ""}`}>
       {hero && tag === "h1" && <h1 className="sr">{font.name} · Монгол бичиг</h1>}
-      {supported === false ? <p className="missing-script">Монгол бичиг дэмждэггүй</p> :
+      {supported === false ? <div className="missing-script"><SupportBadge label="Монгол бичиг" value={false} /></div> :
         <p className="vertical-specimen" lang="mn-Mong" style={style}>{text}</p>}
-      <span className="vertical-status">Монгол бичиг · {statusText(supported)}</span>
+      {supported !== false && <span className="vertical-status"><SupportBadge label="Монгол бичиг" value={supported} /></span>}
     </div>;
   }
   if (hero) return <><FitWord text={text} font={font} maxSize={wordMax} tag={tag}
@@ -167,7 +165,10 @@ export function GlyphInspector({font, state, onChange}: {font: Font; state: Spec
         <span style={checked === false ? undefined : style}>{checked === false ? "□" : glyph}</span>
       </div>
       <div className="glyph-facts">
-        <p><strong>{glyph} · {code}</strong></p><p>{statusText(checked)}</p>
+        <p><strong>{glyph} · {code}</strong></p><SupportBadge label={glyph} value={checked} />
+        <div className="support-legend" aria-label="Тэмдгийн тайлбар">
+          <span>✓ Байгаа</span><span>× Байхгүй</span><span>? Шалгаагүй</span>
+        </div>
         {checked === false && <p>Фонтын файлд энэ глиф алга. Өөр фонтоор орлуулахгүй.</p>}
         {checked === undefined && <p>Өөр фонтын орлуулсан глиф харагдаж болох тул дэмжлэг гэж тооцохгүй.</p>}
         {font.capabilities && <p>Шалгасан зузаан: {font.capabilities.weight} · {new Date(font.capabilities.checkedAt).toLocaleDateString("mn-MN")}</p>}

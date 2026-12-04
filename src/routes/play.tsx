@@ -19,33 +19,18 @@ function Play() {
   const font = fonts.find(font => font.slug === state.font) ?? fonts[0] ?? FALLBACK_FONT;
   const typed = (state.ug ?? DEFAULT_PLAY_WORD).slice(0, MAX_WORD);
   const letters = state.activity === "letters";
-  const selectActivity = (next: boolean, focus = false) => {
-    const id = next ? "relax-tab-letters" : "relax-tab-bubbles";
-    if (next === letters) {if (focus) document.getElementById(id)?.focus(); return;}
-    void navigate({search: previous => ({...previous, activity: next ? "letters" : undefined}), resetScroll: false})
-      .then(() => {if (focus) document.getElementById(id)?.focus();});
-  };
   return <div className="relax-shell">
     <SiteNav />
     <main className="relax-page">
       <h1 className="sr">Стрессээ тайлах</h1>
       <div className="relax-controls">
-      <div className="relax-tabs" role="tablist" aria-label="Тоглоом сонгох" onKeyDown={event => {
-        const next = event.key === "Home" ? false : event.key === "End" ? true : ["ArrowLeft", "ArrowRight"].includes(event.key) ? !letters : undefined;
-        if (next !== undefined) {event.preventDefault(); selectActivity(next, true);}
-      }}>
-        <button type="button" className="sample-choice" role="tab" id="relax-tab-bubbles" aria-selected={!letters}
-          aria-label="Хөөс хагалах" aria-controls="relax-panel-bubbles" tabIndex={letters ? -1 : 0} onClick={() => selectActivity(false)}>Хөөс</button>
-        <button type="button" className="sample-choice" role="tab" id="relax-tab-letters" aria-selected={letters}
-          aria-label="Үсгээр тоглох" aria-controls="relax-panel-letters" tabIndex={letters ? 0 : -1} onClick={() => selectActivity(true)}>Үсэг</button>
-      </div>
       <SoundToggle />
       </div>
       <div className="relax-activities">
-      <section className="bubble-section" role="tabpanel" id="relax-panel-bubbles" aria-labelledby="relax-tab-bubbles" hidden={letters}>
+      <section className="bubble-section" role="region" id="relax-panel-bubbles" aria-label="Хөөс хагалах" hidden={letters}>
         <BubbleWrap fill />
       </section>
-      <section className="relax-letter-section" role="tabpanel" id="relax-panel-letters" aria-labelledby="relax-tab-letters" hidden={!letters}>
+      <section className="relax-letter-section" role="region" id="relax-panel-letters" aria-label="Үсгээр тоглох" hidden={!letters}>
       <div className="relax-editor"><label className="sr" htmlFor="relax-word">Тоглох үг</label>
         <div className="type"><input id="relax-word" value={typed} maxLength={MAX_WORD} spellCheck={false} autoComplete="off"
           onChange={event => {const value = event.currentTarget.value; void navigate({search: previous => ({...previous, ug: value === DEFAULT_PLAY_WORD ? undefined : value}), replace: true, resetScroll: false});}} /></div>

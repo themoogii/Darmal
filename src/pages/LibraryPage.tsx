@@ -76,7 +76,7 @@ export default function LibraryPage({s, onChange: set}: {
       {failed && <div className="state" role="alert"><p>Фонтын жагсаалт ачаалагдсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
       {!loading && !failed && !filtered.length && <div className="state">
         <p>{!fonts.length ? "Фонтын сан одоогоор хоосон байна." : s.vertical === "on" && !fonts.some((font) => support(font, "traditional") === true)
-          ? "Монгол бичиг дэмждэгээр баталгаажсан фонт одоогоор алга." : "Хайлт, шүүлтэд тохирох фонт алга."}</p>
+          ? "Монгол бичгийн баталгаажсан фонт одоогоор алга." : "Хайлт, шүүлтэд тохирох фонт алга."}</p>
       </div>}
       <div className={s.view === "grid" ? "is-grid" : undefined}>
         {CATEGORIES.filter((category) => s.vertical !== "on" || filtered.some((font) => font.category === category.id)).map((category) => {
@@ -101,7 +101,7 @@ export default function LibraryPage({s, onChange: set}: {
                     <span className="library-license-tag">{font.license}</span>
                   </div>
                   <div className="library-stickers">
-                    <CapabilityBadges font={font} compact />
+                    <CapabilityBadges font={font} />
                   </div>
                 </div>
                 <div className="library-card-end">

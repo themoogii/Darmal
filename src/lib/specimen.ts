@@ -27,8 +27,8 @@ export interface SpecimenSearch {
   mongol?: string;
 }
 export const FILTERS: {id: CapabilityFilter; label: string}[] = [
-  {id: "tugrik", label: "₮ дэмждэг"}, {id: "numero", label: "№ дэмждэг"},
-  {id: "quotes", label: "« » дэмждэг"}, {id: "traditional", label: "Монгол бичиг"},
+  {id: "tugrik", label: "₮"}, {id: "numero", label: "№"},
+  {id: "quotes", label: "« »"}, {id: "traditional", label: "Монгол бичиг"},
 ];
 export const needed = (s: SpecimenSearch): string[] => (s.needs ?? "").split(",").filter(Boolean);
 export const GLYPH_ZOOM = {min: 50, max: 200, default: 100} as const;
@@ -92,7 +92,7 @@ export function featureSupport(c: FontCapabilities | null, tag: FeatureTag, s: S
   return c.featuresByLanguage?.[s.lang ?? "mn"]?.[tag] ?? null;
 }
 export const statusText = (value: boolean | null | undefined): string =>
-  value === true ? "Дэмждэг" : value === false ? "Дэмждэггүй" : "Шалгаагүй";
+  value === true ? "Байгаа" : value === false ? "Байхгүй" : "Шалгаагүй";
 export function specimenStyle(s: SpecimenSearch): CSSProperties {
   return {fontFeatureSettings: `"locl" ${s.locl === "off" ? 0 : 1}, "tnum" ${s.tnum === "on" ? 1 : 0}, "smcp" ${s.smcp === "on" ? 1 : 0}`,
     fontSynthesis: "none"};

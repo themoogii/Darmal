@@ -20,13 +20,10 @@ export const CATEGORIES: {id: FontCategory; label: string}[] = [
 export const catLabel = (c: FontCategory): string =>
   CATEGORIES.find((x) => x.id === c)?.label ?? c;
 
-export const coverageLabel = (category: FontCategory): string =>
-  category === "mongolian" ? "Ө/Ү дэмждэг" : "Ө/Ү бүрэн дэмждэггүй";
-
 export const coverageNote = (category: FontCategory): string =>
   category === "mongolian"
-    ? "Ө, ө, Ү, ү үсгийг дэмждэг кирилл фонтууд."
-    : "Кирилл үсэгтэй боловч Ө, ө, Ү, ү үсгийг бүрэн дэмждэггүй фонтууд.";
+    ? "Ө, ө, Ү, ү үсэгтэй кирилл фонтууд."
+    : "Ө, ө, Ү, ү үсэг дутуу кирилл фонтууд.";
 
 export const FALLBACK_NOTE = "Дутуу үсгийг хөтөч өөр фонтоор орлуулж харуулж болно.";
 

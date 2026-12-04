@@ -6,7 +6,8 @@ import {Link} from "@tanstack/react-router";
 import {ProximityTitle} from "../components/ProximityTitle";
 import {SiteFoot, SiteNav} from "../components/Site";
 import {SpecimenControls, FontSpecimen, GlyphInspector, CapabilityBadges} from "../components/SpecimenTools";
-import {DEFAULT_WORD, MAX_WORD, PRESETS, FALLBACK_NOTE, coverageLabel, useFonts, shownWord, wordParam} from "../lib/catalog";
+import {DEFAULT_WORD, MAX_WORD, PRESETS, FALLBACK_NOTE, useFonts, shownWord, wordParam} from "../lib/catalog";
+import {SupportBadge} from "../components/SupportBadge";
 import type {ExplorerSearch} from "../lib/explorer";
 import {specimenWord} from "../lib/specimen";
 import {comparisonPicks, selectedFont, togglePick} from "../lib/workflow";
@@ -65,8 +66,8 @@ export default function TesterPage({s, onChange: set}: {
           </div>}
           {s.sample ? <RealSpecimen font={font} state={s} /> : <FontSpecimen font={font} text={word} state={s} hero />}
           <SpecimenControls state={s} onChange={(patch) => set({...patch, ...("ug" in patch ? {sample: undefined} : {})})} font={font} />
-          <CapabilityBadges font={font} compact />
-          <p className="coverage-note">{coverageLabel(font.category)}{font.category === "cyrillic" ? `. ${FALLBACK_NOTE}` : ""}</p>
+          <CapabilityBadges font={font} />
+          <div className="coverage-note"><SupportBadge label="Ө/Ү" value={font.category === "mongolian"} />{font.category === "cyrillic" && <p>{FALLBACK_NOTE}</p>}</div>
           <div className="acts">
             <Link className="pill" to="/font/$slug" params={{slug: font.slug}} search={state}>Мэдээлэл ба лиценз ↗</Link>
             <CompareToggle name={font.name} selected={picks.includes(font.slug)}
