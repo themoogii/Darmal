@@ -27,6 +27,7 @@ export default function LoginPage() {
   return (
     <main className="wrap f-page f-login">
       <h1 className="f-title">{mode === "login" ? "Нэвтрэх" : "Бүртгүүлэх"}</h1>
+      <p className="f-lead login-intro">Сангийн удирдлагад нэвтрэх.</p>
       <form className="f-panel f-form f-narrow" onSubmit={onSubmit}>
         {mode === "register" && (
           <div className="f-field">
@@ -61,6 +62,7 @@ export default function LoginPage() {
             value        = {password}
             autoComplete = {mode === "login"
               ? "current-password" : "new-password"}
+            minLength={mode === "register" ? 8 : undefined}
             onChange     = {(e) => setPassword(e.target.value)}
             required
           />
@@ -75,7 +77,7 @@ export default function LoginPage() {
             className = "pill"
             onClick   = {() => setMode(mode === "login" ? "register" : "login")}
           >
-            {mode === "login" ? "Бүртгэл үүсгэх" : "Бүртгэлтэй юу? Нэвтрэх"}
+            {mode === "login" ? "Бүртгэл үүсгэх" : "Нэвтрэх рүү буцах"}
           </button>
         </div>
       </form>

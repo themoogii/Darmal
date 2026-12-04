@@ -44,7 +44,7 @@ export default function TesterPage({s, onChange: set}: {
           <h2>{font?.name ?? "Фонт сонгох"}</h2>
           <div className="card-actions">
             <button className="setting-choice" type="button" disabled={!font || fonts.length < 2} onClick={() => step(-1)}>← Өмнөх</button>
-            <button className="setting-choice" type="button" disabled={!font || fonts.length < 2} onClick={() => step(1)}>Дараах →</button>
+            <button className="setting-choice" type="button" disabled={!font || fonts.length < 2} onClick={() => step(1)}>Дараагийн →</button>
           </div>
         </div>
         {loading && <LoadingState label="Фонтыг ачаалж байна…" />}
@@ -52,7 +52,6 @@ export default function TesterPage({s, onChange: set}: {
         {!loading && !failed && !font && <p className="state">{s.font ? "Сонгосон фонт санд байхгүй байна. Сангаас өөр фонт сонгоно уу." : "Фонтын сан одоогоор хоосон байна."}</p>}
         {font && <>
           <SampleLayoutPicker state={s} onChange={set} />
-          {s.sample ? <RealSpecimen font={font} state={s} /> : <FontSpecimen font={font} text={word} state={s} hero />}
           {s.sample ? <SampleTextEditor state={s} onChange={set} /> : <div className="controls">
             <form className="type" onSubmit={(e) => e.preventDefault()}>
               <label className="sr" htmlFor="ug">Өөрийн үгээ бич</label>
@@ -64,11 +63,12 @@ export default function TesterPage({s, onChange: set}: {
                 onClick={() => set({ug: wordParam(w)})}>{w}</button>)}
             </div>
           </div>}
+          {s.sample ? <RealSpecimen font={font} state={s} /> : <FontSpecimen font={font} text={word} state={s} hero />}
           <SpecimenControls state={s} onChange={(patch) => set({...patch, ...("ug" in patch ? {sample: undefined} : {})})} font={font} />
-          <CapabilityBadges font={font} />
+          <CapabilityBadges font={font} compact />
           <p className="coverage-note">{coverageLabel(font.category)}{font.category === "cyrillic" ? `. ${FALLBACK_NOTE}` : ""}</p>
           <div className="acts">
-            <Link className="pill" to="/font/$slug" params={{slug: font.slug}} search={state}>Фонтын мэдээлэл, лиценз ↗</Link>
+            <Link className="pill" to="/font/$slug" params={{slug: font.slug}} search={state}>Мэдээлэл ба лиценз ↗</Link>
             <CompareToggle name={font.name} selected={picks.includes(font.slug)}
               onToggle={() => set({cmp: togglePick(picks, font.slug)})} />
           </div>

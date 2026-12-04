@@ -20,19 +20,19 @@
   --control-fill: #F7F7F5;
   --control-edge: #B6B6B2;
   --control-highlight: #FFFFFF;
-  --control-shadow: inset 0 1px 0 var(--control-highlight), 0 2px 0 var(--control-edge);
-  --control-pressed-shadow: inset 0 1px 2px rgb(0 0 0 / 16%);
-  --well-shadow: inset 0 1px 3px rgb(0 0 0 / 12%);
+  --control-shadow: none;
+  --control-pressed-shadow: none;
+  --well-shadow: none;
   --switch-well: #CDCDCA;
   --switch-well-shadow: inset 0 2px 4px rgb(0 0 0 / 20%);
-  --module-edge: inset 0 1px 0 var(--control-highlight), 0 3px 8px rgb(0 0 0 / 5%);
+  --module-edge: none;
   --instrument-face: #303030;
   --instrument-screen: #181819;
   --instrument-ink: #F4F4F2;
   --instrument-muted: #C7C7C4;
   --instrument-line: #4D4D4C;
   --instrument-screen-shadow: inset 0 2px 8px rgb(0 0 0 / 35%);
-  --instrument-shadow: inset 0 1px 0 rgb(255 255 255 / 15%), 0 12px 24px rgb(0 0 0 / 12%);
+  --instrument-shadow: none;
   --instrument-caption-tracking: .08em;
   --instrument-screen-height: 240px;
   --control-travel: 1px;
@@ -60,38 +60,39 @@
   --font-display: "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
   --font-technical: "JetBrains Mono", monospace;
-  --t-control: 13px;
+  --t-control: 14px;
   --label-tracking: .04em;
   --ui-weight-thin: 400;
   --ui-weight-light: 500;
   --page-max-width: 1200px;
   --catalogue-gap: 24px;
   --catalogue-element-gap: 12px;
-  --catalogue-section-gap: 80px;
+  --catalogue-section-gap: 48px;
   --catalogue-band-pad: 32px;
   --catalogue-footer-pad: 32px;
-  --header-height: 80px;
+  --header-height: 72px;
   --nav-icon-size: 20px;
   --interaction-duration: 120ms;
   --status-size: 8px;
   --radius-round: 50%;
-  --module-preview-height: 176px;
+  --module-preview-height: 128px;
   --range-track-height: 4px;
   --range-thumb-size: 18px;
   --font-mongolian-reference: "Noto Sans Mongolian", serif;
   --t-small: 13px;
   --t-meta: 13px;
   --t-ui: 14px;
-  --t-body: 15px;
+  --t-body: 16px;
   --t-input: 16px;
   --t-lead: 18px;
   --t-brand: 24px;
   --t-h3: 22px;
-  --t-h2: 40px;
+  --t-h2: 32px;
   --t-word: 300px;
+  --word-fit-max: 320px;
   --t-row: 44px;
   --t-spec: 72px;
-  --t-lic: 40px;
+  --t-lic: 18px;
   --t-pair: 280px;
   --t-close: 300px;
   --t-abc: 56px;
@@ -120,7 +121,7 @@
   --loader-fallback-duration: 4s;
 
   /* Discovery home page */
-  --t-home-hero: clamp(36px, 4.5vw, 64px);
+  --t-home-hero: clamp(32px, 3vw, 40px);
   --t-home-signature: clamp(64px, 12vw, 176px);
   --font-home-signature: "Inter", var(--font-body);
   --home-title-weight-rest: 400;
@@ -221,8 +222,8 @@
   --phone-nav-height: 76px;
   --phone-nav-layer: 100;
   --phone-stage-min: 96px;
-  --phone-label-size: 12px;
-  --phone-tab-size: 11px;
+  --phone-label-size: 13px;
+  --phone-tab-size: 12px;
   --phone-list-size: 32px;
 
   /* The letter playground shares the instrument palette. */
@@ -234,6 +235,9 @@
   --bubble-sheet-max: 440px;
   --bubble-target-size: 56px;
   --bubble-fill-min-height: calc(var(--control-h) * 2 + var(--s5));
+  --form-max-width: 720px;
+  --login-max-width: 480px;
+  --reading-width: 66ch;
   --bubble-sheet-radius: 22px;
   --bubble-ring-width: 1.5px;
   --bubble-dome: radial-gradient(ellipse 24% 14% at 36% 25%, light-dark(oklch(1 0 0 / 0.95), oklch(1 0 0 / 0.55)), oklch(1 0 0 / 0) 100%), radial-gradient(ellipse 30% 9% at 58% 83%, light-dark(oklch(1 0 0 / 0.7), oklch(1 0 0 / 0.14)), oklch(1 0 0 / 0) 100%), radial-gradient(circle at 40% 35%, light-dark(oklch(1 0 0 / 0.6), oklch(1 0 0 / 0.08)), light-dark(oklch(0 0 0 / 0.05), oklch(1 0 0 / 0.02)) 78%);
@@ -246,11 +250,12 @@
   :root {
     --pad: 16px;
     --card-pad: 16px;
-    --t-h2: 32px;
+    --t-h2: 28px;
     --t-word: 110px;
+    --word-fit-max: 200px;
     --t-row: 28px;
     --t-spec: 44px;
-    --t-lic: 24px;
+    --t-lic: 18px;
     --t-pair: 150px;
     --t-close: 96px;
     --t-abc: 32px;

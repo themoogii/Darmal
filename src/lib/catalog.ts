@@ -13,8 +13,8 @@ export const PRESETS      = [
 ];
 
 export const CATEGORIES: {id: FontCategory; label: string}[] = [
-  {id: "cyrillic", label: "Кирилл · Ө/Ү-гүй"},
-  {id: "mongolian", label: "Кирилл · Ө/Ү-тэй"},
+  {id: "cyrillic", label: "Ө, Ү үсэг дутуу"},
+  {id: "mongolian", label: "Ө, Ү үсэгтэй"},
 ];
 
 export const catLabel = (c: FontCategory): string =>
@@ -51,7 +51,7 @@ export const family = (f: Pick<Font, "name"> & Partial<Pick<Font, "id" | "previe
   `${JSON.stringify(f.previewUrl ? `Darmal-${f.id}` : f.name)}, var(--font-body)`;
 
 export const money = (n: number): string =>
-  `${n.toLocaleString("en-US").replace(/,/g, " ")}₮`;
+  n === 0 ? "Үнэгүй" : `${n.toLocaleString("en-US").replace(/,/g, " ")}₮`;
 
 /** The word on screen: what was typed, or the default when it is empty. */
 export const shownWord = (typed: string | undefined): string => {

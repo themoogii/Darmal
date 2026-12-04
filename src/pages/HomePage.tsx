@@ -24,44 +24,16 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
     <SiteNav />
     <main className="home-page">
       <section className="wrap home-hero" aria-labelledby="home-purpose">
-        <div id="home-purpose"><ProximityTitle as="h1" className="home-title">Монгол үгэнд таарах фонт.</ProximityTitle></div>
+        <div id="home-purpose"><ProximityTitle as="h1" className="home-title">Монгол кирилл фонт.</ProximityTitle></div>
         <div className="home-intro">
-          <p>Ө/Ү-тэй, Ө/Ү-гүй кирилл фонтуудыг нэг дор. ₮, №, « » болон
-            Монгол бичгийн дэмжлэгээ нягтлаад, ажилдаа тохирох фонтоо ол.</p>
+          <p>Фонт хайж, өөрийн үгээр туршаад харьцуул.</p>
         </div>
-        <div className="home-signature">
-          <div className="home-instrument-label"><span>Дармал · Монгол фонтын сан</span><span>Ө · Ү · ₮ · №</span></div>
-          <span className="home-signature-type" aria-hidden="true">Өө Үү ₮</span>
-          <div className="home-instrument-foot"><span>Үсэг бүрийн дэмжлэгийг нягтал.</span></div>
-        </div>
-      </section>
 
-      <section className="wrap home-projects" aria-labelledby="home-projects-title">
-        <div className="home-section-head">
-          <div id="home-projects-title"><ProximityTitle>Ажлаасаа эхэл.</ProximityTitle></div>
-        </div>
-        <div className="home-project-list">
-          <Link className="home-project" to="/fonts" search={{...browse, needs: "tugrik,numero", vertical: undefined, tnum: "on", ug: "1 250 000 ₮ № 25"}}>
-            <div><h3>Дэлгэц ба санхүү</h3><p>Төгрөгийн тэмдэг, дугаар, тоон мэдээлэлтэй ажилд.</p></div>
-            <p className="home-project-sample" aria-hidden="true">1 250 000 ₮</p>
-            <span className="home-project-link">₮, №-гоор хайх ↗</span>
-          </Link>
-          <Link className="home-project" to="/fonts" search={{...browse, needs: "quotes", vertical: undefined, ug: "«Монгол үг»"}}>
-            <div><h3>Хэвлэл ба редакц</h3><p>Хашилттай гарчиг, нийтлэл, урт бичвэрт.</p></div>
-            <p className="home-project-sample" aria-hidden="true">«Монгол үг»</p>
-            <span className="home-project-link">« »-оор хайх ↗</span>
-          </Link>
-          <Link className="home-project" to="/fonts" search={{...browse, needs: "traditional", vertical: "on", ug: MONGOLIAN_SAMPLE}}>
-            <div><h3>Монгол бичиг ба брэнд</h3><p>Босоо бичиг, үсгийн залгалттай ажилд.</p></div>
-            <p className="home-project-sample home-mongolian-reference" lang="mn-Mong" aria-hidden="true">ᠮᠣᠩᠭᠣᠯ</p>
-            <span className="home-project-link">Монгол бичгээр хайх ↗</span>
-          </Link>
-        </div>
       </section>
 
       <section className="wrap home-library" aria-labelledby="home-library-title">
         <div className="home-section-head">
-          <div id="home-library-title"><ProximityTitle>Сангаас нэг харц.</ProximityTitle></div>
+          <div id="home-library-title"><ProximityTitle>Фонтын жишээ</ProximityTitle></div>
         </div>
         {loading && <LoadingState label="Фонтуудыг ачаалж байна…" />}
         {failed && <div className="state" role="alert"><p>Фонтын санг ачаалж чадсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
@@ -80,6 +52,30 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
           </Link>)}
         </div>
       </section>
+
+      <section className="wrap home-projects" aria-labelledby="home-projects-title">
+        <div className="home-section-head">
+          <div id="home-projects-title"><ProximityTitle>Хэрэглээгээр хайх</ProximityTitle></div>
+        </div>
+        <div className="home-project-list">
+          <Link className="home-project" to="/fonts" search={{...browse, needs: "tugrik,numero", vertical: undefined, tnum: "on", ug: "1 250 000 ₮ № 25"}}>
+            <div><h3>Дэлгэц ба санхүү</h3><p>Төгрөгийн тэмдэг, дугаар, тоон мэдээлэлтэй ажилд.</p></div>
+            <p className="home-project-sample" aria-hidden="true">1 250 000 ₮</p>
+            <span className="home-project-link">₮, №-гоор хайх ↗</span>
+          </Link>
+          <Link className="home-project" to="/fonts" search={{...browse, needs: "quotes", vertical: undefined, ug: "«Монгол үг»"}}>
+            <div><h3>Хэвлэл ба редакц</h3><p>Хашилттай гарчиг, нийтлэл, урт бичвэрт.</p></div>
+            <p className="home-project-sample" aria-hidden="true">«Монгол үг»</p>
+            <span className="home-project-link">« »-оор хайх ↗</span>
+          </Link>
+          <Link className="home-project" to="/fonts" search={{...browse, needs: "traditional", vertical: "on", ug: MONGOLIAN_SAMPLE}}>
+            <div><h3>Монгол бичиг</h3><p>{!loading && !failed && !fonts.some(font => support(font, "traditional") === true) ? "Баталгаажсан фонт одоогоор алга." : "Босоо бичиг, үсгийн залгалтаар хайх."}</p></div>
+            <p className="home-project-sample home-mongolian-reference" lang="mn-Mong" aria-hidden="true">ᠮᠣᠩᠭᠣᠯ</p>
+            <span className="home-project-link">Монгол бичгээр хайх ↗</span>
+          </Link>
+        </div>
+      </section>
+
 
     </main>
     <SiteFoot />

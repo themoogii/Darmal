@@ -19,7 +19,7 @@ const statusLabel = (status: SubmissionStatus) => SUBMISSION_STATES.find((s) => 
 
 type Change = (patch: Partial<AdminSearch>, replace?: boolean) => void;
 export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange: Change}) {
-  const {user, logout} = useAuth();
+  const {logout} = useAuth();
   const cache = useQueryClient();
   const fonts = useQuery({queryKey: ["admin-fonts"], queryFn: () => listAdminFonts()});
   const submissions = useQuery({queryKey: ["submissions"], queryFn: () => listSubmissions({data: {}})});
@@ -48,11 +48,11 @@ export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange:
   return <main className="wrap adm-page">
     <header className="adm-head">
       <h1 className="f-title">Удирдлага</h1>
-      <div className="adm-who"><span className="adm-user">{user?.name}</span><button className="pill" type="button" onClick={() => void logout()}>Гарах</button></div>
+      <div className="adm-who"><button className="pill" type="button" onClick={() => void logout()}>Гарах</button></div>
     </header>
-    <nav className="adm-filters" aria-label="Удирдлагын хэсэг">
-      <button className="pill" type="button" aria-current={!catalogue ? "page" : undefined} onClick={() => set({tab: undefined, edit: undefined, q: undefined, visibility: undefined})}>Илгээлт{newCount > 0 ? ` · ${newCount} шинэ` : ""}</button>
-      <button className="pill" type="button" aria-current={catalogue ? "page" : undefined} onClick={() => set({tab: "catalogue", submission: undefined, q: undefined})}>Фонтын сан{draftCount > 0 ? ` · ${draftCount} ноорог` : ""}</button>
+    <nav className="adm-filters adm-tabs" aria-label="Удирдлагын хэсэг">
+      <button className="pill" type="button" aria-current={!catalogue ? "page" : undefined} onClick={() => set({tab: undefined, edit: undefined, q: undefined, visibility: undefined})}>Илгээсэн фонтууд{newCount > 0 ? ` · ${newCount} шинэ` : ""}</button>
+      <button className="pill" type="button" aria-current={catalogue ? "page" : undefined} onClick={() => set({tab: "catalogue", submission: undefined, q: undefined})}>Сангийн фонтууд{draftCount > 0 ? ` · ${draftCount} ноорог` : ""}</button>
     </nav>
     {notice && <p className="admin-notice" role="status">{notice}</p>}
     {draft.isError && <p className="f-status" role="alert">{errorText(draft.error)}</p>}

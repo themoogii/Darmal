@@ -5,28 +5,14 @@ import {family} from "../lib/catalog";
 import {specimenLang, specimenStyle, support, type SpecimenSearch} from "../lib/specimen";
 import {readingWeight, SAMPLE_COPY, SAMPLE_LAYOUTS, SAMPLE_LIMITS, sampleText, sampleTextKey} from "../lib/real-specimen";
 import {FontSpecimen, MissingGlyphNotice} from "./SpecimenTools";
-import {positionHint} from "./CompareToggle";
 
 type Change = (patch: SpecimenSearch, replace?: boolean) => void;
-const ICONS = {
-  word: "M3 19 8 5l5 14M5 14h6m4-2c4-3 6-1 6 2v5m0-5c-8-2-8 7 0 3",
-  headline: "M4 5h16M4 11h16M4 17h9",
-  paragraph: "M4 5h16M4 9h16M4 13h16M4 17h16M4 21h9",
-  poster: "M5 3h14v18H5zM8 7h8M8 11h8M8 15h5M8 18h8",
-  numbers: "M5 5v7m-2 0h4M12 5h5v3h-5v4h5M4 16h16M4 20h16",
-};
 export function SampleLayoutPicker({state, onChange}: {state: SpecimenSearch; onChange: Change}) {
-  return <div className="sample-layout-picker">
-    <div className="toggle view-toggle" role="group" aria-label="Сорьцын загвар">
-      {SAMPLE_LAYOUTS.map(({id, label}) => <button className="hardware-icon" key={id} type="button" aria-label={label}
-        aria-pressed={(state.sample ?? "word") === id} onClick={() => onChange({sample: id === "word" ? undefined : id})}
-        onPointerEnter={(e) => positionHint(e.currentTarget, ".view-toggle-hint")}
-        onFocus={(e) => positionHint(e.currentTarget, ".view-toggle-hint")}>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d={ICONS[id]} /></svg>
-        <span className="view-toggle-hint" aria-hidden="true">{label}</span>
-      </button>)}
-    </div>
-    <span className="sample-layout-name">{SAMPLE_LAYOUTS.find(({id}) => id === (state.sample ?? "word"))?.label}</span>
+  return <div className="sample-layout-picker" role="group" aria-label="Сорьцын загвар">
+    {SAMPLE_LAYOUTS.map(({id, label}) => <button className="sample-choice" key={id} type="button"
+      aria-pressed={(state.sample ?? "word") === id} onClick={() => onChange({sample: id === "word" ? undefined : id})}>
+      {label}
+    </button>)}
   </div>;
 }
 

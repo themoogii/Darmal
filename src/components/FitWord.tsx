@@ -122,10 +122,11 @@ export function FitWord({
     const el    = box.current;
     const inner = el?.firstElementChild as HTMLElement | null;
     if (!el || !inner) return;
-    const width = el.clientWidth;
-    const size  = parseFloat(getComputedStyle(el).fontSize);
+    const computed = getComputedStyle(el);
+    const width = el.clientWidth - parseFloat(computed.paddingLeft) - parseFloat(computed.paddingRight);
+    const size  = parseFloat(computed.fontSize);
     const w     = inner.getBoundingClientRect().width;
-    if (!w || !width) return;
+    if (!w || width <= 0) return;
     const next = Math.floor(size * width / w * .992);
     el.style.fontSize = `${Math.max(24, Math.min(maxSize(), next))}px`;
   }, [maxSize]);

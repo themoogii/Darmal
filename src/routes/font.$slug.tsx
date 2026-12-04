@@ -9,7 +9,7 @@ import {comparisonPicks, togglePick} from "../lib/workflow";
 import {ProximityTitle} from "../components/ProximityTitle";
 import {SiteFoot, SiteNav}     from "../components/Site";
 import {
-  coverageLabel, FALLBACK_NOTE, catLabel, family, money, useFonts,
+  FALLBACK_NOTE, catLabel, family, money, useFonts,
 } from "../lib/catalog";
 import type {Font} from "../server/types";
 
@@ -56,7 +56,7 @@ function FontPage() {
     return (
       <>
         <SiteNav />
-        <main className="wrap">
+        <main className="wrap f-page">
           {loading && <LoadingState label="Фонтыг ачаалж байна…" />}
           {failed && (
             <div className="state" role="alert">
@@ -68,9 +68,10 @@ function FontPage() {
             </div>
           )}
           {!loading && !failed && (
-            <div className="state">
-              Ийм фонт санд алга.
-            </div>
+            <>
+              <h1 className="f-title">Фонт олдсонгүй</h1>
+              <p className="f-lead">Сангаас өөр фонт сонгоно уу.</p>
+            </>
           )}
         </main>
         <SiteFoot />
@@ -94,8 +95,7 @@ function FontPage() {
               <a href="#zuzaan">{font.weights.length} зузаан</a>
             </span>
             <span className="now">
-              {coverageLabel(font.category)}
-              {" · "}{font.license}{" · "}
+              {font.license}{" · "}
               <span className="price">{money(font.price)}</span>
             </span>
           </div>

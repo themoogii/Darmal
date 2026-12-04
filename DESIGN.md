@@ -1,304 +1,175 @@
-# Darmal — quiet electronic instruments
+# Darmal — a minimal font workspace
 
-Дармал (Darmal) is a font library treated as a working studio instrument.
-The latest visual reference is https://www.midlife.engineering/: a quiet
-cool-grey page surrounding a charcoal electronic instrument, inset screens,
-closely fitted controls, generous outer space and precise orange indicators.
-The Rams reference at https://drams.framer.website/ remains part of the
-functional hardware vocabulary. This is an independent React/CSS
-interpretation; no reference assets, Framer code or audio are embedded.
+Darmal is a Mongolian font library for finding a family, trying real text,
+checking native glyph support, and comparing fonts. The interface stays quiet
+so the actual type is the focus. Short Mongolian labels, readable supporting
+text, simple rows, and a clear heading make each page understandable.
 
-## Color balance: 60 / 30 / 10
+The earlier midlife.engineering and Rams hardware references remain in the
+compact charcoal family selector, script switch, and circular icon controls.
+Large decorative instrument panels and the decorative home glyph display
+have been removed. The materials are independently implemented in React/CSS;
+no reference assets or external audio are embedded.
 
-The ratio guides the overall composition, rather than an exact pixel count
-on every screen:
+## Color and materials
 
-- **60% base:** cool light grey `--bg: #EBEBEB`, including the page canvas and
-  header. Empty space stays quiet.
-- **30% secondary:** matte grey `--press: #DFDFDD` housings, near-white
-  `--paper: #F4F4F2`, white specimen displays and dark carbon structural ink.
-- **10% primary orange:** `--accent: #FF4D00` on primary actions, selected
-  controls, active indicators, category counts and small hardware details. Orange is the primary action color, not the page fill.
+The palette retains the 60/30/10 balance: cool grey canvas, neutral surfaces,
+and orange for actions, focus, and selection. Orange is an accent, not a page
+background. Native specimens use their actual font and neutral surfaces.
 
 | Role | Token | Value |
 | --- | --- | --- |
-| Main canvas | `--bg` | `#EBEBEB` |
-| Paper faceplate | `--paper` | `#F4F4F2` |
-| Font/input display | `--surface` | `#FFFFFF` |
-| Housing | `--press` | `#DFDFDD` |
-| Primary ink / carbon | `--ink`, `--carbon` | `#262626` |
+| Canvas | `--bg` | `#EBEBEB` |
+| Paper | `--paper` | `#F4F4F2` |
+| Native specimen/input | `--surface` | `#FFFFFF` |
+| Secondary surface | `--press` | `#DFDFDD` |
+| Primary ink | `--ink`, `--carbon` | `#262626` |
 | Secondary text | `--ink-muted` | `#626260` |
 | Structural line | `--line` | `#BFBFBC` |
 | Quiet divider | `--line-soft` | `#D0D0CD` |
-| Primary action | `--accent` | `#FF4D00` |
-| Action hover | `--accent-hover` | `#E84600` |
+| Action and focus | `--accent` | `#FF4D00` |
+| Action text | `--accent-ink` | `#141414` |
 
-Orange controls use deep carbon `--accent-ink: #141414` labels for contrast,
-including their hover state. Grey, paper and white surfaces use carbon
-text with restrained secondary labels. Focus and the metaball loader use
-orange again, with neutral surroundings to make the state clear.
+Page chrome is flat: no module, field, or text-button shadows. Rows use quiet
+dividers instead of nested cards. Panels retain 12px corners, compact text
+buttons 6px, and inset displays 4px. Nested control curves remain concentric:
+outer radius equals inner radius plus the gap and border. The script switch
+retains a 17px track radius, a 26px thumb, equal 4px end gaps, and derived travel.
+The switch's original Uiverse attribution remains in its component stylesheet.
 
-## Typography
+Circular icon controls retain the supplied Uiverse Yaya12085 treatment and
+credit in `industrial.css`: 44px targets, charcoal beveled faces, and orange
+selected rims/icons. They are used for recognizable secondary actions such as
+comparison, view, filtering, sound, and back-to-top. Labels and keyboard/hover
+hints remain accessible. Sample-layout choices use visible words instead of
+icons. Text choices are standard compact buttons; there are no keycaps.
 
-Inter provides readable 400-weight body text and 500-weight headings and
-control labels. Body is 15px, controls 13px, inputs 16px, lead copy 18px,
-small headings 22px, page headings 40px (32px on phones). The home heading
-uses `clamp(36px, 4.5vw, 64px)` with tighter tracking. The large decorative
-home glyph display uses `clamp(64px, 12vw, 176px)` at 500 weight.
+## Typography and spacing
 
-JetBrains Mono provides printed technical labels, weights, prices, license
-metadata and status readouts at 13px with `.04em` tracking. Navigation,
-body text and family names retain normal case. No decorative telemetry or
-fabricated numbers are added; readouts use existing real catalogue values.
+Inter 400 is body text; 500 is headings and controls. Body and inputs are 16px,
+controls 14px, metadata 13px, leads 18px, small headings 22px, and page headings
+32px (28px on phones). The home title scales from 32–40px. Technical metadata
+uses JetBrains Mono. Supporting text must remain readable rather than becoming
+a decorative label. Native font specimens keep their own family, real weight,
+features, language, joining, and fitted sizes. `--word-fit-max` caps fitted hero
+words at 320px (200px on phones); fitting subtracts the display's inner padding
+so the type stays clear of its edges.
 
-Actual specimens retain their own inline font family, weight, fitting,
-feature settings, language, glyph case and native joining. Heading proximity
-retains its existing behavior with 400–700 weights, 240px radius and a static
-500 state. The title-only 112px difference cursor remains circular.
+The shared content column is 1200px with 24px horizontal padding, reduced to
+16px on phones. Section spacing is 48px. The desktop header is 72px; tablet
+navigation uses shorter labels. Forms use a 720px reading width; sign-in uses
+480px. Explanatory prose stays within 66ch. These values live in
+`tokens.css`, including `--form-max-width`, `--login-max-width`, and
+`--reading-width`.
 
-## Materials and controls
+Heading proximity and its title-only circular cursor retain their existing
+behavior, including static/reduced-motion states. Focus stays visible and
+touch targets remain at least 44px. Active state is conveyed by text and
+semantics as well as color. Forced-color and reduced-motion support remain.
 
-Panels use 12px corners, push keys 6px, and display insets 4px. Round actuators
-and existing circular icon controls use 50%. Small highlights and a 2px
-physical lower edge make controls feel seated in a faceplate. Recessed
-fields and switch tracks use a shallow inset; panels only have an inner
-highlight with a small ambient shadow. The homepage and tester use
-charcoal instrument housings with soft grounding shadows and dark inset
-displays; catalogue specimens remain white. There are no glass effects.
+## Page structure
 
-Icon-only controls adapt the circular button supplied from Uiverse.io by
-Yaya12085: a dark 145-degree face, graphite rim and shallow bevel, all at the
-existing 44px target size. Shared `--icon-*` tokens define the face, rim,
-highlights, text, border and raised/pressed shadows. The icon uses light grey
-at rest; selected, expanded and pressed controls use an orange rim and icon.
-There is no repeating blink. Press travel remains 1px, keyboard focus stays
-visible, and forced colors use system button/highlight colors. Comparison,
-view, sample-layout, filter and footer sound controls share this treatment;
-text buttons keep their existing push-key style. The small filter count sits
-on the rim, preserving the centered icon. The original attribution remains
-beside the adapted CSS.
+- **Home:** a compact purpose statement followed immediately by real catalogue
+  examples. Family links open their reference pages. Category links and the
+  later use-case rows open specific filtered results. No decorative hero panel.
+- **Library:** search and script/filter controls precede compact collapsible
+  categories. Counts sit beside category names; plus/minus shows expansion.
+  Empty categories start collapsed. Default list rows align family/credits,
+  native specimen, and actions. Grid mode uses aligned specimen cards. Previews
+  have breathing room above and below. Repeated coverage text is omitted;
+  concise capability marks retain full accessible descriptions.
+- **Tester:** heading, selected family, named layout choices, text editor,
+  then the native preview. Word, headline, paragraph, poster, and number layouts
+  retain their independent editable text. Language and OpenType controls are
+  disclosed below the preview. Glyph support has a 50–200% zoom slider with a
+  live percentage. Unknown support remains distinct from missing support.
+- **Reference:** family heading, native sample, real credits/description,
+  concise facts, license terms, download, available weights, and alphabet.
+- **Comparison:** one shared editor and settings group, then neutral specimen
+  rows with family, category, price, and removal action. One share action.
+- **License:** compact license/price rows distinguish free open fonts from
+  author licenses. Each font's own information remains the authority for terms.
+- **Submission:** short heading and instructions lead directly to the form.
+  No large introductory photograph. File or link submission, optional labels,
+  field-specific validation, and confirmation remain intact.
+- **Sign-in:** a short introduction and compact labeled form. Registration
+  and sign-in retain their existing account behavior.
+- **Admin:** text tabs are underlined and visually distinct from status filters.
+  Search, records, and the selected editor form one workspace. Rows share column
+  tracks; narrow layouts stack the editor and list. One save action per form.
+- **Recovery:** a clear page heading and concise explanation; the shared
+  navigation provides the way onward.
 
-Physical treatment tokens: `--control-fill: #F7F7F5`,
-`--control-edge: #B6B6B2`, `--control-highlight: #FFFFFF`,
-`--control-shadow`, `--control-pressed-shadow`, `--well-shadow`, and
-`--module-edge`. Switch tracks use `--switch-well: #CECBC1` and
-`--switch-well-shadow` for a clearly recessed neutral rail. Press travel is
-`--control-travel: 1px`. Hover and state
-changes take 120ms. Reduced motion remains static. Touch targets remain at
-least 44px, with accessible labels and keyboard focus.
-
-The existing native script switch becomes a recessed track with a circular
-actuator. Its callback, checkbox semantics, label text, 160px width and
-derived thumb travel stay aligned. Orange indicates the checked state.
-Parent-qualified selectors keep pseudo-element styling stable when its
-component stylesheet loads. Its original Uiverse attribution remains.
-
-Nested control curves are concentric: the outer radius equals the inner
-radius plus the visible gap and border. The script track radius is half
-its 34px height (17px), with a centered 26px thumb and equal 4px end gaps.
-Its travel is derived from width minus track height. Circular 44px buttons
-sit in 27px-radius trays (22px + 4px padding + 1px border); the tester rail
-adds its own padding and border to that radius. The library toolbar uses
-21px corners around the inset search field and 41px end caps around the
-rounded controls. On phones the lower script row retains those rounded
-bottom corners. Feature switches use pill tracks and circular thumbs.
-The derived tokens are `--control-tray-radius`, `--control-rail-radius`,
-`--library-toolbar-radius-start`, `--library-toolbar-radius-end`,
-`--library-control-end-inset`,
-`--script-switch-radius` and `--script-switch-inset`.
-
-## Layout and components
-
-A centered 1200px column uses 24px outer padding (16px on phones). Module
-gaps are 24px, element gaps 12px and section gaps 80px. The header is about
-80px. Public tools use the shared header and footer.
-
-- **Header:** compact wordmark with an orange tab, existing icon/text links,
-  an orange round identity light, light selected housing and an orange index line.
-- **Home:** a quiet large headline and plain supporting copy. Main navigation
-  owns Library and Tester entry; the hero and decorative instrument have no
-  duplicate navigation actions. Signature glyphs sit in a charcoal instrument
-  with a dark inset display, small printed labels and orange indicator. Project searches,
-  font links and category searches retain their existing destinations.
-- **Catalogue:** charcoal category headers, grey housings and three/two/one-column specimen
-  cassettes. Real family/credits/style/license/support metadata appears on
-  the housing; actual type appears in the white display. Existing tester
-  and reversible comparison actions remain. List mode is still distinct.
-  Shared subgrid rows align display and action boundaries when metadata wraps.
-- **Tester:** charcoal family and sample-layout rails, original word editor,
-  presets, direction and advanced feature controls form coherent faceplates.
-  All word/headline/paragraph/poster/number views and independent URL drafts
-  retain their behavior. No decorative nonfunctional knobs are added.
-  Language and sample choices use compact standard buttons. The glyph
-  inspector has one zoom slider from 50–200% with a live percentage readout,
-  a recessed grey rail and orange thumb. It scales the native glyph from the
-  responsive `--t-glyph` base, expands its display vertically and allows
-  scrolling where needed. Zoom lives in the shared URL; 100% is the default
-  and legacy `zoom=large` links open at 133%. There are no keycap controls.
-- **Reference and comparison:** native samples remain neutral, with readable
-  license/weight information, existing sharing and orange download actions.
-- **Forms/admin:** paper panels, recessed inputs, explicit action labels,
-  orange primary actions and real status indicators. Upload, review, save,
-  revision and publication behavior are unchanged.
-- **Footer:** matte grey rear panel, carbon halftone lettering, orange
-  interaction warmth and two right-aligned circular icon controls: back to
-  top, then sound at the far right. Both have accessible labels and custom
-  keyboard/hover hints. License and Submit font sit at the left of that same
-  row, with the two icon controls on the right. Phone layouts reduce the gaps
-  and link padding to 8px to retain one row and 44px touch targets. The footer
-  and action row have no divider lines. Existing contact links remain. The 560px height and 420px
-  wordmark reserve stay intact.
-
-Browser identity and static shared-link artwork keep their existing assets.
-The supplied Louis Studios metaball loader retains credit, original motion,
-SVG fallback, reduced-motion and visibility-pausing behavior; it follows the
-orange accent on neutral backgrounds.
-The original shader and deterministic 12-second bead choreography run from a
-small independent module loaded by the document head, including the initial
-loading shell before React mounts. The same runtime owns later region loaders,
-without restarting or creating duplicate contexts during hydration. Only the
-no-JavaScript/no-WebGL fallback rotates the original static SVG pose. Explicit
-zero speed, reduced motion and forced colors keep it static. Hidden/offscreen
-loaders pause, and removed loaders release their graphics resources.
-
-## Implementation boundary
-
-Visual values live in `src/styles/tokens.css`; `industrial.css` supplies the
-electronic instrument treatment after existing structural CSS. This change styles
-existing controls; it does not introduce new data, query logic, routes,
-preview algorithms or download behavior. Public URL state and authenticated
-admin boundaries remain independent of visual presentation.
-
-Instrument tokens: `--instrument-face: #303030`,
-`--instrument-screen: #181819`, `--instrument-ink: #F4F4F2`,
-`--instrument-muted: #C7C7C4`, `--instrument-line: #4D4D4C`,
-`--instrument-screen-shadow`, `--instrument-shadow`,
-`--instrument-caption-tracking: .08em` and
-`--instrument-screen-height: 240px`. These affect decorative display and
-interface housings only. Native font samples retain their selected font,
-weight, script shaping and neutral display surface. The approved circular
-icon controls, loader, zoom slider, footer reserves and no-keycap decision
-remain intact.
-
-## Action placement
+## Action placement and state
 
 Keep one control for an action on a screen. Main destinations belong to the
-header; License and Submit font navigation belong to the footer. Home project
-and category links open specific filtered results, and each font's actions
-carry that font's identity. The brand link is the single Home navigation,
-including error and permission screens.
+header (phone navigation is described below); License and Submit font belong
+to the footer. Home links to a specific category, project filter, or family
+retain their distinct context. The brand is the single desktop Home link.
 
-The library shortlist shows plain names for selections already managed by
-visible card toggles. A selection hidden by search or a collapsed category
-gets its removal button in the shortlist instead. Bulk removal/reset appears
-only for multiple selections; a single choice uses its own toggle, checkbox
-or removable filter chip. Filter-panel and collapsed-summary resets are
-mutually exclusive. Forms keep one submit/save action; changing mode,
-opening an editor, choosing a file and saving remain separate actions.
-A font's license link is omitted when it opens the exact download/source URL.
+A library shortlist uses plain names where a visible card already has its
+comparison toggle. Hidden/collapsed/missing choices receive a removal action.
+Bulk removal/reset appears only for multiple choices. Filter-panel and
+collapsed-summary resets are mutually exclusive. A license link is omitted
+when its destination equals the download/source URL.
 
-## Phone experience — 72pt reference
+Filters, tabs, search, chosen fonts, sample layout/text, zoom, and phone type
+settings retain their existing validated URL state. Defaults are omitted.
+The zoom default is 100%; legacy `zoom=large` resolves to 133%. Authenticated
+admin boundaries, data queries, uploads, and download behavior are unchanged.
 
-At widths up to 760px, the current reference is **Fonts for Designers: 72pt**
-(https://apps.apple.com/us/app/fonts-for-designers-72pt/id6759483127).
-Its official screens show full-screen native type over a cream/peach/olive
-canvas, small metadata, direct text/size/spacing editing, and a compact dark
-font browser. The phone version adapts these patterns with Darmal's real
-catalogue and comparison selection; desktop retains the instrument layout.
-No app branding, proprietary assets, fake fonts, subscriptions or cloud saves
-are introduced.
+## Phone experience
 
-Home becomes one live family at a time. Vertical swipes and arrow controls
-browse the available catalogue; a left swipe or the family-name link opens
-its reference sheet. Double-tap and the comparison toggle change the same
-existing comparison selection. The sample uses native text, actual family
-weight and existing OpenType settings. Editable word (`ug`), family (`font`),
-size (`size`, 24–128px, default 72) and spacing (`tracking`, −.08–.2em,
-default 0) live in the URL. Continuous adjustments replace history entries;
-default values are omitted. Existing glyph `zoom` remains independent.
-No-match/loading/error states use the actual query and filters.
+Up to 760px, the established 72pt-inspired experience remains: one real family
+at a time on a warm canvas, direct text/size/tracking editing, and a compact
+dark library. Size is 24–128px (default 72); tracking is −.08–.2em (default 0).
+Vertical swipes/arrow controls browse families, left swipe/name opens the
+reference, and double-tap/comparison toggle update the existing selection.
 
-Phone navigation is a single fixed bottom row: Discover, Library, Tester,
-Compare. It reuses the site's links and query context. The header's phone
-wordmark is plain text to avoid a second Home link; admin entry appears once
-in the header. Desktop keeps its original navigation. The bottom row reserves
-space including safe-area insets; all controls retain 44px targets, visible
-focus and labels. Contact/footer links remain available below the content.
+The phone header is 56px. A fixed 76px bottom row holds Discover, Library,
+Tester, and Compare with safe-area space reserved. Library and Tester use
+short visible labels and retain their full accessible names. The comparison
+count sits above its label rather than extending the navigation text. Admin
+and stress entry each appear once in the top header. Phone metadata is 13px,
+bottom navigation 12px. Native tester/reference/comparison specimens stay
+white with carbon ink; phone catalogue rows retain the dark theme. Grid/list
+controls are hidden because phone library has one compact list presentation.
 
-Library uses a charcoal list with family/metadata on the left and native
-sample on the right, plus existing per-family tester/comparison actions.
-Hover, filter and form surfaces retain light text on charcoal. Native tester,
-comparison and reference specimens retain white backgrounds with carbon ink.
-Detailed support badges stay available in the reference and tester; the
-phone list keeps filtering and script switching. Grid/list controls are
-hidden on phones because this viewport has one compact list presentation.
-Tester layouts, zoom, forms, reference/license data and admin flows remain.
+## Footer, loader, and stress page
 
-All phone styling is scoped to `phone.css`, loaded after `industrial.css`.
-`--phone-*` tokens define the dark canvas/panels/ink/lines, warm gradient,
-56px header, 76px bottom navigation, 96px minimum specimen stage, and
-12/11px supporting labels. Native type is never rendered as an image.
+The footer retains its halftone lettering, 560px height, 420px wordmark reserve,
+contact details, audio behavior, and divider-free layout. License/Submit font
+sit left in the action row; back-to-top then sound sit right. Phone gaps keep
+the row usable down to 320px. Secondary links use plain text treatment.
 
-## Letter playground
+The supplied Louis Studios metaball loader retains its credit, original
+12-second solver/shader, standalone startup runtime, SVG fallback, visibility
+pausing, reduced-motion, and forced-color behavior. The runtime owns its root
+attributes and canvas dimensions before React; hydration must tolerate those
+attributes and reuse its shared registry.
 
-`/play`, titled “Стрессээ тайлах”, is a playful break built around native
-letters, with no scores or timers. Orange glyphs sit in the existing charcoal
-instrument screen. Visitors drag/stretch letters, tap or use arrow keys to
-nudge them, scatter the word, and restore its arrangement. Spring motion is
-transient; the edited word uses shared `ug` URL state and the selected `font`
-travels with the existing navigation. Default text is “АМАР” (rest). The family
-comes from the real catalogue, with Inter available while it loads.
+`/play` stays footer-free and fills the dynamic viewport. Its real header,
+compact Хөөс/Үсэг tabs, and single sound control leave all remaining space for
+the active game. Phone bottom navigation and safe-area space are reserved.
+Tabs retain URL selection, arrow/Home/End keys, and mounted hidden panels.
 
-The page has one desktop header link. On phones the same destination appears
-once as “Тайлах” in the top header, preserving the four bottom navigation tabs.
-The stress page has no footer; its single sound control lives beside the
-activity tabs and uses the existing shared sound preference. Reduced
-motion keeps direct dragging, instant scattering/nudging and restoration without spring travel;
-hidden pages stop animating. Every letter is a keyboard-accessible button.
+The owner's xevrion/ui-lab BubbleWrap keeps its original hex geometry, clear
+plastic materials, swipe hit testing, squash, ring, creases, and diagonal
+refill. ResizeObserver adds rows/columns at a uniform scale, targeting 56px
+desktop/48px phone bubbles with a 44px minimum and preserving popped cells by
+row/column. Hidden sheets ignore zero-sized geometry. Each new pop uses the
+existing dedicated cue; repeat pops and refill are silent. Shared sound,
+keyboard play, completion announcements, reduced motion, and cleanup remain.
 
-`play.css` follows the phone styles and only styles the new playground and
-its navigation entry. The `--relax-*` tokens define 56–128px letter targets,
-a 300–560px responsive screen, the concentric inset radius, and 160px minimum
-editor width; colors and other spacing use existing tokens. A compact control
-row replaces the large introduction to give the game more screen space.
+Letter play keeps native draggable/stretchable letters, spring return,
+keyboard nudges, scatter/reset, custom `ug` text, selected catalogue font, and
+transient physics. Long words scroll within their panel; hidden pages stop
+animating. Motion positions are never persisted.
 
-## Bubble wrap
+## CSS ownership
 
-The primary `/play` activity uses the owner's xevrion/ui-lab BubbleWrap code
-with Motion: the same staggered hex sheet, dense swipe hit testing, quick
-squash, clear-plastic highlights, rotated creases, pop ring and diagonal
-spring refill. Compact “Хөөс” / “Үсэг” tabs (with full accessible labels) show exactly one
-activity on both desktop and phone. Bubble wrap is the default; `activity=letters`
-selects the letter playground. Invalid values fall back to bubbles and the
-default stays out of the URL. Tabs support arrow/Home/End keys, and refresh,
-shared links and Back restore the selection. Inactive panels remain mounted
-but hidden, retaining bubble progress during a switch. The play shell fills
-the dynamic viewport with flex layout: the actual header, compact activity
-controls, and game. Phone navigation and safe-area padding reserve their own
-space. There is no footer or artificial fixed header-height subtraction.
-
-The bubble sheet fills the remaining width and height rather than sitting in
-a small card. A ResizeObserver fits the original hex geometry into that space,
-aiming for 56px bubbles on desktop and 48px on phones, always at least 44px.
-The circular domes, spacing proportions and hit testing share the same scale.
-Resize retains popped cells by row/column where they still fit; inactive tabs
-do not reflow until shown. Pop/reset state remains transient play. Letter play
-scrolls inside its active panel when long words need more room.
-
-Labels are Mongolian. One refill action stays disabled until a bubble is
-popped; popping the entire sheet announces completion. Arrow/Home/End keys
-move focus and Enter/Space pop the focused bubble. Reduced motion retains
-instant squash and removes the expanding ring/refill delay.
-
-The supplied dome gradients and shadows live unchanged in `--bubble-dome`
-and `--bubble-dome-edge`. Other `--bubble-*` tokens retain the original
-440px standalone sheet width, 22px corners and 1.5px ring. The viewport-filling
-mode uses `--bubble-target-size` and a derived minimum sheet height.
-Light/dark materials
-follow the desktop/phone theme. No Tailwind or replacement UI kit is added.
-
-Each newly popped bubble plays a dedicated short plastic crack and pressure
-thump through the existing sound system. Rapid swipes schedule closely spaced
-individual pops; already-popped bubbles and refill are silent. First-gesture
-audio unlock, shared sound preference, hidden-page suspension and voice cleanup
-remain shared with the rest of the site. No external audio assets or autoplay.
+All visual values live in `src/styles/tokens.css`. Existing structural styles
+are followed by `industrial.css`, then `phone.css`, `play.css`, and finally
+`minimal.css`. The last file defines the current restrained page layout and
+chrome; it preserves native specimen rendering, supplied bubble materials,
+and loader animation.

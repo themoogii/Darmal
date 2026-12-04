@@ -46,26 +46,27 @@ export function SiteNav(props: Props) {
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" /></svg>
           Нээх
         </Link>
-        <Link activeOptions={pageActiveOptions} inactiveProps={libraryInactiveProps} className="pill page" to="/fonts" search={shared}>
+        <Link activeOptions={pageActiveOptions} inactiveProps={libraryInactiveProps} className="pill page" to="/fonts" search={shared} aria-label="Фонтын сан">
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" /></svg>
-          Фонтын сан
+          <span className="nav-label-wide">Фонтын сан</span><span className="nav-label-short" aria-hidden="true">Сан</span>
         </Link>
         <Link
           activeOptions={pageActiveOptions}
           className = "pill page"
           to        = "/try"
           search    = {shared}
+          aria-label = "Үгээр турших"
         >
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M4 4h16M12 4v16M8 20h8M4 4v3M20 4v3" /></svg>
-          Үгээр турших
+          <span className="nav-label-wide">Үгээр турших</span><span className="nav-label-short" aria-hidden="true">Турших</span>
         </Link>
-        <Link activeOptions={pageActiveOptions} className="pill page" to="/compare" search={compare}>
+        <Link activeOptions={pageActiveOptions} className="pill page" to="/compare" search={compare} aria-label={`Харьцуулах${n ? ` · ${n}` : ""}`}>
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M3 4h7v16H3zM14 4h7v16h-7z" /></svg>
-          <span>Харьцуулах{n > 0 && <span className="n"> · {n}</span>}</span>
+          <span>Харьцуулах{n > 0 && <span className="n">{n}</span>}</span>
         </Link>
-        <Link activeOptions={pageActiveOptions} className="pill page desktop-play" to="/play" search={shared}>
+        <Link activeOptions={pageActiveOptions} className="pill page desktop-play" to="/play" search={shared} aria-label="Стрессээ тайлах">
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M4 12c0-6 8-9 8-3s8 3 8-3M4 18c0-6 8-9 8-3s8 3 8-3" /></svg>
-          Стрессээ тайлах
+          <span className="nav-label-wide">Стрессээ тайлах</span><span className="nav-label-short" aria-hidden="true">Тайлах</span>
         </Link>
         {user?.role === "admin" && <Link activeOptions={pageActiveOptions} className="pill page desktop-admin" to="/admin" search={{}}>
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M9 9v12" /></svg>

@@ -5,7 +5,7 @@ import {ProximityTitle} from "../components/ProximityTitle";
 import {ScriptSwitch} from "../components/ui/ScriptSwitch";
 import {SiteFoot, SiteNav} from "../components/Site";
 import {CapabilityFilters, FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
-import {CATEGORIES, coverageLabel, coverageNote, money, parseList, useFonts} from "../lib/catalog";
+import {CATEGORIES, money, parseList, useFonts} from "../lib/catalog";
 import type {ExplorerSearch} from "../lib/explorer";
 import {FILTERS, matchesLibraryFont, MONGOLIAN_SAMPLE, needed, support} from "../lib/specimen";
 import {comparisonPicks, togglePick} from "../lib/workflow";
@@ -18,7 +18,7 @@ export default function LibraryPage({s, onChange: set}: {
   const filtered = fonts.filter((font) => matchesLibraryFont(font, s));
   const picks = comparisonPicks({cmp: s.cmp});
   const available = picks.filter((slug) => fonts.some((f) => f.slug === slug));
-  const open = s.cats === undefined ? CATEGORIES.map((c) => c.id) : parseList(s.cats);
+  const open = s.cats === undefined ? CATEGORIES.filter(category => filtered.some(font => font.category === category.id)).map(category => category.id) : parseList(s.cats);
   const visibleSlugs = new Set(filtered.filter((font) => open.includes(font.category)).map((font) => font.slug));
   const specimen = s.vertical === "on" ? {vertical: "on" as const} : {};
   const sample = s.vertical === "on" ? MONGOLIAN_SAMPLE : "Монгол";
@@ -88,7 +88,7 @@ export default function LibraryPage({s, onChange: set}: {
               <span>{category.label}</span><span className="count">{items.length}</span>
             </button>
             {expanded && <div className="cat-b" id={`category-${category.id}`}>
-              <p className="category-note">{!loading && !failed && !items.length ? "Энэ ангилалд тохирох фонт алга." : coverageNote(category.id)}</p>
+              {!loading && !failed && !items.length && <p className="category-note">Энэ ангилалд фонт алга.</p>}
               {items.map((font) => <article className="fnt" key={font.slug}>
                 <div className="library-specimen" data-traditional={String(support(font, "traditional"))}>
                   <FontSpecimen font={font} text={sample} state={specimen} />
@@ -101,7 +101,6 @@ export default function LibraryPage({s, onChange: set}: {
                     <span className="library-license-tag">{font.license}</span>
                   </div>
                   <div className="library-stickers">
-                    <span className="library-coverage-sticker" data-support={String(font.category === "mongolian")}>{coverageLabel(font.category)}</span>
                     <CapabilityBadges font={font} compact />
                   </div>
                 </div>

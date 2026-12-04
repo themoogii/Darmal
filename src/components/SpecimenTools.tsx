@@ -37,7 +37,7 @@ export function CapabilityFilters({state, onChange}: {state: SpecimenSearch; onC
         <span className="filter-copy"><strong>{f.label}</strong><span>{detail[f.id]}</span></span>
       </label>)}
     </div>
-    <p className="tool-note filter-note">Сорьцын зузаанд батлагдсан дэмжлэгээр шүүнэ. Шаардлагатай хэд хэдэн дэмжлэгийг хамт сонгож болно.</p>
+    <p className="tool-note filter-note">Баталгаажсан дэмжлэгээр шүүнэ. Олон нөхцөл сонгож болно.</p>
   </fieldset>;
 }
 
@@ -49,14 +49,13 @@ export function SpecimenControls({state, onChange, font}: {state: SpecimenSearch
   return <div className="specimen-tools" role="group" aria-label="Сорьцын тохиргоо">
     <div className="specimen-toolbar">
       <div className="setting-options specimen-direction" role="group" aria-label="Сорьцын чиглэл">
-        <span className="setting-label">Чиглэл</span>
         <div className="setting-options">
           <button className="setting-choice" type="button" aria-pressed={!state.vertical} onClick={() => onChange({vertical: undefined})}>Хэвтээ</button>
-          <button className="setting-choice" type="button" aria-pressed={state.vertical === "on"} onClick={() => onChange({vertical: "on"})}>Босоо · Монгол бичиг</button>
+          <button className="setting-choice" type="button" aria-pressed={state.vertical === "on"} onClick={() => onChange({vertical: "on"})}>Монгол бичиг</button>
         </div>
       </div>
       <button className="sample-choice disclosure-toggle" type="button" aria-expanded={expanded} aria-controls={panelId}
-        onClick={() => onChange({settings: expanded ? undefined : "on"})}>Нэмэлт тохиргоо<span aria-hidden="true">{expanded ? "−" : "+"}</span></button>
+        onClick={() => onChange({settings: expanded ? undefined : "on"})}>Хэл ба үсгийн тохиргоо<span aria-hidden="true">{expanded ? "−" : "+"}</span></button>
     </div>
     {!expanded && summary && <p className="tool-note settings-summary">Сонголт: {summary}</p>}
     <div id={panelId} hidden={!expanded}>
@@ -92,7 +91,7 @@ export function SpecimenControls({state, onChange, font}: {state: SpecimenSearch
           <button className="sample-choice" type="button" onClick={() => onChange({vertical: "on", ug: MONGOLIAN_SAMPLE})}>Монгол бичиг</button>
         </div>
       </div>
-      <p className="tool-note">locl нь сонгосон хэлээс хамаарна. Боломжгүй feature-ийг хөтөч дуурайлган үүсгэхгүй. Шалгаагүй дэмжлэг баталгаатай гэсэн үг биш.</p>
+      <p className="tool-note">locl нь сонгосон хэлээс хамаарна. «Шалгаагүй» нь баталгаажаагүй дэмжлэг.</p>
     </div>
   </div>;
 }
@@ -104,13 +103,16 @@ export function CapabilityBadges({font, compact = false}: {font: Font; compact?:
       const symbol = f.id === "tugrik" ? "₮" : f.id === "numero" ? "№" : f.id === "quotes" ? "« »" : "Монгол бичиг";
       const description = `${symbol}: ${statusText(available)}`;
       return <span key={f.id} data-support={String(available)} aria-label={description}>
-        {compact ? (available === true ? f.label : `${symbol} ${available === false ? "×" : "?"}`) : description}
+        {compact ? `${symbol} ${available === true ? "✓" : available === false ? "×" : "?"}` : description}
       </span>;
     })}
   </div>;
 }
 
-const wordMax = () => window.innerWidth < 760 ? 240 : Math.min(460, window.innerHeight * .56);
+const wordMax = () => Math.min(
+  parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--word-fit-max")),
+  window.innerHeight * .4,
+);
 export function FontSpecimen({font, text, state, hero = false, tag = "p", className = "spec", weight}: {
   font: Font; text: string; state: SpecimenSearch; hero?: boolean; tag?: "h1" | "p"; className?: string; weight?: number;
 }) {
@@ -131,7 +133,7 @@ export function FontSpecimen({font, text, state, hero = false, tag = "p", classN
 
 export function MissingGlyphNotice({font, text}: {font: Font; text: string}) {
   const missing = [...new Set(Array.from(text).filter((ch) => font.capabilities?.glyphs[ch] === false))];
-  return missing.length ? <p className="native-missing">Эх фонтод алга: {missing.join(" ")}. Хөтөч өөр фонтоор орлуулж болно.</p> : null;
+  return missing.length ? <p className="native-missing">Дутуу үсэг: {missing.join(" ")}. Орлуулах фонт харагдаж болно.</p> : null;
 }
 
 export function GlyphInspector({font, state, onChange}: {font: Font; state: SpecimenSearch; onChange: Change}) {
@@ -155,7 +157,7 @@ export function GlyphInspector({font, state, onChange}: {font: Font; state: Spec
   const code = `U+${glyph.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`;
   const style = {...specimenStyle(state), fontFamily: family(font), fontWeight: font.displayWeight};
   return <section className="glyph-inspector" aria-label="Глифийг ойроос шалгах" id="glyphs">
-    <div className="san-head"><h2>Глифийг ойроос</h2></div>
+    <div className="san-head"><h2>Үсгийн дэмжлэг</h2></div>
     <div className="glyph-options" role="group" aria-label="Шалгах глиф">
       {GLYPHS.map((ch) => <button className="pill" type="button" key={ch} aria-pressed={glyph === ch}
         onClick={() => onChange({glyph: ch})}><span className={/[\u1800-\u18af]/.test(ch) ? "glyph-script-choice" : undefined}>{ch}</span></button>)}
@@ -179,7 +181,7 @@ export function GlyphInspector({font, state, onChange}: {font: Font; state: Spec
         </div>
         <p className="glyph-context" lang={state.lang ?? "mn"} style={style}>«Өвөлжөө» № 25<br />1 111,00 ₮<br />2 888,00 ₮<br />улаанбаатар бгдпт</p>
         <MissingGlyphNotice font={font} text="«Өвөлжөө» № 25 1 111,00 ₮ улаанбаатар бгдпт" />
-        <p className="tool-note">Хэлбэр, өргөн, зайг өөрөө харьцуулна. Файлд глиф байгаа нь зураглалын чанарын үнэлгээ биш.</p>
+        <p className="tool-note">Дэмжлэг болон үсгийн хэлбэрийг тусад нь шалгаарай.</p>
         {user?.role === "admin" && <button type="button" className="pill" disabled={audit.isPending}
           onClick={() => audit.mutate()}>{audit.isPending ? "Шалгаж байна…" : "Дэмжлэг дахин шалгах"}</button>}
         {audit.isError && <p className="tool-note" role="alert">{audit.error instanceof Error ? audit.error.message : "Дэмжлэгийг шалгаж чадсангүй."}</p>}

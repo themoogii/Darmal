@@ -6,6 +6,7 @@ import forms              from "../styles/forms.css?url";
 import industrial         from "../styles/industrial.css?url";
 import phone              from "../styles/phone.css?url";
 import play               from "../styles/play.css?url";
+import minimal            from "../styles/minimal.css?url";
 import loaderRuntime      from "../lib/metaball-runtime.js?url";
 import {AuthProvider}     from "../lib/auth";
 import {SiteNav}          from "../components/Site";
@@ -62,6 +63,7 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
       {rel: "stylesheet", href: industrial},
       {rel: "stylesheet", href: phone},
       {rel: "stylesheet", href: play},
+      {rel: "stylesheet", href: minimal},
     ],
   }),
   shellComponent    : Document,
@@ -70,10 +72,9 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
   notFoundComponent : () => (
     <>
       <SiteNav />
-      <main className="wrap">
-        <div className="state">
-          Хуудас олдсонгүй.
-        </div>
+      <main className="wrap f-page">
+        <h1 className="f-title">Хуудас олдсонгүй</h1>
+        <p className="f-lead">Цэсээс хэрэгтэй хэсгээ сонгоно уу.</p>
       </main>
     </>
   ),

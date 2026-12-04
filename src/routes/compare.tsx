@@ -9,7 +9,7 @@ import {comparisonPicks, togglePick} from "../lib/workflow";
 import {useRefit}          from "../components/FitWord";
 import {SiteFoot, SiteNav} from "../components/Site";
 import {
-  coverageLabel, FALLBACK_NOTE, DEFAULT_WORD, MAX_WORD, PRESETS, catLabel, family, money,
+  FALLBACK_NOTE, DEFAULT_WORD, MAX_WORD, PRESETS, catLabel, family, money,
   shownWord, str, useFonts, wordParam,
 } from "../lib/catalog";
 import type {Font} from "../server/types";
@@ -120,7 +120,7 @@ function Compare() {
           )}
           {!loading && !failed && shown.length < 2 && (
             <p className="state">
-              Харьцуулахын тулд сангаас дор хаяж хоёр фонт сонгоно уу.
+              Сангаас 2 ба түүнээс олон фонт сонгоно уу.
             </p>
           )}
           {!loading && !failed && picks.length > shown.length && <div className="state">
@@ -195,7 +195,7 @@ function Rows({word, fonts, onRemove, state}: {
           {state.vertical === "on" ? <FontSpecimen font={f} text={word} state={state} /> :
             <p className="cmp-word" lang={state.lang ?? "mn"} style={{...specimenStyle(state), fontFamily: family(f), fontWeight: f.displayWeight}}><span className="fitin">{word}</span></p>}
           {state.vertical !== "on" && <MissingGlyphNotice font={f} text={word} />}
-          <CapabilityBadges font={f} />
+          <CapabilityBadges font={f} compact />
           {f.category === "cyrillic" && <p className="coverage-note">{FALLBACK_NOTE}</p>}
           <div className="meta">
             <Link
@@ -207,7 +207,6 @@ function Rows({word, fonts, onRemove, state}: {
               {f.name}
             </Link>
             <span>{catLabel(f.category)}</span>
-            <span className="ok">{coverageLabel(f.category)}</span>
             <span className="price">{money(f.price)}</span>
             <button
               className = "pill"

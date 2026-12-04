@@ -120,20 +120,11 @@ export default function SubmitPage() {
   return (
     <main className="wrap f-page">
       <header className="f-head">
-        <ProximityTitle as="h1" className="f-title">Зурсан фонтоо илгээ</ProximityTitle>
+        <ProximityTitle as="h1" className="f-title">Фонт илгээх</ProximityTitle>
         <p className="f-lead">
-          Кирилл фонтоо илгээгээрэй. Ө, ө, Ү, ү үсгийг дэмждэг эсэхээр нь
-          хоёр ангиллын аль нэгийг сонгоно. Ө/Ү үсэггүй кирилл фонт ч илгээж болно.
+          Кирилл фонтоо файл эсвэл холбоосоор илгээнэ үү.
         </p>
       </header>
-
-      <img
-        className = "f-photo"
-        src       = "/img/1-proof.png"
-        width     = {1680}
-        height    = {720}
-        alt       = "Хэвлэсэн сорилын хуудсан дээр харандаагаар засвар тэмдэглэж буй гар"
-      />
 
       <section className="f-panel" aria-live="polite">
         {sentTo !== null ? (
@@ -141,7 +132,6 @@ export default function SubmitPage() {
             <h2 className="f-done-title">Хүлээн авлаа</h2>
             <p className="f-done-text">
               Фонтыг тань шалгаад <strong>{sentTo}</strong> имэйлээр хариу өгнө.
-              Лицензийн асуултад Даваа–Баасан 10:00–19:00 хариулна.
             </p>
             <button type="button" className="pill f-btn-lg" onClick={reset}>
               Өөр фонт илгээх

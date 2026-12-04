@@ -24,10 +24,9 @@ function Admin() {
     body = <LoginPage />;
   } else if (user.role !== "admin") {
     body = (
-      <main className="wrap">
-        <div className="state">
-          Энэ хуудсыг зөвхөн админ үзнэ.
-        </div>
+      <main className="wrap f-page">
+        <h1 className="f-title">Нэвтрэх эрхгүй</h1>
+        <p className="f-lead">Энэ хэсгийг зөвхөн админ үзнэ.</p>
       </main>
     );
   } else {
