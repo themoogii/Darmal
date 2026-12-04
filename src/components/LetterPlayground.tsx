@@ -70,6 +70,7 @@ export function LetterPlayground({text, fontFamily, weight}: {text: string; font
       stop(); drag = null;
       width = root.clientWidth;
       size = buttons.current[0]?.offsetWidth ?? 64;
+      if (!width || !size) return; // Hidden activity tabs have no geometry yet.
       const columns = Math.max(1, Math.min(glyphs.length, Math.floor((width - size) / (size * 1.12)) + 1));
       const rows = Math.ceil(glyphs.length / columns);
       root.style.minHeight = `${rows * size * 1.35 + size}px`;

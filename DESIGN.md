@@ -250,29 +250,40 @@ travels with the existing navigation. Default text is “АМАР” (rest). The
 comes from the real catalogue, with Inter available while it loads.
 
 The page has one desktop header link. On phones the same destination appears
-once as “Тайлах” in the top header, preserving the four bottom tabs and the
-single-row footer. Sounds use the existing shared sound preference. Reduced
+once as “Тайлах” in the top header, preserving the four bottom navigation tabs.
+The stress page has no footer; its single sound control lives beside the
+activity tabs and uses the existing shared sound preference. Reduced
 motion keeps direct dragging, instant scattering/nudging and restoration without spring travel;
 hidden pages stop animating. Every letter is a keyboard-accessible button.
 
 `play.css` follows the phone styles and only styles the new playground and
 its navigation entry. The `--relax-*` tokens define 56–128px letter targets,
 a 300–560px responsive screen, the concentric inset radius, and 160px minimum
-editor width, and 24–32px phone heading; colors and other spacing use existing tokens.
+editor width; colors and other spacing use existing tokens. A compact control
+row replaces the large introduction to give the game more screen space.
 
 ## Bubble wrap
 
 The primary `/play` activity uses the owner's xevrion/ui-lab BubbleWrap code
 with Motion: the same staggered hex sheet, dense swipe hit testing, quick
 squash, clear-plastic highlights, rotated creases, pop ring and diagonal
-spring refill. Compact “Хөөс хагалах” / “Үсгээр тоглох” tabs show exactly one
+spring refill. Compact “Хөөс” / “Үсэг” tabs (with full accessible labels) show exactly one
 activity on both desktop and phone. Bubble wrap is the default; `activity=letters`
 selects the letter playground. Invalid values fall back to bubbles and the
 default stays out of the URL. Tabs support arrow/Home/End keys, and refresh,
 shared links and Back restore the selection. Inactive panels remain mounted
-but hidden, retaining bubble progress during a switch. The supplied 4×6 sheet becomes 4×4 on phones so bubble
-targets remain at least 44px even at 320px width. Changing the layout across
-the phone breakpoint starts a fresh sheet. Pop/reset state is transient play.
+but hidden, retaining bubble progress during a switch. The play shell fills
+the dynamic viewport with flex layout: the actual header, compact activity
+controls, and game. Phone navigation and safe-area padding reserve their own
+space. There is no footer or artificial fixed header-height subtraction.
+
+The bubble sheet fills the remaining width and height rather than sitting in
+a small card. A ResizeObserver fits the original hex geometry into that space,
+aiming for 56px bubbles on desktop and 48px on phones, always at least 44px.
+The circular domes, spacing proportions and hit testing share the same scale.
+Resize retains popped cells by row/column where they still fit; inactive tabs
+do not reflow until shown. Pop/reset state remains transient play. Letter play
+scrolls inside its active panel when long words need more room.
 
 Labels are Mongolian. One refill action stays disabled until a bubble is
 popped; popping the entire sheet announces completion. Arrow/Home/End keys
@@ -281,11 +292,13 @@ instant squash and removes the expanding ring/refill delay.
 
 The supplied dome gradients and shadows live unchanged in `--bubble-dome`
 and `--bubble-dome-edge`. Other `--bubble-*` tokens retain the original
-440px maximum sheet width, 22px corners and 1.5px ring. Light/dark materials
+440px standalone sheet width, 22px corners and 1.5px ring. The viewport-filling
+mode uses `--bubble-target-size` and a derived minimum sheet height.
+Light/dark materials
 follow the desktop/phone theme. No Tailwind or replacement UI kit is added.
 
 Each newly popped bubble plays a dedicated short plastic crack and pressure
 thump through the existing sound system. Rapid swipes schedule closely spaced
 individual pops; already-popped bubbles and refill are silent. First-gesture
-audio unlock, shared footer mute, hidden-page suspension and voice cleanup
+audio unlock, shared sound preference, hidden-page suspension and voice cleanup
 remain shared with the rest of the site. No external audio assets or autoplay.

@@ -1,6 +1,6 @@
 // Bubble Wrap supplied by the owner, from xevrion/ui-lab.
 // Original hex packing, sweep hit testing, squash and diagonal refill retained.
-import {memo, useCallback, useRef, useState, useSyncExternalStore, type PointerEvent} from "react";
+import {memo, useCallback, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent} from "react";
 import {motion} from "motion/react";
 import {interactionAudio} from "../lib/interaction-audio";
 
@@ -26,15 +26,17 @@ function layout(rows: number, cols: number) {
   for (let row = 0; row < rows; row++) for (let col = 0; col < cols; col++) {
     cells.push({row, col, x: PAD + D / 2 + col * PITCH_X + (row % 2 ? PITCH_X / 2 : 0), y: PAD + D / 2 + row * PITCH_Y});
   }
-  return {cells, width: PAD * 2 + D + (cols - 1) * PITCH_X + PITCH_X / 2, height: PAD * 2 + D + (rows - 1) * PITCH_Y};
+  return {cells, rows, cols, width: PAD * 2 + D + (cols - 1) * PITCH_X + PITCH_X / 2, height: PAD * 2 + D + (rows - 1) * PITCH_Y};
 }
 
-export function BubbleWrap({rows = 4, cols = 6, label = "Хөөс хагалах", onPop, onComplete, className}: {
+export function BubbleWrap({rows = 4, cols = 6, fill = false, label = "Хөөс хагалах", onPop, onComplete, className}: {
   rows?: number; cols?: number; label?: string; onPop?: (popped: number, total: number) => void;
-  onComplete?: () => void; className?: string;
+  onComplete?: () => void; className?: string; fill?: boolean;
 }) {
   const reduceMotion = !!useReducedMotion();
-  const [{cells, width, height}] = useState(() => layout(rows, cols));
+  const [board, setBoard] = useState(() => layout(rows, cols));
+  const {cells, width, height, rows: boardRows, cols: boardCols} = board;
+  const boardRef = useRef(board);
   const total = cells.length;
   const [popped, setPopped] = useState<boolean[]>(() => Array(total).fill(false));
   const poppedRef = useRef(popped);
@@ -42,6 +44,37 @@ export function BubbleWrap({rows = 4, cols = 6, label = "Хөөс хагалах
   const sheet = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const drag = useRef<{id: number; x: number; y: number} | null>(null);
+  useLayoutEffect(() => {
+    const element = sheet.current;
+    if (!fill || !element) return;
+    const fit = () => {
+      const box = element.getBoundingClientRect();
+      if (!box.width || !box.height) return; // Inactive tabs retain their board.
+      const css = getComputedStyle(element);
+      const target = parseFloat(css.getPropertyValue("--bubble-target-size")) || D;
+      const minimum = parseFloat(css.getPropertyValue("--control-h")) || D;
+      let columns = Math.max(1, Math.round((box.width * D / target - PAD * 2 - D - PITCH_X / 2) / PITCH_X) + 1);
+      let scale = Math.min(target / D, box.width / layout(1, columns).width);
+      while (columns > 1 && D * scale < minimum) {
+        columns--; scale = Math.min(target / D, box.width / layout(1, columns).width);
+      }
+      const lines = Math.max(1, Math.floor((box.height / scale - PAD * 2 - D) / PITCH_Y) + 1);
+      const fitted = layout(lines, columns), viewWidth = box.width / scale, viewHeight = box.height / scale;
+      const next = {...fitted, width: viewWidth, height: viewHeight, cells: fitted.cells.map(cell => ({
+        ...cell, x: cell.x + (viewWidth - fitted.width) / 2, y: cell.y + (viewHeight - fitted.height) / 2,
+      }))};
+      const previous = boardRef.current;
+      if (previous.cols === columns && previous.rows === lines && Math.abs(previous.width - viewWidth) < .5 && Math.abs(previous.height - viewHeight) < .5) return;
+      const retained = next.cells.map(cell => cell.row < previous.rows && cell.col < previous.cols
+        ? poppedRef.current[cell.row * previous.cols + cell.col] ?? false : false);
+      poppedRef.current = retained; setPopped(retained);
+      setActive(index => Math.min(index, next.cells.length - 1));
+      drag.current = null; boardRef.current = next; setBoard(next);
+    };
+    const observer = new ResizeObserver(fit);
+    observer.observe(element); fit();
+    return () => observer.disconnect();
+  }, [fill]);
   const count = popped.filter(Boolean).length;
   const register = useCallback((i: number, el: HTMLButtonElement | null) => {buttons.current[i] = el;}, []);
   const pop = useCallback((i: number) => {
@@ -74,21 +107,21 @@ export function BubbleWrap({rows = 4, cols = 6, label = "Хөөс хагалах
   const move = useCallback((i: number, key: string) => {
     const c = cells[i];
     const at = (row: number, col: number) => cells.findIndex(cell => cell.row === row && cell.col === col);
-    const next = {ArrowLeft: at(c.row, Math.max(c.col - 1, 0)), ArrowRight: at(c.row, Math.min(c.col + 1, cols - 1)),
-      ArrowUp: at(Math.max(c.row - 1, 0), c.col), ArrowDown: at(Math.min(c.row + 1, rows - 1), c.col),
-      Home: at(c.row, 0), End: at(c.row, cols - 1)}[key];
+    const next = {ArrowLeft: at(c.row, Math.max(c.col - 1, 0)), ArrowRight: at(c.row, Math.min(c.col + 1, boardCols - 1)),
+      ArrowUp: at(Math.max(c.row - 1, 0), c.col), ArrowDown: at(Math.min(c.row + 1, boardRows - 1), c.col),
+      Home: at(c.row, 0), End: at(c.row, boardCols - 1)}[key];
     if (next === undefined) return false;
     setActive(next); buttons.current[next]?.focus(); return true;
-  }, [cells, rows, cols]);
+  }, [cells, boardRows, boardCols]);
   const done = count === total;
-  return <div className={cn("bubble-wrap", className)}>
+  return <div className={cn("bubble-wrap", fill && "bubble-wrap-fill", className)}>
     <div className="bubble-toolbar">
       <p className="bubble-status"><span className={cn("bubble-count", done && "bubble-status-hidden")}>
         <span>{count}</span><span className="bubble-count-total"> / {total} хагарсан</span>
       </span><span aria-live="polite" className={cn("bubble-complete", !done && "bubble-status-hidden")}>{done ? "Бүгд хагарлаа" : ""}</span></p>
       <button type="button" onClick={reset} disabled={count === 0} className="pill bubble-reset">Дахин дүүргэх</button>
     </div>
-    <div ref={sheet} role="group" aria-label={`${label}, ${total - count} / ${total} үлдсэн`} className="bubble-sheet" style={{aspectRatio: `${width} / ${height}`}}
+    <div ref={sheet} role="group" aria-label={`${label}, ${total - count} / ${total} үлдсэн`} className="bubble-sheet" style={fill ? undefined : {aspectRatio: `${width} / ${height}`}}
       onPointerDown={event => {
         if (event.button !== 0 || drag.current) return;
         event.currentTarget.setPointerCapture(event.pointerId);
