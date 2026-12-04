@@ -181,8 +181,10 @@ catalogue options, touch selection, keyboard arrows/Home/End, and Escape.
 The adjacent zoom slider uses shared `zoom` URL state from 50–200%, default
 100%, with continuous changes replacing history. Native letter type scales
 while touch targets stay at least 44px; the canvas relayouts as it grows.
-The canvas scrolls within the instrument so the SVG/scatter/reset actions stay
-available. Hidden pages stop animating. Motion positions are never persisted.
+The canvas fits the actual letter rows with a small dragging margin instead of
+stretching to fill unused viewport space. Taller arrangements scroll within the
+instrument so SVG/scatter/reset actions stay available. Hidden pages stop
+animating. Motion positions are never persisted.
 
 “Вектор (SVG)” downloads the current playground letters as editable SVG outline
 paths on a transparent stage-sized canvas. It captures the current positions,

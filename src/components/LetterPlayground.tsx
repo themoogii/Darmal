@@ -106,9 +106,9 @@ export function LetterPlayground({text, fontFamily, weight, fontId, fontSlug, zo
       if (!width || !size) return; // Hidden activity tabs have no geometry yet.
       const columns = Math.max(1, Math.min(glyphs.length, Math.floor((width - size) / (size * 1.12)) + 1));
       const rows = Math.ceil(glyphs.length / columns);
-      root.style.minHeight = `${rows * size * 1.35 + size}px`;
+      root.style.minHeight = `${rows * size * 1.35 + size * .35}px`;
       height = root.clientHeight;
-      const rowGap = Math.min(size * 1.35, height / (rows + 1));
+      const rowGap = size * 1.35;
       bodies = glyphs.map((_, i) => {
         const row = Math.floor(i / columns), count = Math.min(columns, glyphs.length - row * columns);
         const x = width / 2 + (i % columns - (count - 1) / 2) * size * 1.12;

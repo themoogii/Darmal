@@ -232,7 +232,6 @@
 
   /* The letter playground shares the instrument palette. */
   --relax-letter-size: clamp(56px, 10vw, 128px);
-  --relax-stage-height: clamp(300px, 42svh, 560px);
   --relax-screen-radius: calc(var(--radius) - var(--s2) - var(--line-w));
   --relax-editor-min: 160px;
   --relax-font-width: 200px;
