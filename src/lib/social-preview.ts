@@ -9,11 +9,11 @@ const SECTIONS: Record<string, {title: string; description: string}> = {
   "/fonts": {title: "Фонтын сан — Дармал (Darmal)", description: "Монгол кирилл фонтын сан. Ө/Ү, ₮, № болон Монгол бичгийн дэмжлэгээр шүүж, тохирох фонтоо сонгоорой."},
   "/try": {title: "Үгээр турших — Дармал (Darmal)", description: "Өөрийн үгийг сонгосон фонтоор туршиж, үсгийн хэлбэр, OpenType болон Монгол бичгийн залгалтыг шалгаарай."},
   "/compare": {title: "Харьцуулах — Дармал (Darmal)", description: "Сонгосон фонтуудаа ижил үг, хэмжээ, тохиргоогоор зэрэгцүүлэн харьцуулаарай."},
-  "/play": {title: "Стрессээ тайлах — Дармал (Darmal)", description: "Түр завсарлаад үсгээр тогло. Үсгийг чирж, задлаад буцааж эвлүүлээрэй."},
+  "/play": {title: "Стрессээ тайлах — Дармал (Darmal)", description: "Түр завсарлаад хөөс хагалж, үсгээр тоглоорой."},
   "/license": {title: "Лиценз — Дармал (Darmal)", description: "Фонтын хувийн болон арилжааны хэрэглээний лиценз, ашиглах эрхийн талаар танилцаарай."},
   "/submit": {title: "Фонт илгээх — Дармал (Darmal)", description: "Өөрийн бүтээсэн фонтыг Дармалын санд хянуулахаар илгээгээрэй."},
 };
-const PUBLIC_PARAMS = new Set(["q", "font", "cmp", "f", "ug", "needs", "vertical", "locl", "tnum", "smcp", "lang", "glyph", "zoom", "size", "tracking", "view", "cats", "filters", "settings", "sample", "headline", "body", "poster", "numbers", "mongol"]);
+const PUBLIC_PARAMS = new Set(["q", "font", "cmp", "f", "ug", "needs", "vertical", "locl", "tnum", "smcp", "lang", "glyph", "zoom", "size", "tracking", "view", "cats", "filters", "settings", "sample", "headline", "body", "poster", "numbers", "mongol", "activity"]);
 export type PreviewFont = Pick<Font, "name" | "description" | "designerName" | "license">;
 export interface SocialPreview {
   title: string;

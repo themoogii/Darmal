@@ -3,12 +3,13 @@
 .relax-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s3) var(--s5); margin-bottom: var(--s5); }
 .relax-heading h1 { font-size: var(--t-h2); }
 .relax-heading > p { color: var(--ink-muted); font-size: var(--t-body); }
-.relax-activities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--s6); }
+.relax-tabs { display: flex; flex-wrap: wrap; gap: var(--s2); margin-bottom: var(--s5); }
+.relax-tabs .sample-choice { min-height: var(--control-h); padding: var(--s2) var(--s4); }
+.relax-tabs .sample-choice[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-hover); box-shadow: var(--control-pressed-shadow); }
+.relax-activities { display: block; }
 .relax-activities > section { min-width: 0; padding: 0; }
-.relax-activity-heading { min-height: var(--control-h-xl); margin-bottom: var(--s4); }
-.relax-activity-heading h2 { font-size: var(--t-h3); }
-.relax-activity-heading p { color: var(--ink-muted); font-size: var(--t-control); margin-top: var(--s2); }
-.bubble-wrap { width: min(var(--bubble-sheet-max), 100%); margin-inline: auto; display: flex; flex-direction: column; gap: var(--s3); user-select: none; color-scheme: light; }
+.relax-panel-hint { max-width: var(--bubble-sheet-max); margin: 0 0 var(--s3); color: var(--ink-muted); font-size: var(--t-control); }
+.bubble-wrap { width: min(var(--bubble-sheet-max), 100%); display: flex; flex-direction: column; gap: var(--s3); user-select: none; color-scheme: light; }
 .bubble-toolbar { display: flex; min-height: var(--control-h); align-items: center; justify-content: space-between; gap: var(--s3); }
 .bubble-status { display: grid; font-size: var(--t-body); font-variant-numeric: tabular-nums; }
 .bubble-status > span { grid-area: 1 / 1; transition: opacity var(--interaction-duration), filter var(--interaction-duration); }
@@ -37,7 +38,6 @@
 .relax-actions > div { display: flex; gap: var(--s2); }
 .relax-actions .pill:not(.solid) { background: var(--instrument-screen); color: var(--instrument-ink); border-color: var(--instrument-line); }
 @media (max-width: 760px) {
-  .relax-activities { grid-template-columns: minmax(0, 1fr); gap: var(--s7); }
   .bubble-wrap { color-scheme: dark; }
   .top nav .pill.page.desktop-play { display: none; }
   .top .phone-play { font-size: var(--phone-label-size); padding-inline: var(--s3); }

@@ -265,8 +265,12 @@ editor width, and 24–32px phone heading; colors and other spacing use existing
 The primary `/play` activity uses the owner's xevrion/ui-lab BubbleWrap code
 with Motion: the same staggered hex sheet, dense swipe hit testing, quick
 squash, clear-plastic highlights, rotated creases, pop ring and diagonal
-spring refill. It sits alongside the letter playground on desktop and first
-in the phone stack. The supplied 4×6 sheet becomes 4×4 on phones so bubble
+spring refill. Compact “Хөөс хагалах” / “Үсгээр тоглох” tabs show exactly one
+activity on both desktop and phone. Bubble wrap is the default; `activity=letters`
+selects the letter playground. Invalid values fall back to bubbles and the
+default stays out of the URL. Tabs support arrow/Home/End keys, and refresh,
+shared links and Back restore the selection. Inactive panels remain mounted
+but hidden, retaining bubble progress during a switch. The supplied 4×6 sheet becomes 4×4 on phones so bubble
 targets remain at least 44px even at 320px width. Changing the layout across
 the phone breakpoint starts a fresh sheet. Pop/reset state is transient play.
 
