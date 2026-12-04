@@ -5,6 +5,7 @@ import css                from "../styles/app.css?url";
 import forms              from "../styles/forms.css?url";
 import industrial         from "../styles/industrial.css?url";
 import phone              from "../styles/phone.css?url";
+import loaderRuntime      from "../lib/metaball-runtime.js?url";
 import {AuthProvider}     from "../lib/auth";
 import {SiteNav}          from "../components/Site";
 import {SoundProvider} from "../components/SoundControls";
@@ -81,6 +82,7 @@ function Document({children}: {children: ReactNode}) {
     <html lang="mn">
       <head>
         <HeadContent />
+        <script type="module" src={loaderRuntime} />
       </head>
       <body>
         {children}
