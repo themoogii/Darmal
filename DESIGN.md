@@ -176,8 +176,22 @@ keyboard play, completion announcements, reduced motion, and cleanup remain.
 
 Letter play keeps native draggable/stretchable letters, spring return,
 keyboard nudges, scatter/reset, custom `ug` text, selected catalogue font, and
-transient physics. Long words scroll within their panel; hidden pages stop
-animating. Motion positions are never persisted.
+transient physics. The family name is now a labeled font picker with real
+catalogue options, touch selection, keyboard arrows/Home/End, and Escape.
+The adjacent zoom slider uses shared `zoom` URL state from 50–200%, default
+100%, with continuous changes replacing history. Native letter type scales
+while touch targets stay at least 44px; the canvas relayouts as it grows.
+The canvas scrolls within the instrument so the SVG/scatter/reset actions stay
+available. Hidden pages stop animating. Motion positions are never persisted.
+
+“Вектор (SVG)” downloads the current playground letters as editable SVG outline
+paths on a transparent stage-sized canvas. It captures the current positions,
+rotation, stretch, size, and color before retrieving outlines from the chosen
+catalogue font. The export contains no live text or font dependency. Unavailable
+glyphs produce a clear error instead of a fallback outline. Font and zoom
+remain editable after export. `--relax-font-width` (200px) and
+`--relax-font-list-height` (288px) define the compact picker; on phones the text
+editor occupies one row with the picker and zoom below it.
 
 ## CSS ownership
 

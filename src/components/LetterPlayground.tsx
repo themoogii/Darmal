@@ -1,5 +1,7 @@
-import {useEffect, useRef, type PointerEvent as ReactPointerEvent} from "react";
+import {useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent} from "react";
 import {interactionAudio} from "../lib/interaction-audio";
+import {letterOutlines} from "../server/letter-outlines";
+import {outlineSvg, snapshotLetters} from "../lib/play-svg";
 
 type Body = {x: number; y: number; homeX: number; homeY: number; vx: number; vy: number};
 type Actions = {scatter: () => void; reset: () => void; poke: (index: number, key?: string) => void;
@@ -9,12 +11,43 @@ const idle = () => {};
 const clamp = (value: number, low: number, high: number) => Math.max(low, Math.min(high, value));
 
 /** Transient spring positions stay outside React; the chosen word lives in the URL. */
-export function LetterPlayground({text, fontFamily, weight}: {text: string; fontFamily: string; weight: number}) {
+export function LetterPlayground({text, fontFamily, weight, fontId, fontSlug, zoom = 100}: {
+  text: string; fontFamily: string; weight: number; fontId: number; fontSlug: string; zoom?: number;
+}) {
   const stage = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const actions = useRef<Actions>({scatter: idle, reset: idle, poke: idle, down: idle, move: idle, up: idle});
   const letters = Array.from(text).filter(letter => letter.trim()).slice(0, 24);
   const word = letters.join("");
+  const [exporting, setExporting] = useState(false);
+  const [exportNotice, setExportNotice] = useState<{error?: boolean; text: string} | null>(null);
+  const exportKey = `${fontId}/${text}/${zoom}`;
+  const currentExportKey = useRef(exportKey);
+  currentExportKey.current = exportKey;
+  useEffect(() => {setExportNotice(null);}, [text, fontId, zoom]);
+  const exportVector = async () => {
+    const root = stage.current;
+    if (!root || exporting) return;
+    setExporting(true);setExportNotice(null);
+    try {
+      const button = buttons.current[0];
+      if (!button) throw new Error("Вектор болгох үсэг алга.");
+      const style = getComputedStyle(button);
+      await document.fonts.load(`${style.fontWeight} ${style.fontSize} ${style.fontFamily}`, word);
+      if (currentExportKey.current !== exportKey) throw new Error("Тохиргоо өөрчлөгдлөө. Дахин вектор болгоно уу.");
+      const snapshot = snapshotLetters(root);
+      const outlines = await letterOutlines({data: {fontId, letters: snapshot.letters.map(letter => letter.letter)}});
+      if (currentExportKey.current !== exportKey) throw new Error("Тохиргоо өөрчлөгдлөө. Дахин вектор болгоно уу.");
+      const svg = outlineSvg(snapshot, outlines, text);
+      const url = URL.createObjectURL(new Blob([svg], {type: "image/svg+xml;charset=utf-8"}));
+      const link = document.createElement("a");link.href = url;link.download = `darmal-${fontSlug}.svg`;link.hidden = true;
+      document.body.append(link);link.click();link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setExportNotice({text: "SVG вектор татагдлаа."});
+    } catch (error) {
+      setExportNotice({error: true, text: error instanceof Error ? error.message : "Вектор үүсгэж чадсангүй. Дахин оролдоно уу."});
+    } finally {setExporting(false);}
+  };
 
   useEffect(() => {
     const root = stage.current;
@@ -141,9 +174,10 @@ export function LetterPlayground({text, fontFamily, weight}: {text: string; font
       reduced.removeEventListener("change", reset);
       actions.current = {scatter: idle, reset: idle, poke: idle, down: idle, move: idle, up: idle};
     };
-  }, [word]);
+  }, [word, zoom]);
 
-  return <div className="relax-instrument">
+  return <div className="relax-instrument" style={{"--relax-zoom": zoom / 100} as CSSProperties}>
+    <div className="relax-stage-scroll">
     <div ref={stage} className="relax-stage" role="group" aria-label="Үсгээр тоглох талбай" aria-describedby="relax-hint" style={{fontFamily, fontWeight: weight}}>
       {letters.map((letter, index) => <button type="button" className="relax-letter" key={`${index}-${letter}`}
         ref={button => {buttons.current[index] = button;}} aria-label={`${letter} үсэг · ${index + 1}`}
@@ -154,10 +188,13 @@ export function LetterPlayground({text, fontFamily, weight}: {text: string; font
           if (event.key === "Escape") {event.preventDefault(); actions.current.reset();}
         }}>{letter}</button>)}
     </div>
+    </div>
     <div className="relax-actions"><p id="relax-hint">Чир. Тавь.</p>
-      <div><button type="button" className="pill" onClick={() => actions.current.scatter()}>Задлах</button>
+      <div><button type="button" className="pill" disabled={exporting || !fontId} onClick={() => void exportVector()}>{exporting ? "Вектор үүсгэж байна…" : "Вектор (SVG)"}</button>
+        <button type="button" className="pill" onClick={() => actions.current.scatter()}>Задлах</button>
         <button type="button" className="pill solid" onClick={() => actions.current.reset()}>Эвлүүлэх</button></div>
     </div>
+    {exportNotice && <p className="relax-export-notice" role={exportNotice.error ? "alert" : "status"}>{exportNotice.text}</p>}
     <p className="sr">Tab товчоор үсэг сонгоно. Суман товчоор хөдөлгөнө. Escape товчоор эвлүүлнэ.</p>
   </div>;
 }

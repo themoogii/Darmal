@@ -32,7 +32,7 @@ export function inspectFontBytes(bytes: Buffer, weight: number): FontCapabilitie
 }
 
 // Deliberately confined to public Google Fonts hosts; never fetch a supplied URL.
-export async function inspectGoogleFont(name: string, weight: number): Promise<FontCapabilities> {
+export async function googleFontBytes(name: string, weight: number): Promise<Buffer> {
   const cssUrl = new URL("https://fonts.googleapis.com/css2");
   cssUrl.searchParams.set("family", `${name}:wght@${weight}`);
   const cssRes = await fetch(cssUrl, {redirect: "error", signal: AbortSignal.timeout(20000)});
@@ -49,5 +49,9 @@ export async function inspectGoogleFont(name: string, weight: number): Promise<F
     throw new Error("Фонтын файлыг авч чадсангүй.");
   const bytes = Buffer.from(await res.arrayBuffer());
   if (bytes.length > 20_000_000) throw new Error("Фонтын файл хэт том байна.");
-  return inspectFontBytes(bytes, weight);
+  return bytes;
+}
+
+export async function inspectGoogleFont(name: string, weight: number): Promise<FontCapabilities> {
+  return inspectFontBytes(await googleFontBytes(name, weight), weight);
 }
