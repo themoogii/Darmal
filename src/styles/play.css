@@ -43,7 +43,7 @@
   .relax-shell { padding-bottom: calc(var(--phone-nav-height) + env(safe-area-inset-bottom)); }
   .relax-shell .relax-page { padding-top: var(--s2); }
   .relax-shell .bubble-sheet { --bubble-target-size: var(--control-h-lg); }
-  .bubble-wrap { color-scheme: dark; }
+  .bubble-wrap { color-scheme: light; }
   .top nav .pill.page.desktop-play { display: none; }
   .top .phone-play { font-size: var(--phone-label-size); padding-inline: var(--s3); }
   .top .phone-play[aria-current] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent-hover); }

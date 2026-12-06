@@ -6,16 +6,31 @@ so the actual type is the focus. Short Mongolian labels, readable supporting
 text, simple rows, and a clear heading make each page understandable.
 
 The earlier midlife.engineering and Rams hardware references remain in the
-compact charcoal family selector, script switch, and circular icon controls.
+script switch and circular icon controls. Large housings use light materials;
+the selected family receives an orange band.
 Large decorative instrument panels and the decorative home glyph display
 have been removed. The materials are independently implemented in React/CSS;
 no reference assets or external audio are embedded.
 
 ## Color and materials
 
-The palette retains the 60/30/10 balance: cool grey canvas, neutral surfaces,
-and orange for actions, focus, and selection. Orange is an accent, not a page
-background. Native specimens use their actual font and neutral surfaces.
+The palette uses one 60/30/10 hierarchy on desktop and phone: about 60% cool-grey
+canvas, 30% white and pale-grey working surfaces, and 10% orange emphasis.
+These are composition targets rather than a pixel quota for every state.
+White surfaces must remain visibly distinct from the canvas; making every
+panel transparent loses the secondary layer. Orange belongs to category
+destinations, expanded library headings, the selected font, active navigation,
+and primary actions. Native specimens retain neutral backgrounds.
+
+Desktop home has white font panels, a neutral secondary category, and orange
+for the primary Ө/Ү category and filtered-search actions. Phone
+discovery uses an orange selected-family header, a white native specimen and
+editor, and grey surrounding space. Library previews and the toolbar supply
+the secondary surfaces; expanded category headings carry orange. Tester uses
+the same orange family band and white preview. The letter playground uses a
+pale-grey frame and white screen with orange letters. Dark backgrounds are
+limited to small hardware controls and ink. The former black phone theme and
+peach/olive gradient are removed.
 
 | Role | Token | Value |
 | --- | --- | --- |
@@ -29,6 +44,7 @@ background. Native specimens use their actual font and neutral surfaces.
 | Quiet divider | `--line-soft` | `#D0D0CD` |
 | Action and focus | `--accent` | `#FF4D00` |
 | Action text | `--accent-ink` | `#141414` |
+| Small accent text | `--accent-text` | `#A62E00` |
 
 Page chrome is flat: no module, field, or text-button shadows. Rows use quiet
 dividers instead of nested cards. Panels retain 12px corners, compact text
@@ -36,6 +52,8 @@ buttons 6px, and inset displays 4px. Nested control curves remain concentric:
 outer radius equals inner radius plus the gap and border. The script switch
 retains a 17px track radius, a 26px thumb, equal 4px end gaps, and derived travel.
 The switch's original Uiverse attribution remains in its component stylesheet.
+Keyboard focus uses carbon ink so its outline remains visible on grey, white,
+and orange surfaces. Small accent text uses the darker orange ink token.
 
 Circular icon controls retain the supplied Uiverse Yaya12085 treatment and
 credit in `industrial.css`: 44px targets, charcoal beveled faces, and orange
@@ -120,9 +138,10 @@ admin boundaries, data queries, uploads, and download behavior are unchanged.
 
 ## Phone experience
 
-Up to 760px, the established 72pt-inspired experience remains: one real family
-at a time on a warm canvas, direct text/size/tracking editing, and a compact
-dark library. Size is 24–128px (default 72); tracking is −.08–.2em (default 0).
+Up to 760px, the established 72pt-inspired interaction remains: one real family
+at a time, direct text/size/tracking editing, and a compact library. It shares
+the desktop grey/white/orange palette. Size is 24–128px (default 72); tracking
+is −.08–.2em (default 0).
 Vertical swipes/arrow controls browse families, left swipe/name opens the
 reference, and double-tap/comparison toggle update the existing selection.
 
@@ -132,7 +151,7 @@ short visible labels and retain their full accessible names. The comparison
 count sits above its label rather than extending the navigation text. Admin
 and stress entry each appear once in the top header. Phone metadata is 13px,
 bottom navigation 12px. Native tester/reference/comparison specimens stay
-white with carbon ink; phone catalogue rows retain the dark theme. Grid/list
+white with carbon ink; phone catalogue rows use the shared neutral theme. Grid/list
 controls are hidden because phone library has one compact list presentation.
 
 Glyph and feature status uses compact subject badges with a check, cross, or

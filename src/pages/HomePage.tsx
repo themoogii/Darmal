@@ -47,7 +47,7 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
           </article>)}
         </div>
         <div className="home-category-links">
-          {CATEGORIES.map((category) => <Link key={category.id} className="home-category" to="/fonts"
+          {CATEGORIES.map((category) => <Link key={category.id} className="home-category" data-primary={category.id === "mongolian"} to="/fonts"
             search={{...browse, cats: category.id}}>
             <h3>{category.label} ↗</h3><p>{coverageNote(category.id)}</p>
           </Link>)}

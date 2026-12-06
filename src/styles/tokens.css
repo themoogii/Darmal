@@ -16,7 +16,8 @@
   --accent-ink: #141414;
   --on-ink: #FFFFFF;
   --accent-hover: #E84600;
-  --focus: var(--accent);
+  --accent-text: #A62E00;
+  --focus: var(--ink);
   --control-fill: #F7F7F5;
   --control-edge: #B6B6B2;
   --control-highlight: #FFFFFF;
@@ -26,12 +27,12 @@
   --switch-well: #CDCDCA;
   --switch-well-shadow: inset 0 2px 4px rgb(0 0 0 / 20%);
   --module-edge: none;
-  --instrument-face: #303030;
-  --instrument-screen: #181819;
-  --instrument-ink: #F4F4F2;
-  --instrument-muted: #C7C7C4;
-  --instrument-line: #4D4D4C;
-  --instrument-screen-shadow: inset 0 2px 8px rgb(0 0 0 / 35%);
+  --instrument-face: var(--press);
+  --instrument-screen: var(--surface);
+  --instrument-ink: var(--ink);
+  --instrument-muted: var(--ink-muted);
+  --instrument-line: var(--line);
+  --instrument-screen-shadow: none;
   --instrument-shadow: none;
   --instrument-caption-tracking: .08em;
   --instrument-screen-height: 240px;
@@ -211,17 +212,14 @@
   --footer-tracking: var(--label-tracking);
   --footer-rule-opacity: 24%;
 
-  /* Phone experience, inspired by 72pt's specimen canvas and dark browser. */
-  --phone-bg: #111112;
-  --phone-panel: #242425;
-  --phone-ink: #F5F3ED;
-  --phone-muted: #B8B5AE;
-  --phone-line: #414142;
-  --phone-canvas-top: #F7EDD9;
-  --phone-canvas-mid: #F7C9B0;
-  --phone-canvas-bottom: #C1AF72;
-  --phone-canvas: linear-gradient(145deg, var(--phone-canvas-top), var(--phone-canvas-mid) 55%, var(--phone-canvas-bottom));
-  --phone-control: rgb(255 255 255 / 65%);
+  /* Phone layout shares the same 60/30/10 palette as desktop. */
+  --phone-bg: var(--bg);
+  --phone-panel: var(--paper);
+  --phone-ink: var(--ink);
+  --phone-muted: var(--ink-muted);
+  --phone-line: var(--line-soft);
+  --phone-canvas: var(--bg);
+  --phone-control: var(--paper);
   --phone-header-height: 56px;
   --phone-nav-height: 76px;
   --phone-nav-layer: 100;
