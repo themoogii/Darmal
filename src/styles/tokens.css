@@ -234,6 +234,7 @@
   --relax-editor-min: 160px;
   --relax-font-width: 200px;
   --relax-font-list-height: 288px;
+  --vector-node-radius: 4px;
   /* Owner-supplied clear bubble-wrap material, from xevrion/ui-lab. */
   --bubble-sheet-max: 440px;
   --bubble-target-size: 56px;

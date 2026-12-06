@@ -193,7 +193,7 @@ row/column. Hidden sheets ignore zero-sized geometry. Each new pop uses the
 existing dedicated cue; repeat pops and refill are silent. Shared sound,
 keyboard play, completion announcements, reduced motion, and cleanup remain.
 
-Letter play keeps native draggable/stretchable letters, spring return,
+Letter play keeps native draggable/stretchable letters, tap animation,
 keyboard nudges, scatter/reset, custom `ug` text, selected catalogue font, and
 transient physics. The family name is now a labeled font picker with real
 catalogue options, touch selection, keyboard arrows/Home/End, and Escape.
@@ -203,12 +203,32 @@ while touch targets stay at least 44px; the canvas relayouts as it grows.
 The canvas fits the actual letter rows with a small dragging margin instead of
 stretching to fill unused viewport space. Taller arrangements scroll within the
 instrument so SVG/scatter/reset actions stay available. Hidden pages stop
-animating. Motion positions are never persisted.
+animating. Dragging places a letter at its new resting position, and arrow
+nudges and scatter also retain their placement until reset. Resize and zoom
+adapt those offsets to the new layout. These positions are transient.
 
-“Вектор (SVG)” downloads the current playground letters as editable SVG outline
+“Вектор засах” converts the current letters into editable paths inside the
+same board. Move places whole letters; Edit Points exposes anchors and
+quadratic/cubic handles for the selected letter. The editor only modifies
+those letter paths. Closest-point hit testing supplies a 44px selection area,
+while the visible markers stay compact with `--vector-node-radius` (4px).
+Handle lines connect controls to their anchors. Moving an anchor carries its
+attached controls and preserves a closed contour's seam. Pointer capture,
+touch gestures, keyboard nudges, undo/redo, scatter, and reset remain local to
+the board. Dragging blank board space pans larger scenes.
+
+Vector mode (`vector=on`) and the point tool (`vectorTool=nodes`) use validated
+URL state. The default Move tool omits its parameter. Zoom changes the editor
+view without rebuilding edited geometry. New text or a different font rebuilds
+the outlines; a hidden activity never starts a zero-sized conversion. Shape
+edits are transient drafts, retained across activity switches; download SVG
+to save them. The background grid and editing controls are never exported.
+
+“SVG татах” downloads the current playground letters as editable SVG outline
 paths on a transparent stage-sized canvas. It captures the current positions,
 rotation, stretch, size, and color before retrieving outlines from the chosen
-catalogue font. The export contains no live text or font dependency. Unavailable
+catalogue font. In vector mode it exports the edited geometry directly. The
+export contains no live text or font dependency. Unavailable
 glyphs produce a clear error instead of a fallback outline. Font and zoom
 remain editable after export. `--relax-font-width` (200px) and
 `--relax-font-list-height` (288px) define the compact picker; on phones the text

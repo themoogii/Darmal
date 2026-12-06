@@ -15,7 +15,7 @@ export function outlineLetters(bytes: Buffer, letters: string[], weight: number)
       let x = 0, y = 0;
       const paths = run.glyphs.map((glyph, index) => {
         const position = run.positions[index];
-        const path = {d: glyph.path.toSVG(), x: x + position.xOffset, y: y + position.yOffset};
+        const path = {d: glyph.path.toSVG(), commands: glyph.path.commands.map(command => ({command: command.command, args: [...command.args]})), x: x + position.xOffset, y: y + position.yOffset};
         x += position.xAdvance; y += position.yAdvance;
         return path;
       });

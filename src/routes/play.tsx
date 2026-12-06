@@ -46,7 +46,10 @@ function Play() {
         </div>
       </div>
       {failed && <p className="state" role="alert">Фонтуудыг ачаалж чадсангүй. <button className="pill" type="button" onClick={retry}>Дахин оролдох</button></p>}
-      <LetterPlayground text={typed.trim() || DEFAULT_PLAY_WORD} fontFamily={family(font)} weight={font.displayWeight} fontId={font.id} fontSlug={font.slug} zoom={zoom} />
+      <LetterPlayground text={typed.trim() || DEFAULT_PLAY_WORD} fontFamily={family(font)} weight={font.displayWeight} fontId={font.id} fontSlug={font.slug} zoom={zoom}
+        active={letters} vector={state.vector === "on"} vectorTool={state.vectorTool === "nodes" ? "nodes" : "move"}
+        onVector={enabled => void navigate({search: previous => ({...previous, vector: enabled ? "on" : undefined, vectorTool: enabled ? "nodes" : undefined}), resetScroll: false})}
+        onVectorTool={tool => void navigate({search: previous => ({...previous, vectorTool: tool === "nodes" ? "nodes" : undefined}), resetScroll: false})} />
       </section>
       </div>
     </main>

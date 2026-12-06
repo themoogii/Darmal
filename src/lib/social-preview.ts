@@ -13,7 +13,7 @@ const SECTIONS: Record<string, {title: string; description: string}> = {
   "/license": {title: "Лиценз — Дармал (Darmal)", description: "Фонтын хувийн болон арилжааны хэрэглээний лиценз, ашиглах эрхийн талаар танилцаарай."},
   "/submit": {title: "Фонт илгээх — Дармал (Darmal)", description: "Өөрийн бүтээсэн фонтыг Дармалын санд хянуулахаар илгээгээрэй."},
 };
-const PUBLIC_PARAMS = new Set(["q", "font", "cmp", "f", "ug", "needs", "vertical", "locl", "tnum", "smcp", "lang", "glyph", "zoom", "size", "tracking", "view", "cats", "filters", "settings", "sample", "headline", "body", "poster", "numbers", "mongol", "activity"]);
+const PUBLIC_PARAMS = new Set(["q", "font", "cmp", "f", "ug", "needs", "vertical", "locl", "tnum", "smcp", "lang", "glyph", "zoom", "size", "tracking", "view", "cats", "filters", "settings", "sample", "headline", "body", "poster", "numbers", "mongol", "activity", "vector", "vectorTool"]);
 export type PreviewFont = Pick<Font, "name" | "description" | "designerName" | "license">;
 export interface SocialPreview {
   title: string;

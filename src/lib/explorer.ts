@@ -11,6 +11,8 @@ export interface ExplorerSearch extends SpecimenSearch {
   q?: string;
   filters?: "on";
   activity?: "letters";
+  vector?: "on";
+  vectorTool?: "nodes";
 }
 
 export function explorerSearch(s: Record<string, unknown>): ExplorerSearch {
@@ -23,6 +25,8 @@ export function explorerSearch(s: Record<string, unknown>): ExplorerSearch {
     q: str(s.q)?.slice(0, 100) || undefined,
     filters: s.filters === "on" ? "on" : undefined,
     activity: s.activity === "letters" ? "letters" : undefined,
+    vector: s.vector === "on" ? "on" : undefined,
+    vectorTool: s.vectorTool === "nodes" ? "nodes" : undefined,
     view: s.view === "grid" ? "grid" : undefined,
     cmp: str(s.cmp),
     cats: raw === undefined || (raw !== "" && !valid.length) ? undefined : valid.join(","),
