@@ -15,6 +15,7 @@ import { Route as PlayRouteImport } from './routes/play'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as LicenseRouteImport } from './routes/license'
 import { Route as FontsRouteImport } from './routes/fonts'
+import { Route as FixRouteImport } from './routes/fix'
 import { Route as ContactRouteImport } from './routes/contact'
 import { Route as CompareRouteImport } from './routes/compare'
 import { Route as AdminRouteImport } from './routes/admin'
@@ -51,6 +52,11 @@ const FontsRoute = FontsRouteImport.update({
   path: '/fonts',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FixRoute = FixRouteImport.update({
+  id: '/fix',
+  path: '/fix',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ContactRoute = ContactRouteImport.update({
   id: '/contact',
   path: '/contact',
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AdminRoute
   '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
+  '/fix': typeof FixRoute
   '/fonts': typeof FontsRoute
   '/license': typeof LicenseRoute
   '/login': typeof LoginRoute
@@ -95,6 +102,7 @@ export interface FileRoutesByTo {
   '/admin': typeof AdminRoute
   '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
+  '/fix': typeof FixRoute
   '/fonts': typeof FontsRoute
   '/license': typeof LicenseRoute
   '/login': typeof LoginRoute
@@ -109,6 +117,7 @@ export interface FileRoutesById {
   '/admin': typeof AdminRoute
   '/compare': typeof CompareRoute
   '/contact': typeof ContactRoute
+  '/fix': typeof FixRoute
   '/fonts': typeof FontsRoute
   '/license': typeof LicenseRoute
   '/login': typeof LoginRoute
@@ -124,6 +133,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/compare'
     | '/contact'
+    | '/fix'
     | '/fonts'
     | '/license'
     | '/login'
@@ -137,6 +147,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/compare'
     | '/contact'
+    | '/fix'
     | '/fonts'
     | '/license'
     | '/login'
@@ -150,6 +161,7 @@ export interface FileRouteTypes {
     | '/admin'
     | '/compare'
     | '/contact'
+    | '/fix'
     | '/fonts'
     | '/license'
     | '/login'
@@ -164,6 +176,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   CompareRoute: typeof CompareRoute
   ContactRoute: typeof ContactRoute
+  FixRoute: typeof FixRoute
   FontsRoute: typeof FontsRoute
   LicenseRoute: typeof LicenseRoute
   LoginRoute: typeof LoginRoute
@@ -217,6 +230,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof FontsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/fix': {
+      id: '/fix'
+      path: '/fix'
+      fullPath: '/fix'
+      preLoaderRoute: typeof FixRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/contact': {
       id: '/contact'
       path: '/contact'
@@ -260,6 +280,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   CompareRoute: CompareRoute,
   ContactRoute: ContactRoute,
+  FixRoute: FixRoute,
   FontsRoute: FontsRoute,
   LicenseRoute: LicenseRoute,
   LoginRoute: LoginRoute,

@@ -107,7 +107,7 @@ export default function LibraryPage({s, onChange: set}: {
                 <div className="library-card-end">
                   <span className="price">{money(font.price)}</span>
                   <div className="card-actions">
-                    <Link className="pill solid" to="/try" search={{...s, font: font.slug}} aria-label={`${font.name} турших`}>Турших ↗</Link>
+                    <Link className="pill solid" to="/try" search={{...s, font: font.slug, mode: undefined}} aria-label={`${font.name} турших`}>Турших ↗</Link>
                     <CompareToggle name={font.name} selected={picks.includes(font.slug)}
                       onToggle={() => set({cmp: togglePick(picks, font.slug)})} />
                   </div>
@@ -128,6 +128,7 @@ export default function LibraryPage({s, onChange: set}: {
           </button>)}
           {picks.length > 1 && <button className="filter-reset" type="button" onClick={() => set({cmp: undefined})}>Бүгдийг цэвэрлэх</button>}
         </div>
+        <Link className="pill solid" to="/try" search={{...s, mode: "compare"}}>Харьцуулж турших ↗</Link>
         {available.length < 2 && <p className="tool-note">Харьцуулахын тулд сангаас дор хаяж хоёр фонт сонгоно уу.</p>}
         {!loading && !failed && picks.length !== available.length && <p className="tool-note">Зарим сонгосон фонт санд байхгүй байна. Сонголтоос хасаж болно.</p>}
       </section>}

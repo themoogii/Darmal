@@ -269,3 +269,22 @@
   .download-sms-layout { grid-template-columns: minmax(0, 1fr); }
   .download-qr { display: none; }
 }
+
+/* Testing and comparison share one destination; glyph correction owns its canvas. */
+.try-heading { padding-top: var(--s5); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+.try-heading h1 { margin: 0; }
+.font-fix-intro { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s4); margin-bottom: var(--s2); flex: none; }
+.font-fix-intro h1 { font-size: var(--t-h3); margin: 0; }
+.font-fix-intro p { margin: 0; }
+.font-fix-presets { align-self: start; margin-bottom: var(--s2); flex: none; }
+.font-fix-controls { flex: none; margin-bottom: var(--s3); }
+.font-fix-controls .type { display: grid; gap: var(--s2); }
+.font-fix-workspace { display: flex; flex-direction: column; flex: 1; min-height: 0; min-width: 0; border: var(--line-w) solid var(--line-soft); border-radius: var(--radius); overflow: hidden; }
+.font-fix-workspace > .relax-actions { justify-content: flex-end; flex: none; padding: var(--s2); background: var(--paper); }
+.font-fix-workspace > .state { overflow: auto; }
+@media (max-width: 760px) {
+  .font-fix-intro { display: block; }
+  .font-fix-intro .tool-note { font-size: var(--t-small); }
+  .font-fix-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s2); }
+  .font-fix-controls > .type { grid-column: 1 / -1; }
+}

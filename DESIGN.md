@@ -154,9 +154,8 @@ Vertical swipes/arrow controls browse families, left swipe/name opens the
 reference, and double-tap/comparison toggle update the existing selection.
 
 The phone header is 56px. A fixed 76px bottom row holds Discover, Library,
-Tester, and Compare with safe-area space reserved. Library and Tester use
-short visible labels and retain their full accessible names. The comparison
-count sits above its label rather than extending the navigation text. Admin
+Try, and Fix Letters with safe-area space reserved. Library and Tester use
+short visible labels and retain their full accessible names. Comparison counts appear in the Try mode control. Admin
 and stress entry each appear once in the top header. Phone metadata is 13px,
 bottom navigation 12px. Native tester/reference/comparison specimens stay
 white with carbon ink; phone catalogue rows use the shared neutral theme. Grid/list
@@ -183,61 +182,35 @@ pausing, reduced-motion, and forced-color behavior. The runtime owns its root
 attributes and canvas dimensions before React; hydration must tolerate those
 attributes and reuse its shared registry.
 
-`/play` stays footer-free and fills the dynamic viewport. Хөөс/Үсэг selection
-lives in a dropdown on the Stress navigation button, available from every
-page. It opens on mouse hover or button activation; touch uses a tap. Arrow
-keys and Home/End navigate its links, Escape dismisses it and restores trigger
-focus, and outside clicks or leaving the disclosure dismiss it. The popup's
-160px width, stacking level, and concentric radius use `--nav-dropdown-*`
-tokens. Activity selection stays in the URL; there are no in-page activity
-tabs. Hidden game panels remain mounted so bubble progress survives a switch.
-The single sound control, phone bottom navigation, and safe-area reserves remain.
+`/play` stays footer-free and fills the dynamic viewport with bubble wrap only.
+Stress is a direct navigation link, with one sound control and no dropdown.
+The owner's xevrion/ui-lab BubbleWrap keeps its original geometry, plastic
+materials, swipe hit testing, sounds, keyboard play, completion announcements,
+reduced motion, and cleanup. Phone bottom navigation and safe-area reserves remain.
 
-The owner's xevrion/ui-lab BubbleWrap keeps its original hex geometry, clear
-plastic materials, swipe hit testing, squash, ring, creases, and diagonal
-refill. ResizeObserver adds rows/columns at a uniform scale, targeting 56px
-desktop/48px phone bubbles with a 44px minimum and preserving popped cells by
-row/column. Hidden sheets ignore zero-sized geometry. Each new pop uses the
-existing dedicated cue; repeat pops and refill are silent. Shared sound,
-keyboard play, completion announcements, reduced motion, and cleanup remain.
+The primary navigation is Library, Try, and Fix Letters. Try (`/try`) combines
+the single-font specimen and comparison as URL-backed modes (`mode=compare`,
+default omitted). Both share the selected font, comparison shortlist, text,
+and specimen settings. The old `/compare?f=…` links redirect to this mode and
+respect an explicitly empty list. Four phone destinations remain: Discover,
+Library, Try, and Fix Letters. Stress and Admin stay in the top header.
 
-Letter play keeps native draggable/stretchable letters, tap animation,
-keyboard nudges, scatter/reset, custom `ug` text, selected catalogue font, and
-transient physics. The family name is now a labeled font picker with real
-catalogue options, touch selection, keyboard arrows/Home/End, and Escape.
-The adjacent zoom slider uses shared `zoom` URL state from 50–200%, default
-100%, with continuous changes replacing history. Native letter type scales
-while touch targets stay at least 44px; the canvas relayouts as it grows.
-The canvas fits the actual letter rows with a small dragging margin instead of
-stretching to fill unused viewport space. Taller arrangements scroll within the
-instrument so SVG/scatter/reset actions stay available. Hidden pages stop
-animating. Dragging places a letter at its new resting position, and arrow
-nudges and scatter also retain their placement until reset. Resize and zoom
-adapt those offsets to the new layout. These positions are transient.
+**Үсэг засах** (`/fix`) is a dedicated, footer-free glyph-outline workspace.
+Font reference pages and the single-font tester link to it with their selected
+family. Old Stress letter/vector links redirect here. It opens directly in
+vector editing, with no physics, scatter, or mode-conversion step. The existing
+font picker, source-text field, and 50–200% zoom precede the canvas. Ө/ө/Ү/ү
+presets use О/о/У/у as available starting shapes, label the intended glyph, and
+let the user draw the correction with the vector tools. The interface states
+that SVG export saves outlines and does not change the font file. Changing the
+source or family rebuilds the document; geometry is transient until exported.
 
-“Вектор засах” opens a full vector workspace inside the existing instrument.
-The ordinary letter playground remains compact; vector mode fills the remaining
-instrument space with a scrollable SVG canvas, a horizontal tool strip, and a
-contextual inspector. The inspector is collapsed initially on phones and can
-be toggled with Properties. Selected layers and tools use orange; control
-names remain accessible, focus uses carbon, and touch targets stay at least 44px.
-Vector controls use original SVG icons in the familiar Figma-style vocabulary:
-an arrow, node pointer, pen nib, bend curve, variable-width stroke, region
-builder, scissors, eraser, and lasso. The main tools/history/inspector buttons,
-Boolean operations, node types, alignment and stroke choices use compact icon
-buttons. Longer path and cleanup actions retain words beside their icons.
-Every icon button keeps its accessible name and a custom hover/focus/touch
-tooltip; tool hints also show keyboard shortcuts. Tooltips render above the
-scrolling panels and stay inside the viewport. `--vector-icon-size` is 20px;
-tooltip gap/inset are 8px and their stacking level is 200. The existing orange
-selected treatment, flat controls and 44px targets remain shared across devices.
-The desktop tool strip wraps when needed; phones scroll it horizontally. The
-canvas fits beside the inspector at 100%. Its white dotted working surface
-always covers the full canvas viewport, including at 50% zoom and when the
-inspector opens or closes. The visible SVG viewBox can extend beyond the
-document; zoom changes artwork scale without shrinking the working surface or
-changing export dimensions. Converted letter documents have at least 400 units of drawing height;
-the native playground and its original SVG canvas remain content-sized.
+The editor fills the remaining viewport using the existing spacing, typography,
+surface, control, and vector tokens. Figma-style icons, accessible names,
+hover/focus/touch tooltips, keyboard shortcuts, 44px targets, orange selection,
+and the contextual inspector remain. Properties starts collapsed on phones.
+The white dotted working surface fills the viewport at every zoom independently
+of document/export dimensions. Desktop tools wrap; phone tools scroll.
 
 Pen, Move, Nodes, Bend, Width, Shape builder, Cut, Eraser, and Lasso all operate
 on the same editable anchor/handle model. Shift selects multiple objects or
@@ -259,30 +232,17 @@ is included in the exported SVG. Editor layout tokens are
 `--vector-canvas-min-height` (160px), `--vector-field-min-width` (88px), and
 `--vector-overlay-opacity` (.2). Anchor radius remains 4px.
 
-Vector mode (`vector=on`) and the active tool (`vectorTool=nodes`, `pen`,
-`bend`, `width`, `builder`, `cut`, `eraser`, or `lasso`) use validated URL state.
-The default Move tool omits its parameter. P/V/A/X/Q, Enter/Escape, Delete,
-arrow keys, and Command/Control Z/Shift Z work within the editor; text fields
-keep their normal keyboard behavior. Space-drag and dragging blank board
-space pan. Zoom changes the view without rebuilding edited geometry.
+The active tool (`vectorTool=nodes`, `pen`, `bend`, `width`, `builder`, `cut`,
+`eraser`, or `lasso`) uses validated URL state; Move omits the parameter.
+The target preset uses `fixGlyph=Ө/ө/Ү/ү`. Source text, family, and zoom also
+remain in the URL. P/V/A/X/Q, Enter/Escape, Delete, arrow keys and undo/redo
+work inside the editor; text fields keep normal keyboard behavior. Blank
+space and Space-drag pan. Zoom never rebuilds edited geometry.
 
-New text or a different font rebuilds the outlines. SVG import replaces the
-current scene as one undoable edit, and reset restores the original letters.
-Shape edits, selection, guides, and up to 200 undo entries are transient and
-survive mounted activity switches. Download SVG to keep the artwork. Paper.js
-provides curve geometry and Booleans; Clipper provides sampled stroke envelopes
-and polygon offsets. Engine code loads on demand so the native playground and
-bubble activity do not initialize the geometry engine.
-
-“SVG татах” downloads the current playground letters as editable SVG outline
-paths on a transparent stage-sized canvas. It captures the current positions,
-rotation, stretch, size, and color before retrieving outlines from the chosen
-catalogue font. In vector mode it exports the edited geometry directly. The
-export contains no live text or font dependency. Unavailable
-glyphs produce a clear error instead of a fallback outline. Font and zoom
-remain editable after export. `--relax-font-width` (200px) and
-`--relax-font-list-height` (288px) define the compact picker; on phones the text
-editor occupies one row with the picker and zoom below it.
+SVG import replaces the scene as one undoable edit, reset restores the source,
+and up to 200 undo entries remain while mounted. SVG exports contain paths
+without text/font dependencies or editor overlays. Paper.js and Clipper load
+only for editing. Bubble wrap does not initialize the geometry engine.
 
 ## CSS ownership
 

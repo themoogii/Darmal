@@ -7,13 +7,14 @@ const DESCRIPTION = "Монгол фонт хайж, өөрийн үгээр т�
 const SECTIONS: Record<string, {title: string; description: string}> = {
   "/": {title: SITE_TITLE, description: DESCRIPTION},
   "/fonts": {title: "Фонтын сан — Дармал (Darmal)", description: "Монгол кирилл фонтын сан. Ө/Ү, ₮, № болон Монгол бичгийн дэмжлэгээр шүүж, тохирох фонтоо сонгоорой."},
-  "/try": {title: "Үгээр турших — Дармал (Darmal)", description: "Өөрийн үгийг сонгосон фонтоор туршиж, үсгийн хэлбэр, OpenType болон Монгол бичгийн залгалтыг шалгаарай."},
+  "/fix": {title: "Үсэг засах — Дармал (Darmal)", description: "Ө/Ү үсгийн дүрсийг вектор багажаар зурж, SVG болгон хадгалаарай."},
+  "/try": {title: "Турших — Дармал (Darmal)", description: "Өөрийн үгийг сонгосон фонтоор туршиж, үсгийн хэлбэр, OpenType болон Монгол бичгийн залгалтыг шалгаарай."},
   "/compare": {title: "Харьцуулах — Дармал (Darmal)", description: "Сонгосон фонтуудаа ижил үг, хэмжээ, тохиргоогоор зэрэгцүүлэн харьцуулаарай."},
-  "/play": {title: "Стрессээ тайлах — Дармал (Darmal)", description: "Түр завсарлаад хөөс хагалж, үсгээр тоглоорой."},
+  "/play": {title: "Стрессээ тайлах — Дармал (Darmal)", description: "Түр завсарлаад хөөс хагалаарай."},
   "/license": {title: "Лиценз — Дармал (Darmal)", description: "Фонтын хувийн болон арилжааны хэрэглээний лиценз, ашиглах эрхийн талаар танилцаарай."},
   "/submit": {title: "Фонт илгээх — Дармал (Darmal)", description: "Өөрийн бүтээсэн фонтыг Дармалын санд хянуулахаар илгээгээрэй."},
 };
-const PUBLIC_PARAMS = new Set(["q", "font", "cmp", "f", "ug", "needs", "vertical", "locl", "tnum", "smcp", "lang", "glyph", "zoom", "size", "tracking", "view", "cats", "filters", "settings", "sample", "headline", "body", "poster", "numbers", "mongol", "activity", "vector", "vectorTool"]);
+const PUBLIC_PARAMS = new Set(["q", "font", "cmp", "f", "ug", "needs", "vertical", "locl", "tnum", "smcp", "lang", "glyph", "zoom", "size", "tracking", "view", "cats", "filters", "settings", "sample", "headline", "body", "poster", "numbers", "mongol", "activity", "vector", "vectorTool", "mode", "fixGlyph"]);
 export type PreviewFont = Pick<Font, "name" | "description" | "designerName" | "license">;
 export interface SocialPreview {
   title: string;

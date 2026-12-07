@@ -1,4 +1,4 @@
-import {Link, useSearch, useParams} from "@tanstack/react-router";
+import {Link, useSearch, useParams, useRouterState} from "@tanstack/react-router";
 import HalftoneWordmarkFooter from "./HalftoneWordmarkFooter";
 import {wordParam} from "../lib/catalog";
 import {explorerSearch} from "../lib/explorer";
@@ -25,15 +25,17 @@ function useLinks({word, cmp}: Props) {
   const ug = word === undefined ? state.ug : wordParam(word);
   const picks = cmp ?? comparisonPicks({cmp: state.cmp});
   const shared = {...state, font: route.slug ?? state.font, ug, cmp: picks.length ? picks.join(",") : undefined};
-  const compare = {...shared, f: picks.join(",")};
+  const onFix = useRouterState({select: router => router.location.pathname === "/fix"});
+  const fix = {...shared, activity: undefined, vector: undefined,
+    ...(!onFix ? {ug: undefined, fixGlyph: "Ө" as const} : {})};
   // A family reference belongs to the library, while the tester owns /try.
   const libraryInactiveProps = {"aria-current": route.slug ? "location" as const : undefined};
-  return {shared, compare, count: picks.length, libraryInactiveProps};
+  return {shared, fix, libraryInactiveProps};
 }
 
 export function SiteNav(props: Props) {
   const {user} = useAuth();
-  const {shared, compare, count: n, libraryInactiveProps} = useLinks(props);
+  const {shared, fix, libraryInactiveProps} = useLinks(props);
   return (
     <header className="wrap top">
       <div className="site-identity">
@@ -56,14 +58,14 @@ export function SiteNav(props: Props) {
           className = "pill page"
           to        = "/try"
           search    = {shared}
-          aria-label = "Үгээр турших"
+          aria-label = "Турших"
         >
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M4 4h16M12 4v16M8 20h8M4 4v3M20 4v3" /></svg>
-          <span className="nav-label-wide">Үгээр турших</span><span className="nav-label-short" aria-hidden="true">Турших</span>
+          <span className="nav-label-wide">Турших</span><span className="nav-label-short" aria-hidden="true">Турших</span>
         </Link>
-        <Link activeOptions={pageActiveOptions} className="pill page" to="/compare" search={compare} aria-label={`Харьцуулах${n ? ` · ${n}` : ""}`}>
-          <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M3 4h7v16H3zM14 4h7v16h-7z" /></svg>
-          <span>Харьцуулах{n > 0 && <span className="n">{n}</span>}</span>
+        <Link activeOptions={pageActiveOptions} className="pill page" to="/fix" search={fix} aria-label="Үсэг засах">
+          <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m5 19 3-9 6-6 6 6-6 6-9 3Zm3-9 6 6M5 19l6-6" /><circle cx="11" cy="13" r="1" /></svg>
+          <span className="nav-label-wide">Үсэг засах</span><span className="nav-label-short" aria-hidden="true">Засах</span>
         </Link>
         <StressNav state={shared} />
         {user?.role === "admin" && <Link activeOptions={pageActiveOptions} className="pill page desktop-admin" to="/admin" search={{}}>

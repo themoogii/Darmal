@@ -1,9 +1,17 @@
 # Vector workspace
 
-Open **Stress → Letters → Вектор засах** (`/play?activity=letters&vector=on`).
-The catalogue letters become editable paths in the same instrument. Rectangle,
-Ellipse, Pen and SVG import can add or replace artwork. The native letter and
-bubble activities keep their existing behavior.
+Open **Үсэг засах** (`/fix`), also linked from each font reference and the
+single-font tester. This is a dedicated glyph-outline editor; Stress (`/play`)
+contains bubbles only. Old `/play?activity=letters` and vector links redirect
+here, preserving font, source text, zoom and tool.
+
+Ө/ө/Ү/ү presets load actual О/о/У/у outlines as starting shapes, so a missing
+target glyph does not prevent editing. The layer is labeled with the intended
+target, but its geometry is still the source: use nodes/Pen to draw the correction.
+Custom source text loads up to 24 non-whitespace characters. Missing source
+glyphs report an error; fallback font shapes are never used. Rectangle, Ellipse,
+Pen and SVG import can add or replace artwork. Exports are SVG paths, not an
+installable font or a change to the catalogue font. License terms still apply.
 
 ## Representation and history
 
@@ -17,14 +25,15 @@ a Pen segment exists. All returned geometry is immutable.
 Paper.js supplies curve intersection, nearest-point evaluation, exact curve
 subdivision, fitting, and Boolean operations. Clipper performs polygon offsets
 and stroke envelopes. The geometry engine loads on demand, separately from the
-native playground. `play-vector-scene.ts` handles native outline placement;
+bubble page. `font-fix.ts` creates static glyph documents using
+`play-vector-scene.ts` for outline placement;
 `play-svg.ts` retains the compatible export API.
 
 `VectorBoard` uses the existing parent-owned transient scene and snapshot history.
 A pointer gesture is one history entry; properties commit on blur/Enter. Undo
 and redo keep up to 200 scene snapshots while the workspace remains mounted.
 Reset is undoable and restores the original converted letters, including after
-an SVG import. Activity switches preserve the mounted editor. New text/font
+an SVG import. New text/font
 rebuilds the scene. Download SVG to save work; reloading discards transient edits.
 
 Pointer moves coalesce to animation frames. Per-layer paint rendering is memoized.
@@ -35,7 +44,7 @@ viewport at every zoom level. Its viewBox expands to cover available space
 without changing the document's stored/exported dimensions. Opening the
 inspector or resizing the window remeasures this surface automatically.
 Converted letter documents start with at least 400 units of drawing height;
-native (non-editor) SVG exports retain their original compact canvas size.
+document width/height remain independent of the visible working surface.
 
 ## Tools and editing
 
@@ -133,4 +142,7 @@ and paint order are preserved. The exported SVG contains no font dependency.
 - `pnpm exec tsx --test tests/vector-workspace.browser.ts`: actual tool workflows,
   undo/redo, SVG round-trips and pixel comparisons, cleanup preview/apply,
   keyboard behavior, zoom, 320/390px layouts and real touch pointer dragging.
+- `pnpm exec tsx --test tests/font-workflow.browser.ts`: dedicated editor and
+  bubble-only navigation, glyph presets and SVG export, old-link redirects,
+  combined testing/comparison state, reload and Back.
 - `pnpm typecheck` and `pnpm build` validate the one-app integration.

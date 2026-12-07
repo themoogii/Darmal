@@ -13,6 +13,8 @@ export interface ExplorerSearch extends SpecimenSearch {
   filters?: "on";
   activity?: "letters";
   vector?: "on";
+  mode?: "compare";
+  fixGlyph?: "Ө" | "ө" | "Ү" | "ү";
   vectorTool?: Exclude<VectorTool, "move">;
 }
 
@@ -26,6 +28,8 @@ export function explorerSearch(s: Record<string, unknown>): ExplorerSearch {
     q: str(s.q)?.slice(0, 100) || undefined,
     filters: s.filters === "on" ? "on" : undefined,
     activity: s.activity === "letters" ? "letters" : undefined,
+    mode: s.mode === "compare" ? "compare" : undefined,
+    fixGlyph: ["Ө", "ө", "Ү", "ү"].includes(String(s.fixGlyph)) ? s.fixGlyph as ExplorerSearch["fixGlyph"] : undefined,
     vector: s.vector === "on" ? "on" : undefined,
     vectorTool: ["nodes", "pen", "bend", "width", "builder", "cut", "eraser", "lasso"].includes(String(s.vectorTool)) ? s.vectorTool as Exclude<VectorTool, "move"> : undefined,
     view: s.view === "grid" ? "grid" : undefined,

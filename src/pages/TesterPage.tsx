@@ -4,7 +4,6 @@ import {RealSpecimen, SampleLayoutPicker, SampleTextEditor} from "../components/
 import {useEffect} from "react";
 import {Link} from "@tanstack/react-router";
 import {ProximityTitle} from "../components/ProximityTitle";
-import {SiteFoot, SiteNav} from "../components/Site";
 import {SpecimenControls, FontSpecimen, GlyphInspector, CapabilityBadges} from "../components/SpecimenTools";
 import {DEFAULT_WORD, MAX_WORD, PRESETS, FALLBACK_NOTE, useFonts, shownWord, wordParam} from "../lib/catalog";
 import {SupportBadge} from "../components/SupportBadge";
@@ -37,10 +36,8 @@ export default function TesterPage({s, onChange: set}: {
   });
 
   return <>
-    <SiteNav />
-    <main>
       <section className="wrap hero tester-page" id="turshih">
-        <ProximityTitle as="h1" className="h2 explorer-title">Үгээр турших</ProximityTitle>
+        <ProximityTitle as="h2" className="h2 explorer-title">Үгээр турших</ProximityTitle>
         <div className="tester-selection">
           <h2>{font?.name ?? "Фонт сонгох"}</h2>
           <div className="card-actions">
@@ -70,13 +67,12 @@ export default function TesterPage({s, onChange: set}: {
           <div className="coverage-note"><SupportBadge label="Ө/Ү" value={font.category === "mongolian"} />{font.category === "cyrillic" && <p>{FALLBACK_NOTE}</p>}</div>
           <div className="acts">
             <Link className="pill" to="/font/$slug" params={{slug: font.slug}} search={state}>Мэдээлэл ба лиценз ↗</Link>
+            <Link className="pill" to="/fix" search={{...state, ug: undefined, fixGlyph: "Ө"}}>Үсэг засах ↗</Link>
             <CompareToggle name={font.name} selected={picks.includes(font.slug)}
               onToggle={() => set({cmp: togglePick(picks, font.slug)})} />
           </div>
         </>}
       </section>
       {font && <div className="wrap"><GlyphInspector font={font} state={s} onChange={set} /></div>}
-    </main>
-    <SiteFoot />
   </>;
 }

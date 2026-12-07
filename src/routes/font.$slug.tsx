@@ -1,7 +1,7 @@
 import {CompareToggle} from "../components/CompareToggle";
 import {LoadingState} from "../components/LoadingState";
 import {useEffect}             from "react";
-import {createFileRoute} from "@tanstack/react-router";
+import {Link, createFileRoute} from "@tanstack/react-router";
 import {FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
 import {specimenStyle} from "../lib/specimen";
 import {explorerSearch, type ExplorerSearch} from "../lib/explorer";
@@ -107,6 +107,7 @@ function FontPage() {
             {font.licenseUrl && font.licenseUrl !== font.sourceUrl && <a className="pill" href={font.licenseUrl} target="_blank" rel="noopener noreferrer">Лицензийн нөхцөл ↗</a>}
           </section>}
           <div className="acts">
+            <Link className="pill" to="/fix" search={{...s, font: slug, ug: undefined, fixGlyph: "Ө"}}>Үсэг засах ↗</Link>
             <FontDownload key={font.id} fontId={font.id} name={font.name} open={s.download === "on"}
               onOpenChange={open => void navigate({search: prev => ({...prev, download: open ? "on" : undefined}), resetScroll: false})} />
             <CompareToggle name={font.name} selected={picks.includes(slug)} onToggle={() => void navigate({

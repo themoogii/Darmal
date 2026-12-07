@@ -2,7 +2,7 @@ import {after, before, test} from "node:test";
 import assert from "node:assert/strict";
 import {chromium, type Browser, type Page} from "playwright";
 
-const URL = "https://aaf7cf17.dev.sea.maestroliving.app/play?activity=letters&vector=on&vectorTool=nodes";
+const URL = "https://aaf7cf17.dev.sea.maestroliving.app/fix?vectorTool=nodes";
 const BOXES = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect id="Red" x="40" y="40" width="100" height="100" fill="red"/><rect id="Blue" x="90" y="40" width="100" height="100" fill="blue"/></svg>';
 const LINE = '<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><path id="Line" d="M40 160L240 160" fill="none" stroke="green" stroke-width="8" stroke-linecap="butt"/></svg>';
 let browser: Browser;
