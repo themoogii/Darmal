@@ -240,6 +240,10 @@
   --vector-canvas-min-height: 160px;
   --vector-field-min-width: 88px;
   --vector-overlay-opacity: .2;
+  --vector-icon-size: 20px;
+  --vector-tooltip-gap: 8px;
+  --vector-tooltip-inset: 8px;
+  --vector-tooltip-layer: 200;
   /* Owner-supplied clear bubble-wrap material, from xevrion/ui-lab. */
   --bubble-sheet-max: 440px;
   --bubble-target-size: 56px;

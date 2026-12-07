@@ -4,6 +4,7 @@ import {addNode, alignNodes, bendSegment, booleanGlyph, boundsOf, buildRegions, 
   flattenGlyphs, fromContours, geometryBounds, importVectorSvg, joinPaths, moveNodes, nearestSegment, nodeCount, nodeKey, offsetGlyph, outlineObject, outlineStroke, pointInPolygon, regionAt,
   removeSegment, renderParts, renderTree, resizeGlyph, reverseGlyph, rotateGlyph, roundCorners, setNodeType, setVariableWidth, simplifyGlyph, snapPoint, splitIntersections, strokeHandles, styleFor, toggleClosed,
   transformGlyph, VECTOR_TOOLS, type NodeRef, type RenderNode, type SegmentHit, type VectorTool} from "../lib/vector-engine";
+import {VectorAction} from "./VectorAction";
 import {VectorChoices, VectorNumber, VectorProperties} from "./VectorProperties";
 
 export interface VectorActions {reset: () => void; scatter: () => void}
@@ -321,10 +322,12 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
   const display = previewScene ?? scene;
   return <div className="vector-editor" data-inspector={inspector} onKeyDown={keyDown} onKeyUp={e => {if (e.key === " ") space.current = false;}}
     onBlur={e => {if (!e.currentTarget.contains(e.relatedTarget)) {space.current = false;if (drag.current) up(true);}}}>
-    <div className="vector-tools" role="toolbar" aria-label="Vector tools">{VECTOR_TOOLS.map(t => <button className="pill" type="button" key={t.id} aria-pressed={tool === t.id}
-      aria-label={`${t.label}${t.key ? ` (${t.key})` : ""}`} onClick={() => setTool(t.id)}>{t.label}{t.key && <span className="vector-shortcut">{t.key}</span>}</button>)}
-      <button className="pill" type="button" disabled={!past.current.length} onClick={undo}>Undo</button><button className="pill" type="button" disabled={!future.current.length} onClick={redo}>Redo</button>
-      <button className="pill" type="button" aria-expanded={inspector} onClick={() => setInspector(!inspector)}>Properties</button>
+    <div className="vector-tools" role="toolbar" aria-label="Vector tools">{VECTOR_TOOLS.map(t => <VectorAction key={t.id} label={t.label} icon={t.id} shortcut={t.key} iconOnly
+      aria-pressed={tool === t.id} onClick={() => setTool(t.id)} />)}
+      <span className="vector-tool-divider" aria-hidden="true" />
+      <VectorAction label="Undo" iconOnly disabled={!past.current.length} onClick={undo} />
+      <VectorAction label="Redo" iconOnly disabled={!future.current.length} onClick={redo} />
+      <VectorAction label="Properties" iconOnly aria-expanded={inspector} onClick={() => setInspector(!inspector)} />
     </div>
     <div className="vector-workspace">
       <div className="vector-canvas-scroll" ref={scroll}>
@@ -369,17 +372,17 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
           safe(() => commit(patchNodes(scene, [r], {x: p.x - old.x, y: p.y - old.y}), true));}} operation={operation} layers={<>
         <div className="vector-layer-list">{scene.glyphs.map((g, i) => <button type="button" className="vector-layer-row" key={i} aria-pressed={indices.includes(i)}
           onClick={e => {setSelection(e.shiftKey ? indices.includes(i) ? indices.filter(j => j !== i) : [...indices, i] : [i]);setNodes([]);}}>{i + 1}. {g.letter}</button>)}</div>
-        <div className="vector-command-row">{["Select all", "Duplicate", "Raise", "Lower", "Delete layers"].map(name => <button className="pill" type="button" key={name} onClick={() => operation(name)}>{name}</button>)}</div>
+        <div className="vector-command-row">{["Select all", "Duplicate", "Raise", "Lower", "Delete layers"].map(name => <VectorAction key={name} label={name} onClick={() => operation(name)} />)}</div>
         </>}>
-        <details><summary>Path operations</summary><div className="vector-command-row">{["Union", "Subtract", "Intersect", "Exclude", "Flatten", "Join", "Close path", "Reopen path", "Reverse", "Split intersections", "Add anchor", "Delete segment", "Outline stroke"].map(name => <button className="pill" type="button" key={name} disabled={!["Union", "Subtract", "Intersect", "Exclude"].includes(name) ? !indices.length : indices.length < 2} onClick={() => operation(name)}>{name}</button>)}</div></details>
+        <details><summary>Path operations</summary><div className="vector-command-row">{["Union", "Subtract", "Intersect", "Exclude", "Flatten", "Join", "Close path", "Reopen path", "Reverse", "Split intersections", "Add anchor", "Delete segment", "Outline stroke"].map(name => <VectorAction key={name} label={name} iconOnly={["Union", "Subtract", "Intersect", "Exclude", "Flatten"].includes(name)} disabled={!["Union", "Subtract", "Intersect", "Exclude"].includes(name) ? !indices.length : indices.length < 2} onClick={() => operation(name)} />)}</div></details>
         <details open={preview}><summary>Path cleanup</summary>
           <VectorNumber label="Offset distance" value={offset} onChange={setOffset} />
           <VectorChoices label="Offset joins" value={join} choices={["round", "bevel", "miter"]} names={{round: "Rounded", bevel: "Square", miter: "Sharp"}} onChange={setJoin} />
-          <button className="pill" type="button" disabled={!indices.length} onClick={() => operation("Apply offset")}>Apply offset</button>
-          <VectorNumber label="Corner radius" value={radius} min={0} onChange={setRadius} /><button className="pill" type="button" disabled={!indices.length} onClick={() => operation("Apply corners")}>Apply corners</button>
+          <VectorAction label="Apply offset" disabled={!indices.length} onClick={() => operation("Apply offset")} />
+          <VectorNumber label="Corner radius" value={radius} min={0} onChange={setRadius} /><VectorAction label="Apply corners" disabled={!indices.length} onClick={() => operation("Apply corners")} />
           <VectorNumber label="Simplify tolerance" value={strength} min={.01} max={100} onChange={setStrength} />
-          <div className="vector-command-row"><button className="pill" type="button" disabled={!indices.length} aria-pressed={preview} onClick={() => setPreview(!preview)}>{preview ? "Cancel preview" : "Preview simplify"}</button>
-          {preview && <button className="pill solid" type="button" onClick={() => operation("Apply simplify")}>Apply simplify</button>}</div>
+          <div className="vector-command-row"><VectorAction label={preview ? "Cancel preview" : "Preview simplify"} disabled={!indices.length} aria-pressed={preview} onClick={() => setPreview(!preview)} />
+          {preview && <VectorAction label="Apply simplify" className="pill solid" onClick={() => operation("Apply simplify")} />}</div>
           {preview && <p className="vector-note" role="status">{total} → {reduced} anchors. Original boundary is dashed.</p>}
         </details>
         <details><summary>Canvas & snapping</summary><div className="vector-field-grid"><VectorNumber label="Canvas width" value={scene.width} min={50} max={100000} onChange={width => commit({...scene, width})} />
@@ -387,15 +390,15 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
           <VectorNumber label="Grid spacing" value={grid} min={0} max={1000} onChange={setGrid} />
           <VectorNumber label="Guide position" value={guidePosition} onChange={setGuidePosition} />
           <VectorNumber label="Eraser size" value={eraser} min={1} max={500} onChange={setEraser} /></div>
-          <div className="vector-command-row"><button className="pill" type="button" aria-pressed={snap} onClick={() => setSnap(!snap)}>Snapping</button>
-          {(["x", "y"] as const).map(axis => <button className="pill" type="button" key={axis} onClick={() => commit({...scene, guides: [...(scene.guides ?? []), {axis, position: guidePosition}]}, true)}>Add {axis.toUpperCase()} guide</button>)}
-          <button className="pill" type="button" disabled={!scene.guides?.length} onClick={() => commit({...scene, guides: []}, true)}>Clear guides</button></div>
+          <div className="vector-command-row"><VectorAction label="Snapping" aria-pressed={snap} onClick={() => setSnap(!snap)} />
+          {(["x", "y"] as const).map(axis => <VectorAction key={axis} label={`Add ${axis.toUpperCase()} guide`} onClick={() => commit({...scene, guides: [...(scene.guides ?? []), {axis, position: guidePosition}]}, true)} />)}
+          <VectorAction label="Clear guides" disabled={!scene.guides?.length} onClick={() => commit({...scene, guides: []}, true)} /></div>
         </details>
       </VectorProperties>}
     </div>
     <div className="vector-status"><span role="status">{notice || `${VECTOR_TOOLS.find(t => t.id === tool)?.label} · ${indices.length} selected layers · ${selectedNodes.length} selected nodes`}</span>
-      <div><button className="pill" type="button" onClick={() => operation("Rectangle")}>Rectangle</button><button className="pill" type="button" onClick={() => operation("Ellipse")}>Ellipse</button>
-        <button className="pill" type="button" onClick={() => importInput.current?.click()}>Import SVG</button><input ref={importInput} className="sr" type="file" accept=".svg,image/svg+xml" aria-label="Import SVG file" onChange={e => void importFile(e.target.files?.[0])} /></div>
+      <div><VectorAction label="Rectangle" iconOnly onClick={() => operation("Rectangle")} /><VectorAction label="Ellipse" iconOnly onClick={() => operation("Ellipse")} />
+        <VectorAction label="Import SVG" onClick={() => importInput.current?.click()} /><input ref={importInput} className="sr" type="file" accept=".svg,image/svg+xml" aria-label="Import SVG file" onChange={e => void importFile(e.target.files?.[0])} /></div>
     </div>
     <p className="sr" id={`${id}-hint`}>P draws paths. Drag a pen point for handles. V moves layers, A or Enter edits nodes. Shift adds selections. Q selects nodes with a lasso. X cuts paths. Alt breaks handles or removes Shape builder regions. Space-drag or drag blank space to pan. Delete removes selections. Command or Control Z undoes; Shift Z redoes. Escape finishes drawing and exits node mode.</p>
   </div>;

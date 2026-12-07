@@ -1,3 +1,4 @@
+import {VectorAction} from "./VectorAction";
 import {useEffect, useState, type ReactNode} from "react";
 import {boundsOf, nodeCount, styleFor, defaultStroke, contours, type NodeRef} from "../lib/vector-engine";
 import type {Point, VectorGlyph, VectorScene, VectorStyle} from "../lib/vector-editor";
@@ -19,8 +20,10 @@ function ColorField({label, value, onChange}: {label: string; value: string; onC
       style={{background: `var(--${token})`}} onClick={() => onChange(getComputedStyle(document.documentElement).getPropertyValue(`--${token}`).trim())} />)}</div></div>;
 }
 export function VectorChoices<T extends string>({label, value, choices, onChange, names}: {label: string; value: T; choices: readonly T[]; onChange: (value: T) => void; names?: Partial<Record<T, string>>}) {
-  return <div className="vector-choice"><span>{label}</span><div role="group" aria-label={label}>{choices.map(choice => <button className="pill" type="button" key={choice}
-    aria-pressed={value === choice} onClick={() => onChange(choice)}>{names?.[choice] ?? choice}</button>)}</div></div>;
+  const prefix = label === "Caps" ? "cap" : label === "Joins" || label === "Offset joins" ? "join" : label === "Stroke alignment" ? "stroke" : undefined;
+  return <div className="vector-choice"><span>{label}</span><div role="group" aria-label={label}>{choices.map(choice => prefix
+    ? <VectorAction key={choice} label={names?.[choice] ?? choice} icon={`${prefix}-${choice}`} iconOnly aria-pressed={value === choice} onClick={() => onChange(choice)} />
+    : <button className="pill" type="button" key={choice} aria-pressed={value === choice} onClick={() => onChange(choice)}>{names?.[choice] ?? choice}</button>)}</div></div>;
 }
 export function VectorProperties({scene, indices, nodes, patchStyle, setBox, setRotation, setNode, operation, children, layers}: {
   scene: VectorScene; indices: number[]; nodes: NodeRef[]; patchStyle: (update: (s: VectorStyle) => VectorStyle, global?: boolean) => void;
@@ -45,9 +48,9 @@ export function VectorProperties({scene, indices, nodes, patchStyle, setBox, set
       <details open><summary>Fills</summary>{style.fills.map((fill, i) => <div className="vector-fill" key={i}>
         <ColorField label={`Fill ${i + 1}`} value={fill.color} onChange={color => patchStyle(s => ({...s, fills: s.fills.map((f, j) => j === i ? {...f, color} : f)}))} />
         <VectorNumber label={`Fill ${i + 1} opacity %`} value={fill.opacity * 100} min={0} max={100} onChange={opacity => patchStyle(s => ({...s, fills: s.fills.map((f, j) => j === i ? {...f, opacity: opacity / 100} : f)}))} />
-        <button type="button" className="pill" onClick={() => patchStyle(s => ({...s, fills: s.fills.filter((_, j) => j !== i)}))}>Remove fill</button>
-      </div>)}<button type="button" className="pill" onClick={() => patchStyle(s => ({...s, fills: [...s.fills, {color: glyph.color, opacity: 1}]}))}>Add fill</button></details>
-      <details open><summary>Stroke</summary>{!style.stroke ? <button type="button" className="pill" onClick={() => patchStyle(s => ({...s, stroke: defaultStroke(glyph.color === "none" ? "black" : glyph.color)}))}>Add stroke</button> : <>
+        <VectorAction label="Remove fill" onClick={() => patchStyle(s => ({...s, fills: s.fills.filter((_, j) => j !== i)}))} />
+      </div>)}<VectorAction label="Add fill" onClick={() => patchStyle(s => ({...s, fills: [...s.fills, {color: glyph.color, opacity: 1}]}))} /></details>
+      <details open><summary>Stroke</summary>{!style.stroke ? <VectorAction label="Add stroke" onClick={() => patchStyle(s => ({...s, stroke: defaultStroke(glyph.color === "none" ? "black" : glyph.color)}))} /> : <>
         <ColorField label="Stroke color" value={style.stroke.color} onChange={color => patchStyle(s => ({...s, stroke: {...s.stroke!, color}}))} />
         <VectorNumber label="Stroke width" value={style.stroke.width} min={0} max={2000} onChange={width => patchStyle(s => ({...s, stroke: {...s.stroke!, width}}))} />
         <VectorNumber label="Stroke opacity %" value={(style.stroke.opacity ?? 1) * 100} min={0} max={100} onChange={opacity => patchStyle(s => ({...s, stroke: {...s.stroke!, opacity: opacity / 100}}))} />
@@ -62,14 +65,14 @@ export function VectorProperties({scene, indices, nodes, patchStyle, setBox, set
         {style.stroke.widths?.map((sample, i) => <div className="vector-field-grid" key={`${i}/${sample.t}`}>
           <VectorNumber label={`Width ${i + 1} position %`} value={sample.t * 100} min={0} max={100} onChange={t => patchStyle(s => ({...s, stroke: {...s.stroke!, widths: s.stroke!.widths!.map((w, j) => i === j ? {...w, t: t / 100} : w)}}))} />
           <VectorNumber label={`Width ${i + 1}`} value={sample.width} min={0} max={2000} onChange={width => patchStyle(s => ({...s, stroke: {...s.stroke!, widths: s.stroke!.widths!.map((w, j) => i === j ? {...w, width} : w)}}))} />
-          <button type="button" className="pill" onClick={() => patchStyle(s => ({...s, stroke: {...s.stroke!, widths: s.stroke!.widths!.filter((_, j) => i !== j)}}))}>Remove width</button>
+          <VectorAction label="Remove width" onClick={() => patchStyle(s => ({...s, stroke: {...s.stroke!, widths: s.stroke!.widths!.filter((_, j) => i !== j)}}))} />
         </div>)}
-        <button type="button" className="pill" onClick={() => patchStyle(s => ({...s, stroke: undefined}))}>Remove stroke</button>
+        <VectorAction label="Remove stroke" onClick={() => patchStyle(s => ({...s, stroke: undefined}))} />
       </>}</details>
       {!!nodes.length && <details open><summary>Selected nodes · {nodes.length}</summary>
         {point && <div className="vector-field-grid"><VectorNumber label={`${nodeRef?.handle ? "Handle" : "Anchor"} X`} value={point.x} onChange={x => setNode({x, y: point.y})} /><VectorNumber label={`${nodeRef?.handle ? "Handle" : "Anchor"} Y`} value={point.y} onChange={y => setNode({x: point.x, y})} /></div>}
-        <div className="vector-command-row">{["Corner", "Smooth", "Symmetric", "Break handles", "Delete nodes", "Cut nodes"].map(label => <button type="button" className="pill" key={label} onClick={() => operation(label)}>{label}</button>)}</div>
-        <div className="vector-command-row">{["Align left", "Align center X", "Align right", "Align top", "Align center Y", "Align bottom", "Distribute X", "Distribute Y"].map(label => <button type="button" className="pill" key={label} onClick={() => operation(label)}>{label}</button>)}</div>
+        <div className="vector-command-row">{["Corner", "Smooth", "Symmetric", "Break handles", "Delete nodes", "Cut nodes"].map(label => <VectorAction key={label} label={label} iconOnly onClick={() => operation(label)} />)}</div>
+        <div className="vector-command-row">{["Align left", "Align center X", "Align right", "Align top", "Align center Y", "Align bottom", "Distribute X", "Distribute Y"].map(label => <VectorAction key={label} label={label} iconOnly onClick={() => operation(label)} />)}</div>
       </details>}
     </>}
     {children}

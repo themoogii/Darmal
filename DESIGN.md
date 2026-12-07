@@ -220,7 +220,17 @@ The ordinary letter playground remains compact; vector mode fills the remaining
 instrument space with a scrollable SVG canvas, a horizontal tool strip, and a
 contextual inspector. The inspector is collapsed initially on phones and can
 be toggled with Properties. Selected layers and tools use orange; control
-labels stay visible, focus uses carbon, and touch targets stay at least 44px.
+names remain accessible, focus uses carbon, and touch targets stay at least 44px.
+Vector controls use original SVG icons in the familiar Figma-style vocabulary:
+an arrow, node pointer, pen nib, bend curve, variable-width stroke, region
+builder, scissors, eraser, and lasso. The main tools/history/inspector buttons,
+Boolean operations, node types, alignment and stroke choices use compact icon
+buttons. Longer path and cleanup actions retain words beside their icons.
+Every icon button keeps its accessible name and a custom hover/focus/touch
+tooltip; tool hints also show keyboard shortcuts. Tooltips render above the
+scrolling panels and stay inside the viewport. `--vector-icon-size` is 20px;
+tooltip gap/inset are 8px and their stacking level is 200. The existing orange
+selected treatment, flat controls and 44px targets remain shared across devices.
 The desktop tool strip wraps when needed; phones scroll it horizontally. The
 canvas fits beside the inspector at 100%, with a neutral area outside the SVG
 document. Converted letter documents have at least 400 units of drawing height;
