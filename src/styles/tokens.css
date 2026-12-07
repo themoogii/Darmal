@@ -135,7 +135,8 @@
   --loader-fallback-duration: 4s;
 
   /* Discovery home page */
-  --t-home-hero: clamp(32px, 3vw, 40px);
+  --t-home-hero: clamp(48px, 6vw, 80px);
+  --t-home-intro: clamp(20px, 1.8vw, 24px);
   --t-home-signature: clamp(64px, 12vw, 176px);
   --font-home-signature: "Inter", var(--font-body);
   --home-title-weight-rest: 400;

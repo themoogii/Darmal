@@ -23,7 +23,7 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 .top nav .n { margin-left: var(--s1); font-variant-numeric: tabular-nums; }
 .top nav .n::before { content: "· "; }
 .home-hero { grid-template-columns: minmax(0, 1fr); gap: var(--s3); padding-block: var(--section-space); }
-.home-intro > p { max-width: var(--reading-width); font-size: var(--t-body); }
+.home-intro > p { max-width: var(--reading-width); font-size: var(--t-home-intro); }
 .home-library, .home-projects { padding-block: var(--section-space); }
 .home-font { padding: var(--s4); background: var(--surface); border: 0; border-radius: var(--radius); }
 .home-font-word { padding: 0; border: 0; border-radius: var(--radius-inset); }

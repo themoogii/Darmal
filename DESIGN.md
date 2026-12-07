@@ -73,7 +73,8 @@ icons. Text choices are standard compact buttons; there are no keycaps.
 
 Inter 400 is body text; 500 is headings and controls. Body and inputs are 16px,
 controls 14px, metadata 13px, leads 18px, small headings 22px, and page headings
-32px (28px on phones). The home title scales from 32–40px. Technical metadata
+32px (28px on phones). The home title scales from 48–80px, with a 20–24px supporting line
+(`--t-home-hero` and `--t-home-intro`). Technical metadata
 uses JetBrains Mono. Supporting text must remain readable rather than becoming
 a decorative label. Native font specimens keep their own family, real weight,
 features, language, joining, and fitted sizes. `--word-fit-max` caps fitted hero
