@@ -30,6 +30,10 @@ rebuilds the scene. Download SVG to save work; reloading discards transient edit
 Pointer moves coalesce to animation frames. Per-layer paint rendering is memoized.
 The canvas fits its available width at 100%; user zoom and panning affect the
 view matrix, never the stored coordinates. Anchor hit areas expand for touch.
+The white dotted SVG working surface is at least as large as the visible
+viewport at every zoom level. Its viewBox expands to cover available space
+without changing the document's stored/exported dimensions. Opening the
+inspector or resizing the window remeasures this surface automatically.
 Converted letter documents start with at least 400 units of drawing height;
 native (non-editor) SVG exports retain their original compact canvas size.
 
@@ -98,10 +102,12 @@ both anchor counts. Apply makes one undoable change; cancel leaves the scene int
 ## Properties, import and export
 
 The inspector contains layer selection/order, geometry, rotation, opacity,
-blend modes, multiple solid fills, stroke color/width/opacity, alignment, caps,
+multiple solid fills, stroke color/width/opacity, alignment, caps,
 joins, dashes, width samples, node operations, cleanup and canvas/guides. Multi-
 layer resizing/rotation uses the selection bounds. Colors use text and palette
 swatches; the properties panel opens separately on phones.
+Blend controls are omitted from the inspector; imported SVG compositing is
+still represented and preserved by the renderer and exporter.
 
 SVG import replaces the scene as one undoable action. Paths, relative commands,
 arcs, basic shapes, transform attributes, solid fills, strokes, opacity/blend

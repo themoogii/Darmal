@@ -61,10 +61,18 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
   const [strength, setStrength] = useState(1), [preview, setPreview] = useState(false), [radius, setRadius] = useState(8), [eraser, setEraser] = useState(16);
   const [guidePosition, setGuidePosition] = useState(100);
   const [fit, setFit] = useState(1);
+  const [viewport, setViewport] = useState({width: 0, height: 0});
   const scale = zoomScale * fit;
+  // Zoom changes the artwork scale, not how much of the workspace is usable.
+  // Keep an SVG coordinate for every visible pixel, even beyond the document.
+  const surface = {width: Math.max(scene.width, viewport.width / scale), height: Math.max(scene.height, viewport.height / scale)};
   useLayoutEffect(() => {
     const el = scroll.current;if (!el) return;
-    const update = () => {if (el.clientWidth) setFit(Math.min(1, el.clientWidth / scene.width));};
+    const update = () => {
+      if (!el.clientWidth || !el.clientHeight) return;
+      setFit(Math.min(1, el.clientWidth / scene.width));
+      setViewport(previous => previous.width === el.clientWidth && previous.height === el.clientHeight ? previous : {width: el.clientWidth, height: el.clientHeight});
+    };
     const observer = new ResizeObserver(update);observer.observe(el);update();return () => observer.disconnect();
   }, [scene.width]);
   const importInput = useRef<HTMLInputElement>(null);
@@ -331,7 +339,8 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
     </div>
     <div className="vector-workspace">
       <div className="vector-canvas-scroll" ref={scroll}>
-      <svg ref={svg} className="vector-board" data-tool={tool} viewBox={`0 0 ${scene.width} ${scene.height}`} width={scene.width * scale} height={scene.height * scale}
+      <svg ref={svg} className="vector-board" data-tool={tool} data-document-width={scene.width} data-document-height={scene.height}
+        viewBox={`0 0 ${surface.width} ${surface.height}`} width={surface.width * scale} height={surface.height * scale}
         style={{"--vector-scale": scale} as CSSProperties} role="group" aria-label="Vector editing canvas" aria-describedby={`${id}-hint`} tabIndex={0}
         onPointerDown={down} onPointerMove={queueMove} onPointerUp={() => up()} onPointerCancel={() => up(true)} onLostPointerCapture={() => up()}
         onDoubleClick={e => safe(() => {if (tool !== "nodes") {onTool("nodes");return;}const hit = hitSegment(local(e));if (hit) {setSelection([hit.glyph]);commit({...scene, glyphs: scene.glyphs.map((g, i) => i === hit.glyph ? addNode(g, hit.hit) : g)});}})}

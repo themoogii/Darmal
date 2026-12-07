@@ -18,7 +18,8 @@ async function open(width = 1440, height = 1000) {
 async function load(page: Page, content: string) {
   await page.locator('input[aria-label="Import SVG file"]').setInputFiles({name: "vectors.svg", mimeType: "image/svg+xml", buffer: Buffer.from(content)});
   await page.getByText(/Imported \d+ vector layers\./).waitFor();
-  assert.equal(await page.locator(".vector-board").getAttribute("viewBox"), "0 0 600 400");
+  assert.equal(await page.locator(".vector-board").getAttribute("data-document-width"), "600");
+  assert.equal(await page.locator(".vector-board").getAttribute("data-document-height"), "400");
 }
 async function world(page: Page, x: number, y: number) {
   return page.locator(".vector-board").evaluate((el, p) => {const at = new DOMPoint(p.x, p.y).matrixTransform((el as SVGSVGElement).getScreenCTM()!);return {x: at.x, y: at.y};}, {x, y});
@@ -192,4 +193,33 @@ test("touch dragging edits an anchor and records one undoable gesture", async ()
     assert.notEqual(await path.getAttribute('d'), original);assert.match((await path.getAttribute('d'))!, /[ML]56 56/);
     await page.getByRole('button', {name: 'Undo', exact: true}).click();assert.equal(await path.getAttribute('d'), original);
   } finally {await context.close();}
+});
+
+test("drawing surface fills the viewport at every zoom without Blend controls or geometry changes", async () => {
+  const {page, errors} = await open();
+  try {
+    await load(page, BOXES);
+    const original = await page.locator('.vector-hit').evaluateAll(paths => paths.map(p => p.getAttribute('d')));
+    assert.equal(await page.getByRole('group', {name: 'Blend', exact: true}).count(), 0);
+    for (const width of [1440, 390]) {
+      await page.setViewportSize({width, height: 1000});
+      for (const level of ['Home', 'End'] as const) {
+        const zoom = page.getByRole('slider', {name: 'Томруулах', exact: true});await zoom.focus();await zoom.press(level);
+        for (let toggle = 0; toggle < 2; toggle++) {
+          await page.getByRole('button', {name: 'Properties', exact: true}).click();
+          await page.waitForFunction(() => {
+            const scroll = document.querySelector('.vector-canvas-scroll')!, canvas = scroll.querySelector('svg')!;
+            const bounds = canvas.getBoundingClientRect();
+            return bounds.width + 1 >= scroll.clientWidth && bounds.height + 1 >= scroll.clientHeight;
+          });
+          const canvas = page.locator('.vector-board');
+          assert.equal(await canvas.getAttribute('data-document-width'), '600');
+          assert.equal(await canvas.getAttribute('data-document-height'), '400');
+          assert.deepEqual(await page.locator('.vector-hit').evaluateAll(paths => paths.map(p => p.getAttribute('d'))), original);
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+        }
+      }
+    }
+    assert.deepEqual(errors, []);
+  } finally {await page.close();}
 });

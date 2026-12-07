@@ -213,7 +213,7 @@
 .vector-editor button:disabled { opacity: .5; cursor: default; }
 .vector-shortcut { color: inherit; opacity: .65; margin-left: var(--s2); font: 400 var(--t-small)/1 var(--font-technical); }
 .vector-workspace { display: flex; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
-.vector-canvas-scroll { flex: 1; min-width: 0; min-height: var(--vector-canvas-min-height); overflow: auto; background: var(--bg); overscroll-behavior: contain; }
+.vector-canvas-scroll { flex: 1; min-width: 0; min-height: var(--vector-canvas-min-height); overflow: auto; background: var(--surface); overscroll-behavior: contain; }
 .vector-properties { flex: 0 0 var(--vector-panel-width); width: var(--vector-panel-width); min-width: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: var(--ink-muted) var(--paper); scrollbar-gutter: stable; padding: var(--s3); background: var(--paper); border-left: var(--line-w) solid var(--line-soft); font-size: var(--t-control); }
 .vector-properties details { margin-bottom: var(--s3); }
 .vector-properties summary { min-height: var(--control-h); display: flex; align-items: center; font-weight: 500; cursor: pointer; border-bottom: var(--line-w) solid var(--line-soft); }

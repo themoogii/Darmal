@@ -43,7 +43,6 @@ export function VectorProperties({scene, indices, nodes, patchStyle, setBox, set
         <div className="vector-field-grid">{(["x", "y", "width", "height"] as const).map(key => <VectorNumber key={key} label={key.toUpperCase()} value={box[key]} min={key === "width" || key === "height" ? .01 : undefined} onChange={n => setBox({...box, [key]: n})} />)}
           <VectorNumber label="Rotation °" value={glyph.rotation ?? 0} onChange={setRotation} />
           <VectorNumber label="Opacity %" value={style.opacity * 100} min={0} max={100} onChange={n => patchStyle(s => ({...s, opacity: n / 100}), true)} /></div>
-        <VectorChoices label="Blend" value={style.blend} choices={["normal", "multiply", "screen", "overlay", "darken", "lighten", "difference", "exclusion"]} onChange={blend => patchStyle(s => ({...s, blend}), true)} />
       </details>
       <details open><summary>Fills</summary>{style.fills.map((fill, i) => <div className="vector-fill" key={i}>
         <ColorField label={`Fill ${i + 1}`} value={fill.color} onChange={color => patchStyle(s => ({...s, fills: s.fills.map((f, j) => j === i ? {...f, color} : f)}))} />

@@ -232,8 +232,11 @@ scrolling panels and stay inside the viewport. `--vector-icon-size` is 20px;
 tooltip gap/inset are 8px and their stacking level is 200. The existing orange
 selected treatment, flat controls and 44px targets remain shared across devices.
 The desktop tool strip wraps when needed; phones scroll it horizontally. The
-canvas fits beside the inspector at 100%, with a neutral area outside the SVG
-document. Converted letter documents have at least 400 units of drawing height;
+canvas fits beside the inspector at 100%. Its white dotted working surface
+always covers the full canvas viewport, including at 50% zoom and when the
+inspector opens or closes. The visible SVG viewBox can extend beyond the
+document; zoom changes artwork scale without shrinking the working surface or
+changing export dimensions. Converted letter documents have at least 400 units of drawing height;
 the native playground and its original SVG canvas remain content-sized.
 
 Pen, Move, Nodes, Bend, Width, Shape builder, Cut, Eraser, and Lasso all operate
@@ -246,9 +249,10 @@ offsets, and straight-corner rounding. Simplification has an adjustable error
 tolerance and a non-destructive preview with original/resulting node counts.
 
 The inspector includes layer order, multiple fills, stroke width/opacity,
-alignment, caps/joins, dash patterns, variable width samples, opacity/blending,
+alignment, caps/joins, dash patterns, variable width samples, opacity,
 position/dimensions, rotation, canvas size, and custom guides. Fill colors use
 text entry and shared-palette swatches. No native color dialog is introduced.
+The inspector omits Blend controls to keep the property list focused.
 The canvas uses a shared grid and lightweight anchor/handle overlays; neither
 is included in the exported SVG. Editor layout tokens are
 `--vector-panel-width` (304px), `--vector-panel-phone-height` (224px),
