@@ -1,0 +1,94 @@
+import {after, before, test} from "node:test";
+import assert from "node:assert/strict";
+import {chromium, type Browser, type Page} from "playwright";
+const ORIGIN = "https://aaf7cf17.dev.sea.maestroliving.app";
+let browser: Browser;
+before(async () => {browser = await chromium.launch({headless: true});});
+after(async () => {await browser?.close();});
+async function open(width = 1440) {
+  const page = await browser.newPage({viewport: {width, height: 1000}});
+  await page.addInitScript('window.__name = fn => fn');
+  const errors: string[] = [];page.on('pageerror', error => errors.push(error.message));
+  await page.goto(`${ORIGIN}/try?font=pt-sans&ug=Тест&cmp=inter,pt-sans&tnum=on`);
+  await page.getByRole('option', {name: 'PT Sans', exact: true}).waitFor();
+  return {page, errors, wheel: page.getByRole('listbox', {name: 'Фонт сонгох', exact: true})};
+}
+async function selected(page: Page, name: string) {
+  await page.waitForFunction(label => document.querySelector('.option-wheel-item[aria-selected="true"]')?.textContent === label, name);
+  await page.waitForFunction(() => document.querySelector('.option-wheel')?.getAttribute('data-running') === 'false');
+  const active = await page.locator('.option-wheel').getAttribute('aria-activedescendant');
+  assert.equal(await page.locator(`[id="${active}"]`).innerText(), name);
+}
+
+test('keyboard selection, boundaries and typeahead change the real font while keeping specimen context', async () => {
+  const {page, wheel, errors} = await open();
+  try {
+    await wheel.focus();await page.keyboard.press('ArrowDown');await selected(page, 'PT Serif');
+    assert.equal(new URL(page.url()).searchParams.get('font'), 'pt-serif');
+    assert.match(await page.locator('.tester-page > .word').evaluate(el => getComputedStyle(el).fontFamily), /PT Serif/);
+    assert.equal(await page.locator('#ug').inputValue(), 'Тест');
+    assert.equal(new URL(page.url()).searchParams.get('cmp'), 'inter,pt-sans');
+    assert.equal(new URL(page.url()).searchParams.get('tnum'), 'on');
+    await page.keyboard.press('Home');await selected(page, 'Inter');
+    await page.keyboard.press('ArrowUp');await selected(page, 'Inter');
+    await page.keyboard.press('End');await selected(page, 'PT Mono');
+    await page.keyboard.press('ArrowDown');await selected(page, 'PT Mono');
+    await page.keyboard.type('Noto');await selected(page, 'Noto Sans');
+    assert.deepEqual(errors, []);
+  } finally {await page.close();}
+});
+
+test('click and scroll select catalogue names; each scroll gesture is one Back step and survives reload', async () => {
+  const {page, wheel, errors} = await open();
+  try {
+    await selected(page, 'PT Sans');await page.getByRole('option', {name: 'PT Serif', exact: true}).click();await selected(page, 'PT Serif');
+    await wheel.hover();await page.mouse.wheel(0, 50);await selected(page, 'Noto Serif');
+    assert.equal(new URL(page.url()).searchParams.get('font'), 'noto-serif');
+    await page.goBack();await selected(page, 'PT Serif');
+    await page.reload();await selected(page, 'PT Serif');
+    assert.equal(await page.locator('#ug').inputValue(), 'Тест');
+    assert.deepEqual(errors, []);
+  } finally {await page.close();}
+});
+
+test('phone touch drag changes the font and the curved wheel remains within the page', async () => {
+  const context = await browser.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
+  const page = await context.newPage();
+  try {
+    await page.goto(`${ORIGIN}/try?font=pt-sans`);await selected(page, 'PT Sans');
+    const wheel = page.getByRole('listbox', {name: 'Фонт сонгох', exact: true});
+    await wheel.scrollIntoViewIfNeeded();const box = (await wheel.boundingBox())!, x = box.x + box.width / 2, y = box.y + box.height / 2;
+    const client = await context.newCDPSession(page);
+    await client.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y, id: 1}]});
+    await client.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x, y: y - 44, id: 1}]});
+    await client.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});await selected(page, 'PT Serif');
+    assert.equal(new URL(page.url()).searchParams.get('font'), 'pt-serif');
+    for (const width of [390, 320]) {
+      await page.setViewportSize({width, height: 844});
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+      assert.ok((await page.locator('.option-wheel-item[aria-selected=true]').boundingBox())!.height >= 44);
+    }
+  } finally {await context.close();}
+});
+
+test('reduced motion and forced colors retain accessible selection without animation or blur', async () => {
+  const {page, wheel} = await open(390);
+  try {
+    await page.emulateMedia({reducedMotion: 'reduce', forcedColors: 'active'});
+    await wheel.focus();await page.keyboard.press('ArrowDown');await selected(page, 'PT Serif');
+    const style = await page.locator('.option-wheel-item[aria-selected=true]').evaluate(el => ({filter: getComputedStyle(el).filter, opacity: getComputedStyle(el).opacity}));
+    assert.deepEqual(style, {filter: 'none', opacity: '1'});
+    const transform = await page.locator('.option-wheel-item[aria-selected=true]').getAttribute('style');
+    await page.waitForTimeout(100);assert.equal(await page.locator('.option-wheel-item[aria-selected=true]').getAttribute('style'), transform);
+  } finally {await page.close();}
+});
+
+test('unknown family can be recovered by selecting a real wheel option', async () => {
+  const {page, wheel, errors} = await open();
+  try {
+    await page.goto(`${ORIGIN}/try?font=not-in-catalogue`);await page.getByRole('option', {name: 'Inter', exact: true}).waitFor();
+    assert.equal(await page.locator('.option-wheel-item[aria-selected=true]').count(), 0);
+    await wheel.focus();await page.keyboard.press('Home');await selected(page, 'Inter');
+    await page.locator('.tester-page > .word').waitFor();assert.deepEqual(errors, []);
+  } finally {await page.close();}
+});

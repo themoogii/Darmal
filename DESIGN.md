@@ -116,7 +116,7 @@ semantics as well as color. Forced-color and reduced-motion support remain.
   have breathing room above and below. Repeated coverage text is omitted;
   concise capability marks retain full accessible descriptions. Free fonts omit
   the repeated price label in catalogue rows; paid fonts retain their price.
-- **Tester:** heading, selected family, named layout choices, text editor,
+- **Tester:** heading, a curved font option wheel, named layout choices, text editor,
   then the native preview. Word, headline, paragraph, poster, and number layouts
   retain their independent editable text. Language and OpenType controls are
   disclosed below the preview. Glyph support has a 50–200% zoom slider with a
@@ -266,6 +266,29 @@ SVG import replaces the scene as one undoable edit, reset restores the source,
 and up to 200 undo entries remain while mounted. SVG exports contain paths
 without text/font dependencies or editor overlays. Paper.js and Clipper load
 only for editing. Bubble wrap does not initialize the geometry engine.
+
+## Curved font selection
+
+Try uses the supplied OptionWheel geometry for real catalogue family names:
+curved positions, rotation, distance blur/fade, and exponential settling.
+The active family comes from the existing `font` URL parameter. Click, touch
+drag, wheel scrolling, arrows, Home/End, PageUp/Down and name typeahead select
+a family without changing text, comparison choices or specimen settings.
+The former Previous/Next buttons are replaced by the wheel.
+
+Wheel/drag positions are transient until release or the short scroll-idle snap;
+one settled selection creates one history entry. Refresh and Back synchronize
+the wheel with the URL. Empty lists and unknown selected families remain safe.
+The wheel is a labeled listbox with selected options and active-descendant
+focus. Reduced motion settles directly; forced colors remove blur/fading.
+Animation frames stop at rest, on hidden pages, and on unmount. No remote
+sound file or separate sound preference is introduced.
+
+Geometry uses `--option-wheel-*` tokens: height 224px (200px on phones),
+font size 24–32px, inset 32px (24px on phones), spacing 1.4, curve 1,
+tilt 6 degrees, blur 1px per row, fade .22, minimum opacity .1, smoothing
+200ms. Rows retain at least 44px height. Paper and orange text emphasis
+use the shared palette; the wheel is not a dark theme panel.
 
 ## CSS ownership
 

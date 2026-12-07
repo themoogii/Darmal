@@ -1,7 +1,7 @@
 import {CompareToggle} from "../components/CompareToggle";
 import {LoadingState} from "../components/LoadingState";
 import {RealSpecimen, SampleLayoutPicker, SampleTextEditor} from "../components/RealSpecimen";
-import {useEffect} from "react";
+import OptionWheel from "../components/OptionWheel";
 import {Link} from "@tanstack/react-router";
 import {ProximityTitle} from "../components/ProximityTitle";
 import {SpecimenControls, FontSpecimen, GlyphInspector, CapabilityBadges} from "../components/SpecimenTools";
@@ -22,28 +22,14 @@ export default function TesterPage({s, onChange: set}: {
   const word = shownWord(typed);
   const picks = comparisonPicks({cmp: s.cmp});
   const state = {...s, font: font?.slug ?? s.font};
-  const step = (offset: number) => {
-    if (fonts.length && index >= 0) set({font: fonts[(index + offset + fonts.length) % fonts.length].slug});
-  };
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      const target = e.target as HTMLElement | null;
-      if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey || target?.closest("input, textarea, button, a, [contenteditable]")) return;
-      if (e.key === "ArrowLeft" || e.key === "ArrowRight") {e.preventDefault(); step(e.key === "ArrowLeft" ? -1 : 1);}
-    };
-    document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
-  });
 
   return <>
       <section className="wrap hero tester-page" id="turshih">
         <ProximityTitle as="h2" className="h2 explorer-title">Үгээр турших</ProximityTitle>
-        <div className="tester-selection">
-          <h2>{font?.name ?? "Фонт сонгох"}</h2>
-          <div className="card-actions">
-            <button className="setting-choice" type="button" disabled={!font || fonts.length < 2} onClick={() => step(-1)}>← Өмнөх</button>
-            <button className="setting-choice" type="button" disabled={!font || fonts.length < 2} onClick={() => step(1)}>Дараагийн →</button>
-          </div>
+        <div className="tester-selection tester-font-wheel">
+          <h2 className="sr">{font?.name ?? "Фонт сонгох"}</h2>
+          <OptionWheel items={fonts.map(font => font.name)} selectedIndex={index}
+            onChange={index => set({font: fonts[index].slug})} />
         </div>
         {loading && <LoadingState label="Фонтыг ачаалж байна…" />}
         {failed && <div className="state" role="alert"><p>Фонт ачаалагдсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}

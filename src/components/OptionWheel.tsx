@@ -1,0 +1,178 @@
+import {useCallback, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent} from "react";
+
+/** Curved option wheel adapted from the supplied component. Selection is controlled
+ * by the URL owner; only the in-progress wheel/drag position is transient. */
+export default function OptionWheel({items, selectedIndex, onChange, label = "Фонт сонгох"}: {
+  items: string[]; selectedIndex: number; onChange: (index: number, item: string) => void; label?: string;
+}) {
+  const itemsKey = items.join("\u0000");
+  const id = useId(), root = useRef<HTMLDivElement>(null), options = useRef<(HTMLDivElement | null)[]>([]);
+  const position = useRef(Math.max(0, selectedIndex)), target = useRef(Math.max(0, selectedIndex));
+  const frame = useRef<number | null>(null), last = useRef(0), timer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const drag = useRef<{y: number; start: number; pointer: number} | null>(null), moved = useRef(false);
+  const [dragging, setDragging] = useState(false);
+  const search = useRef({text: "", at: 0});
+  const props = useRef({items, selectedIndex, onChange});props.current = {items, selectedIndex, onChange};
+  const hasOptions = useRef(false);
+  const notified = useRef(selectedIndex), reduced = useRef(false), forced = useRef(false), alive = useRef(false);
+  const config = useRef({row: 44, curve: 1, tilt: 6, blur: 1, fade: .22, opacity: .1, smoothing: 200});
+
+  const paint = useCallback(() => {
+    const cfg = config.current, tiltRad = cfg.tilt * Math.PI / 180;
+    const radius = tiltRad > .0005 ? cfg.row / tiltRad : 0;
+    options.current.forEach((el, index) => {
+      if (!el) return;
+      const d = index - position.current, distance = Math.abs(d);
+      let x = 0, y = d * cfg.row, rotation = 0;
+      if (radius > 0) {
+        const angle = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, d * tiltRad));
+        y = radius * Math.sin(angle);x = -radius * (1 - Math.cos(angle)) * cfg.curve;rotation = angle * 180 / Math.PI;
+      }
+      el.style.transform = `translate(${x.toFixed(2)}px, calc(${y.toFixed(2)}px - 50%)) rotate(${rotation.toFixed(3)}deg)`;
+      el.style.opacity = forced.current ? "1" : String(Math.max(cfg.opacity, 1 - distance * cfg.fade));
+      el.style.filter = forced.current || !cfg.blur ? "none" : `blur(${(distance * cfg.blur).toFixed(2)}px)`;
+      el.style.setProperty("--ow-p", Math.max(0, 1 - Math.min(distance, 1)).toFixed(4));
+    });
+  }, []);
+  const stop = useCallback(() => {
+    if (frame.current !== null) cancelAnimationFrame(frame.current);
+    frame.current = null;
+    if (root.current) root.current.dataset.running = "false";
+  }, []);
+  const animate = useCallback(function run(now: number) {
+    frame.current = null;
+    if (!alive.current || document.hidden) return;
+    const dt = Math.min((now - last.current) / 1000, .05);last.current = now;
+    const k = 1 - Math.exp(-dt / (Math.max(config.current.smoothing, 1) / 1000));
+    const next = position.current + (target.current - position.current) * k;
+    const settled = reduced.current || Math.abs(target.current - next) < .001;
+    position.current = settled ? target.current : next;paint();
+    if (!settled) frame.current = requestAnimationFrame(run);
+    else if (root.current) root.current.dataset.running = "false";
+  }, [paint]);
+  const start = useCallback(() => {
+    stop();
+    if (!alive.current) return;
+    if (reduced.current || document.hidden) {position.current = target.current;paint();return;}
+    last.current = performance.now();
+    if (root.current) root.current.dataset.running = "true";
+    frame.current = requestAnimationFrame(animate);
+  }, [animate, paint, stop]);
+  const clearTimer = useCallback(() => {if (timer.current !== null) clearTimeout(timer.current);timer.current = null;}, []);
+  const applyTarget = useCallback((value: number, snap: boolean) => {
+    const current = props.current;
+    if (!current.items.length) return;
+    const clamped = Math.max(0, Math.min(value, current.items.length - 1));
+    target.current = snap ? Math.round(clamped) : clamped;
+    if (snap && target.current !== notified.current) {
+      notified.current = target.current;
+      current.onChange(target.current, current.items[target.current]);
+    }
+    start();
+  }, [start]);
+
+  // Read geometry from shared design tokens, including changes across breakpoints.
+  useLayoutEffect(() => {
+    const el = root.current;if (!el) return;
+    alive.current = true;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)"), colors = matchMedia("(forced-colors: active)");
+    const measure = () => {
+      const style = getComputedStyle(el), n = (name: string) => parseFloat(style.getPropertyValue(name));
+      config.current = {row: Math.max(n("--control-h"), parseFloat(style.fontSize) * n("--option-wheel-spacing")),
+        curve: n("--option-wheel-curve"), tilt: n("--option-wheel-tilt"), blur: n("--option-wheel-blur"),
+        fade: n("--option-wheel-fade"), opacity: n("--option-wheel-min-opacity"), smoothing: n("--option-wheel-smoothing")};
+      reduced.current = reduce.matches;forced.current = colors.matches;
+      if (reduced.current) {stop();position.current = target.current;}
+      paint();
+    };
+    const visibility = () => {
+      if (!document.hidden) return;
+      stop();clearTimer();drag.current = null;setDragging(false);
+      position.current = target.current = Math.max(0, props.current.selectedIndex);paint();
+    };
+    const observer = new ResizeObserver(measure);observer.observe(el);measure();
+    reduce.addEventListener("change", measure);colors.addEventListener("change", measure);
+    document.addEventListener("visibilitychange", visibility);
+    return () => {
+      alive.current = false;stop();clearTimer();observer.disconnect();
+      reduce.removeEventListener("change", measure);colors.removeEventListener("change", measure);
+      document.removeEventListener("visibilitychange", visibility);
+    };
+  }, [clearTimer, paint, stop]);
+
+  // Refresh/Back/font-list changes move the wheel to the actual URL selection.
+  useLayoutEffect(() => {
+    clearTimer();drag.current = null;setDragging(false);notified.current = selectedIndex;
+    target.current = Math.max(0, Math.min(selectedIndex, items.length - 1));
+    if (!hasOptions.current || items.length < 2 || selectedIndex < 0) position.current = target.current;
+    hasOptions.current = items.length > 0;
+    paint();start();
+  }, [selectedIndex, itemsKey, items.length, clearTimer, paint, start]);
+
+  useLayoutEffect(() => {
+    const el = root.current;if (!el) return;
+    const wheel = (event: WheelEvent) => {
+      if (event.ctrlKey || event.metaKey || !event.deltaY || props.current.items.length < 2) return;
+      const delta = event.deltaY * (event.deltaMode === 1 ? config.current.row : event.deltaMode === 2 ? el.clientHeight : 1);
+      const next = Math.max(0, Math.min(target.current + Math.max(-1, Math.min(1, delta / config.current.row)), props.current.items.length - 1));
+      if (next === target.current) return; // Let the page scroll at either end.
+      event.preventDefault();applyTarget(next, false);clearTimer();
+      timer.current = setTimeout(() => {timer.current = null;applyTarget(target.current, true);}, 140);
+    };
+    el.addEventListener("wheel", wheel, {passive: false});
+    return () => el.removeEventListener("wheel", wheel);
+  }, [applyTarget, clearTimer]);
+
+  const end = (event: PointerEvent<HTMLDivElement>, cancel = false) => {
+    const held = drag.current;if (!held || held.pointer !== event.pointerId) return;
+    drag.current = null;setDragging(false);
+    if (cancel) {target.current = Math.max(0, props.current.selectedIndex);start();}
+    else if (moved.current) applyTarget(target.current, true);
+    else {
+      const item = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>("[data-wheel-index]");
+      if (item && root.current?.contains(item)) applyTarget(Number(item.dataset.wheelIndex), true);
+    }
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+  };
+  const keyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if (event.ctrlKey || event.metaKey || event.altKey || !items.length) return;
+    const current = Math.round(target.current);
+    const next = event.key === "Home" ? 0 : event.key === "End" ? items.length - 1
+      : ["ArrowUp", "ArrowLeft"].includes(event.key) ? current - 1
+      : ["ArrowDown", "ArrowRight"].includes(event.key) ? current + 1
+      : event.key === "PageUp" ? current - 5 : event.key === "PageDown" ? current + 5
+      : ["Enter", " "].includes(event.key) ? current : undefined;
+    if (next !== undefined) {event.preventDefault();clearTimer();applyTarget(next, true);return;}
+    if (event.key.length === 1) {
+      const now = performance.now(), letter = event.key.toLocaleLowerCase();
+      const previous = now - search.current.at < 700 ? search.current.text : "";
+      const repeat = previous === letter;
+      const text = repeat ? letter : previous + letter;search.current = {text, at: now};
+      const from = previous && !repeat ? Math.max(0, selectedIndex) : Math.max(-1, selectedIndex) + 1;
+      const match = Array.from({length: items.length}, (_, i) => (from + i) % items.length)
+        .find(i => items[i].toLocaleLowerCase().startsWith(text));
+      if (match !== undefined) {event.preventDefault();clearTimer();applyTarget(match, true);}
+    }
+  };
+
+  return <div className="font-wheel-control">
+    <div className="font-wheel-label"><span id={`${id}-label`}>{label}</span><span id={`${id}-hint`}>Гүйлгэх · Чирэх · ↑ ↓</span></div>
+    <div ref={root} className="option-wheel" role="listbox" aria-labelledby={`${id}-label`} aria-describedby={`${id}-hint`}
+      aria-orientation="vertical" aria-activedescendant={selectedIndex >= 0 && selectedIndex < items.length ? `${id}-${selectedIndex}` : undefined}
+      aria-disabled={!items.length} tabIndex={items.length ? 0 : -1} data-dragging={dragging} onKeyDown={keyDown}
+      onPointerDown={event => {
+        if (event.button !== 0 || !event.isPrimary || items.length < 2) return;
+        clearTimer();root.current?.focus({preventScroll: true});moved.current = false;
+        drag.current = {y: event.clientY, start: target.current, pointer: event.pointerId};setDragging(true);
+        event.currentTarget.setPointerCapture(event.pointerId);
+      }} onPointerMove={event => {
+        const held = drag.current;if (!held || held.pointer !== event.pointerId) return;
+        const dy = event.clientY - held.y;if (Math.abs(dy) > 4) moved.current = true;
+        if (moved.current) applyTarget(held.start - dy / config.current.row, false);
+      }} onPointerUp={event => end(event)} onPointerCancel={event => end(event, true)} onLostPointerCapture={event => end(event, true)}>
+      {items.map((item, index) => <div key={`${item}-${index}`} id={`${id}-${index}`} role="option" aria-selected={index === selectedIndex}
+        data-wheel-index={index} className="option-wheel-item" ref={el => {options.current[index] = el;}}
+        onClick={() => {if (!moved.current) {clearTimer();applyTarget(index, true);}}}>{item}</div>)}
+    </div>
+  </div>;
+}

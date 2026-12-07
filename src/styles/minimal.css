@@ -308,3 +308,18 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
   .font-fix-controls { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s2); }
   .font-fix-controls > .type { grid-column: 1 / -1; }
 }
+
+
+/* Owner-supplied curved option wheel, adapted for controlled font selection. */
+.tester-selection.tester-font-wheel { display: block; padding: var(--s3); background: var(--paper); color: var(--ink); }
+.font-wheel-control { min-width: 0; }
+.font-wheel-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); font-size: var(--t-small); color: var(--ink-muted); padding-inline: var(--s2); }
+.option-wheel { position: relative; width: 100%; height: var(--option-wheel-height); overflow: hidden; user-select: none; -webkit-user-select: none; touch-action: pan-x; cursor: grab; font-size: var(--option-wheel-font-size); border-radius: var(--radius-inset); }
+.option-wheel[data-dragging="true"] { cursor: grabbing; }
+.option-wheel-item { position: absolute; top: 50%; left: var(--option-wheel-inset); transform-origin: left center; max-width: calc(100% - var(--option-wheel-inset) * 2); min-height: var(--control-h); display: flex; align-items: center; padding-block: var(--s1); line-height: 1.2; font-weight: 400; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; color: color-mix(in srgb, var(--accent-text) calc(var(--ow-p, 0) * 100%), var(--ink-muted)); }
+.option-wheel-item[aria-selected="true"] { font-weight: 500; }
+.option-wheel:focus-visible { outline: calc(var(--line-w) * 2) solid var(--focus); outline-offset: var(--s1); }
+@media (forced-colors: active) {
+  .option-wheel-item { color: CanvasText; }
+  .option-wheel-item[aria-selected="true"] { color: Highlight; text-decoration: underline; }
+}
