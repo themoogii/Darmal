@@ -105,7 +105,7 @@ export default function LibraryPage({s, onChange: set}: {
                   </div>
                 </div>
                 <div className="library-card-end">
-                  <span className="price">{money(font.price)}</span>
+                  {font.price > 0 && <span className="price">{money(font.price)}</span>}
                   <div className="card-actions">
                     <Link className="pill solid" to="/try" search={{...s, font: font.slug, mode: undefined}} aria-label={`${font.name} турших`}>Турших ↗</Link>
                     <CompareToggle name={font.name} selected={picks.includes(font.slug)}

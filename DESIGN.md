@@ -114,7 +114,8 @@ semantics as well as color. Forced-color and reduced-motion support remain.
   Empty categories start collapsed. Default list rows align family/credits,
   native specimen, and actions. Grid mode uses aligned specimen cards. Previews
   have breathing room above and below. Repeated coverage text is omitted;
-  concise capability marks retain full accessible descriptions.
+  concise capability marks retain full accessible descriptions. Free fonts omit
+  the repeated price label in catalogue rows; paid fonts retain their price.
 - **Tester:** heading, selected family, named layout choices, text editor,
   then the native preview. Word, headline, paragraph, poster, and number layouts
   retain their independent editable text. Language and OpenType controls are
