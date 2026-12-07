@@ -80,6 +80,8 @@
   --support-mark-size: 20px;
   --support-check-size: 16px;
   --support-present-ink: #15803D;
+  --support-cross-size: 16px;
+  --support-missing-ink: #B91C1C;
   --interaction-duration: 120ms;
   --status-size: 8px;
   --radius-round: 50%;
