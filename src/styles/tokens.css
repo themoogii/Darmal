@@ -235,6 +235,11 @@
   --relax-font-width: 200px;
   --relax-font-list-height: 288px;
   --vector-node-radius: 4px;
+  --vector-panel-width: 304px;
+  --vector-panel-phone-height: 224px;
+  --vector-canvas-min-height: 160px;
+  --vector-field-min-width: 88px;
+  --vector-overlay-opacity: .2;
   /* Owner-supplied clear bubble-wrap material, from xevrion/ui-lab. */
   --bubble-sheet-max: 440px;
   --bubble-target-size: 56px;

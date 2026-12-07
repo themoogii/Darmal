@@ -1,9 +1,11 @@
-import {useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent} from "react";
+import {lazy, Suspense, useEffect, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent} from "react";
 import {interactionAudio} from "../lib/interaction-audio";
 import {letterOutlines} from "../server/letter-outlines";
-import {vectorScene, snapshotLetters} from "../lib/play-svg";
-import {sceneSvg, type VectorScene} from "../lib/vector-editor";
-import {VectorBoard, type VectorActions} from "./VectorBoard";
+import {vectorScene, snapshotLetters} from "../lib/play-vector-scene";
+import type {VectorScene} from "../lib/vector-editor";
+import type {VectorActions} from "./VectorBoard";
+const VectorBoard = lazy(() => import("./VectorBoard").then(module => ({default: module.VectorBoard})));
+import type {VectorTool} from "../lib/vector-engine";
 
 type Body = {x: number; y: number; homeX: number; homeY: number; restX: number; restY: number; vx: number; vy: number};
 type Actions = {scatter: () => void; reset: () => void; poke: (index: number, key?: string) => void;
@@ -15,7 +17,7 @@ const clamp = (value: number, low: number, high: number) => Math.max(low, Math.m
 /** Transient spring positions stay outside React; the chosen word lives in the URL. */
 export function LetterPlayground({text, fontFamily, weight, fontId, fontSlug, zoom = 100, active = true, vector = false, vectorTool = "move", onVector, onVectorTool}: {
   text: string; fontFamily: string; weight: number; fontId: number; fontSlug: string; zoom?: number;
-  active?: boolean; vector?: boolean; vectorTool?: "move" | "nodes"; onVector: (enabled: boolean) => void; onVectorTool: (tool: "move" | "nodes") => void;
+  active?: boolean; vector?: boolean; vectorTool?: VectorTool; onVector: (enabled: boolean) => void; onVectorTool: (tool: VectorTool) => void;
 }) {
   const stage = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
@@ -51,7 +53,12 @@ export function LetterPlayground({text, fontFamily, weight, fontId, fontSlug, zo
     let alive = true;
     setConverting(true);setExportNotice(null);
     const timer = window.setTimeout(() => {
-      void loadScene().then(scene => {if (alive) setDraft({key: sceneKey, zoom, initial: scene, scene});})
+      void loadScene().then(scene => {
+        // A drawing document needs room beyond the native letter rows. Native
+        // SVG exports still use the compact snapshot when vector mode is off.
+        const document = {...scene, height: Math.max(400, scene.height)};
+        if (alive) setDraft({key: sceneKey, zoom, initial: document, scene: document});
+      })
         .catch(error => {if (alive) {setExportNotice({error: true, text: error instanceof Error ? error.message : "Вектор үүсгэж чадсангүй."});onVector(false);}})
         .finally(() => {if (alive) setConverting(false);});
     }, 200);
@@ -62,6 +69,7 @@ export function LetterPlayground({text, fontFamily, weight, fontId, fontSlug, zo
     setExporting(true);setExportNotice(null);
     try {
       const scene = ready ? draft.scene : await loadScene();
+      const {sceneSvg} = await import("../lib/vector-editor");
       const svg = sceneSvg(scene, text);
       const url = URL.createObjectURL(new Blob([svg], {type: "image/svg+xml;charset=utf-8"}));
       const link = document.createElement("a");link.href = url;link.download = `darmal-${fontSlug}.svg`;link.hidden = true;
@@ -222,10 +230,10 @@ export function LetterPlayground({text, fontFamily, weight, fontId, fontSlug, zo
           if (event.key === "Escape") {event.preventDefault(); actions.current.reset();}
         }}>{letter}</button>)}
     </div>
-    {ready && <VectorBoard key={sceneKey} ref={vectorActions} scene={draft.scene} initial={draft.initial} scale={zoom / draft.zoom} tool={vectorTool}
-      onTool={onVectorTool} onChange={scene => setDraft(previous => previous?.key === sceneKey ? {...previous, scene} : previous)} />}
+    {ready && <Suspense fallback={<p role="status">Loading vector tools…</p>}><VectorBoard key={sceneKey} ref={vectorActions} scene={draft.scene} initial={draft.initial} scale={zoom / draft.zoom} tool={vectorTool}
+      onTool={onVectorTool} onChange={scene => setDraft(previous => previous?.key === sceneKey ? {...previous, scene} : previous)} /></Suspense>}
     </div>
-    <div className="relax-actions"><p id="relax-hint">{ready ? "Үсэг сонгоод цэг, бариулыг чир." : "Чирээд байрлуул."}</p>
+    <div className="relax-actions"><p id="relax-hint">{ready ? "P Pen · A Nodes · Space-drag to pan" : "Чирээд байрлуул."}</p>
       <div><button type="button" className="pill" disabled={converting || !fontId} aria-pressed={vector} onClick={() => onVector(!vector)}>{converting ? "Вектор үүсгэж байна…" : vector ? "Үсэг рүү буцах" : "Вектор засах"}</button>
         <button type="button" className="pill" disabled={exporting || converting || !fontId} onClick={() => void exportVector()}>{exporting ? "Татаж байна…" : "SVG татах"}</button>
         <button type="button" className="pill" disabled={converting} onClick={() => ready ? vectorActions.current?.scatter() : actions.current.scatter()}>Задлах</button>

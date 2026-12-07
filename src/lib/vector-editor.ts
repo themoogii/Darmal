@@ -1,7 +1,15 @@
 export interface Point {x: number; y: number}
-export interface VectorCommand {kind: "M" | "L" | "Q" | "C" | "Z"; points: Point[]}
-export interface VectorGlyph {letter: string; color: string; commands: VectorCommand[]}
-export interface VectorScene {width: number; height: number; glyphs: VectorGlyph[]}
+import {exportVectorSvg} from "./vector-engine";
+export type NodeType = "corner" | "smooth" | "symmetric";
+export interface VectorCommand {kind: "M" | "L" | "Q" | "C" | "Z"; points: Point[]; nodeType?: NodeType; handles?: {incoming: Point; outgoing: Point}}
+export interface VectorFill {color: string; opacity: number}
+export interface VectorStroke {color: string; width: number; alignment: "center" | "inside" | "outside";
+  cap: "butt" | "round" | "square"; join: "miter" | "round" | "bevel"; dash: number[]; opacity?: number; widths?: {t: number; width: number}[]}
+export interface VectorStyle {fills: VectorFill[]; stroke?: VectorStroke; opacity: number; blend: string}
+export interface VectorRun {start: number; count: number; style: VectorStyle}
+export interface VectorGroup {start: number; count: number; style: {opacity: number; blend: string}; children?: VectorGroup[]}
+export interface VectorGlyph {letter: string; color: string; commands: VectorCommand[]; style?: VectorStyle; runs?: VectorRun[]; groups?: VectorGroup[]; rotation?: number}
+export interface VectorScene {width: number; height: number; glyphs: VectorGlyph[]; guides?: {axis: "x" | "y"; position: number}[]}
 export interface PointRef {command: number; point: number}
 export interface EditPoint extends PointRef {position: Point; anchor: boolean; from?: Point[]}
 const equal = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y) < 1e-6;
@@ -53,6 +61,7 @@ export function movePoint(commands: VectorCommand[], ref: PointRef, next: Point)
 }
 export function glyphBounds(glyph: VectorGlyph) {
   const points = glyph.commands.flatMap(command => command.points);
+  if (!points.length) return {minX: 0, minY: 0, maxX: 0, maxY: 0};
   return {minX: Math.min(...points.map(p => p.x)), maxX: Math.max(...points.map(p => p.x)),
     minY: Math.min(...points.map(p => p.y)), maxY: Math.max(...points.map(p => p.y))};
 }
@@ -62,6 +71,5 @@ export function translateGlyph(glyph: VectorGlyph, x: number, y: number): Vector
 
 /** Export data only: editing handles, hit targets and grid never enter the SVG. */
 export function sceneSvg(scene: VectorScene, title: string): string {
-  const escape = (value: string) => value.replace(/[&<>"']/g, ch => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&apos;"})[ch]!);
-  return `<svg xmlns="http://www.w3.org/2000/svg" width="${n(scene.width)}" height="${n(scene.height)}" viewBox="0 0 ${n(scene.width)} ${n(scene.height)}"><title>${escape(title)}</title>${scene.glyphs.map(glyph => `<path fill="${escape(glyph.color)}" d="${pathData(glyph.commands)}"/>`).join("")}</svg>`;
+  return exportVectorSvg(scene, title);
 }

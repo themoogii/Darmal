@@ -1,146 +1,402 @@
-import {useId, useImperativeHandle, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type Ref} from "react";
-import {editPoints, glyphBounds, movePoint, pathData, pointKey, translateGlyph, type Point, type PointRef, type VectorScene} from "../lib/vector-editor";
+import {memo, useEffect, useId, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode, type Ref} from "react";
+import {pathData, translateGlyph, type Point, type VectorGlyph, type VectorScene, type VectorStyle} from "../lib/vector-editor";
+import {addNode, alignNodes, bendSegment, booleanGlyph, boundsOf, buildRegions, contours, containsPoint, cutAt, cutNodes, defaultStroke, defaultStyle, deleteNodes, eraseGlyph,
+  flattenGlyphs, fromContours, geometryBounds, importVectorSvg, joinPaths, moveNodes, nearestSegment, nodeCount, nodeKey, offsetGlyph, outlineObject, outlineStroke, pointInPolygon, regionAt,
+  removeSegment, renderParts, renderTree, resizeGlyph, reverseGlyph, rotateGlyph, roundCorners, setNodeType, setVariableWidth, simplifyGlyph, snapPoint, splitIntersections, strokeHandles, styleFor, toggleClosed,
+  transformGlyph, VECTOR_TOOLS, type NodeRef, type RenderNode, type SegmentHit, type VectorTool} from "../lib/vector-engine";
+import {VectorChoices, VectorNumber, VectorProperties} from "./VectorProperties";
 
 export interface VectorActions {reset: () => void; scatter: () => void}
-type Drag = {pointer: number; start: Point; scene: VectorScene; glyph: number; node?: PointRef; moved: boolean; pan?: {left: number; top: number; x: number; y: number}};
-const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(max, value));
+type Drag = {pointer: number; start: Point; scene: VectorScene; kind: "move" | "node" | "pen" | "bend" | "width" | "pan" | "lasso" | "eraser" | "builder";
+  indices: number[]; nodes: NodeRef[]; glyph?: number; contour?: number; hit?: SegmentHit; points: Point[]; moved: boolean; remove?: boolean;
+  pan?: {left: number; top: number; x: number; y: number}};
+const distance = (a: Point, b: Point) => Math.hypot(a.x - b.x, a.y - b.y);
+type PointerMove = Pick<PointerEvent<SVGSVGElement>, "clientX" | "clientY" | "pointerId" | "altKey" | "shiftKey">;
+const clean = (s: VectorScene): VectorScene => ({...s, glyphs: s.glyphs.filter(g => g.commands.length).map(g => {
+  const stroke = styleFor(g).stroke;
+  if (stroke && stroke.alignment !== "center" && contours(g).some(c => !c.closed)) return {...g, style: {...styleFor(g), stroke: {...stroke, alignment: "center"}}};return g;
+})});
 
-export function VectorBoard({scene, initial, scale, tool, onTool, onChange, ref}: {
-  scene: VectorScene; initial: VectorScene; scale: number; tool: "move" | "nodes";
-  onTool: (tool: "move" | "nodes") => void; onChange: (scene: VectorScene) => void; ref?: Ref<VectorActions>;
+const Shape = memo(function Shape({glyph, index, selected, scale}: {glyph: VectorGlyph; index: number; selected: boolean; scale: number}) {
+  const painting = useMemo(() => {
+    const draw = (node: RenderNode, index: number): ReactNode => {
+      if (!("part" in node)) return <g key={index} opacity={node.style.opacity} style={{mixBlendMode: node.style.blend as CSSProperties["mixBlendMode"]}}>{node.children.map(draw)}</g>;
+      const part = node.part;
+    const stroke = part.style.stroke;
+    const outlined = stroke && (stroke.widths?.length || stroke.alignment !== "center")
+      ? pathData(outlineStroke({...glyph, commands: part.commands, style: part.style, runs: undefined}).commands) : null;
+      const d = pathData(part.commands);
+      return <g key={index} opacity={part.style.opacity} style={{mixBlendMode: part.style.blend as CSSProperties["mixBlendMode"]}}>
+        {part.style.fills.map((fill, j) => <path key={j} d={d} fill={fill.color} fillOpacity={fill.opacity} />)}
+        {stroke && (outlined ? <path d={outlined} fill={stroke.color} fillOpacity={stroke.opacity} /> : <path d={d} fill="none" stroke={stroke.color} strokeOpacity={stroke.opacity}
+          strokeWidth={stroke.width} strokeLinecap={stroke.cap} strokeLinejoin={stroke.join} strokeMiterlimit={4} strokeDasharray={stroke.dash.join(" ")} />)}
+      </g>;
+    };return renderTree(glyph).map(draw);
+  }, [glyph]);
+  return <g data-glyph={index} className="vector-layer" data-selected={selected} tabIndex={0} role="button" aria-label={`${glyph.letter} vector ${index + 1}`}
+    opacity={glyph.runs ? styleFor(glyph).opacity : 1} style={{mixBlendMode: (glyph.runs ? styleFor(glyph).blend : "normal") as CSSProperties["mixBlendMode"]}}>
+    {painting}
+    <path d={pathData(glyph.commands)} className="vector-hit" fill="transparent" stroke="transparent" strokeWidth={12 / scale} pointerEvents="all" />
+    <path d={pathData(glyph.commands)} className="vector-outline-hover" fill="none" vectorEffect="non-scaling-stroke" pointerEvents="none" />
+  </g>;
+});
+
+export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onChange, ref}: {
+  scene: VectorScene; initial: VectorScene; scale: number; tool: VectorTool;
+  onTool: (tool: VectorTool) => void; onChange: (scene: VectorScene) => void; ref?: Ref<VectorActions>;
 }) {
-  const svg = useRef<SVGSVGElement>(null), live = useRef(scene);live.current = scene;
-  const drag = useRef<Drag | null>(null);
+  const svg = useRef<SVGSVGElement>(null), scroll = useRef<HTMLDivElement>(null), live = useRef(scene);live.current = scene;
+  const drag = useRef<Drag | null>(null), pen = useRef<{glyph: number; contour: number} | null>(null), space = useRef(false);
+  const pendingMove = useRef<PointerMove | null>(null), pointerFrame = useRef(0);
+  useEffect(() => () => cancelAnimationFrame(pointerFrame.current), []);
   const past = useRef<VectorScene[]>([]), future = useRef<VectorScene[]>([]);
   const [, renderHistory] = useState(0);
-  const [selected, setSelected] = useState<number | null>(0);
-  const [active, setActive] = useState<PointRef | null>(null);
+  const [selection, setSelection] = useState<number[]>(scene.glyphs.length ? [0] : []), [nodes, setNodes] = useState<NodeRef[]>([]);
+  const [segment, setSegment] = useState<{glyph: number; hit: SegmentHit} | null>(null);
+  const [gesture, setGesture] = useState<Point[]>([]), [hover, setHover] = useState<Point | null>(null);
+  const [snap, setSnap] = useState(true), [grid, setGrid] = useState(8), [snapGuides, setSnapGuides] = useState<Point[]>([]);
+  const [inspector, setInspector] = useState(() => typeof window === "undefined" || window.innerWidth > 760);
+  const [notice, setNotice] = useState(""), [offset, setOffset] = useState(8), [join, setJoin] = useState<"round" | "bevel" | "miter">("round");
+  const [strength, setStrength] = useState(1), [preview, setPreview] = useState(false), [radius, setRadius] = useState(8), [eraser, setEraser] = useState(16);
+  const [guidePosition, setGuidePosition] = useState(100);
+  const [fit, setFit] = useState(1);
+  const scale = zoomScale * fit;
+  useLayoutEffect(() => {
+    const el = scroll.current;if (!el) return;
+    const update = () => {if (el.clientWidth) setFit(Math.min(1, el.clientWidth / scene.width));};
+    const observer = new ResizeObserver(update);observer.observe(el);update();return () => observer.disconnect();
+  }, [scene.width]);
+  const importInput = useRef<HTMLInputElement>(null);
   const id = useId();
+  const indices = selection.filter(i => Boolean(scene.glyphs[i]));
+  const selectedNodes = nodes.filter(r => Boolean(contours(scene.glyphs[r.glyph] ?? {letter: "", color: "none", commands: []})[r.contour]?.nodes[r.node]));
+  const graphs = useMemo(() => scene.glyphs.map(contours), [scene]);
+  const previewScene = useMemo(() => preview ? {...scene, glyphs: scene.glyphs.map((g, i) => indices.includes(i) ? simplifyGlyph(g, strength) : g)} : null, [scene, preview, strength, selection]);
+  const total = indices.reduce((n, i) => n + nodeCount(scene.glyphs[i]), 0), reduced = previewScene ? indices.reduce((n, i) => n + nodeCount(previewScene.glyphs[i]), 0) : total;
   const view = useRef({scale, width: 0, height: 0});
   useLayoutEffect(() => {
-    const scroll = svg.current!.closest<HTMLElement>(".relax-stage-scroll")!;
-    const toolbar = scroll.querySelector<HTMLElement>(".vector-tools")!;
-    const width = scroll.clientWidth, height = Math.max(0, scroll.clientHeight - toolbar.offsetHeight);
-    if (view.current.width) {
-      const ratio = scale / view.current.scale;
-      scroll.scrollLeft = (scroll.scrollLeft + view.current.width / 2) * ratio - width / 2;
-      scroll.scrollTop = (scroll.scrollTop + view.current.height / 2) * ratio - height / 2;
+    if (!scroll.current) return;
+    const element = scroll.current, old = view.current;
+    if (old.width && old.scale !== scale) {
+      element.scrollLeft = (element.scrollLeft + old.width / 2) * scale / old.scale - element.clientWidth / 2;
+      element.scrollTop = (element.scrollTop + old.height / 2) * scale / old.scale - element.clientHeight / 2;
     }
-    view.current = {scale, width, height};
-  }, [scale, scene.width, scene.height]);
+    view.current = {scale, width: element.clientWidth, height: element.clientHeight};
+  }, [scale, inspector]);
   const change = (next: VectorScene) => {live.current = next;onChange(next);};
-  const record = (before: VectorScene) => {past.current = [...past.current.slice(-49), before];future.current = [];renderHistory(value => value + 1);};
-  const commit = (next: VectorScene) => {record(live.current);change(next);};
-  const undo = () => {const previous = past.current.pop();if (!previous) return;future.current.push(live.current);change(previous);renderHistory(value => value + 1);};
-  const redo = () => {const next = future.current.pop();if (!next) return;past.current.push(live.current);change(next);renderHistory(value => value + 1);};
-  useImperativeHandle(ref, () => ({
-    reset: () => {commit(initial);setActive(null);},
-    scatter: () => commit({...live.current, glyphs: live.current.glyphs.map(glyph => {
-      const box = glyphBounds(glyph);
-      const x = Math.random() * Math.max(0, scene.width - (box.maxX - box.minX)) - box.minX;
-      const y = Math.random() * Math.max(0, scene.height - (box.maxY - box.minY)) - box.minY;
-      return translateGlyph(glyph, x, y);
+  const record = (before: VectorScene) => {past.current = [...past.current.slice(-199), before];future.current = [];renderHistory(v => v + 1);};
+  const commit = (next: VectorScene, preserve = false) => {
+    const valid = clean(next);
+    if (valid.glyphs.some(g => g.commands.some(c => c.points.some(p => !Number.isFinite(p.x) || !Number.isFinite(p.y))))) throw new Error("The operation produced invalid coordinates.");
+    record(live.current);change(valid);setPreview(false);setSegment(null);if (!preserve) setNodes([]);setNotice("");
+  };
+  const safe = (fn: () => void) => {try {fn();} catch (e) {setNotice(e instanceof Error ? e.message : "Could not apply this operation.");}};
+  const undo = () => {const previous = past.current.pop();if (!previous) return;future.current.push(live.current);change(previous);setNodes([]);setSegment(null);pen.current = null;setPreview(false);renderHistory(v => v + 1);};
+  const redo = () => {const next = future.current.pop();if (!next) return;past.current.push(live.current);change(next);setNodes([]);setSegment(null);pen.current = null;setPreview(false);renderHistory(v => v + 1);};
+  const setTool = (next: VectorTool) => {pen.current = null;setPreview(false);setSegment(null);onTool(next);svg.current?.focus();};
+  useImperativeHandle(ref, () => ({reset: () => {commit(initial);setSelection(initial.glyphs.length ? [0] : []);pen.current = null;},
+    scatter: () => commit({...live.current, glyphs: live.current.glyphs.map(g => {
+      const box = geometryBounds(g);return translateGlyph(g, Math.random() * Math.max(0, scene.width - box.width) - box.x, Math.random() * Math.max(0, scene.height - box.height) - box.y);
     })}),
   }));
   const local = (event: {clientX: number; clientY: number}) => {
     const matrix = svg.current!.getScreenCTM()!;
-    const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());
-    return {x: point.x, y: point.y};
+    const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse());return {x: p.x, y: p.y};
   };
-  const patchPoint = (before: VectorScene, glyph: number, node: PointRef, point: Point) => ({...before,
-    glyphs: before.glyphs.map((item, i) => i === glyph ? {...item, commands: movePoint(item.commands, node,
-      {x: clamp(point.x, 0, before.width), y: clamp(point.y, 0, before.height)})} : item),
+  const snapped = (p: Point, exclude: NodeRef[] = []) => {
+    if (!snap) {setSnapGuides([]);return p;}
+    const guides = scene.guides?.map(g => g.axis === "x" ? {x: g.position, y: p.y} : {x: p.x, y: g.position}) ?? [];
+    const result = snapPoint(p, live.current, exclude, grid, 5 / scale, guides);setSnapGuides(result.guides);return result.point;
+  };
+  const hitSegment = (point: Point): {glyph: number; hit: SegmentHit} | null => {
+    let best: {glyph: number; hit: SegmentHit} | null = null;
+    live.current.glyphs.forEach((g, i) => {const hit = nearestSegment(g, point);if (hit && hit.distance < 16 / scale && (!best || hit.distance < best.hit.distance)) best = {glyph: i, hit};});return best as {glyph: number; hit: SegmentHit} | null;
+  };
+  const hitNode = (point: Point, radius = 14): NodeRef | null => {
+    let best: {ref: NodeRef; distance: number} | null = null;
+    indices.forEach(gi => graphs[gi].forEach((c, ci) => c.nodes.forEach((n, ni) => {
+      const base = {glyph: gi, contour: ci, node: ni};
+      const candidates: {ref: NodeRef; p: Point}[] = [{ref: base, p: n.p}];
+      if (Math.hypot(n.incoming.x, n.incoming.y) > .00001) candidates.push({ref: {...base, handle: "incoming"}, p: {x: n.p.x + n.incoming.x, y: n.p.y + n.incoming.y}});
+      if (Math.hypot(n.outgoing.x, n.outgoing.y) > .00001) candidates.push({ref: {...base, handle: "outgoing"}, p: {x: n.p.x + n.outgoing.x, y: n.p.y + n.outgoing.y}});
+      candidates.forEach(({ref, p}) => {const d = distance(p, point);if (d <= radius / scale && (!best || d < best.distance)) best = {ref, distance: d};});
+    })));
+    return best ? (best as {ref: NodeRef}).ref : null;
+  };
+  const patchNodes = (before: VectorScene, refs: NodeRef[], delta: Point) => ({...before, glyphs: before.glyphs.map((g, i) => moveNodes(g, refs.filter(r => r.glyph === i), delta))});
+  const patchSelected = (fn: (g: VectorGlyph, index: number) => VectorGlyph, preserve = false) => commit({...live.current, glyphs: live.current.glyphs.map((g, i) => indices.includes(i) ? fn(g, i) : g)}, preserve);
+  const replaceSelected = (glyphs: VectorGlyph[]) => {
+    const first = Math.min(...indices), next = live.current.glyphs.flatMap((g, i) => i === first ? glyphs : indices.includes(i) ? [] : [g]);
+    commit({...live.current, glyphs: next});setSelection(Array.from({length: glyphs.length}, (_, i) => first + i));
+  };
+  const patchStyle = (update: (s: VectorStyle) => VectorStyle, global = false) => safe(() => {
+    patchSelected(g => {
+      const style = update(structuredClone(styleFor(g)));
+      if (style.stroke?.alignment !== "center" && style.stroke && contours(g).some(c => !c.closed)) throw new Error("Inside and outside strokes require closed paths.");
+      return {...g, style, runs: global ? g.runs : g.runs?.map(run => ({...run, style: update(structuredClone(run.style))}))};
+    }, true);
   });
-  const moveGlyph = (before: VectorScene, glyph: number, delta: Point) => {
-    const box = glyphBounds(before.glyphs[glyph]);
-    return {...before, glyphs: before.glyphs.map((item, i) => i === glyph ? translateGlyph(item,
-      clamp(delta.x, -box.minX, Math.max(-box.minX, before.width - box.maxX)),
-      clamp(delta.y, -box.minY, Math.max(-box.minY, before.height - box.maxY))) : item)};
-  };
-  const down = (event: PointerEvent<SVGSVGElement>) => {
-    if (event.button !== 0) return;
-    const point = local(event), target = event.target as Element;
-    let node: PointRef | undefined;
-    if (tool === "nodes" && selected !== null) {
-      const radius = parseFloat(getComputedStyle(svg.current!).getPropertyValue("--control-h")) / 2 / scale;
-      const nearest = editPoints(live.current.glyphs[selected].commands)
-        .map(item => ({...item, distance: Math.hypot(item.position.x - point.x, item.position.y - point.y)}))
-        .filter(item => item.distance <= radius).sort((a, b) => a.distance - b.distance)[0];
-      if (nearest) node = nearest;
+  const operation = (name: string) => safe(() => {
+    if (!indices.length && !["Select all", "Rectangle", "Ellipse"].includes(name)) throw new Error("Select a vector first.");
+    const glyphs = indices.map(i => live.current.glyphs[i]);
+    if (["Union", "Subtract", "Intersect", "Exclude"].includes(name)) replaceSelected([booleanGlyph(glyphs, name.toLowerCase() as "union")]);
+    else if (name === "Flatten") replaceSelected([flattenGlyphs(glyphs)]);
+    else if (name === "Reverse") patchSelected(reverseGlyph);
+    else if (name === "Join") replaceSelected([joinPaths(glyphs, glyphs.length === 1 ? selectedNodes : undefined)]);
+    else if (name === "Split intersections") replaceSelected(splitIntersections(glyphs));
+    else if (name === "Close path" || name === "Reopen path") patchSelected((g, i) => {
+      let result = g;const selectedContours = selectedNodes.filter(r => r.glyph === i).map(r => r.contour);
+      contours(g).forEach((_, ci) => {if (!selectedContours.length || selectedContours.includes(ci)) result = toggleClosed(result, ci, name === "Close path");});return result;
+    });
+    else if (["Corner", "Smooth", "Symmetric", "Break handles"].includes(name)) {
+      if (!selectedNodes.length) throw new Error("Select anchors first.");
+      patchSelected((g, i) => setNodeType(g, selectedNodes.filter(r => r.glyph === i), name === "Break handles" ? "corner" : name.toLowerCase() as "corner", name === "Break handles"), true);
+    } else if (name === "Delete nodes") {
+      if (!selectedNodes.length) throw new Error("Select anchors first.");patchSelected((g, i) => deleteNodes(g, selectedNodes.filter(r => r.glyph === i)));
+    } else if (name === "Cut nodes") {
+      if (!selectedNodes.length) throw new Error("Select anchors first.");patchSelected((g, i) => cutNodes(g, selectedNodes.filter(r => r.glyph === i)));
+    } else if (name.startsWith("Align") || name.startsWith("Distribute")) {
+      const axis = ["Align top", "Align center Y", "Align bottom", "Distribute Y"].includes(name) ? "y" : "x";
+      commit(alignNodes(live.current, selectedNodes, axis, name.startsWith("Distribute") ? "distribute" : name.includes("center") ? "center" : ["Align right", "Align bottom"].includes(name) ? "max" : "min"), true);
+    } else if (name === "Outline stroke") patchSelected(outlineObject);
+    else if (name === "Apply offset") patchSelected(g => offsetGlyph(g, offset, join));
+    else if (name === "Apply corners") patchSelected(g => roundCorners(g, radius));
+    else if (name === "Apply simplify" && previewScene) {commit(previewScene);setPreview(false);}
+    else if (name === "Add anchor") {
+      if (!segment) throw new Error("Select a segment, or double-click a path to add an anchor.");
+      patchSelected((g, i) => i === segment.glyph ? addNode(g, segment.hit) : g);
+    } else if (name === "Delete segment") {
+      if (!segment) throw new Error("Select a segment first.");patchSelected((g, i) => i === segment.glyph ? removeSegment(g, segment.hit) : g);
+    } else if (name === "Select all") {setSelection(live.current.glyphs.map((_, i) => i));setNodes([]);}
+    else if (name === "Delete layers") {commit({...live.current, glyphs: live.current.glyphs.filter((_, i) => !indices.includes(i))});setSelection([]);}
+    else if (name === "Duplicate") {const copies = glyphs.map(g => translateGlyph(structuredClone(g), 16, 16)), start = live.current.glyphs.length;commit({...live.current, glyphs: [...live.current.glyphs, ...copies]});setSelection(copies.map((_, i) => start + i));}
+    else if (name === "Raise" || name === "Lower") {const others = live.current.glyphs.filter((_, i) => !indices.includes(i));commit({...live.current, glyphs: name === "Raise" ? [...others, ...glyphs] : [...glyphs, ...others]});setSelection(glyphs.map((_, i) => name === "Raise" ? others.length + i : i));}
+    else if (name === "Rectangle" || name === "Ellipse") {
+      const x = Math.min(scene.width / 4, 100), y = Math.min(scene.height / 4, 60), w = Math.min(120, scene.width / 2), h = Math.min(100, scene.height / 2);
+      const color = getComputedStyle(svg.current!).getPropertyValue("--accent").trim(), base: VectorGlyph = {letter: name, color, commands: [], style: defaultStyle(color)};
+      const points = name === "Rectangle" ? [{x, y}, {x: x + w, y}, {x: x + w, y: y + h}, {x, y: y + h}].map(p => ({p, incoming: {x: 0, y: 0}, outgoing: {x: 0, y: 0}, type: "corner" as const}))
+        : [{p: {x: x + w / 2, y}, incoming: {x: -w * .276142375, y: 0}, outgoing: {x: w * .276142375, y: 0}},
+          {p: {x: x + w, y: y + h / 2}, incoming: {x: 0, y: -h * .276142375}, outgoing: {x: 0, y: h * .276142375}},
+          {p: {x: x + w / 2, y: y + h}, incoming: {x: w * .276142375, y: 0}, outgoing: {x: -w * .276142375, y: 0}},
+          {p: {x, y: y + h / 2}, incoming: {x: 0, y: h * .276142375}, outgoing: {x: 0, y: -h * .276142375}}].map(n => ({...n, type: "symmetric" as const}));
+      commit({...live.current, glyphs: [...live.current.glyphs, fromContours(base, [{closed: true, nodes: points}])]});setSelection([live.current.glyphs.length - 1]);
     }
-    const pathIndex = target.closest("[data-glyph]")?.getAttribute("data-glyph");
-    const glyph = node ? selected! : pathIndex === undefined || pathIndex === null ? -1 : Number(pathIndex);
+  });
+  const down = (event: PointerEvent<SVGSVGElement>) => safe(() => {
+    if (![0, 1].includes(event.button) || drag.current || preview) return;
+    const p = local(event), target = event.target as Element;
     event.preventDefault();svg.current!.focus();svg.current!.setPointerCapture(event.pointerId);
-    if (glyph < 0) {
-      const scroll = svg.current!.closest<HTMLElement>(".relax-stage-scroll")!;
-      drag.current = {pointer: event.pointerId, start: point, scene: live.current, glyph: -1, moved: false,
-        pan: {left: scroll.scrollLeft, top: scroll.scrollTop, x: event.clientX, y: event.clientY}};
-      setActive(null);return;
+    const base: Drag = {pointer: event.pointerId, start: p, scene: live.current, indices, nodes: selectedNodes, points: [p], moved: false, kind: "move"};
+    if (event.button === 1 || space.current) {base.kind = "pan";base.pan = {left: scroll.current!.scrollLeft, top: scroll.current!.scrollTop, x: event.clientX, y: event.clientY};drag.current = base;return;}
+    if (tool === "pen") {
+      const at = snapped(p), current = pen.current;
+      let glyph: number, ci = 0, next = live.current;
+      if (current && next.glyphs[current.glyph]) {
+        glyph = current.glyph;ci = current.contour;
+        const paths = contours(next.glyphs[glyph]), c = paths[ci];
+        if (c.nodes.length > 2 && distance(c.nodes[0].p, p) < 14 / scale) {commit({...next, glyphs: next.glyphs.map((g, i) => i === glyph ? toggleClosed(g, ci, true) : g)});pen.current = null;return;}
+        c.nodes.push({p: at, incoming: {x: 0, y: 0}, outgoing: {x: 0, y: 0}, type: "symmetric"});
+        next = {...next, glyphs: next.glyphs.map((g, i) => i === glyph ? fromContours(g, paths) : g)};
+      } else {
+        const color = getComputedStyle(svg.current!).getPropertyValue("--accent").trim();glyph = next.glyphs.length;
+        next = {...next, glyphs: [...next.glyphs, fromContours({letter: "Pen path", color, commands: [], style: {...defaultStyle(color), fills: [], stroke: defaultStroke(color)}},
+          [{closed: false, nodes: [{p: at, incoming: {x: 0, y: 0}, outgoing: {x: 0, y: 0}, type: "symmetric"}]}])]};pen.current = {glyph, contour: ci};
+      }
+      change(next);setSelection([glyph]);setNodes([]);base.kind = "pen";base.glyph = glyph;base.contour = ci;base.start = at;base.moved = true;drag.current = base;return;
     }
-    setSelected(glyph);setActive(node ?? null);
-    if (tool === "move" || node) drag.current = {pointer: event.pointerId, start: point, scene: live.current, glyph, node, moved: false};
-  };
-  const move = (event: PointerEvent<SVGSVGElement>) => {
-    const held = drag.current;if (!held || held.pointer !== event.pointerId) return;
-    if (held.pan) {
-      const scroll = svg.current!.closest<HTMLElement>(".relax-stage-scroll")!;
-      scroll.scrollLeft = held.pan.left - (event.clientX - held.pan.x);scroll.scrollTop = held.pan.top - (event.clientY - held.pan.y);return;
+    if (tool === "lasso") {drag.current = {...base, kind: "lasso"};setGesture([p]);return;}
+    if (tool === "eraser") {drag.current = {...base, kind: "eraser", indices: indices.length ? indices : live.current.glyphs.map((_, i) => i), moved: true};setGesture([p]);return;}
+    if (tool === "builder") {
+      if (indices.length < 2) throw new Error("Select at least two closed layers with Move first. Drag regions to merge; Alt-drag removes.");
+      drag.current = {...base, kind: "builder", remove: event.altKey, moved: true};setGesture([p]);return;
     }
-    const point = local(event), delta = {x: point.x - held.start.x, y: point.y - held.start.y};
-    if (Math.hypot(delta.x, delta.y) < .01) return;
-    held.moved = true;
-    if (held.node) {
-      const original = held.scene.glyphs[held.glyph].commands[held.node.command].points[held.node.point];
-      change(patchPoint(held.scene, held.glyph, held.node, {x: original.x + delta.x, y: original.y + delta.y}));
-    } else change(moveGlyph(held.scene, held.glyph, delta));
+    const node = tool === "nodes" || (tool === "move" && selectedNodes.length > 0) ? hitNode(p, event.pointerType === "touch" ? 22 : 14) : null;
+    if (node) {
+      let refs = selectedNodes.some(r => nodeKey(r) === nodeKey(node)) ? selectedNodes : event.shiftKey && !node.handle ? [...selectedNodes.filter(r => !r.handle), node] : [node];
+      if (event.shiftKey && selectedNodes.some(r => nodeKey(r) === nodeKey(node))) {refs = refs.filter(r => nodeKey(r) !== nodeKey(node));setNodes(refs);return;}
+      let before = live.current;
+      if (event.altKey && node.handle) before = {...before, glyphs: before.glyphs.map((g, i) => i === node.glyph ? setNodeType(g, [node], "corner", true) : g)};
+      setNodes(refs);drag.current = {...base, scene: base.scene, kind: "node", nodes: refs};
+      if (before !== live.current) change(before);return;
+    }
+    let hit = hitSegment(p);
+    if (tool === "width") for (const gi of indices) for (const handle of strokeHandles(live.current.glyphs[gi])) {
+      if (Math.min(distance(handle.a, p), distance(handle.b, p)) < 14 / scale) {const nearest = nearestSegment(live.current.glyphs[gi], handle.p);if (nearest) hit = {glyph: gi, hit: nearest};}
+    }
+    if (hit && ["bend", "width", "cut"].includes(tool)) {
+      setSelection([hit.glyph]);setSegment(hit);setNodes([]);
+      if (tool === "cut") {commit({...live.current, glyphs: live.current.glyphs.map((g, i) => i === hit.glyph ? cutAt(g, hit.hit) : g)});return;}
+      drag.current = {...base, kind: tool as "bend" | "width", glyph: hit.glyph, hit: hit.hit};return;
+    }
+    const attr = target.closest("[data-glyph]")?.getAttribute("data-glyph"), gi = attr == null ? -1 : Number(attr);
+    if (gi >= 0) {
+      const nextIndices = event.shiftKey ? indices.includes(gi) ? indices.filter(i => i !== gi) : [...indices, gi] : indices.includes(gi) ? indices : [gi];
+      setSelection(nextIndices);setNodes([]);setSegment(tool === "nodes" && hit ? hit : null);
+      if (tool === "move" && nextIndices.includes(gi)) drag.current = {...base, kind: "move", indices: nextIndices};
+    } else {drag.current = {...base, kind: "pan", pan: {left: scroll.current!.scrollLeft, top: scroll.current!.scrollTop, x: event.clientX, y: event.clientY}};if (!event.shiftKey) {setNodes([]);setSelection([]);}}
+  });
+  const move = (event: PointerMove) => safe(() => {
+    const p = local(event);setHover(p);const held = drag.current;if (!held || held.pointer !== event.pointerId) return;
+    if (held.kind === "pan" && held.pan) {scroll.current!.scrollLeft = held.pan.left - event.clientX + held.pan.x;scroll.current!.scrollTop = held.pan.top - event.clientY + held.pan.y;return;}
+    if (["lasso", "eraser", "builder"].includes(held.kind)) {
+      const last = held.points.at(-1)!, d = distance(last, p), steps = Math.min(2000 - held.points.length, Math.ceil(d / (4 / scale)));
+      if (d >= 2 / scale) for (let i = 1; i <= steps; i++) held.points.push({x: last.x + (p.x - last.x) * i / steps, y: last.y + (p.y - last.y) * i / steps});
+      setGesture([...held.points]);return;
+    }
+    let delta = {x: p.x - held.start.x, y: p.y - held.start.y};
+    if (Math.hypot(delta.x, delta.y) < .001) return;held.moved = true;
+    if (held.kind === "pen") {
+      const glyph = live.current.glyphs[held.glyph!], paths = contours(glyph), node = paths[held.contour!].nodes.at(-1)!;
+      node.outgoing = delta;node.incoming = {x: -delta.x, y: -delta.y};
+      change({...live.current, glyphs: live.current.glyphs.map((g, i) => i === held.glyph ? fromContours(g, paths) : g)});
+    } else if (held.kind === "node") {
+      const first = held.nodes[0], n = contours(held.scene.glyphs[first.glyph])[first.contour].nodes[first.node];
+      if (!first.handle) {const to = snapped({x: n.p.x + delta.x, y: n.p.y + delta.y}, held.nodes);delta = {x: to.x - n.p.x, y: to.y - n.p.y};}
+      let before = held.scene;
+      if (event.altKey && first.handle) before = {...before, glyphs: before.glyphs.map((g, i) => i === first.glyph ? setNodeType(g, [first], "corner", true) : g)};
+      change(patchNodes(before, held.nodes, delta));
+    } else if (held.kind === "move") {
+      if (event.shiftKey) delta = Math.abs(delta.x) > Math.abs(delta.y) ? {x: delta.x, y: 0} : {x: 0, y: delta.y};
+      change({...held.scene, glyphs: held.scene.glyphs.map((g, i) => held.indices.includes(i) ? translateGlyph(g, delta.x, delta.y) : g)});
+    } else if (held.kind === "bend") change({...held.scene, glyphs: held.scene.glyphs.map((g, i) => i === held.glyph ? bendSegment(g, held.hit!, delta) : g)});
+    else if (held.kind === "width") {
+      const width = Math.max(.1, distance(p, held.hit!.point) * 2);
+      change({...held.scene, glyphs: held.scene.glyphs.map((g, i) => i === held.glyph ? setVariableWidth(g, held.hit!, width) : g)});
+    }
+  });
+  const flushMove = () => {cancelAnimationFrame(pointerFrame.current);pointerFrame.current = 0;const event = pendingMove.current;pendingMove.current = null;if (event) move(event);};
+  const queueMove = (event: PointerEvent<SVGSVGElement>) => {
+    pendingMove.current = {clientX: event.clientX, clientY: event.clientY, pointerId: event.pointerId, altKey: event.altKey, shiftKey: event.shiftKey};
+    if (!pointerFrame.current) pointerFrame.current = requestAnimationFrame(flushMove);
   };
-  const up = (cancel = false) => {
-    const held = drag.current;drag.current = null;
-    if (held?.moved) {if (cancel) change(held.scene);else record(held.scene);}
-    if (held && svg.current?.hasPointerCapture(held.pointer)) svg.current.releasePointerCapture(held.pointer);
+  const up = (cancel = false) => safe(() => {
+    if (!cancel) flushMove();else {cancelAnimationFrame(pointerFrame.current);pointerFrame.current = 0;pendingMove.current = null;}
+    const held = drag.current;drag.current = null;setGesture([]);setSnapGuides([]);
+    if (!held) return;
+    if (cancel) {change(held.scene);if (held.kind === "pen") pen.current = null;}
+    else if (held.kind === "lasso") {
+      const found: NodeRef[] = [];
+      live.current.glyphs.forEach((g, gi) => contours(g).forEach((c, ci) => c.nodes.forEach((n, ni) => {if (pointInPolygon(n.p, held.points)) found.push({glyph: gi, contour: ci, node: ni});})));
+      setNodes(found);setSelection([...new Set(found.map(r => r.glyph))]);
+    } else if (held.kind === "eraser") {
+      commit({...held.scene, glyphs: held.scene.glyphs.map((g, i) => held.indices.includes(i) ? eraseGlyph(g, held.points, eraser / 2) : g)});
+    } else if (held.kind === "builder") {
+      const selected = held.indices.map(i => held.scene.glyphs[i]), glyphs = buildRegions(selected, held.points, Boolean(held.remove));replaceSelected(glyphs);
+    } else if (held.moved && held.kind !== "pan") record(held.scene);
+    if (svg.current?.hasPointerCapture(held.pointer)) svg.current.releasePointerCapture(held.pointer);
+  });
+  const keyDown = (event: KeyboardEvent<HTMLDivElement>) => {
+    if ((event.target as Element).closest("input,textarea,[contenteditable=true]")) return;
+    const key = event.key.toLowerCase(), command = event.ctrlKey || event.metaKey;
+    if (command && key === "z") {event.preventDefault();if (event.shiftKey) redo();else undo();return;}
+    if (command && key === "y") {event.preventDefault();redo();return;}
+    if (command && key === "a") {event.preventDefault();if (tool === "nodes" || tool === "lasso") {const all: NodeRef[] = [];scene.glyphs.forEach((g, gi) => contours(g).forEach((c, ci) => c.nodes.forEach((_, ni) => all.push({glyph: gi, contour: ci, node: ni}))));setSelection(scene.glyphs.map((_, i) => i));setNodes(all);} else operation("Select all");return;}
+    if (event.key === " ") {space.current = true;event.preventDefault();return;}
+    if (event.key === "Escape") {event.preventDefault();up(true);pen.current = null;setPreview(false);setNodes([]);setSegment(null);onTool("move");return;}
+    if (event.key === "Enter") {event.preventDefault();if (tool === "pen") {pen.current = null;onTool("nodes");} else onTool("nodes");return;}
+    if (event.key === "Delete" || event.key === "Backspace") {event.preventDefault();operation(selectedNodes.length ? "Delete nodes" : segment ? "Delete segment" : "Delete layers");return;}
+    const shortcut = VECTOR_TOOLS.find(t => t.key?.toLowerCase() === key);
+    if (!command && !event.altKey && shortcut) {event.preventDefault();setTool(shortcut.id);return;}
+    if (["Home", "End"].includes(event.key) || (event.altKey && ["ArrowLeft", "ArrowRight"].includes(event.key))) {
+      if (!indices.length) return;event.preventDefault();onTool("nodes");
+      const gi = indices[0], all = graphs[gi].flatMap((c, ci) => c.nodes.map((_, ni) => ({glyph: gi, contour: ci, node: ni}))), old = all.findIndex(n => selectedNodes[0] && nodeKey(n) === nodeKey(selectedNodes[0]));
+      const at = event.key === "Home" ? 0 : event.key === "End" ? all.length - 1 : (old + (event.key === "ArrowLeft" ? all.length - 1 : 1) + all.length) % all.length;
+      if (all[at]) setNodes([all[at]]);return;
+    }
+    if (event.key.startsWith("Arrow")) {
+      event.preventDefault();const step = event.shiftKey ? 10 : 1, delta = {x: event.key === "ArrowLeft" ? -step : event.key === "ArrowRight" ? step : 0, y: event.key === "ArrowUp" ? -step : event.key === "ArrowDown" ? step : 0};
+      safe(() => {if (selectedNodes.length) commit(patchNodes(live.current, selectedNodes, delta), true);else patchSelected(g => translateGlyph(g, delta.x, delta.y));});
+    }
   };
-  const points = selected === null ? [] : editPoints(scene.glyphs[selected].commands);
-  const activeIndex = active ? points.findIndex(point => pointKey(point) === pointKey(active)) : -1;
-  return <>
-    <div className="vector-tools" role="group" aria-label="Векторын хэрэгсэл">
-      <button className="pill" type="button" aria-pressed={tool === "move"} onClick={() => {onTool("move");setActive(null);}}>Зөөх</button>
-      <button className="pill" type="button" aria-pressed={tool === "nodes"} onClick={() => onTool("nodes")}>Цэг засах</button>
-      <button className="pill" type="button" disabled={!past.current.length} onClick={undo}>Буцаах</button>
-      <button className="pill" type="button" disabled={!future.current.length} onClick={redo}>Давтах</button>
-      <span className="vector-selection" role="status">{selected !== null ? `${scene.glyphs[selected].letter}${activeIndex >= 0 ? ` · Цэг ${activeIndex + 1}` : ""}` : "Үсэг сонгоно уу"}</span>
+  const importFile = async (file?: File) => {
+    if (!file) return;
+    try {const imported = importVectorSvg(await file.text());commit(imported);setSelection(imported.glyphs.length ? [0] : []);pen.current = null;setNotice(`Imported ${imported.glyphs.length} vector layers.`);}
+    catch (e) {setNotice(e instanceof Error ? e.message : "Could not import this SVG.");}
+    if (importInput.current) importInput.current.value = "";
+  };
+  const builderRegion = useMemo(() => {
+    if (tool !== "builder" || !hover || indices.length < 2) return null;
+    try {return regionAt(indices.map(i => scene.glyphs[i]), hover);} catch {return null;}
+  }, [scene, tool, hover, selection]);
+  const display = previewScene ?? scene;
+  return <div className="vector-editor" data-inspector={inspector} onKeyDown={keyDown} onKeyUp={e => {if (e.key === " ") space.current = false;}}
+    onBlur={e => {if (!e.currentTarget.contains(e.relatedTarget)) {space.current = false;if (drag.current) up(true);}}}>
+    <div className="vector-tools" role="toolbar" aria-label="Vector tools">{VECTOR_TOOLS.map(t => <button className="pill" type="button" key={t.id} aria-pressed={tool === t.id}
+      aria-label={`${t.label}${t.key ? ` (${t.key})` : ""}`} onClick={() => setTool(t.id)}>{t.label}{t.key && <span className="vector-shortcut">{t.key}</span>}</button>)}
+      <button className="pill" type="button" disabled={!past.current.length} onClick={undo}>Undo</button><button className="pill" type="button" disabled={!future.current.length} onClick={redo}>Redo</button>
+      <button className="pill" type="button" aria-expanded={inspector} onClick={() => setInspector(!inspector)}>Properties</button>
     </div>
-    <svg ref={svg} className="vector-board" data-tool={tool} viewBox={`0 0 ${scene.width} ${scene.height}`}
-      width={scene.width * scale} height={scene.height * scale} style={{"--vector-scale": scale} as CSSProperties}
-      role="group" aria-label="Вектор засах талбай" aria-describedby={`${id}-hint`} tabIndex={0}
-      onPointerDown={down} onPointerMove={move} onPointerUp={() => up()} onPointerCancel={() => up(true)} onLostPointerCapture={() => up()}
-      onKeyDown={event => {
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "z") {event.preventDefault();if (event.shiftKey) redo();else undo();return;}
-        if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "y") {event.preventDefault();redo();return;}
-        if (event.key === "Escape") {up(true);setActive(null);return;}
-        if (selected === null) return;
-        if (tool === "nodes" && (event.key === "Enter" || event.key === "Home" || event.key === "End" || (event.altKey && ["ArrowLeft", "ArrowRight"].includes(event.key)))) {
-          event.preventDefault();const index = event.key === "End" ? points.length - 1 : event.key === "Home" || event.key === "Enter" ? 0
-            : (Math.max(0, activeIndex) + (event.key === "ArrowRight" ? 1 : points.length - 1)) % points.length;
-          setActive(points[index]);return;
-        }
-        if (!event.key.startsWith("Arrow")) return;
-        event.preventDefault();const step = (event.shiftKey ? 10 : 1) / scale;
-        const delta = {x: event.key === "ArrowLeft" ? -step : event.key === "ArrowRight" ? step : 0,
-          y: event.key === "ArrowUp" ? -step : event.key === "ArrowDown" ? step : 0};
-        if (tool === "nodes" && active) {
-          const old = scene.glyphs[selected].commands[active.command].points[active.point];commit(patchPoint(scene, selected, active, {x: old.x + delta.x, y: old.y + delta.y}));
-        } else if (tool === "move") commit(moveGlyph(scene, selected, delta));
-      }}>
-      {scene.glyphs.map((glyph, index) => <path className="vector-shape" data-glyph={index} key={index} d={pathData(glyph.commands)} fill={glyph.color}
-        data-selected={selected === index} tabIndex={0} role="button" aria-label={`${glyph.letter} үсэг · ${index + 1}`}
-        onFocus={() => {setSelected(index);setActive(null);}} />)}
-      {tool === "nodes" && selected !== null && <g className="vector-overlay" aria-hidden="true" pointerEvents="none">
-        {points.filter(point => !point.anchor).flatMap(point => point.from?.map((from, i) =>
-          <line className="vector-handle-line" key={`${pointKey(point)}:${i}`} x1={from.x} y1={from.y} x2={point.position.x} y2={point.position.y} vectorEffect="non-scaling-stroke" />) ?? [])}
-        {points.map(point => <circle key={pointKey(point)} className="vector-point" data-kind={point.anchor ? "anchor" : "handle"}
-          data-active={!!active && pointKey(point) === pointKey(active)} data-point={pointKey(point)} cx={point.position.x} cy={point.position.y} vectorEffect="non-scaling-stroke" />)}
-      </g>}
-    </svg>
-    <p className="sr" id={`${id}-hint`}>Tab товчоор үсэг сонгоно. Enter товчоор цэг сонгоно. Alt ба зүүн, баруун сумаар цэг солино. Сумаар хөдөлгөнө. Shift товчтой хамт 10 алхмаар хөдөлгөнө. Ctrl эсвэл Command Z товчоор буцаана.</p>
-  </>;
+    <div className="vector-workspace">
+      <div className="vector-canvas-scroll" ref={scroll}>
+      <svg ref={svg} className="vector-board" data-tool={tool} viewBox={`0 0 ${scene.width} ${scene.height}`} width={scene.width * scale} height={scene.height * scale}
+        style={{"--vector-scale": scale} as CSSProperties} role="group" aria-label="Vector editing canvas" aria-describedby={`${id}-hint`} tabIndex={0}
+        onPointerDown={down} onPointerMove={queueMove} onPointerUp={() => up()} onPointerCancel={() => up(true)} onLostPointerCapture={() => up()}
+        onDoubleClick={e => safe(() => {if (tool !== "nodes") {onTool("nodes");return;}const hit = hitSegment(local(e));if (hit) {setSelection([hit.glyph]);commit({...scene, glyphs: scene.glyphs.map((g, i) => i === hit.glyph ? addNode(g, hit.hit) : g)});}})}
+        onFocus={e => {const attr = (e.target as Element).closest("[data-glyph]")?.getAttribute("data-glyph");if (attr != null) {setSelection([Number(attr)]);setNodes([]);}}}>
+        {display.glyphs.map((glyph, index) => <Shape glyph={glyph} index={index} key={index} selected={indices.includes(index)} scale={scale} />)}
+        <g className="vector-overlay" pointerEvents="none" aria-hidden="true">
+          {(scene.guides ?? []).map((g, i) => <line key={`guide-${i}`} className="vector-guide" x1={g.axis === "x" ? g.position : 0} x2={g.axis === "x" ? g.position : scene.width} y1={g.axis === "y" ? g.position : 0} y2={g.axis === "y" ? g.position : scene.height} vectorEffect="non-scaling-stroke" />)}
+          {snapGuides.map((g, i) => <g key={`snap-${i}`}><line className="vector-guide" x1={g.x} x2={g.x} y1={0} y2={scene.height} /><line className="vector-guide" x1={0} x2={scene.width} y1={g.y} y2={g.y} /></g>)}
+          {segment && scene.glyphs[segment.glyph] && <circle className="vector-segment-marker" cx={segment.hit.point.x} cy={segment.hit.point.y} r={6 / scale} />}
+          {(["nodes", "lasso", "pen"].includes(tool) || (tool === "move" && selectedNodes.length > 0)) && indices.flatMap(gi => graphs[gi]?.flatMap((c, ci) => c.nodes.map((n, ni) => {
+            const base = {glyph: gi, contour: ci, node: ni};
+            return <g key={`${gi}/${ci}/${ni}`}>
+              {(["incoming", "outgoing"] as const).map(handle => Math.hypot(n[handle].x, n[handle].y) > .00001 && <g key={handle}>
+                <line className="vector-handle-line" x1={n.p.x} y1={n.p.y} x2={n.p.x + n[handle].x} y2={n.p.y + n[handle].y} vectorEffect="non-scaling-stroke" />
+                <circle className="vector-point" data-kind="handle" data-node={`${gi}/${ci}/${ni}/${handle}`} data-active={selectedNodes.some(r => nodeKey(r) === nodeKey({...base, handle}))} cx={n.p.x + n[handle].x} cy={n.p.y + n[handle].y} />
+              </g>)}
+              <circle className="vector-point" data-kind="anchor" data-node={nodeKey(base)} data-active={selectedNodes.some(r => !r.handle && nodeKey(r) === nodeKey(base))} cx={n.p.x} cy={n.p.y} />
+            </g>;
+          })) ?? [])}
+          {builderRegion && <path className="vector-region-preview" d={pathData(builderRegion.commands)} />}
+          {tool === "width" && indices.flatMap(gi => strokeHandles(scene.glyphs[gi]).map((handle, i) => <g key={`width-${gi}-${i}`}>
+            <line className="vector-handle-line" x1={handle.a.x} y1={handle.a.y} x2={handle.b.x} y2={handle.b.y} vectorEffect="non-scaling-stroke" />
+            {[handle.a, handle.b].map((p, j) => <circle className="vector-point" data-kind="handle" key={j} cx={p.x} cy={p.y} />)}
+          </g>))}
+          {gesture.length > 1 && tool === "lasso" && <path className="vector-lasso" d={`M${gesture.map(p => `${p.x} ${p.y}`).join("L")}Z`} />}
+          {tool === "eraser" && hover && <circle className="vector-eraser-preview" cx={hover.x} cy={hover.y} r={eraser / 2} />}
+          {previewScene && indices.map(i => <path key={`original-${i}`} className="vector-original-preview" d={pathData(scene.glyphs[i].commands)} />)}
+        </g>
+      </svg>
+      </div>
+      {inspector && <VectorProperties scene={scene} indices={indices} nodes={selectedNodes} patchStyle={patchStyle}
+        setBox={box => safe(() => {const old = boundsOf(indices.map(i => scene.glyphs[i])), sx = old.width ? box.width / old.width : 1, sy = old.height ? box.height / old.height : 1;
+          patchSelected(g => transformGlyph(g, [sx, 0, 0, sy, box.x - old.x * sx, box.y - old.y * sy]));})}
+        setRotation={n => safe(() => {if (indices.length === 1) {patchSelected(g => rotateGlyph(g, n));return;}
+          const box = boundsOf(indices.map(i => scene.glyphs[i])), x = box.x + box.width / 2, y = box.y + box.height / 2, a = (n - (scene.glyphs[indices[0]].rotation ?? 0)) * Math.PI / 180, c = Math.cos(a), s = Math.sin(a);
+          patchSelected(g => ({...transformGlyph(g, [c, s, -s, c, x - c * x + s * y, y - s * x - c * y]), rotation: n}));})}
+        setNode={p => {const r = selectedNodes[0], node = graphs[r.glyph][r.contour].nodes[r.node], old = r.handle ? {x: node.p.x + node[r.handle].x, y: node.p.y + node[r.handle].y} : node.p;
+          safe(() => commit(patchNodes(scene, [r], {x: p.x - old.x, y: p.y - old.y}), true));}} operation={operation} layers={<>
+        <div className="vector-layer-list">{scene.glyphs.map((g, i) => <button type="button" className="vector-layer-row" key={i} aria-pressed={indices.includes(i)}
+          onClick={e => {setSelection(e.shiftKey ? indices.includes(i) ? indices.filter(j => j !== i) : [...indices, i] : [i]);setNodes([]);}}>{i + 1}. {g.letter}</button>)}</div>
+        <div className="vector-command-row">{["Select all", "Duplicate", "Raise", "Lower", "Delete layers"].map(name => <button className="pill" type="button" key={name} onClick={() => operation(name)}>{name}</button>)}</div>
+        </>}>
+        <details><summary>Path operations</summary><div className="vector-command-row">{["Union", "Subtract", "Intersect", "Exclude", "Flatten", "Join", "Close path", "Reopen path", "Reverse", "Split intersections", "Add anchor", "Delete segment", "Outline stroke"].map(name => <button className="pill" type="button" key={name} disabled={!["Union", "Subtract", "Intersect", "Exclude"].includes(name) ? !indices.length : indices.length < 2} onClick={() => operation(name)}>{name}</button>)}</div></details>
+        <details open={preview}><summary>Path cleanup</summary>
+          <VectorNumber label="Offset distance" value={offset} onChange={setOffset} />
+          <VectorChoices label="Offset joins" value={join} choices={["round", "bevel", "miter"]} names={{round: "Rounded", bevel: "Square", miter: "Sharp"}} onChange={setJoin} />
+          <button className="pill" type="button" disabled={!indices.length} onClick={() => operation("Apply offset")}>Apply offset</button>
+          <VectorNumber label="Corner radius" value={radius} min={0} onChange={setRadius} /><button className="pill" type="button" disabled={!indices.length} onClick={() => operation("Apply corners")}>Apply corners</button>
+          <VectorNumber label="Simplify tolerance" value={strength} min={.01} max={100} onChange={setStrength} />
+          <div className="vector-command-row"><button className="pill" type="button" disabled={!indices.length} aria-pressed={preview} onClick={() => setPreview(!preview)}>{preview ? "Cancel preview" : "Preview simplify"}</button>
+          {preview && <button className="pill solid" type="button" onClick={() => operation("Apply simplify")}>Apply simplify</button>}</div>
+          {preview && <p className="vector-note" role="status">{total} → {reduced} anchors. Original boundary is dashed.</p>}
+        </details>
+        <details><summary>Canvas & snapping</summary><div className="vector-field-grid"><VectorNumber label="Canvas width" value={scene.width} min={50} max={100000} onChange={width => commit({...scene, width})} />
+          <VectorNumber label="Canvas height" value={scene.height} min={50} max={100000} onChange={height => commit({...scene, height})} />
+          <VectorNumber label="Grid spacing" value={grid} min={0} max={1000} onChange={setGrid} />
+          <VectorNumber label="Guide position" value={guidePosition} onChange={setGuidePosition} />
+          <VectorNumber label="Eraser size" value={eraser} min={1} max={500} onChange={setEraser} /></div>
+          <div className="vector-command-row"><button className="pill" type="button" aria-pressed={snap} onClick={() => setSnap(!snap)}>Snapping</button>
+          {(["x", "y"] as const).map(axis => <button className="pill" type="button" key={axis} onClick={() => commit({...scene, guides: [...(scene.guides ?? []), {axis, position: guidePosition}]}, true)}>Add {axis.toUpperCase()} guide</button>)}
+          <button className="pill" type="button" disabled={!scene.guides?.length} onClick={() => commit({...scene, guides: []}, true)}>Clear guides</button></div>
+        </details>
+      </VectorProperties>}
+    </div>
+    <div className="vector-status"><span role="status">{notice || `${VECTOR_TOOLS.find(t => t.id === tool)?.label} · ${indices.length} selected layers · ${selectedNodes.length} selected nodes`}</span>
+      <div><button className="pill" type="button" onClick={() => operation("Rectangle")}>Rectangle</button><button className="pill" type="button" onClick={() => operation("Ellipse")}>Ellipse</button>
+        <button className="pill" type="button" onClick={() => importInput.current?.click()}>Import SVG</button><input ref={importInput} className="sr" type="file" accept=".svg,image/svg+xml" aria-label="Import SVG file" onChange={e => void importFile(e.target.files?.[0])} /></div>
+    </div>
+    <p className="sr" id={`${id}-hint`}>P draws paths. Drag a pen point for handles. V moves layers, A or Enter edits nodes. Shift adds selections. Q selects nodes with a lasso. X cuts paths. Alt breaks handles or removes Shape builder regions. Space-drag or drag blank space to pan. Delete removes selections. Command or Control Z undoes; Shift Z redoes. Escape finishes drawing and exits node mode.</p>
+  </div>;
 }

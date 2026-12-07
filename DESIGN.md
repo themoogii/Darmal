@@ -215,22 +215,50 @@ animating. Dragging places a letter at its new resting position, and arrow
 nudges and scatter also retain their placement until reset. Resize and zoom
 adapt those offsets to the new layout. These positions are transient.
 
-“Вектор засах” converts the current letters into editable paths inside the
-same board. Move places whole letters; Edit Points exposes anchors and
-quadratic/cubic handles for the selected letter. The editor only modifies
-those letter paths. Closest-point hit testing supplies a 44px selection area,
-while the visible markers stay compact with `--vector-node-radius` (4px).
-Handle lines connect controls to their anchors. Moving an anchor carries its
-attached controls and preserves a closed contour's seam. Pointer capture,
-touch gestures, keyboard nudges, undo/redo, scatter, and reset remain local to
-the board. Dragging blank board space pans larger scenes.
+“Вектор засах” opens a full vector workspace inside the existing instrument.
+The ordinary letter playground remains compact; vector mode fills the remaining
+instrument space with a scrollable SVG canvas, a horizontal tool strip, and a
+contextual inspector. The inspector is collapsed initially on phones and can
+be toggled with Properties. Selected layers and tools use orange; control
+labels stay visible, focus uses carbon, and touch targets stay at least 44px.
+The desktop tool strip wraps when needed; phones scroll it horizontally. The
+canvas fits beside the inspector at 100%, with a neutral area outside the SVG
+document. Converted letter documents have at least 400 units of drawing height;
+the native playground and its original SVG canvas remain content-sized.
 
-Vector mode (`vector=on`) and the point tool (`vectorTool=nodes`) use validated
-URL state. The default Move tool omits its parameter. Zoom changes the editor
-view without rebuilding edited geometry. New text or a different font rebuilds
-the outlines; a hidden activity never starts a zero-sized conversion. Shape
-edits are transient drafts, retained across activity switches; download SVG
-to save them. The background grid and editing controls are never exported.
+Pen, Move, Nodes, Bend, Width, Shape builder, Cut, Eraser, and Lasso all operate
+on the same editable anchor/handle model. Shift selects multiple objects or
+anchors. Shape builder drags merge regions; Alt removes them. Selected anchors
+support type conversion, independent/broken handles, cut/delete, numeric
+coordinates, alignment and distribution. Path controls include joining,
+closing/reopening, reversal, intersection splitting, Booleans, stroke outlines,
+offsets, and straight-corner rounding. Simplification has an adjustable error
+tolerance and a non-destructive preview with original/resulting node counts.
+
+The inspector includes layer order, multiple fills, stroke width/opacity,
+alignment, caps/joins, dash patterns, variable width samples, opacity/blending,
+position/dimensions, rotation, canvas size, and custom guides. Fill colors use
+text entry and shared-palette swatches. No native color dialog is introduced.
+The canvas uses a shared grid and lightweight anchor/handle overlays; neither
+is included in the exported SVG. Editor layout tokens are
+`--vector-panel-width` (304px), `--vector-panel-phone-height` (224px),
+`--vector-canvas-min-height` (160px), `--vector-field-min-width` (88px), and
+`--vector-overlay-opacity` (.2). Anchor radius remains 4px.
+
+Vector mode (`vector=on`) and the active tool (`vectorTool=nodes`, `pen`,
+`bend`, `width`, `builder`, `cut`, `eraser`, or `lasso`) use validated URL state.
+The default Move tool omits its parameter. P/V/A/X/Q, Enter/Escape, Delete,
+arrow keys, and Command/Control Z/Shift Z work within the editor; text fields
+keep their normal keyboard behavior. Space-drag and dragging blank board
+space pan. Zoom changes the view without rebuilding edited geometry.
+
+New text or a different font rebuilds the outlines. SVG import replaces the
+current scene as one undoable edit, and reset restores the original letters.
+Shape edits, selection, guides, and up to 200 undo entries are transient and
+survive mounted activity switches. Download SVG to keep the artwork. Paper.js
+provides curve geometry and Booleans; Clipper provides sampled stroke envelopes
+and polygon offsets. Engine code loads on demand so the native playground and
+bubble activity do not initialize the geometry engine.
 
 “SVG татах” downloads the current playground letters as editable SVG outline
 paths on a transparent stage-sized canvas. It captures the current positions,

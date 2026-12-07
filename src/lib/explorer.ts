@@ -1,6 +1,7 @@
 import {CATEGORIES, parseList, str} from "./catalog";
 
 import {specimenSearch, type SpecimenSearch} from "./specimen";
+import type {VectorTool} from "./vector-engine";
 
 export interface ExplorerSearch extends SpecimenSearch {
   ug?: string;
@@ -12,7 +13,7 @@ export interface ExplorerSearch extends SpecimenSearch {
   filters?: "on";
   activity?: "letters";
   vector?: "on";
-  vectorTool?: "nodes";
+  vectorTool?: Exclude<VectorTool, "move">;
 }
 
 export function explorerSearch(s: Record<string, unknown>): ExplorerSearch {
@@ -26,7 +27,7 @@ export function explorerSearch(s: Record<string, unknown>): ExplorerSearch {
     filters: s.filters === "on" ? "on" : undefined,
     activity: s.activity === "letters" ? "letters" : undefined,
     vector: s.vector === "on" ? "on" : undefined,
-    vectorTool: s.vectorTool === "nodes" ? "nodes" : undefined,
+    vectorTool: ["nodes", "pen", "bend", "width", "builder", "cut", "eraser", "lasso"].includes(String(s.vectorTool)) ? s.vectorTool as Exclude<VectorTool, "move"> : undefined,
     view: s.view === "grid" ? "grid" : undefined,
     cmp: str(s.cmp),
     cats: raw === undefined || (raw !== "" && !valid.length) ? undefined : valid.join(","),
