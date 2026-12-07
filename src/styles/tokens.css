@@ -1,10 +1,10 @@
 /* Darmal · clear reading surfaces and blue actions — shared visual values. */
 :root {
   /* colour */
-  --bg: #F8FAFC;
-  --paper: #F1F5F9;
+  --bg: #EBEBEB;
+  --paper: #F4F4F2;
   --surface: #FFFFFF;
-  --press: #E2E8F0;
+  --press: #DFDFDD;
   --ink: #1E293B;
   --ink-soft: #334155;
   --ink-muted: #475569;
@@ -18,13 +18,13 @@
   --accent-hover: #1D4ED8;
   --accent-text: #1D4ED8;
   --focus: var(--ink);
-  --control-fill: #F1F5F9;
+  --control-fill: #F7F7F5;
   --control-edge: #94A3B8;
   --control-highlight: #FFFFFF;
   --control-shadow: none;
   --control-pressed-shadow: none;
   --well-shadow: none;
-  --switch-well: #CBD5E1;
+  --switch-well: #CDCDCA;
   --switch-well-shadow: inset 0 2px 4px rgb(0 0 0 / 20%);
   --module-edge: none;
   --instrument-face: var(--press);

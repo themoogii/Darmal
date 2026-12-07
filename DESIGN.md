@@ -15,8 +15,11 @@ no reference assets or external audio are embedded.
 ## Color and materials
 
 The palette uses one 60/30/10 hierarchy on desktop and phone: about 60%
-near-white slate canvas, 30% white and pale-slate working surfaces, and 10% blue emphasis.
-These are composition targets rather than a pixel quota for every state.
+cool-grey canvas, 30% white and pale-grey working surfaces, and 10% blue emphasis.
+The original neutral backgrounds are retained: control fill is `#F7F7F5`
+and the script-switch well is `#CDCDCA`. Blue actions and the updated reading
+layout remain. These are composition targets rather than a pixel quota for
+every state.
 White surfaces must remain visibly distinct from the canvas; making every
 panel transparent loses the secondary layer. Blue belongs to category
 destinations, expanded library headings, the selected font, active navigation,
@@ -28,16 +31,16 @@ discovery uses a blue selected-family header, a white native specimen and
 editor, and grey surrounding space. Library previews and the toolbar supply
 the secondary surfaces; expanded category headings carry blue. Tester uses
 the same blue family band and white preview. The glyph editor uses a
-pale-slate frame and white dotted canvas with blue tool selection. Dark
+pale-grey frame and white dotted canvas with blue tool selection. Dark
 backgrounds are limited to small hardware controls and ink. The former black phone theme and
 peach/olive gradient are removed.
 
 | Role | Token | Value |
 | --- | --- | --- |
-| Canvas | `--bg` | `#F8FAFC` |
-| Paper | `--paper` | `#F1F5F9` |
+| Canvas | `--bg` | `#EBEBEB` |
+| Paper | `--paper` | `#F4F4F2` |
 | Native specimen/input | `--surface` | `#FFFFFF` |
-| Secondary surface | `--press` | `#E2E8F0` |
+| Secondary surface | `--press` | `#DFDFDD` |
 | Primary ink | `--ink`, `--carbon` | `#1E293B` |
 | Secondary text | `--ink-muted` | `#475569` |
 | Structural line | `--line` | `#CBD5E1` |
