@@ -78,6 +78,8 @@
   --nav-dropdown-layer: 120;
   --nav-dropdown-radius: calc(var(--pill) + var(--s1) + var(--line-w));
   --support-mark-size: 20px;
+  --support-check-size: 16px;
+  --support-present-ink: #15803D;
   --interaction-duration: 120ms;
   --status-size: 8px;
   --radius-round: 50%;

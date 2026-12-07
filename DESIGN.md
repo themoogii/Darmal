@@ -181,12 +181,14 @@ white with carbon ink; phone catalogue rows use the shared neutral theme. Grid/l
 controls are hidden because phone library has one compact list presentation.
 
 Glyph and feature status uses compact subject badges with a check, cross, or
-question mark. A dark circle with a check means present, an outlined circle
+question mark. A small green check without a circle means present, an outlined circle
 with a cross means missing, and a dashed circle with a question mark means
 unchecked. Shape and accessible labels distinguish all three without relying
 on color. The glyph inspector has a short legend. Filters name the actual
 symbol or script; repeated support sentences are omitted. The icon size is
-`--support-mark-size` (20px).
+`--support-mark-size` (20px) for missing/unknown marks. The available check
+uses `--support-check-size` (16px) and `--support-present-ink` (`#15803D`);
+green is a semantic availability color, while primary actions remain orange.
 
 ## Footer, loader, and stress page
 

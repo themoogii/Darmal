@@ -169,7 +169,7 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 .support-badge { display: inline-flex; align-items: center; gap: var(--s2); padding: var(--s1) var(--s2); border: var(--line-w) solid var(--line-soft); border-radius: var(--pill); background: var(--paper); color: var(--ink); font: 400 var(--t-small)/1.4 var(--font-body); letter-spacing: 0; vertical-align: middle; }
 .support-mark { display: inline-flex; width: var(--support-mark-size); height: var(--support-mark-size); flex: none; border: var(--line-w) solid var(--line); border-radius: var(--radius-round); color: var(--ink); }
 .support-mark svg { width: 100%; height: 100%; }
-.support-mark[data-status="present"] { color: var(--on-ink); background: var(--carbon); border-color: var(--carbon); }
+.support-mark[data-status="present"] { width: var(--support-check-size); height: var(--support-check-size); color: var(--support-present-ink); background: transparent; border: 0; border-radius: 0; }
 .support-mark[data-status="unknown"] { border-style: dashed; }
 .support-legend { display: flex; flex-wrap: wrap; gap: var(--s3); font-size: var(--t-small); color: var(--ink-muted); }
 .home-font-support { display: flex; flex-wrap: wrap; gap: var(--s2); }
@@ -177,7 +177,7 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 .feature-copy > .support-badge { align-self: start; }
 .glyph-facts > .support-badge { justify-self: start; }
 @media (forced-colors: active) {
-  .support-mark[data-status="present"] { background: Highlight; color: HighlightText; border-color: Highlight; }
+  .support-mark[data-status="present"] { color: CanvasText; background: transparent; }
 }
 
 .relax-editor { display: grid; grid-template-columns: minmax(0, 1fr) var(--relax-font-width) var(--relax-font-width); align-items: end; }
