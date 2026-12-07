@@ -1,4 +1,4 @@
-/* Darmal · quiet electronic instruments. 60% canvas / 30% modules / 10% blue.
+/* Darmal · quiet electronic instruments. 60% canvas / 30% modules / 10% orange.
    Visual references: midlife.engineering and drams.framer.website.
    Independent CSS adaptation; native specimens remain neutral. */
 body { font-weight: var(--ui-weight-thin); line-height: 1.55; }
@@ -43,7 +43,7 @@ section { padding-block: var(--catalogue-section-gap); }
   letter-spacing: var(--label-tracking); line-height: 1.5; text-transform: none;
 }
 
-/* A quiet chassis header with blue selector indicators. */
+/* A quiet chassis header with orange selector indicators. */
 .top { min-height: var(--header-height); padding-block: var(--s4); gap: var(--s4); border-bottom: var(--line-w) solid var(--line-soft); background: var(--bg); }
 .site-identity { gap: var(--s3); }
 .site-identity::before { content: ""; width: var(--s4); height: var(--s4); background: var(--accent); border-radius: var(--radius-round); box-shadow: var(--control-pressed-shadow); }

@@ -1,4 +1,4 @@
-/* Darmal · clear reading surfaces and blue actions — shared visual values. */
+/* Darmal · clear reading surfaces and orange actions — shared visual values. */
 :root {
   /* colour */
   --bg: #EBEBEB;
@@ -12,11 +12,11 @@
   --line-soft: #E2E8F0;
   --graphite: #94A3B8;
   --carbon: #1E293B;
-  --accent: #2563EB;
-  --accent-ink: #FFFFFF;
+  --accent: #FF4D00;
+  --accent-ink: #141414;
   --on-ink: #FFFFFF;
-  --accent-hover: #1D4ED8;
-  --accent-text: #1D4ED8;
+  --accent-hover: #E84600;
+  --accent-text: #A62E00;
   --focus: var(--ink);
   --control-fill: #F7F7F5;
   --control-edge: #94A3B8;
@@ -45,7 +45,7 @@
   --icon-highlight: #7D7C7E;
   --icon-lowlight: #1C1C1C;
   --icon-ink: #D7D6D2;
-  --icon-accent: #93C5FD;
+  --icon-accent: var(--accent);
   --icon-border-width: 3px;
   --icon-bevel-width: 1px;
   --icon-gradient-angle: 145deg;

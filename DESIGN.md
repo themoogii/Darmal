@@ -7,7 +7,7 @@ text, simple rows, and a clear heading make each page understandable.
 
 The earlier midlife.engineering and Rams hardware references remain in the
 script switch and circular icon controls. Large housings use light materials;
-the selected family receives a blue band.
+the selected family receives an orange band.
 Large decorative instrument panels and the decorative home glyph display
 have been removed. The materials are independently implemented in React/CSS;
 no reference assets or external audio are embedded.
@@ -15,23 +15,23 @@ no reference assets or external audio are embedded.
 ## Color and materials
 
 The palette uses one 60/30/10 hierarchy on desktop and phone: about 60%
-cool-grey canvas, 30% white and pale-grey working surfaces, and 10% blue emphasis.
+cool-grey canvas, 30% white and pale-grey working surfaces, and 10% orange emphasis.
 The original neutral backgrounds are retained: control fill is `#F7F7F5`
-and the script-switch well is `#CDCDCA`. Blue actions and the updated reading
+and the script-switch well is `#CDCDCA`. Orange actions and the updated reading
 layout remain. These are composition targets rather than a pixel quota for
 every state.
 White surfaces must remain visibly distinct from the canvas; making every
-panel transparent loses the secondary layer. Blue belongs to category
+panel transparent loses the secondary layer. Orange belongs to category
 destinations, expanded library headings, the selected font, active navigation,
 and primary actions. Native specimens retain neutral backgrounds.
 
-Desktop home has white font panels, a neutral secondary category, and blue
+Desktop home has white font panels, a neutral secondary category, and orange
 for the primary Ө/Ү category and filtered-search actions. Phone
-discovery uses a blue selected-family header, a white native specimen and
+discovery uses an orange selected-family header, a white native specimen and
 editor, and grey surrounding space. Library previews and the toolbar supply
-the secondary surfaces; expanded category headings carry blue. Tester uses
-the same blue family band and white preview. The glyph editor uses a
-pale-grey frame and white dotted canvas with blue tool selection. Dark
+the secondary surfaces; expanded category headings carry orange. Tester uses
+the same orange family band and white preview. The glyph editor uses a
+pale-grey frame and white dotted canvas with orange tool selection. Dark
 backgrounds are limited to small hardware controls and ink. The former black phone theme and
 peach/olive gradient are removed.
 
@@ -45,9 +45,9 @@ peach/olive gradient are removed.
 | Secondary text | `--ink-muted` | `#475569` |
 | Structural line | `--line` | `#CBD5E1` |
 | Quiet divider | `--line-soft` | `#E2E8F0` |
-| Action and focus | `--accent` | `#2563EB` |
-| Action text | `--accent-ink` | `#FFFFFF` |
-| Small accent text | `--accent-text` | `#1D4ED8` |
+| Action and focus | `--accent` | `#FF4D00` |
+| Action text | `--accent-ink` | `#141414` |
+| Small accent text | `--accent-text` | `#A62E00` |
 
 Page chrome is flat: no module, field, or text-button shadows. Rows use quiet
 dividers instead of nested cards. Panels retain 12px corners, compact text
@@ -57,13 +57,13 @@ outer radius equals inner radius plus the gap and border. The script switch
 retains a 17px track radius, a 26px thumb, equal 4px end gaps, and derived travel.
 The switch's original Uiverse attribution remains in its component stylesheet.
 Keyboard focus uses carbon ink so its outline remains visible on grey, white,
-and blue surfaces. Small accent text uses the darker blue ink token. Primary
-actions use white text on blue, including hover states. Circular dark icon controls use the
-lighter `--icon-accent` (`#93C5FD`) for selected strokes and rims so the same
-blue family stays readable on charcoal.
+and orange surfaces. Small accent text uses the darker orange ink token.
+Primary actions use dark text on orange for readable contrast, including
+hover states. Circular dark icon controls use `--icon-accent`, an alias of
+`--accent`, for their selected strokes and rims.
 
 Circular icon controls retain the supplied Uiverse Yaya12085 treatment and
-credit in `industrial.css`: 44px targets, charcoal beveled faces, and blue
+credit in `industrial.css`: 44px targets, charcoal beveled faces, and orange
 selected rims/icons. They are used for recognizable secondary actions such as
 comparison, view, filtering, sound, and back-to-top. Labels and keyboard/hover
 hints remain accessible. Sample-layout choices use visible words instead of
@@ -122,7 +122,7 @@ semantics as well as color. Forced-color and reduced-motion support remain.
 - **Reference:** family heading, native sample, real credits/description,
   concise facts, license terms, download, available weights, and alphabet.
   Download opens an inline phone verification panel (`download=on`), using
-  the same paper surface and blue primary action. English verification
+  the same paper surface and orange primary action. English verification
   labels explain sender, recipient, message, expiry, and the 150 ₮ operator
   charge before sending. Recipient/message have copy actions; phones open the
   SMS app, desktops also show a locally generated QR. `--download-qr-size`
@@ -166,7 +166,7 @@ admin boundaries, data queries, uploads, and download behavior are unchanged.
 
 Up to 760px, the established 72pt-inspired interaction remains: one real family
 at a time, direct text/size/tracking editing, and a compact library. It shares
-the desktop grey/white/blue palette. Size is 24–128px (default 72); tracking
+the desktop grey/white/orange palette. Size is 24–128px (default 72); tracking
 is −.08–.2em (default 0).
 Vertical swipes/arrow controls browse families, left swipe/name opens the
 reference, and double-tap/comparison toggle update the existing selection.
@@ -225,7 +225,7 @@ source or family rebuilds the document; geometry is transient until exported.
 
 The editor fills the remaining viewport using the existing spacing, typography,
 surface, control, and vector tokens. Figma-style icons, accessible names,
-hover/focus/touch tooltips, keyboard shortcuts, 44px targets, blue selection,
+hover/focus/touch tooltips, keyboard shortcuts, 44px targets, orange selection,
 and the contextual inspector remain. Properties starts collapsed on phones.
 The white dotted working surface fills the viewport at every zoom independently
 of document/export dimensions. Desktop tools wrap; phone tools scroll.
