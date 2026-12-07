@@ -1,30 +1,30 @@
-/* Дармал · quiet electronic instruments — shared visual values. */
+/* Darmal · clear reading surfaces and blue actions — shared visual values. */
 :root {
   /* colour */
-  --bg: #EBEBEB;
-  --paper: #F4F4F2;
+  --bg: #F8FAFC;
+  --paper: #F1F5F9;
   --surface: #FFFFFF;
-  --press: #DFDFDD;
-  --ink: #262626;
-  --ink-soft: #33332F;
-  --ink-muted: #626260;
-  --line: #BFBFBC;
-  --line-soft: #D0D0CD;
-  --graphite: #B2B2B2;
-  --carbon: #262626;
-  --accent: #FF4D00;
-  --accent-ink: #141414;
+  --press: #E2E8F0;
+  --ink: #1E293B;
+  --ink-soft: #334155;
+  --ink-muted: #475569;
+  --line: #CBD5E1;
+  --line-soft: #E2E8F0;
+  --graphite: #94A3B8;
+  --carbon: #1E293B;
+  --accent: #2563EB;
+  --accent-ink: #FFFFFF;
   --on-ink: #FFFFFF;
-  --accent-hover: #E84600;
-  --accent-text: #A62E00;
+  --accent-hover: #1D4ED8;
+  --accent-text: #1D4ED8;
   --focus: var(--ink);
-  --control-fill: #F7F7F5;
-  --control-edge: #B6B6B2;
+  --control-fill: #F1F5F9;
+  --control-edge: #94A3B8;
   --control-highlight: #FFFFFF;
   --control-shadow: none;
   --control-pressed-shadow: none;
   --well-shadow: none;
-  --switch-well: #CDCDCA;
+  --switch-well: #CBD5E1;
   --switch-well-shadow: inset 0 2px 4px rgb(0 0 0 / 20%);
   --module-edge: none;
   --instrument-face: var(--press);
@@ -45,6 +45,7 @@
   --icon-highlight: #7D7C7E;
   --icon-lowlight: #1C1C1C;
   --icon-ink: #D7D6D2;
+  --icon-accent: #93C5FD;
   --icon-border-width: 3px;
   --icon-bevel-width: 1px;
   --icon-gradient-angle: 145deg;
@@ -65,10 +66,10 @@
   --label-tracking: .04em;
   --ui-weight-thin: 400;
   --ui-weight-light: 500;
-  --page-max-width: 1200px;
+  --page-max-width: 1100px;
   --catalogue-gap: 24px;
   --catalogue-element-gap: 12px;
-  --catalogue-section-gap: 48px;
+  --catalogue-section-gap: var(--section-space);
   --catalogue-band-pad: 32px;
   --catalogue-footer-pad: 32px;
   --header-height: 72px;
@@ -88,6 +89,14 @@
   --t-meta: 13px;
   --t-ui: 14px;
   --t-body: 16px;
+  --body-leading: 1.6;
+  --paragraph-gap: 1.5rem;
+  --section-space: 80px;
+  --primary-pad-y: 14px;
+  --primary-pad-x: 28px;
+  --primary-radius: 8px;
+  --primary-weight: 600;
+  --primary-leading: 1.4;
   --t-input: 16px;
   --t-lead: 18px;
   --t-brand: 24px;
@@ -250,7 +259,7 @@
   --bubble-fill-min-height: calc(var(--control-h) * 2 + var(--s5));
   --form-max-width: 720px;
   --login-max-width: 480px;
-  --reading-width: 66ch;
+  --reading-width: 65ch;
   --download-qr-size: 176px;
   --download-sms-size: 24px;
   --bubble-sheet-radius: 22px;

@@ -7,56 +7,60 @@ text, simple rows, and a clear heading make each page understandable.
 
 The earlier midlife.engineering and Rams hardware references remain in the
 script switch and circular icon controls. Large housings use light materials;
-the selected family receives an orange band.
+the selected family receives a blue band.
 Large decorative instrument panels and the decorative home glyph display
 have been removed. The materials are independently implemented in React/CSS;
 no reference assets or external audio are embedded.
 
 ## Color and materials
 
-The palette uses one 60/30/10 hierarchy on desktop and phone: about 60% cool-grey
-canvas, 30% white and pale-grey working surfaces, and 10% orange emphasis.
+The palette uses one 60/30/10 hierarchy on desktop and phone: about 60%
+near-white slate canvas, 30% white and pale-slate working surfaces, and 10% blue emphasis.
 These are composition targets rather than a pixel quota for every state.
 White surfaces must remain visibly distinct from the canvas; making every
-panel transparent loses the secondary layer. Orange belongs to category
+panel transparent loses the secondary layer. Blue belongs to category
 destinations, expanded library headings, the selected font, active navigation,
 and primary actions. Native specimens retain neutral backgrounds.
 
-Desktop home has white font panels, a neutral secondary category, and orange
+Desktop home has white font panels, a neutral secondary category, and blue
 for the primary Ө/Ү category and filtered-search actions. Phone
-discovery uses an orange selected-family header, a white native specimen and
+discovery uses a blue selected-family header, a white native specimen and
 editor, and grey surrounding space. Library previews and the toolbar supply
-the secondary surfaces; expanded category headings carry orange. Tester uses
-the same orange family band and white preview. The letter playground uses a
-pale-grey frame and white screen with orange letters. Dark backgrounds are
-limited to small hardware controls and ink. The former black phone theme and
+the secondary surfaces; expanded category headings carry blue. Tester uses
+the same blue family band and white preview. The glyph editor uses a
+pale-slate frame and white dotted canvas with blue tool selection. Dark
+backgrounds are limited to small hardware controls and ink. The former black phone theme and
 peach/olive gradient are removed.
 
 | Role | Token | Value |
 | --- | --- | --- |
-| Canvas | `--bg` | `#EBEBEB` |
-| Paper | `--paper` | `#F4F4F2` |
+| Canvas | `--bg` | `#F8FAFC` |
+| Paper | `--paper` | `#F1F5F9` |
 | Native specimen/input | `--surface` | `#FFFFFF` |
-| Secondary surface | `--press` | `#DFDFDD` |
-| Primary ink | `--ink`, `--carbon` | `#262626` |
-| Secondary text | `--ink-muted` | `#626260` |
-| Structural line | `--line` | `#BFBFBC` |
-| Quiet divider | `--line-soft` | `#D0D0CD` |
-| Action and focus | `--accent` | `#FF4D00` |
-| Action text | `--accent-ink` | `#141414` |
-| Small accent text | `--accent-text` | `#A62E00` |
+| Secondary surface | `--press` | `#E2E8F0` |
+| Primary ink | `--ink`, `--carbon` | `#1E293B` |
+| Secondary text | `--ink-muted` | `#475569` |
+| Structural line | `--line` | `#CBD5E1` |
+| Quiet divider | `--line-soft` | `#E2E8F0` |
+| Action and focus | `--accent` | `#2563EB` |
+| Action text | `--accent-ink` | `#FFFFFF` |
+| Small accent text | `--accent-text` | `#1D4ED8` |
 
 Page chrome is flat: no module, field, or text-button shadows. Rows use quiet
 dividers instead of nested cards. Panels retain 12px corners, compact text
-buttons 6px, and inset displays 4px. Nested control curves remain concentric:
+buttons 6px, primary actions 8px, and inset displays 4px. Nested control curves remain
+concentric:
 outer radius equals inner radius plus the gap and border. The script switch
 retains a 17px track radius, a 26px thumb, equal 4px end gaps, and derived travel.
 The switch's original Uiverse attribution remains in its component stylesheet.
 Keyboard focus uses carbon ink so its outline remains visible on grey, white,
-and orange surfaces. Small accent text uses the darker orange ink token.
+and blue surfaces. Small accent text uses the darker blue ink token. Primary
+actions use white text on blue, including hover states. Circular dark icon controls use the
+lighter `--icon-accent` (`#93C5FD`) for selected strokes and rims so the same
+blue family stays readable on charcoal.
 
 Circular icon controls retain the supplied Uiverse Yaya12085 treatment and
-credit in `industrial.css`: 44px targets, charcoal beveled faces, and orange
+credit in `industrial.css`: 44px targets, charcoal beveled faces, and blue
 selected rims/icons. They are used for recognizable secondary actions such as
 comparison, view, filtering, sound, and back-to-top. Labels and keyboard/hover
 hints remain accessible. Sample-layout choices use visible words instead of
@@ -73,10 +77,21 @@ features, language, joining, and fitted sizes. `--word-fit-max` caps fitted hero
 words at 320px (200px on phones); fitting subtracts the display's inner padding
 so the type stays clear of its edges.
 
-The shared content column is 1200px with 24px horizontal padding, reduced to
-16px on phones. Section spacing is 48px. The desktop header is 72px; tablet
-navigation uses shorter labels. Forms use a 720px reading width; sign-in uses
-480px. Explanatory prose stays within 66ch. These values live in
+The shared content column is 1100px with 24px horizontal padding, reduced to
+16px on phones. Body text is 16px with 1.6 line height (`--body-leading`).
+Explanatory paragraphs use a 65ch reading width and 1.5rem bottom spacing
+(`--paragraph-gap`). Font specimens, compact metadata, field hints, and game/
+editor controls retain their purpose-specific text layout.
+
+Major reading sections use 80px block padding (`--section-space`), including
+home sections, the catalogue, reference, license, and submission pages.
+Nested controls, the phone discovery feed, admin panes, and the viewport-filling
+editor/bubble workspaces retain compact spacing so their controls stay usable.
+Primary actions use `--primary-pad-y` (14px), `--primary-pad-x` (28px),
+`--primary-radius` (8px), `--primary-weight` (600), and 1.4 line height.
+These styles apply to existing solid buttons and the `.btn-primary` utility.
+The desktop header is 72px; tablet navigation uses shorter labels. Forms use a 720px reading width; sign-in uses
+480px. Explanatory prose stays within 65ch. These values live in
 `tokens.css`, including `--form-max-width`, `--login-max-width`, and
 `--reading-width`.
 
@@ -104,7 +119,7 @@ semantics as well as color. Forced-color and reduced-motion support remain.
 - **Reference:** family heading, native sample, real credits/description,
   concise facts, license terms, download, available weights, and alphabet.
   Download opens an inline phone verification panel (`download=on`), using
-  the same paper surface and orange primary action. English verification
+  the same paper surface and blue primary action. English verification
   labels explain sender, recipient, message, expiry, and the 150 ₮ operator
   charge before sending. Recipient/message have copy actions; phones open the
   SMS app, desktops also show a locally generated QR. `--download-qr-size`
@@ -148,7 +163,7 @@ admin boundaries, data queries, uploads, and download behavior are unchanged.
 
 Up to 760px, the established 72pt-inspired interaction remains: one real family
 at a time, direct text/size/tracking editing, and a compact library. It shares
-the desktop grey/white/orange palette. Size is 24–128px (default 72); tracking
+the desktop grey/white/blue palette. Size is 24–128px (default 72); tracking
 is −.08–.2em (default 0).
 Vertical swipes/arrow controls browse families, left swipe/name opens the
 reference, and double-tap/comparison toggle update the existing selection.
@@ -207,7 +222,7 @@ source or family rebuilds the document; geometry is transient until exported.
 
 The editor fills the remaining viewport using the existing spacing, typography,
 surface, control, and vector tokens. Figma-style icons, accessible names,
-hover/focus/touch tooltips, keyboard shortcuts, 44px targets, orange selection,
+hover/focus/touch tooltips, keyboard shortcuts, 44px targets, blue selection,
 and the contextual inspector remain. Properties starts collapsed on phones.
 The white dotted working surface fills the viewport at every zoom independently
 of document/export dimensions. Desktop tools wrap; phone tools scroll.
