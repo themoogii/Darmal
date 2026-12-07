@@ -25,9 +25,10 @@ export function VectorChoices<T extends string>({label, value, choices, onChange
     ? <VectorAction key={choice} label={names?.[choice] ?? choice} icon={`${prefix}-${choice}`} iconOnly aria-pressed={value === choice} onClick={() => onChange(choice)} />
     : <button className="pill" type="button" key={choice} aria-pressed={value === choice} onClick={() => onChange(choice)}>{names?.[choice] ?? choice}</button>)}</div></div>;
 }
-export function VectorProperties({scene, indices, nodes, patchStyle, setBox, setRotation, setNode, operation, children, layers}: {
+export function VectorProperties({scene, indices, nodes, patchStyle, setBox, setRotation, setNode, operation, children, layers, id, onClose}: {
   scene: VectorScene; indices: number[]; nodes: NodeRef[]; patchStyle: (update: (s: VectorStyle) => VectorStyle, global?: boolean) => void;
   setBox: (box: {x: number; y: number; width: number; height: number}) => void; setRotation: (n: number) => void;
+  id: string; onClose: () => void;
   setNode: (p: Point) => void; operation: (name: string) => void; children: ReactNode; layers: ReactNode;
 }) {
   const selected = indices.map(i => scene.glyphs[i]).filter(Boolean), glyph: VectorGlyph | undefined = selected[0];
@@ -35,7 +36,10 @@ export function VectorProperties({scene, indices, nodes, patchStyle, setBox, set
   const nodeRef = nodes.length === 1 ? nodes[0] : undefined;
   const node = nodeRef ? contours(scene.glyphs[nodeRef.glyph])[nodeRef.contour]?.nodes[nodeRef.node] : undefined;
   const point = node && nodeRef?.handle ? {x: node.p.x + node[nodeRef.handle].x, y: node.p.y + node[nodeRef.handle].y} : node?.p;
-  return <aside className="vector-properties" aria-label="Vector properties">
+  return <aside id={id} className="vector-properties" aria-label="Vector properties">
+    <div className="vector-properties-heading"><h2>Layers &amp; properties</h2>
+      <VectorAction label="Close properties" icon="Cancel" iconOnly onClick={onClose} />
+    </div>
     <details><summary>Layers · {scene.glyphs.length}</summary><p className="vector-note">Shift-click to select multiple layers. A edits anchors; Shift-click adds nodes.</p>{layers}</details>
     {!glyph && <p className="vector-note">Select a vector to edit its properties.</p>}
     {glyph && style && box && <>

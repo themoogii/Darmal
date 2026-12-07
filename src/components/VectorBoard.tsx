@@ -5,6 +5,7 @@ import {addNode, alignNodes, bendSegment, booleanGlyph, boundsOf, buildRegions, 
   removeSegment, renderParts, renderTree, resizeGlyph, reverseGlyph, rotateGlyph, roundCorners, setNodeType, setVariableWidth, simplifyGlyph, snapPoint, splitIntersections, strokeHandles, styleFor, toggleClosed,
   transformGlyph, VECTOR_TOOLS, type NodeRef, type RenderNode, type SegmentHit, type VectorTool} from "../lib/vector-engine";
 import {VectorAction} from "./VectorAction";
+import {usePhoneLayout} from "../lib/phone-layout";
 import {VectorChoices, VectorNumber, VectorProperties} from "./VectorProperties";
 
 export interface VectorActions {reset: () => void; scatter: () => void}
@@ -56,6 +57,7 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
   const [segment, setSegment] = useState<{glyph: number; hit: SegmentHit} | null>(null);
   const [gesture, setGesture] = useState<Point[]>([]), [hover, setHover] = useState<Point | null>(null);
   const [snap, setSnap] = useState(true), [grid, setGrid] = useState(8), [snapGuides, setSnapGuides] = useState<Point[]>([]);
+  const phone = usePhoneLayout();
   const [inspector, setInspector] = useState(() => typeof window === "undefined" || window.innerWidth > 760);
   const [notice, setNotice] = useState(""), [offset, setOffset] = useState(8), [join, setJoin] = useState<"round" | "bevel" | "miter">("round");
   const [strength, setStrength] = useState(1), [preview, setPreview] = useState(false), [radius, setRadius] = useState(8), [eraser, setEraser] = useState(16);
@@ -335,10 +337,10 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
       <span className="vector-tool-divider" aria-hidden="true" />
       <VectorAction label="Undo" iconOnly disabled={!past.current.length} onClick={undo} />
       <VectorAction label="Redo" iconOnly disabled={!future.current.length} onClick={redo} />
-      <VectorAction label="Properties" iconOnly aria-expanded={inspector} onClick={() => setInspector(!inspector)} />
+      <VectorAction id={`${id}-properties-toggle`} label="Properties" iconOnly aria-expanded={inspector} aria-controls={`${id}-properties`} onClick={() => setInspector(!inspector)} />
     </div>
     <div className="vector-workspace">
-      <div className="vector-canvas-scroll" ref={scroll}>
+      <div className="vector-canvas-scroll" ref={scroll} inert={phone && inspector} aria-hidden={phone && inspector ? true : undefined}>
       <svg ref={svg} className="vector-board" data-tool={tool} data-document-width={scene.width} data-document-height={scene.height}
         viewBox={`0 0 ${surface.width} ${surface.height}`} width={surface.width * scale} height={surface.height * scale}
         style={{"--vector-scale": scale} as CSSProperties} role="group" aria-label="Vector editing canvas" aria-describedby={`${id}-hint`} tabIndex={0}
@@ -371,7 +373,7 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
         </g>
       </svg>
       </div>
-      {inspector && <VectorProperties scene={scene} indices={indices} nodes={selectedNodes} patchStyle={patchStyle}
+      {inspector && <VectorProperties id={`${id}-properties`} onClose={() => {setInspector(false);document.getElementById(`${id}-properties-toggle`)?.focus();}} scene={scene} indices={indices} nodes={selectedNodes} patchStyle={patchStyle}
         setBox={box => safe(() => {const old = boundsOf(indices.map(i => scene.glyphs[i])), sx = old.width ? box.width / old.width : 1, sy = old.height ? box.height / old.height : 1;
           patchSelected(g => transformGlyph(g, [sx, 0, 0, sy, box.x - old.x * sx, box.y - old.y * sy]));})}
         setRotation={n => safe(() => {if (indices.length === 1) {patchSelected(g => rotateGlyph(g, n));return;}
@@ -405,7 +407,7 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
         </details>
       </VectorProperties>}
     </div>
-    <div className="vector-status"><span role="status">{notice || `${VECTOR_TOOLS.find(t => t.id === tool)?.label} · ${indices.length} selected layers · ${selectedNodes.length} selected nodes`}</span>
+    <div className="vector-status"><span className={phone && inspector ? "sr" : undefined} role="status">{notice || `${VECTOR_TOOLS.find(t => t.id === tool)?.label} · ${indices.length} selected layers · ${selectedNodes.length} selected nodes`}</span>
       <div><VectorAction label="Rectangle" iconOnly onClick={() => operation("Rectangle")} /><VectorAction label="Ellipse" iconOnly onClick={() => operation("Ellipse")} />
         <VectorAction label="Import SVG" onClick={() => importInput.current?.click()} /><input ref={importInput} className="sr" type="file" accept=".svg,image/svg+xml" aria-label="Import SVG file" onChange={e => void importFile(e.target.files?.[0])} /></div>
     </div>

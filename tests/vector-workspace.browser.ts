@@ -223,3 +223,38 @@ test("drawing surface fills the viewport at every zoom without Blend controls or
     assert.deepEqual(errors, []);
   } finally {await page.close();}
 });
+
+for (const width of [1440, 390, 320]) test(`corner close dismisses properties without losing layers, edits or history at ${width}px`, async () => {
+  const {page, errors} = await open(width, 844);
+  try {
+    await load(page, BOXES);
+    const original = await page.locator('.vector-hit').evaluateAll(paths => paths.map(p => p.getAttribute('d')));
+    await selectAll(page);await page.keyboard.press('ArrowRight');
+    const edited = await page.locator('.vector-hit').evaluateAll(paths => paths.map(p => p.getAttribute('d')));
+    assert.notDeepEqual(edited, original);
+    const trigger = page.getByRole('button', {name: 'Properties', exact: true});
+    if (await trigger.getAttribute('aria-expanded') === 'false') await trigger.click();
+    const panel = page.getByRole('complementary', {name: 'Vector properties', exact: true});
+    const close = panel.getByRole('button', {name: 'Close properties', exact: true});
+    assert.ok((await close.boundingBox())!.height >= 44);
+    assert.ok((await panel.boundingBox())!.height >= 160);
+    if (width <= 760) {
+      assert.equal(await page.locator('.vector-canvas-scroll').getAttribute('aria-hidden'), 'true');
+      assert.equal(await page.locator('.vector-canvas-scroll').evaluate(el => (el as HTMLElement).inert), true);
+    }
+    await close.click();
+    assert.equal(await panel.count(), 0);
+    assert.equal(await trigger.getAttribute('aria-expanded'), 'false');
+    assert.equal(await trigger.evaluate(el => el === document.activeElement), true);
+    assert.equal(await page.locator('.vector-layer').count(), 2);
+    assert.deepEqual(await page.locator('.vector-hit').evaluateAll(paths => paths.map(p => p.getAttribute('d'))), edited);
+    await page.getByRole('button', {name: 'Undo', exact: true}).click();
+    assert.deepEqual(await page.locator('.vector-hit').evaluateAll(paths => paths.map(p => p.getAttribute('d'))), original);
+    await trigger.focus();await page.keyboard.press('Space');
+    assert.equal(await panel.count(), 1);
+    await page.getByRole('button', {name: 'Redo', exact: true}).click();
+    assert.deepEqual(await page.locator('.vector-hit').evaluateAll(paths => paths.map(p => p.getAttribute('d'))), edited);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    assert.deepEqual(errors, []);
+  } finally {await page.close();}
+});

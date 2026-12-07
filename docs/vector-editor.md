@@ -114,7 +114,10 @@ The inspector contains layer selection/order, geometry, rotation, opacity,
 multiple solid fills, stroke color/width/opacity, alignment, caps,
 joins, dashes, width samples, node operations, cleanup and canvas/guides. Multi-
 layer resizing/rotation uses the selection bounds. Colors use text and palette
-swatches; the properties panel opens separately on phones.
+swatches. Its sticky header has a top-right × close button and restores
+focus to the toolbar Properties button. On phones it opens over the available
+canvas area rather than sharing a short vertical pane; the covered canvas is
+inert. Closing/reopening preserves geometry and undo history.
 Blend controls are omitted from the inspector; imported SVG compositing is
 still represented and preserved by the renderer and exporter.
 

@@ -231,7 +231,14 @@ source or family rebuilds the document; geometry is transient until exported.
 The editor fills the remaining viewport using the existing spacing, typography,
 surface, control, and vector tokens. Figma-style icons, accessible names,
 hover/focus/touch tooltips, keyboard shortcuts, 44px targets, orange selection,
-and the contextual inspector remain. Properties starts collapsed on phones.
+and the contextual inspector remain. The Layers/Properties inspector has a
+sticky heading with a top-right × button; closing it restores focus to its
+toolbar trigger and preserves the drawing. Properties starts collapsed on
+phones and opens over the canvas area as a scrollable panel, using
+`--vector-panel-layer` (3), so its close button and fields have usable space.
+The covered canvas is inert and hidden from assistive navigation until closed.
+On phones, the selection status remains available to screen readers while
+its visible row is folded away when the inspector is open, leaving room for fields.
 The white dotted working surface fills the viewport at every zoom independently
 of document/export dimensions. Desktop tools wrap; phone tools scroll.
 
