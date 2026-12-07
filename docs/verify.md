@@ -17,22 +17,47 @@ the provider timestamps. Status checks use no API key. `verifyAvailable()`
 reports whether the server key is configured. Requests have a ten-second
 timeout, reject redirects, and expose only safe errors.
 
-The client is prepared for integration; no user flow has been changed yet.
-The product must choose whether verification belongs to account access,
-account phone linking, or font submissions. When connecting that flow:
+## Font downloads
 
-- Store the app-created session ID and normalized phone in Postgres, bound to
-  the requesting account or an opaque browser challenge.
-- Rate-limit session creation. Render the SMS instructions, operator charge,
-  expiry countdown, and restart/check actions.
-- Poll public provider status every three seconds while pending; stop on
-  completion, expiry, or unmount. Never put a phone number or challenge in a URL.
-- Finalize on the server using the stored session, recheck `VERIFIED`, and
-  atomically consume it once. Never trust a browser's claimed phone or status.
-- Existing account roles, password access, and preview QA sign-in must remain
-  intact unless a separate access change is explicitly requested.
+The reference page's Download action opens `FontDownload` with `download=on`.
+This URL state survives refresh and Back. Phone numbers and challenges never
+enter page URLs. No account is created and account access is unchanged.
+
+`src/server/downloads.ts` exposes Start, State, and Finish server functions.
+`download-data.ts` stores app-created sessions in `download_verifications`,
+bound to a hash of the opaque, httpOnly `darmal-download` browser cookie, the
+font ID, and its catalogue revision. The server never accepts a provider
+session ID or success flag from the browser.
+
+Starts reuse an existing matching session and enforce a one-minute cooldown,
+five attempts per phone/hour, ten per browser/hour, and 1,000 total/hour.
+A transaction reserves attempts before calling Verify. Attempts older than
+24 hours are removed on the next accepted start.
+
+The panel shows the sender, recipient, message, copy actions, an SMS link,
+desktop QR generated locally, countdown, and 150 ₮ operator charge. Browsers
+poll public status every three seconds while visible; polling pauses when
+hidden and stops on completion/unmount or after a one-minute expiry grace.
+The grace allows an on-time SMS to finish after network delays; the server
+still requires the provider's verified timestamp to be within session expiry.
+
+On success the server rechecks Verify, browser ownership, font publication,
+and revision under row locks, then consumes the verification exactly once.
+It returns the existing font source link, valid in the panel for ten minutes.
+Retries and refresh recover that same grant in the same browser. It cannot
+authorize a different font. API keys and provider errors stay on the server.
+The public catalogue omits download destinations; Google preview metadata
+remains available independently so specimens keep rendering.
+
+This gate controls Darmal's download action. Third-party font sources and
+browser-rendered preview bytes remain public; verification is not DRM or a
+font purchase. Existing license/purchase terms on the source still apply.
 
 Reference: https://verify.mn/en/docs/session/
 
 Tests: `pnpm exec tsx --test tests/verify-client.test.ts`. These mock the
 provider; they do not send messages or create sessions for real phone numbers.
+`tests/download-verification.test.ts` additionally exercises the real Postgres
+transactions after migrations, rolling back its fixtures. Run `pnpm test` for
+the complete suite and `pnpm exec tsx --test tests/download-verification.browser.ts`
+for the download panel's mocked-provider browser checks against the preview.

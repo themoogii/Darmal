@@ -35,7 +35,9 @@ export interface Font {
   description?  : string;
   licenseUrl?   : string;
   licenseNotes? : string;
-  sourceUrl     : string;          // where the files are downloaded from
+  sourceUrl     : string;          // admin destination; blank in the public catalogue
+  googleFont?   : boolean;         // public preview metadata, without the download destination
+  hasDownload?  : boolean;
 }
 
 export type SubmissionStatus = "new" | "checking" | "accepted" | "rejected";

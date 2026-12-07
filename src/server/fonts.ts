@@ -12,7 +12,12 @@ export const listFonts = createServerFn({method: "GET"})
     ]);
     return rows.map((row) => {
       const {published, sort, revision, submissionId, updatedAt, ...font} = showFont(row);
-      return font;
+      return {...font,
+        googleFont: !row.preview_path && row.source_url === `https://fonts.google.com/specimen/${row.name.replace(/ /g, "+")}`,
+        hasDownload: Boolean(row.source_url || row.preview_path),
+        sourceUrl: "", // Download destinations are released only after verification.
+        licenseUrl: font.licenseUrl === font.sourceUrl ? undefined : font.licenseUrl,
+      };
     });
   });
 

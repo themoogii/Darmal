@@ -47,6 +47,9 @@ export const FALLBACK_FONT: Font = {
 export const family = (f: Pick<Font, "name"> & Partial<Pick<Font, "id" | "previewUrl">>): string =>
   `${JSON.stringify(f.previewUrl ? `Darmal-${f.id}` : f.name)}, var(--font-body)`;
 
+export const isGoogleFont = (f: Pick<Font, "sourceUrl" | "googleFont">) =>
+  f.googleFont === true || f.sourceUrl.startsWith("https://fonts.google.com/specimen/");
+
 export const money = (n: number): string =>
   n === 0 ? "Үнэгүй" : `${n.toLocaleString("en-US").replace(/,/g, " ")}₮`;
 
@@ -79,7 +82,7 @@ export function useFonts() {
     queryFn   : () => listFonts(),
     staleTime : 5 * 60_000,
   });
-  const faces = (q.data ?? []).filter((f) => f.sourceUrl.startsWith("https://fonts.google.com/specimen/"))
+  const faces = (q.data ?? []).filter(isGoogleFont)
     .map((f) => `family=${encodeURIComponent(f.name)}:wght@${f.displayWeight}`).join("&");
   useEffect(() => {
     if (!faces) return;

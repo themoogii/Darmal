@@ -4,18 +4,19 @@ import {useEffect}             from "react";
 import {createFileRoute} from "@tanstack/react-router";
 import {FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
 import {specimenStyle} from "../lib/specimen";
-import {explorerSearch} from "../lib/explorer";
+import {explorerSearch, type ExplorerSearch} from "../lib/explorer";
 import {comparisonPicks, togglePick} from "../lib/workflow";
 import {ProximityTitle} from "../components/ProximityTitle";
 import {SiteFoot, SiteNav}     from "../components/Site";
+import {FontDownload} from "../components/FontDownload";
 import {
-  FALLBACK_NOTE, catLabel, family, money, useFonts,
+  FALLBACK_NOTE, catLabel, family, isGoogleFont, money, useFonts,
 } from "../lib/catalog";
 import type {Font} from "../server/types";
 
 // Reference sheet. Editing and glyph inspection live on /try.
 export const Route = createFileRoute("/font/$slug")({
-  validateSearch : explorerSearch,
+  validateSearch : (s: Record<string, unknown>): ExplorerSearch & {download?: "on"} => ({...explorerSearch(s), download: s.download === "on" ? "on" : undefined}),
   head: () => ({meta: [{title: "Фонтын мэдээлэл — Дармал (Darmal)"}]}),
   component      : FontPage,
 });
@@ -27,7 +28,7 @@ const DIGITS = "0123456789 ₮ № « » — ?!";
 /** Bring in every weight of this one family; the site loads one of each. */
 function useAllWeights(font: Font | undefined) {
   useEffect(() => {
-    if (!font || font.weights.length < 2 || !font.sourceUrl.startsWith("https://fonts.google.com/specimen/")) return;
+    if (!font || font.weights.length < 2 || !isGoogleFont(font)) return;
     const link = document.createElement("link");
     link.rel   = "stylesheet";
     link.href  = "https://fonts.googleapis.com/css2?family=" +
@@ -106,14 +107,8 @@ function FontPage() {
             {font.licenseUrl && font.licenseUrl !== font.sourceUrl && <a className="pill" href={font.licenseUrl} target="_blank" rel="noopener noreferrer">Лицензийн нөхцөл ↗</a>}
           </section>}
           <div className="acts">
-            <a
-              className = "pill solid big"
-              href      = {font.sourceUrl}
-              target    = "_blank"
-              rel       = "noopener noreferrer"
-            >
-              {font.name} татах
-            </a>
+            <FontDownload key={font.id} fontId={font.id} name={font.name} open={s.download === "on"}
+              onOpenChange={open => void navigate({search: prev => ({...prev, download: open ? "on" : undefined}), resetScroll: false})} />
             <CompareToggle name={font.name} selected={picks.includes(slug)} onToggle={() => void navigate({
               search: (prev) => ({...prev, cmp: togglePick(picks, slug)}), resetScroll: false,
             })} />

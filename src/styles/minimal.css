@@ -197,3 +197,22 @@
 .vector-point { r: calc(var(--vector-node-radius) / var(--vector-scale)); fill: var(--accent); stroke: var(--ink); stroke-width: var(--line-w); }
 .vector-point[data-kind="handle"] { fill: var(--surface); }
 .vector-point[data-active="true"] { stroke-width: calc(var(--line-w) * 3); }
+.font-download { min-width: 0; }
+.download-panel { margin-top: var(--s4); width: 100%; max-width: var(--form-max-width); text-align: start; scroll-margin-top: calc(var(--header-height) + var(--s4)); }
+.download-heading, .download-wait { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3); }
+.download-heading h2 { font-size: var(--t-h3); }
+.download-heading h2:focus { outline: none; }
+.download-sms-layout { display: grid; grid-template-columns: minmax(0, 1fr) var(--download-qr-size); align-items: start; gap: var(--s5); }
+.download-sms { margin: 0 0 var(--s4); display: grid; gap: var(--s3); }
+.download-sms dt { font-size: var(--t-small); color: var(--ink-muted); }
+.download-sms dd { margin: 0; display: flex; align-items: center; justify-content: space-between; gap: var(--s3); font: 500 var(--download-sms-size)/1.4 var(--font-technical); overflow-wrap: anywhere; }
+.download-sms dd button { flex: none; font: 500 var(--t-control)/1.4 var(--font-body); }
+.download-qr canvas { display: block; width: var(--download-qr-size); height: var(--download-qr-size); max-width: 100%; }
+.download-countdown { margin-inline-start: var(--s2); font-family: var(--font-technical); font-variant-numeric: tabular-nums; }
+.download-panel .f-status { color: var(--accent-text); }
+.download-panel .pill:disabled { opacity: .6; cursor: default; }
+@media (max-width: 760px) {
+  .font-download { width: 100%; }
+  .download-sms-layout { grid-template-columns: minmax(0, 1fr); }
+  .download-qr { display: none; }
+}

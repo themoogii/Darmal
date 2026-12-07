@@ -1,7 +1,7 @@
 import {useEffect} from "react";
 import type {CSSProperties} from "react";
 import type {Font} from "../server/types";
-import {family} from "../lib/catalog";
+import {family, isGoogleFont} from "../lib/catalog";
 import {specimenLang, specimenStyle, support, type SpecimenSearch} from "../lib/specimen";
 import {readingWeight, SAMPLE_COPY, SAMPLE_LAYOUTS, SAMPLE_LIMITS, sampleText, sampleTextKey} from "../lib/real-specimen";
 import {FontSpecimen, MissingGlyphNotice} from "./SpecimenTools";
@@ -19,7 +19,7 @@ export function SampleLayoutPicker({state, onChange}: {state: SpecimenSearch; on
 
 export function RealSpecimen({font, state}: {font: Font; state: SpecimenSearch}) {
   const bodyWeight = readingWeight(font);
-  const google = !font.previewUrl && font.sourceUrl.startsWith("https://fonts.google.com/specimen/");
+  const google = !font.previewUrl && isGoogleFont(font);
   useEffect(() => {
     if (!google || bodyWeight === font.displayWeight) return;
     const link = document.createElement("link");

@@ -103,6 +103,14 @@ semantics as well as color. Forced-color and reduced-motion support remain.
   live percentage. Unknown support remains distinct from missing support.
 - **Reference:** family heading, native sample, real credits/description,
   concise facts, license terms, download, available weights, and alphabet.
+  Download opens an inline phone verification panel (`download=on`), using
+  the same paper surface and orange primary action. English verification
+  labels explain sender, recipient, message, expiry, and the 150 ₮ operator
+  charge before sending. Recipient/message have copy actions; phones open the
+  SMS app, desktops also show a locally generated QR. `--download-qr-size`
+  (176px) and `--download-sms-size` (24px) keep the message readable. Verified
+  users get the font's existing source link for ten minutes; a font license
+  or purchase remains governed by its source. No sign-in is required.
 - **Comparison:** one shared editor and settings group, then neutral specimen
   rows with family, category, price, and removal action. One share action.
 - **License:** compact license/price rows distinguish free open fonts from

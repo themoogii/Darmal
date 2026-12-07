@@ -242,6 +242,8 @@
   --form-max-width: 720px;
   --login-max-width: 480px;
   --reading-width: 66ch;
+  --download-qr-size: 176px;
+  --download-sms-size: 24px;
   --bubble-sheet-radius: 22px;
   --bubble-ring-width: 1.5px;
   --bubble-dome: radial-gradient(ellipse 24% 14% at 36% 25%, light-dark(oklch(1 0 0 / 0.95), oklch(1 0 0 / 0.55)), oklch(1 0 0 / 0) 100%), radial-gradient(ellipse 30% 9% at 58% 83%, light-dark(oklch(1 0 0 / 0.7), oklch(1 0 0 / 0.14)), oklch(1 0 0 / 0) 100%), radial-gradient(circle at 40% 35%, light-dark(oklch(1 0 0 / 0.6), oklch(1 0 0 / 0.08)), light-dark(oklch(0 0 0 / 0.05), oklch(1 0 0 / 0.02)) 78%);
