@@ -157,6 +157,17 @@
   --home-title-weight-rest: 400;
   --t-home-sample: clamp(24px, 3vw, 44px);
   --home-project-action-width: 208px;
+  /* Editorial GSAP motion, kept separate from the compact font tools. */
+  --home-title-measure: 14ch;
+  --home-gallery-card-width: 66%;
+  --home-gallery-card-min: 420px;
+  --home-gallery-height: 336px;
+  --t-home-gallery: clamp(64px, 7.4vw, 104px);
+  --home-section-rule-size: 4px;
+  --motion-rise: 24px;
+  --motion-reveal-seconds: .8;
+  --motion-stagger-seconds: .08;
+  --motion-ease: cubic-bezier(.16, 1, .3, 1);
 
   /* In-page filters and specimen settings */
   --library-search-width: 260px;

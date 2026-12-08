@@ -12,6 +12,36 @@ Large decorative instrument panels and the decorative home glyph display
 have been removed. The materials are independently implemented in React/CSS;
 no reference assets or external audio are embedded.
 
+## Editorial motion
+
+The [Fullstack-Empire GSAP Awwwards reference](https://github.com/Fullstack-Empire/GSAP-Awwwards-Website)
+adds a typographic reveal, an orange masked headline band, large horizontal
+specimen panels, and gentle scroll-linked specimen movement to discovery.
+Its product-gallery rhythm is adapted to actual catalogue fonts. The Rams
+influence remains in aligned grids, quiet rules, honest labels, neutral
+materials, orange emphasis and the existing hardware controls. Cards stay
+level and readable. Reference product imagery, fonts and videos are not used.
+
+The desktop homepage has an asymmetric headline/introduction, a native
+horizontal gallery with labeled Previous/Next controls, and unchanged
+category and use-case destinations. ScrollTrigger animates short reveals
+and small specimen offsets within this page only. The baseline HTML is
+visible, including when the motion module cannot load. Native scrolling,
+keyboard focus, history and document flow remain browser-owned. GSAP is
+loaded lazily; its context and media query listeners are reverted on unmount.
+Reduced motion and forced colors receive the static complete layout.
+The phone discovery feed keeps all of its controls and adds a brief native
+specimen arrival when changing family; reduced motion disables it.
+
+The gallery tokens are `--home-gallery-card-width` (66%),
+`--home-gallery-card-min` (420px), `--home-gallery-height` (336px), and
+`--t-home-gallery` (64–104px). `--home-title-measure` (14ch) controls wrapping;
+the approved 48–80px home headline size is retained. `--home-section-rule-size`
+(4px) matches the orange identification rule. Motion uses `--motion-rise`
+(24px), `--motion-reveal-seconds` (.8), `--motion-stagger-seconds` (.08), and
+`--motion-ease`. Font editing, comparison, download verification, submission,
+admin, glyph tools, wheel selection, footer and loader keep their behavior.
+
 ## Color and materials
 
 The palette uses one 60/30/10 hierarchy on desktop and phone: about 60%
@@ -106,8 +136,8 @@ semantics as well as color. Forced-color and reduced-motion support remain.
 
 ## Page structure
 
-- **Home:** a compact purpose statement followed immediately by real catalogue
-  examples. Family links open their reference pages. Category links and the
+- **Home:** an asymmetric type-led introduction followed by a native horizontal
+  gallery of real catalogue examples. Family links open their reference pages. Category links and the
   later use-case rows open specific filtered results. No decorative hero panel.
 - **Library:** search and script/filter controls precede compact collapsible
   categories. Counts sit beside category names; plus/minus shows expansion.

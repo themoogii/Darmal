@@ -50,7 +50,7 @@ export function PhoneFontFeed({state, fonts, loading, failed, retry}: {
             if (Math.abs(y) > 48 && Math.abs(y) > Math.abs(x)) step(y < 0 ? 1 : -1);
             else if (x < -48 && Math.abs(x) > Math.abs(y)) details();
           }} onDoubleClick={toggle}>
-          <p className="phone-feed-specimen" data-vertical={state.vertical === "on"} lang={specimenLang(state)} style={{...specimenStyle(state), fontFamily: family(font), fontWeight: font.displayWeight}}>{text.trim() || DEFAULT_WORD}</p>
+          <p key={font.slug} className="phone-feed-specimen" data-vertical={state.vertical === "on"} lang={specimenLang(state)} style={{...specimenStyle(state), fontFamily: family(font), fontWeight: font.displayWeight}}>{text.trim() || DEFAULT_WORD}</p>
         </div>
         <MissingGlyphNotice font={font} text={text} />
         <div className="phone-feed-pagination"><span>{index + 1} / {available.length}</span><span>Дээш шударч дараагийн фонт</span>
