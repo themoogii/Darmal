@@ -1,4 +1,5 @@
 import {useCallback, useId, useLayoutEffect, useRef, useState, type KeyboardEvent, type PointerEvent} from "react";
+import {interactionAudio} from "../lib/interaction-audio";
 
 /** Curved option wheel adapted from the supplied component. Selection is controlled
  * by the URL owner; only the in-progress wheel/drag position is transient. */
@@ -69,7 +70,9 @@ export default function OptionWheel({items, selectedIndex, onChange, label = "Ф
     const current = props.current;
     if (!current.items.length) return;
     const clamped = Math.max(0, Math.min(value, current.items.length - 1));
+    const previousRow = Math.round(target.current);
     target.current = snap ? Math.round(clamped) : clamped;
+    if (Math.round(target.current) !== previousRow) interactionAudio.play("wheel-tick");
     if (snap && target.current !== notified.current) {
       notified.current = target.current;
       current.onChange(target.current, current.items[target.current]);

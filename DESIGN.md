@@ -318,8 +318,12 @@ one settled selection creates one history entry. Refresh and Back synchronize
 the wheel with the URL. Empty lists and unknown selected families remain safe.
 The wheel is a labeled listbox with selected options and active-descendant
 focus. Reduced motion settles directly; forced colors remove blur/fading.
-Animation frames stop at rest, on hidden pages, and on unmount. No remote
-sound file or separate sound preference is introduced.
+Animation frames stop at rest, on hidden pages, and on unmount. A short,
+quiet synthesized mechanical tick sounds when a user action crosses a font
+row (click, scroll, drag or keyboard), with a 35ms rate limit. It uses the
+existing site-wide sound preference and gesture-unlocked audio context;
+loading, Back/refresh, resizing, idle settling and boundary presses stay
+silent. No remote sound file or separate sound preference is introduced.
 
 Geometry uses `--option-wheel-*` tokens: height 224px (200px on phones),
 maximum width 480px, font size 24–32px, inset 32px (24px on phones),

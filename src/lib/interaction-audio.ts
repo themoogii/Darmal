@@ -1,4 +1,4 @@
-export type InteractionCue = "title" | "footer-hover" | "footer-ripple" | "enable" | "bubble-pop";
+export type InteractionCue = "title" | "footer-hover" | "footer-ripple" | "enable" | "bubble-pop" | "wheel-tick";
 
 /** Short, synthesized cues. No files, autoplay, timers or continuous audio. */
 export class InteractionAudio {
@@ -73,14 +73,16 @@ export class InteractionAudio {
     const now = ctx.currentTime;
     // Shared throttles also prevent overlapping headings from making a burst.
     const confirmation = cue === "enable";
-    const gap = cue === "title" ? .09 : cue === "footer-hover" ? .14 : .22;
-    if ((cue !== "footer-ripple" && !confirmation && now - this.last < .045) || now - (this.byCue.get(cue) ?? -Infinity) < gap) return;
-    this.last = now; this.byCue.set(cue, now);
+    const wheel = cue === "wheel-tick";
+    const gap = wheel ? .035 : cue === "title" ? .09 : cue === "footer-hover" ? .14 : .22;
+    if ((!wheel && cue !== "footer-ripple" && !confirmation && now - this.last < .045) || now - (this.byCue.get(cue) ?? -Infinity) < gap) return;
+    if (!wheel) this.last = now;
+    this.byCue.set(cue, now);
     const x = Math.max(0, Math.min(1, position));
     const amount = Math.max(0, Math.min(1, strength));
     const ripple = cue === "footer-ripple";
-    const duration = confirmation ? .18 : ripple ? .32 : cue === "title" ? .055 : .11;
-    const frequency = confirmation ? 660 : cue === "title" ? 480 + Math.round(x * 5) * 65 : ripple ? 320 + x * 100 : 240 + x * 110;
+    const duration = wheel ? .028 : confirmation ? .18 : ripple ? .32 : cue === "title" ? .055 : .11;
+    const frequency = wheel ? 1300 : confirmation ? 660 : cue === "title" ? 480 + Math.round(x * 5) * 65 : ripple ? 320 + x * 100 : 240 + x * 110;
     const oscillator = ctx.createOscillator();
     const envelope = ctx.createGain();
     const pan = ctx.createStereoPanner();
@@ -88,9 +90,9 @@ export class InteractionAudio {
     oscillator.frequency.setValueAtTime(frequency, now);
     oscillator.frequency.exponentialRampToValueAtTime(confirmation ? 960 : ripple ? 105 : frequency * .65, now + duration);
     envelope.gain.setValueAtTime(0, now);
-    envelope.gain.linearRampToValueAtTime((confirmation ? .24 : ripple ? .22 : cue === "footer-hover" ? .16 : .09) * (.45 + amount * .55), now + .004);
+    envelope.gain.linearRampToValueAtTime((wheel ? .12 : confirmation ? .24 : ripple ? .22 : cue === "footer-hover" ? .16 : .09) * (.45 + amount * .55), now + (wheel ? .001 : .004));
     envelope.gain.exponentialRampToValueAtTime(.0001, now + duration);
-    pan.pan.value = (x - .5) * 1.1;
+    pan.pan.value = wheel ? 0 : (x - .5) * 1.1;
     oscillator.connect(envelope); envelope.connect(pan); pan.connect(this.master);
     const cleanup = () => {
       oscillator.disconnect(); envelope.disconnect(); pan.disconnect();

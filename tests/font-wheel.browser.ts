@@ -20,6 +20,24 @@ async function selected(page: Page, name: string) {
   assert.equal(await page.locator(`[id="${active}"]`).innerText(), name);
 }
 
+async function watchWheelAudio(page: Page) {
+  await page.addInitScript(`
+    window.__wheelTicks = [];
+    // AudioParam.value may still be 440 until the next audio render quantum.
+    const scheduled = new WeakMap();
+    const set = AudioParam.prototype.setValueAtTime;
+    AudioParam.prototype.setValueAtTime = function (value, time) {
+      scheduled.set(this, value);
+      return set.call(this, value, time);
+    };
+    const start = OscillatorNode.prototype.start;
+    OscillatorNode.prototype.start = function (...args) {
+      if (this.type === 'triangle' && scheduled.get(this.frequency) === 1300) window.__wheelTicks.push(1300);
+      return start.apply(this, args);
+    };
+  `);
+}
+
 test('keyboard selection, boundaries and typeahead change the real font while keeping specimen context', async () => {
   const {page, wheel, errors} = await open();
   try {
@@ -91,6 +109,50 @@ test('unknown family can be recovered by selecting a real wheel option', async (
     await wheel.focus();await page.keyboard.press('Home');await selected(page, 'Inter');
     await page.locator('.tester-page > .word').waitFor();assert.deepEqual(errors, []);
   } finally {await page.close();}
+});
+
+test('wheel audio follows user row changes, stays silent on settling/Back, and obeys persisted mute', async () => {
+  const {page, wheel, errors} = await open();
+  try {
+    await watchWheelAudio(page);await page.reload();await selected(page, 'PT Sans');
+    const ticks = () => page.evaluate(() => (window as any).__wheelTicks.length as number);
+    assert.equal(await ticks(), 0);
+    await page.getByRole('option', {name: 'PT Sans', exact: true}).click();
+    await page.getByRole('button', {name: 'Дуу хаах', exact: true}).waitFor();
+    assert.equal(await ticks(), 0);
+    await wheel.focus();await page.keyboard.press('ArrowDown');await selected(page, 'PT Serif');
+    await page.waitForFunction(() => (window as any).__wheelTicks.length === 1);
+    await page.getByRole('option', {name: 'PT Serif', exact: true}).click();
+    await wheel.hover();await page.mouse.wheel(0, .1);await page.waitForTimeout(250);
+    assert.equal(await ticks(), 1);
+    await page.mouse.wheel(0, 50);await selected(page, 'Noto Serif');
+    assert.equal(await ticks(), 2);
+    await page.goBack();await selected(page, 'PT Serif');assert.equal(await ticks(), 2);
+    await wheel.focus();await page.keyboard.press('Home');await selected(page, 'Inter');
+    const atStart = await ticks();assert.equal(atStart, 3);
+    await page.keyboard.press('ArrowUp');await page.keyboard.press('Home');assert.equal(await ticks(), atStart);
+    await page.getByRole('button', {name: 'Дуу хаах', exact: true}).click();
+    await wheel.focus();await page.keyboard.press('ArrowDown');await selected(page, 'Roboto');assert.equal(await ticks(), atStart);
+    await page.reload();await selected(page, 'Roboto');
+    await wheel.focus();await page.keyboard.press('ArrowDown');await selected(page, 'Noto Sans');assert.equal(await ticks(), 0);
+    assert.deepEqual(errors, []);
+  } finally {await page.close();}
+});
+
+test('trusted touch dragging produces a wheel tick when it crosses a font row', async () => {
+  const context = await browser.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
+  const page = await context.newPage();
+  try {
+    await watchWheelAudio(page);await page.goto(`${ORIGIN}/try?font=pt-sans`);await selected(page, 'PT Sans');
+    const wheel = page.getByRole('listbox', {name: 'Фонт сонгох', exact: true});
+    await wheel.scrollIntoViewIfNeeded();const box = (await wheel.boundingBox())!, x = box.x + box.width / 2, y = box.y + box.height / 2;
+    const client = await context.newCDPSession(page);
+    await client.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y, id: 1}]});
+    await page.getByRole('button', {name: 'Дуу хаах', exact: true}).waitFor();
+    await client.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x, y: y - 44, id: 1}]});
+    await client.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});await selected(page, 'PT Serif');
+    assert.equal(await page.evaluate(() => (window as any).__wheelTicks.length), 1);
+  } finally {await context.close();}
 });
 
 for (const width of [1440, 390, 320]) test(`wheel stays compact, centers selection and paints only complete readable rows at ${width}px`, async () => {
