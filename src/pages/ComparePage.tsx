@@ -6,10 +6,11 @@ import {SpecimenControls, FontSpecimen, CapabilityBadges, MissingGlyphNotice} fr
 import {specimenStyle, specimenWord} from "../lib/specimen";
 import type {ExplorerSearch} from "../lib/explorer";
 import {comparisonPicks, togglePick} from "../lib/workflow";
+import {TryTextEditor, TryTextSpecimen} from "../components/TryText";
+import {tryText, tryTextLayout} from "../lib/try-text";
 import {useRefit}          from "../components/FitWord";
 import {
-  FALLBACK_NOTE, DEFAULT_WORD, MAX_WORD, PRESETS, catLabel, family, money,
-  shownWord, useFonts, wordParam,
+  FALLBACK_NOTE, DEFAULT_WORD, catLabel, family, money, useFonts,
 } from "../lib/catalog";
 import type {Font} from "../server/types";
 
@@ -19,8 +20,8 @@ const rowMax = () => window.innerWidth < 760
 
 export default function ComparePage({s, onChange: set}: {s: ExplorerSearch; onChange: (patch: ExplorerSearch, replace?: boolean) => void}) {
   const {fonts, loading, failed, retry} = useFonts();
-  const typed = specimenWord(s, s.ug, DEFAULT_WORD).slice(0, MAX_WORD);
-  const word  = shownWord(typed);
+  const typed = tryText(s, specimenWord(s, s.ug, DEFAULT_WORD));
+  const word = typed.trim() ? typed : specimenWord(s, undefined, DEFAULT_WORD);
   const picks = comparisonPicks(s);
   const shown = picks
     .map((slug) => fonts.find((f) => f.slug === slug))
@@ -50,34 +51,7 @@ export default function ComparePage({s, onChange: set}: {s: ExplorerSearch; onCh
         <div className="wrap page-head">
           <ProximityTitle as="h2" className="h2">Харьцуулах</ProximityTitle>
           <Link className="pill" to="/fonts" search={s}>Сангаас фонт нэмэх ↗</Link>
-          {shown.length > 0 && <div className="controls">
-            <form className="type" onSubmit={(e) => e.preventDefault()}>
-              <label className="sr" htmlFor="ug">Өөрийн үгээ бич</label>
-              <input
-                id           = "ug"
-                type         = "text"
-                value        = {typed}
-                maxLength    = {MAX_WORD}
-                placeholder  = "Үгээ энд бич"
-                autoComplete = "off"
-                spellCheck   = {false}
-                onChange     = {(e) => set({ug: wordParam(e.target.value)}, true)}
-              />
-            </form>
-            <div className="pills words" role="group" aria-label="Бэлэн үгс">
-              {PRESETS.map((w) => (
-                <button
-                  key          = {w}
-                  className    = "pill"
-                  type         = "button"
-                  aria-pressed = {w === word}
-                  onClick      = {() => set({ug: wordParam(w)})}
-                >
-                  {w}
-                </button>
-              ))}
-            </div>
-          </div>}
+          {shown.length > 0 && <TryTextEditor text={typed} onChange={ug => set({ug: ug === DEFAULT_WORD ? undefined : ug, sample: undefined}, true)} />}
         </div>
 
         <div className="wrap">
@@ -165,9 +139,9 @@ function Rows({word, fonts, onRemove, state}: {
     <div className="cmp-rows" ref={root}>
       {fonts.map((f) => (
         <article className="cmp-row" key={f.slug}>
-          {state.vertical === "on" ? <FontSpecimen font={f} text={word} state={state} /> :
+          {tryTextLayout(word) !== "word" ? <TryTextSpecimen font={f} text={word} state={state} /> : state.vertical === "on" ? <FontSpecimen font={f} text={word} state={state} /> :
             <p className="cmp-word" lang={state.lang ?? "mn"} style={{...specimenStyle(state), fontFamily: family(f), fontWeight: f.displayWeight}}><span className="fitin">{word}</span></p>}
-          {state.vertical !== "on" && <MissingGlyphNotice font={f} text={word} />}
+          {state.vertical !== "on" && tryTextLayout(word) === "word" && <MissingGlyphNotice font={f} text={word} />}
           <CapabilityBadges font={f} />
           {f.category === "cyrillic" && <p className="coverage-note">{FALLBACK_NOTE}</p>}
           <div className="meta">

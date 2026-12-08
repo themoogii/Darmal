@@ -96,8 +96,7 @@ Circular icon controls retain the supplied Uiverse Yaya12085 treatment and
 credit in `industrial.css`: 44px targets, charcoal beveled faces, and orange
 selected rims/icons. They are used for recognizable secondary actions such as
 comparison, view, filtering, sound, and back-to-top. Labels and keyboard/hover
-hints remain accessible. Sample-layout choices use visible words instead of
-icons. Text choices are standard compact buttons; there are no keycaps.
+hints remain accessible. Text choices are standard compact buttons; there are no keycaps.
 
 ## Typography and spacing
 
@@ -146,9 +145,14 @@ semantics as well as color. Forced-color and reduced-motion support remain.
   have breathing room above and below. Repeated coverage text is omitted;
   concise capability marks retain full accessible descriptions. Free fonts omit
   the repeated price label in catalogue rows; paid fonts retain their price.
-- **Tester:** heading, a curved font option wheel, named layout choices, text editor,
-  then the native preview. Word, headline, paragraph, poster, and number layouts
-  retain their independent editable text. Language and OpenType controls are
+- **Tester:** heading, a curved font option wheel, one multiline text editor,
+  then the native preview. People enter their own words, numbers or paragraphs
+  without choosing a layout or preset. Up to 1600 characters and line breaks
+  are retained in `ug`; typing replaces URL history. Short words are fitted,
+  longer text wraps automatically, and long passages use the existing reading
+  face and paragraph styling. The comparison mode uses the same text and editor.
+  Old layout URLs still open their active saved text; editing moves it into
+  the unified field and clears `sample`. Language and OpenType controls are
   disclosed below the preview. Glyph support has a 50–200% zoom slider with a
   live percentage. Unknown support remains distinct from missing support.
 - **Reference:** family heading, native sample, real credits/description,
@@ -189,7 +193,7 @@ Bulk removal/reset appears only for multiple choices. Filter-panel and
 collapsed-summary resets are mutually exclusive. A license link is omitted
 when its destination equals the download/source URL.
 
-Filters, tabs, search, chosen fonts, sample layout/text, zoom, and phone type
+Filters, tabs, search, chosen fonts, entered text, zoom, and phone type
 settings retain their existing validated URL state. Defaults are omitted.
 The zoom default is 100%; legacy `zoom=large` resolves to 133%. Authenticated
 admin boundaries, data queries, uploads, and download behavior are unchanged.

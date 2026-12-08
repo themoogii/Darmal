@@ -77,3 +77,38 @@ test('glyph presets use source outlines, preserve edits through zoom and export 
     assert.deepEqual(errors, []);
   } finally {await page.close();}
 });
+
+for (const width of [1440, 390]) test(`Try accepts free multiline text without layout choices at ${width}px`, async () => {
+  const page = await browser.newPage({viewport: {width, height: 1000}, reducedMotion: 'reduce'});
+  const text = 'Өөрийн хүссэн үг, тоо, өгүүлбэрээ бичиж туршина.\n\n0123456789 · ₮ № «Монгол үг»';
+  try {
+    await page.goto(`${ORIGIN}/try?font=literata&zoom=86&cmp=pt-sans,pt-serif`);
+    const editor = page.getByRole('textbox', {name: 'Өөрийн үгээ бич', exact: true});
+    await editor.waitFor();assert.equal(await page.locator('.sample-layout-picker').count(), 0);
+    await editor.fill(text);
+    assert.equal(await page.locator('.sample-content').innerText(), text);
+    assert.equal(new URL(page.url()).searchParams.get('ug'), text);
+    await page.reload();await editor.waitFor();assert.equal(await editor.inputValue(), text);
+    await page.getByRole('listbox', {name: 'Фонт сонгох', exact: true}).focus();await page.keyboard.press('ArrowUp');
+    assert.equal(await editor.inputValue(), text);
+    assert.equal(new URL(page.url()).searchParams.get('zoom'), '86');
+    await page.getByRole('button', {name: /^Харьцуулах/, exact: false}).first().click();
+    await page.locator('.cmp-row').nth(1).waitFor();
+    assert.equal(await editor.inputValue(), text);
+    assert.deepEqual(await page.locator('.cmp-row .sample-content').allTextContents(), [text, text]);
+    await page.goBack();await page.locator('.option-wheel').waitFor();assert.equal(await editor.inputValue(), text);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  } finally {await page.close();}
+});
+
+test('old sample links retain saved copy and transition to the unified editor on typing', async () => {
+  const page = await browser.newPage();
+  try {
+    const old = 'Өмнө хадгалсан\nөөрийн бичвэр';
+    await page.goto(`${ORIGIN}/try?font=pt-sans&sample=paragraph&body=${encodeURIComponent(old)}&ug=Хуучин`);
+    const editor = page.locator('#ug');await editor.waitFor();assert.equal(await editor.inputValue(), old);
+    await editor.fill('Шинэ\nбичвэр');
+    assert.equal(new URL(page.url()).searchParams.get('sample'), null);
+    await page.reload();await editor.waitFor();assert.equal(await editor.inputValue(), 'Шинэ\nбичвэр');
+  } finally {await page.close();}
+});

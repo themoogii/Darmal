@@ -3,19 +3,9 @@ import type {CSSProperties} from "react";
 import type {Font} from "../server/types";
 import {family, isGoogleFont} from "../lib/catalog";
 import {specimenLang, specimenStyle, support, type SpecimenSearch} from "../lib/specimen";
-import {readingWeight, SAMPLE_COPY, SAMPLE_LAYOUTS, SAMPLE_LIMITS, sampleText, sampleTextKey} from "../lib/real-specimen";
+import {readingWeight, SAMPLE_LAYOUTS, sampleText} from "../lib/real-specimen";
 import {FontSpecimen, MissingGlyphNotice} from "./SpecimenTools";
 import {SupportBadge} from "./SupportBadge";
-
-type Change = (patch: SpecimenSearch, replace?: boolean) => void;
-export function SampleLayoutPicker({state, onChange}: {state: SpecimenSearch; onChange: Change}) {
-  return <div className="sample-layout-picker" role="group" aria-label="Сорьцын загвар">
-    {SAMPLE_LAYOUTS.map(({id, label}) => <button className="sample-choice" key={id} type="button"
-      aria-pressed={(state.sample ?? "word") === id} onClick={() => onChange({sample: id === "word" ? undefined : id})}>
-      {label}
-    </button>)}
-  </div>;
-}
 
 export function RealSpecimen({font, state}: {font: Font; state: SpecimenSearch}) {
   const bodyWeight = readingWeight(font);
@@ -46,15 +36,4 @@ export function RealSpecimen({font, state}: {font: Font; state: SpecimenSearch})
     {vertical && <p className="tool-note"><SupportBadge label="Монгол бичиг" value={support(font, "traditional")} /></p>}
     <MissingGlyphNotice font={font} text={text + posterNote} />
   </>;
-}
-
-export function SampleTextEditor({state, onChange}: {state: SpecimenSearch; onChange: Change}) {
-  const key = sampleTextKey(state);
-  return <div className="sample-editor">
-    <label htmlFor="sample-copy">{state.vertical === "on" ? "Монгол бичгээр бичих" : "Өөрийн бичвэр"}</label>
-    <textarea id="sample-copy" rows={state.sample === "paragraph" ? 5 : 3} maxLength={SAMPLE_LIMITS[key]}
-      value={sampleText(state)} spellCheck={false}
-      onChange={(e) => onChange({[key]: e.target.value === SAMPLE_COPY[key] ? undefined : e.target.value}, true)} />
-    {state[key] !== undefined && <button className="sample-choice" type="button" onClick={() => onChange({[key]: undefined})}>Эх бичвэр</button>}
-  </div>;
 }
