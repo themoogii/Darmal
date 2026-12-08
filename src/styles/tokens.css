@@ -80,6 +80,7 @@
   /* Curved catalogue font picker in Try. */
   --option-wheel-height: 224px;
   --option-wheel-width: 480px;
+  --option-wheel-scrollbar-width: 6px;
   --option-wheel-font-size: clamp(24px, 2.5vw, 32px);
   --option-wheel-inset: 32px;
   --option-wheel-spacing: 1.4;

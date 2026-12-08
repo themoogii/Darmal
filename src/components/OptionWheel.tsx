@@ -8,6 +8,8 @@ export default function OptionWheel({items, selectedIndex, onChange, label = "Ф
 }) {
   const itemsKey = items.join("\u0000");
   const id = useId(), root = useRef<HTMLDivElement>(null), options = useRef<(HTMLDivElement | null)[]>([]);
+  const scrollbar = useRef<HTMLDivElement>(null), thumb = useRef<HTMLSpanElement>(null);
+  const barDrag = useRef<{pointer: number; grab: number} | null>(null);
   const position = useRef(Math.max(0, selectedIndex)), target = useRef(Math.max(0, selectedIndex));
   const frame = useRef<number | null>(null), last = useRef(0), timer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const drag = useRef<{y: number; start: number; pointer: number} | null>(null), moved = useRef(false);
@@ -22,6 +24,16 @@ export default function OptionWheel({items, selectedIndex, onChange, label = "Ф
     const cfg = config.current, tiltRad = cfg.tilt * Math.PI / 180;
     const radius = tiltRad > .0005 ? cfg.row / tiltRad : 0;
     const halfViewport = (root.current?.clientHeight ?? 0) / 2;
+    if (scrollbar.current && thumb.current) {
+      const bar = scrollbar.current;
+      const max = Math.max(0, props.current.items.length - 1);
+      const height = Math.min(bar.clientHeight, Math.max(parseFloat(getComputedStyle(bar).getPropertyValue("--control-h")), bar.clientHeight ** 2 / (bar.clientHeight + max * cfg.row)));
+      thumb.current.style.height = `${height}px`;
+      thumb.current.style.top = `${max ? target.current / max * (bar.clientHeight - height) : 0}px`;
+      const index = Math.max(0, Math.min(Math.round(target.current), max));
+      bar.setAttribute("aria-valuenow", String(index));
+      bar.setAttribute("aria-valuetext", props.current.items[index] ?? "");
+    }
     options.current.forEach((el, index) => {
       if (!el) return;
       const d = index - position.current, distance = Math.abs(d);
@@ -98,6 +110,7 @@ export default function OptionWheel({items, selectedIndex, onChange, label = "Ф
     const visibility = () => {
       if (!document.hidden) return;
       stop();clearTimer();drag.current = null;setDragging(false);
+      barDrag.current = null;
       position.current = target.current = Math.max(0, props.current.selectedIndex);paint();
     };
     const observer = new ResizeObserver(measure);observer.observe(el);measure();
@@ -114,6 +127,7 @@ export default function OptionWheel({items, selectedIndex, onChange, label = "Ф
 
   // Refresh/Back/font-list changes move the wheel to the actual URL selection.
   useLayoutEffect(() => {
+    barDrag.current = null;
     clearTimer();drag.current = null;setDragging(false);notified.current = selectedIndex;
     target.current = Math.max(0, Math.min(selectedIndex, items.length - 1));
     if (!hasOptions.current || items.length < 2 || selectedIndex < 0) position.current = target.current;
@@ -131,8 +145,9 @@ export default function OptionWheel({items, selectedIndex, onChange, label = "Ф
       event.preventDefault();applyTarget(next, false);clearTimer();
       timer.current = setTimeout(() => {timer.current = null;applyTarget(target.current, true);}, 140);
     };
-    el.addEventListener("wheel", wheel, {passive: false});
-    return () => el.removeEventListener("wheel", wheel);
+    const bar = scrollbar.current;
+    el.addEventListener("wheel", wheel, {passive: false});bar?.addEventListener("wheel", wheel, {passive: false});
+    return () => {el.removeEventListener("wheel", wheel);bar?.removeEventListener("wheel", wheel);};
   }, [applyTarget, clearTimer]);
 
   const end = (event: PointerEvent<HTMLDivElement>, cancel = false) => {
@@ -167,9 +182,24 @@ export default function OptionWheel({items, selectedIndex, onChange, label = "Ф
     }
   };
 
+  const moveBar = (event: PointerEvent<HTMLDivElement>) => {
+    const held = barDrag.current, bar = scrollbar.current, mark = thumb.current;
+    if (!held || held.pointer !== event.pointerId || !bar || !mark) return;
+    const travel = bar.clientHeight - mark.offsetHeight;
+    if (travel > 0) applyTarget((event.clientY - bar.getBoundingClientRect().top - held.grab) / travel * (items.length - 1), false);
+  };
+  const endBar = (event: PointerEvent<HTMLDivElement>, cancel = false) => {
+    if (barDrag.current?.pointer !== event.pointerId) return;
+    barDrag.current = null;
+    if (cancel) {target.current = Math.max(0, props.current.selectedIndex);start();}
+    else applyTarget(target.current, true);
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) event.currentTarget.releasePointerCapture(event.pointerId);
+  };
+
   return <div className="font-wheel-control">
     <div className="font-wheel-label"><span id={`${id}-label`}>{label}</span><span id={`${id}-hint`}>Гүйлгэх · Чирэх · ↑ ↓</span></div>
-    <div ref={root} className="option-wheel" role="listbox" aria-labelledby={`${id}-label`} aria-describedby={`${id}-hint`}
+    <div className="option-wheel-shell">
+    <div ref={root} id={`${id}-list`} className="option-wheel" role="listbox" aria-labelledby={`${id}-label`} aria-describedby={`${id}-hint`}
       aria-orientation="vertical" aria-activedescendant={selectedIndex >= 0 && selectedIndex < items.length ? `${id}-${selectedIndex}` : undefined}
       aria-disabled={!items.length} tabIndex={items.length ? 0 : -1} data-dragging={dragging} onKeyDown={keyDown}
       onPointerDown={event => {
@@ -185,6 +215,19 @@ export default function OptionWheel({items, selectedIndex, onChange, label = "Ф
       {items.map((item, index) => <div key={`${item}-${index}`} id={`${id}-${index}`} role="option" aria-selected={index === selectedIndex}
         data-wheel-index={index} className="option-wheel-item" ref={el => {options.current[index] = el;}}
         onClick={() => {if (!moved.current) {clearTimer();applyTarget(index, true);}}}>{item}</div>)}
+    </div>
+    <div ref={scrollbar} className="option-wheel-scrollbar" role="scrollbar" aria-label="Фонтын жагсаалтыг гүйлгэх"
+      aria-controls={`${id}-list`} aria-orientation="vertical" aria-valuemin={0} aria-valuemax={Math.max(0, items.length - 1)}
+      aria-valuenow={Math.max(0, selectedIndex)} aria-valuetext={items[selectedIndex] ?? ""}
+      aria-disabled={items.length < 2} tabIndex={items.length > 1 ? 0 : -1} onKeyDown={keyDown}
+      onPointerDown={event => {
+        if (event.button !== 0 || !event.isPrimary || items.length < 2 || !thumb.current) return;
+        event.preventDefault();clearTimer();event.currentTarget.focus({preventScroll: true});
+        const mark = thumb.current.getBoundingClientRect();
+        barDrag.current = {pointer: event.pointerId, grab: event.target === thumb.current ? event.clientY - mark.top : mark.height / 2};
+        event.currentTarget.setPointerCapture(event.pointerId);moveBar(event);
+      }} onPointerMove={moveBar} onPointerUp={event => endBar(event)} onPointerCancel={event => endBar(event, true)} onLostPointerCapture={event => endBar(event, true)}
+      ><span ref={thumb} className="option-wheel-scrollbar-thumb" aria-hidden="true" /></div>
     </div>
   </div>;
 }

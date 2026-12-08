@@ -316,6 +316,15 @@ The active family comes from the existing `font` URL parameter. Click, touch
 drag, wheel scrolling, arrows, Home/End, PageUp/Down and name typeahead select
 a family without changing text, comparison choices or specimen settings.
 The former Previous/Next buttons are replaced by the wheel.
+A slim scrollbar on its right shows list position and supports thumb
+dragging, track clicks and touch dragging. It shares selection with the wheel,
+snaps on release or scroll idle and creates one history entry per gesture.
+Its labeled scrollbar role exposes the selected family and supports the same
+keyboard navigation. URL restoration and programmatic thumb synchronization
+remain silent. `--option-wheel-scrollbar-width` (6px) keeps the visible rail
+compact, inside a 44px pointer target. The proportional thumb is always visible,
+including on systems with hidden native scrollbars. Shared neutral track/thumb
+colors retain forced-color visibility.
 
 Wheel/drag positions are transient until release or the short scroll-idle snap;
 one settled selection creates one history entry. Refresh and Back synchronize

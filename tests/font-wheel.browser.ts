@@ -188,3 +188,52 @@ for (const width of [1440, 390, 320]) test(`wheel stays compact, centers selecti
     assert.deepEqual(errors, []);
   } finally {await page.close();}
 });
+
+for (const width of [1440, 390]) test(`visible scrollbar supports thumb dragging, keyboard, history and wheel synchronization at ${width}px`, async () => {
+  const {page, wheel, errors} = await open(width);
+  try {
+    const bar = page.getByRole('scrollbar', {name: 'Фонтын жагсаалтыг гүйлгэх', exact: true});
+    await selected(page, 'PT Sans');
+    assert.equal(await bar.getAttribute('aria-controls'), await wheel.getAttribute('id'));
+    await bar.focus();await page.keyboard.press('End');await selected(page, 'PT Mono');
+    assert.equal(await bar.getAttribute('aria-valuenow'), '9');
+    await bar.scrollIntoViewIfNeeded();
+    const box = (await bar.boundingBox())!;
+    const thumb = (await bar.locator('.option-wheel-scrollbar-thumb').boundingBox())!;
+    assert.ok(box.width >= 44 && thumb.height >= 44);
+    assert.ok(thumb.width <= 12);
+    await page.mouse.move(thumb.x + thumb.width / 2, thumb.y + thumb.height / 2);
+    await page.mouse.down();await page.mouse.move(thumb.x + thumb.width / 2, box.y, {steps: 12});await page.mouse.up();
+    await selected(page, 'Inter');
+    assert.equal(await bar.getAttribute('aria-valuenow'), '0');
+    await page.goBack();await selected(page, 'PT Mono');
+    assert.equal(await bar.getAttribute('aria-valuenow'), '9');
+    await bar.focus();await page.keyboard.press('Home');await selected(page, 'Inter');
+    await bar.hover();await page.mouse.wheel(0, 80);await selected(page, 'Roboto');
+    await page.reload();await selected(page, 'Roboto');
+    assert.equal(await bar.getAttribute('aria-valuenow'), '1');
+    assert.equal(await page.locator('#ug').inputValue(), 'Тест');
+    assert.equal(new URL(page.url()).searchParams.get('cmp'), 'inter,pt-sans');
+    assert.equal(new URL(page.url()).searchParams.get('tnum'), 'on');
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+    assert.deepEqual(errors, []);
+  } finally {await page.close();}
+});
+
+test('scrollbar thumb supports a touch drag as one undoable font selection', async () => {
+  const context = await browser.newContext({viewport: {width: 390, height: 844}, isMobile: true, hasTouch: true});
+  const page = await context.newPage();
+  try {
+    await page.goto(`${ORIGIN}/try?font=pt-mono&ug=Тест&zoom=86`);await selected(page, 'PT Mono');
+    const bar = page.getByRole('scrollbar');await bar.scrollIntoViewIfNeeded();
+    const box = (await bar.boundingBox())!, mark = (await bar.locator('.option-wheel-scrollbar-thumb').boundingBox())!;
+    const x = mark.x + mark.width / 2, client = await context.newCDPSession(page);
+    await client.send('Input.dispatchTouchEvent', {type: 'touchStart', touchPoints: [{x, y: mark.y + mark.height / 2, id: 1}]});
+    await client.send('Input.dispatchTouchEvent', {type: 'touchMove', touchPoints: [{x, y: box.y, id: 1}]});
+    await client.send('Input.dispatchTouchEvent', {type: 'touchEnd', touchPoints: []});await selected(page, 'Inter');
+    assert.equal(new URL(page.url()).searchParams.get('ug'), 'Тест');
+    assert.equal(new URL(page.url()).searchParams.get('zoom'), '86');
+    await page.goBack();await selected(page, 'PT Mono');
+    assert.equal(await bar.getAttribute('aria-valuenow'), '9');
+  } finally {await context.close();}
+});
