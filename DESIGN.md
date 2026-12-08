@@ -322,9 +322,13 @@ Animation frames stop at rest, on hidden pages, and on unmount. No remote
 sound file or separate sound preference is introduced.
 
 Geometry uses `--option-wheel-*` tokens: height 224px (200px on phones),
-font size 24–32px, inset 32px (24px on phones), spacing 1.4, curve 1,
-tilt 6 degrees, blur 1px per row, fade .22, minimum opacity .1, smoothing
-200ms. Rows retain at least 44px height. Paper and orange text emphasis
+maximum width 480px, font size 24–32px, inset 32px (24px on phones),
+spacing 1.4, curve 1, tilt 3 degrees, blur .25px per row (capped at .5px),
+fade .15, minimum opacity .35, smoothing 200ms. The panel and family names
+are centered, with a white ruled selection band. Only complete rotated rows
+are painted and clickable; offscreen choices remain in the accessible list
+and can be selected by scrolling, dragging or keyboard. Font loading and
+resizing remeasure row bounds. Rows retain at least 44px height. Paper and orange text emphasis
 use the shared palette; the wheel is not a dark theme panel.
 
 ## CSS ownership

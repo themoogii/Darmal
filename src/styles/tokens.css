@@ -79,14 +79,15 @@
   --nav-dropdown-radius: calc(var(--pill) + var(--s1) + var(--line-w));
   /* Curved catalogue font picker in Try. */
   --option-wheel-height: 224px;
+  --option-wheel-width: 480px;
   --option-wheel-font-size: clamp(24px, 2.5vw, 32px);
   --option-wheel-inset: 32px;
   --option-wheel-spacing: 1.4;
   --option-wheel-curve: 1;
-  --option-wheel-tilt: 6;
-  --option-wheel-blur: 1px;
-  --option-wheel-fade: .22;
-  --option-wheel-min-opacity: .1;
+  --option-wheel-tilt: 3;
+  --option-wheel-blur: .25px;
+  --option-wheel-fade: .15;
+  --option-wheel-min-opacity: .35;
   --option-wheel-smoothing: 200;
   --support-mark-size: 20px;
   --support-check-size: 16px;

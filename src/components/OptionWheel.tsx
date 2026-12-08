@@ -20,6 +20,7 @@ export default function OptionWheel({items, selectedIndex, onChange, label = "Ф
   const paint = useCallback(() => {
     const cfg = config.current, tiltRad = cfg.tilt * Math.PI / 180;
     const radius = tiltRad > .0005 ? cfg.row / tiltRad : 0;
+    const halfViewport = (root.current?.clientHeight ?? 0) / 2;
     options.current.forEach((el, index) => {
       if (!el) return;
       const d = index - position.current, distance = Math.abs(d);
@@ -28,9 +29,14 @@ export default function OptionWheel({items, selectedIndex, onChange, label = "Ф
         const angle = Math.max(-Math.PI / 2, Math.min(Math.PI / 2, d * tiltRad));
         y = radius * Math.sin(angle);x = -radius * (1 - Math.cos(angle)) * cfg.curve;rotation = angle * 180 / Math.PI;
       }
-      el.style.transform = `translate(${x.toFixed(2)}px, calc(${y.toFixed(2)}px - 50%)) rotate(${rotation.toFixed(3)}deg)`;
-      el.style.opacity = forced.current ? "1" : String(Math.max(cfg.opacity, 1 - distance * cfg.fade));
-      el.style.filter = forced.current || !cfg.blur ? "none" : `blur(${(distance * cfg.blur).toFixed(2)}px)`;
+      // The rotated row must fit completely: a clipped half-name is not an option.
+      const angle = rotation * Math.PI / 180;
+      const halfHeight = (el.offsetHeight * Math.abs(Math.cos(angle)) + el.offsetWidth * Math.abs(Math.sin(angle))) / 2;
+      const fits = Math.abs(y) + halfHeight <= halfViewport;
+      el.style.transform = `translate(calc(-50% + ${x.toFixed(2)}px), calc(${y.toFixed(2)}px - 50%)) rotate(${rotation.toFixed(3)}deg)`;
+      el.style.opacity = fits ? forced.current ? "1" : String(Math.max(cfg.opacity, 1 - distance * cfg.fade)) : "0";
+      el.style.pointerEvents = fits ? "auto" : "none";
+      el.style.filter = forced.current || !cfg.blur ? "none" : `blur(${(Math.min(distance, 2) * cfg.blur).toFixed(2)}px)`;
       el.style.setProperty("--ow-p", Math.max(0, 1 - Math.min(distance, 1)).toFixed(4));
     });
   }, []);
@@ -78,9 +84,10 @@ export default function OptionWheel({items, selectedIndex, onChange, label = "Ф
     const reduce = matchMedia("(prefers-reduced-motion: reduce)"), colors = matchMedia("(forced-colors: active)");
     const measure = () => {
       const style = getComputedStyle(el), n = (name: string) => parseFloat(style.getPropertyValue(name));
-      config.current = {row: Math.max(n("--control-h"), parseFloat(style.fontSize) * n("--option-wheel-spacing")),
+      config.current = {row: Math.max(n("--control-h"), parseFloat(style.fontSize) * n("--option-wheel-spacing"), ...options.current.map(option => option?.offsetHeight ?? 0)),
         curve: n("--option-wheel-curve"), tilt: n("--option-wheel-tilt"), blur: n("--option-wheel-blur"),
         fade: n("--option-wheel-fade"), opacity: n("--option-wheel-min-opacity"), smoothing: n("--option-wheel-smoothing")};
+      el.style.setProperty("--ow-row-height", `${config.current.row}px`);
       reduced.current = reduce.matches;forced.current = colors.matches;
       if (reduced.current) {stop();position.current = target.current;}
       paint();
@@ -91,12 +98,14 @@ export default function OptionWheel({items, selectedIndex, onChange, label = "Ф
       position.current = target.current = Math.max(0, props.current.selectedIndex);paint();
     };
     const observer = new ResizeObserver(measure);observer.observe(el);measure();
+    document.fonts.addEventListener("loadingdone", measure);
     reduce.addEventListener("change", measure);colors.addEventListener("change", measure);
     document.addEventListener("visibilitychange", visibility);
     return () => {
       alive.current = false;stop();clearTimer();observer.disconnect();
       reduce.removeEventListener("change", measure);colors.removeEventListener("change", measure);
       document.removeEventListener("visibilitychange", visibility);
+      document.fonts.removeEventListener("loadingdone", measure);
     };
   }, [clearTimer, paint, stop]);
 

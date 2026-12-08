@@ -92,3 +92,37 @@ test('unknown family can be recovered by selecting a real wheel option', async (
     await page.locator('.tester-page > .word').waitFor();assert.deepEqual(errors, []);
   } finally {await page.close();}
 });
+
+for (const width of [1440, 390, 320]) test(`wheel stays compact, centers selection and paints only complete readable rows at ${width}px`, async () => {
+  const {page, wheel, errors} = await open(width);
+  try {
+    await wheel.focus();
+    for (const [key, name] of [['Home', 'Inter'], ['PageDown', 'PT Serif'], ['End', 'PT Mono']]) {
+      await page.keyboard.press(key);await selected(page, name);
+      const layout = await wheel.evaluate(el => {
+        const box = el.getBoundingClientRect();
+        const active = el.querySelector('[aria-selected="true"]')!.getBoundingClientRect();
+        return {width: box.width, centerOffset: Math.abs(box.x + box.width / 2 - innerWidth / 2),
+          selectedX: Math.abs(active.x + active.width / 2 - box.x - box.width / 2),
+          selectedY: Math.abs(active.y + active.height / 2 - box.y - box.height / 2),
+          bandHeight: parseFloat(getComputedStyle(el, '::before').height),
+          rows: [...el.children].map(row => {
+            const style = getComputedStyle(row), rect = row.getBoundingClientRect();
+            return {opacity: Number(style.opacity), pointer: style.pointerEvents,
+              inside: rect.top >= box.top - 1 && rect.bottom <= box.bottom + 1 && rect.left >= box.left - 1 && rect.right <= box.right + 1,
+              blur: style.filter === 'none' ? 0 : parseFloat(style.filter.slice(5))};
+          })};
+      });
+      assert.ok(layout.width <= 480);
+      assert.ok(layout.centerOffset < 1);
+      assert.ok(layout.selectedX < 1 && layout.selectedY < 1);
+      assert.ok(layout.bandHeight >= 44);
+      assert.ok(layout.rows.filter(row => row.opacity > 0).length >= 2);
+      for (const row of layout.rows) {
+        if (row.opacity > 0) {assert.ok(row.inside);assert.ok(row.blur <= .5);}
+        else assert.equal(row.pointer, 'none');
+      }
+    }
+    assert.deepEqual(errors, []);
+  } finally {await page.close();}
+});
