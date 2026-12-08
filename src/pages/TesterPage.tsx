@@ -27,16 +27,18 @@ export default function TesterPage({s, onChange: set}: {
   return <>
       <section className="wrap hero tester-page" id="turshih">
         <ProximityTitle as="h2" className="h2 explorer-title">Үгээр турших</ProximityTitle>
+        <div className="tester-input-row">
         <div className="tester-selection tester-font-wheel">
           <h2 className="sr">{font?.name ?? "Фонт сонгох"}</h2>
           <OptionWheel items={fonts.map(font => font.name)} selectedIndex={index}
             onChange={index => set({font: fonts[index].slug})} />
         </div>
+        {font && <TryTextEditor text={typed} onChange={ug => set({ug: ug === DEFAULT_WORD ? undefined : ug, sample: undefined}, true)} />}
+        </div>
         {loading && <LoadingState label="Фонтыг ачаалж байна…" />}
         {failed && <div className="state" role="alert"><p>Фонт ачаалагдсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
         {!loading && !failed && !font && <p className="state">{s.font ? "Сонгосон фонт санд байхгүй байна. Сангаас өөр фонт сонгоно уу." : "Фонтын сан одоогоор хоосон байна."}</p>}
         {font && <>
-          <TryTextEditor text={typed} onChange={ug => set({ug: ug === DEFAULT_WORD ? undefined : ug, sample: undefined}, true)} />
           <TryTextSpecimen font={font} text={word} state={s} />
           <SpecimenControls state={s} onChange={(patch) => set({...patch, ...("ug" in patch ? {sample: undefined} : {})})} font={font} />
           <CapabilityBadges font={font} />

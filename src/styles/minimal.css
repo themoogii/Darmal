@@ -315,6 +315,13 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 
 /* Owner-supplied curved option wheel, adapted for controlled font selection. */
 .tester-selection.tester-font-wheel { display: block; width: 100%; max-width: var(--option-wheel-width); margin-inline: auto; padding: var(--s3); background: var(--paper); color: var(--ink); }
+.tester-input-row { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s5); margin-block: var(--s4) var(--s5); }
+.tester-input-row > .tester-selection, .tester-input-row > .sample-editor { margin-block: 0; min-width: 0; }
+@media (min-width: 761px) {
+  .tester-input-row { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); align-items: stretch; }
+  .tester-input-row > .tester-selection { max-width: none; }
+  .tester-input-row > .sample-editor { grid-template-rows: auto minmax(var(--control-h-xl), 1fr); }
+}
 .font-wheel-control { min-width: 0; }
 .font-wheel-label { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--s2); font-size: var(--t-small); color: var(--ink-muted); padding-inline: var(--s2); }
 .option-wheel-shell { position: relative; }

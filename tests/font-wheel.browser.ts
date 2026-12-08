@@ -163,8 +163,9 @@ for (const width of [1440, 390, 320]) test(`wheel stays compact, centers selecti
       await page.keyboard.press(key);await selected(page, name);
       const layout = await wheel.evaluate(el => {
         const box = el.getBoundingClientRect();
+        const panel = el.closest('.tester-font-wheel')!.getBoundingClientRect();
         const active = el.querySelector('[aria-selected="true"]')!.getBoundingClientRect();
-        return {width: box.width, centerOffset: Math.abs(box.x + box.width / 2 - innerWidth / 2),
+        return {width: box.width, centerOffset: Math.abs(box.x + box.width / 2 - panel.x - panel.width / 2),
           selectedX: Math.abs(active.x + active.width / 2 - box.x - box.width / 2),
           selectedY: Math.abs(active.y + active.height / 2 - box.y - box.height / 2),
           bandHeight: parseFloat(getComputedStyle(el, '::before').height),

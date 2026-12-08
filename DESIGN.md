@@ -146,7 +146,10 @@ semantics as well as color. Forced-color and reduced-motion support remain.
   concise capability marks retain full accessible descriptions. Free fonts omit
   the repeated price label in catalogue rows; paid fonts retain their price.
 - **Tester:** heading, a curved font option wheel, one multiline text editor,
-  then the native preview. People enter their own words, numbers or paragraphs
+  then the native preview. Above 760px the wheel and editor share one aligned
+  row, with more room for typing; phones stack them at their usable widths.
+  Panels share existing spacing and stretch to matching heights on desktop.
+  People enter their own words, numbers or paragraphs
   without choosing a layout or preset. Up to 1600 characters and line breaks
   are retained in `ug`; typing replaces URL history. Short words are fitted,
   longer text wraps automatically, and long passages use the existing reading

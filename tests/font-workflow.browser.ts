@@ -85,6 +85,13 @@ for (const width of [1440, 390]) test(`Try accepts free multiline text without l
     await page.goto(`${ORIGIN}/try?font=literata&zoom=86&cmp=pt-sans,pt-serif`);
     const editor = page.getByRole('textbox', {name: 'Өөрийн үгээ бич', exact: true});
     await editor.waitFor();assert.equal(await page.locator('.sample-layout-picker').count(), 0);
+    const wheelPanel = (await page.locator('.tester-font-wheel').boundingBox())!;
+    const editorPanel = (await page.locator('.tester-input-row > .sample-editor').boundingBox())!;
+    if (width > 760) {
+      assert.ok(Math.abs(wheelPanel.y - editorPanel.y) < 1);
+      assert.ok(editorPanel.x >= wheelPanel.x + wheelPanel.width);
+      assert.ok(Math.abs(wheelPanel.height - editorPanel.height) < 1);
+    } else assert.ok(editorPanel.y >= wheelPanel.y + wheelPanel.height);
     await editor.fill(text);
     assert.equal(await page.locator('.sample-content').innerText(), text);
     assert.equal(new URL(page.url()).searchParams.get('ug'), text);
