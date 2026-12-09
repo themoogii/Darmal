@@ -161,6 +161,10 @@ semantics as well as color. Forced-color and reduced-motion support remain.
   have breathing room above and below. Repeated coverage text is omitted;
   concise capability marks retain full accessible descriptions. Free fonts omit
   the repeated price label in catalogue rows; paid fonts retain their price.
+  Each row's Try action has a neutral raised face at rest. Hovering anywhere
+  in its row (or grid card) turns only that action orange; keyboard focus
+  within the row does the same. Touch layouts retain the neutral action
+  without a sticky hover state. Button dimensions and placement stay fixed.
 - **Tester:** heading, a curved font option wheel, one multiline text editor,
   then the native preview. Above 760px the wheel and editor share one aligned
   row, with more room for typing; phones stack them at their usable widths.
