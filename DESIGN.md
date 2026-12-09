@@ -273,8 +273,16 @@ attributes and reuse its shared registry.
 `/play` stays footer-free and fills the dynamic viewport with bubble wrap only.
 Stress is a direct navigation link, with one sound control and no dropdown.
 The owner's xevrion/ui-lab BubbleWrap keeps its original geometry, plastic
-materials, swipe hit testing, sounds, keyboard play, completion announcements,
+materials, swipe hit testing, keyboard play, completion announcements,
 reduced motion, and cleanup. Phone bottom navigation and safe-area reserves remain.
+Each pop plays one of five distinct sounds cut from the owner's uploaded
+bubble-wrap recording. Tight starts, short faded tails, and balanced volume
+keep the variations crisp. A shuffled set plays all five in random order and
+avoids an immediate repeat between sets. The small mono WAV clips live in
+project file storage and preload/decode when the bubble sheet mounts, without
+unlocking audio. Playback shares gesture activation, mute, panning, rapid-swipe
+scheduling, and hidden-page cleanup with the existing sound system. A failed
+sample download keeps the synthesized pop as a fallback; other cues stay synthesized.
 
 The primary navigation is Library, Try, and Fix Letters. Try (`/try`) combines
 the single-font specimen and comparison as URL-backed modes (`mode=compare`,

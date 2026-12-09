@@ -1,6 +1,6 @@
 // Bubble Wrap supplied by the owner, from xevrion/ui-lab.
 // Original hex packing, sweep hit testing, squash and diagonal refill retained.
-import {memo, useCallback, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent} from "react";
+import {memo, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent} from "react";
 import {motion} from "motion/react";
 import {interactionAudio} from "../lib/interaction-audio";
 
@@ -44,6 +44,7 @@ export function BubbleWrap({rows = 4, cols = 6, fill = false, label = "Хөөс 
   const sheet = useRef<HTMLDivElement>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
   const drag = useRef<{id: number; x: number; y: number} | null>(null);
+  useEffect(() => {void interactionAudio.preloadBubblePops();}, []);
   useLayoutEffect(() => {
     const element = sheet.current;
     if (!fill || !element) return;

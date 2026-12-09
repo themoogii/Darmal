@@ -1,6 +1,8 @@
+import {BUBBLE_POP_SAMPLES} from "./bubble-pop-samples";
+
 export type InteractionCue = "title" | "footer-hover" | "footer-ripple" | "enable" | "bubble-pop" | "wheel-tick";
 
-/** Short, synthesized cues. No files, autoplay, timers or continuous audio. */
+/** Short gesture-triggered cues; bubbles use the owner's five recorded pops. */
 export class InteractionAudio {
   private context: AudioContext | null = null;
   private master: GainNode | null = null;
@@ -9,6 +11,12 @@ export class InteractionAudio {
   private byCue = new Map<InteractionCue, number>();
   private voices = new Map<AudioScheduledSourceNode, () => void>();
   private popNoise: AudioBuffer | null = null;
+  private popSamples: AudioBuffer[] = [];
+  private popSamplesLoading: Promise<void> | null = null;
+  private popSamplesReady = false;
+  private popBag: number[] = [];
+  private lastPopSample = -1;
+  private popGeneration = 0;
   private nextPopAt = 0;
   private pendingPops: {position: number; strength: number; at: number}[] = [];
   private unlocking = false;
@@ -59,6 +67,20 @@ export class InteractionAudio {
 
   resume() {if (this.context) this.activate();}
 
+  /** Decode off the audible context so opening the sheet never unlocks sound. */
+  preloadBubblePops() {
+    if (!this.popSamplesLoading) this.popSamplesLoading = (async () => {
+      const decoder = new OfflineAudioContext(1, 1, 44100);
+      this.popSamples = await Promise.all(BUBBLE_POP_SAMPLES.map(async url => {
+        const response = await fetch(url, {signal: AbortSignal.timeout(10000)});
+        if (!response.ok) throw new Error("Pop sample unavailable");
+        return decoder.decodeAudioData(await response.arrayBuffer());
+      }));
+    })().catch(() => { /* Network/codec failures retain the synthesized fallback. */ })
+      .finally(() => {this.popSamplesReady = true;});
+    return this.popSamplesLoading;
+  }
+
   play(cue: InteractionCue, position = .5, strength = 1) {
     const ctx = this.context;
     if (!this.enabled || !ctx || !this.master || document.hidden) return;
@@ -69,7 +91,17 @@ export class InteractionAudio {
       }
       return;
     }
-    if (cue === "bubble-pop") {this.playBubblePop(ctx, position, strength); return;}
+    if (cue === "bubble-pop") {
+      if (this.popSamplesReady) this.playBubblePop(ctx, position, strength);
+      else {
+        const at = performance.now(), generation = this.popGeneration;
+        void this.preloadBubblePops().then(() => {
+          if (generation === this.popGeneration && this.enabled && this.context === ctx && ctx.state === "running" && !document.hidden && performance.now() - at < 250)
+            this.playBubblePop(ctx, position, strength);
+        });
+      }
+      return;
+    }
     const now = ctx.currentTime;
     // Shared throttles also prevent overlapping headings from making a burst.
     const confirmation = cue === "enable";
@@ -103,11 +135,37 @@ export class InteractionAudio {
     oscillator.start(now); oscillator.stop(now + duration + .01);
   }
 
-  /** A plastic snap: a short noise crack followed by a low pressure thump.
+  /** Shuffle all five recordings, avoiding repeats across bag boundaries. */
+  private playRecordedBubblePop(ctx: AudioContext, position: number, strength: number) {
+    const now = ctx.currentTime, start = Math.max(now, this.nextPopAt);
+    if (start > now + .8) return;
+    this.nextPopAt = start + .028;
+    if (!this.popBag.length) {
+      this.popBag = this.popSamples.map((_, i) => i);
+      for (let i = this.popBag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [this.popBag[i], this.popBag[j]] = [this.popBag[j], this.popBag[i]];
+      }
+      const last = this.popBag.length - 1;
+      if (this.popBag[last] === this.lastPopSample) [this.popBag[0], this.popBag[last]] = [this.popBag[last], this.popBag[0]];
+    }
+    const index = this.popBag.pop()!;this.lastPopSample = index;
+    const source = ctx.createBufferSource(), envelope = ctx.createGain(), pan = ctx.createStereoPanner();
+    source.buffer = this.popSamples[index];
+    envelope.gain.value = Math.max(0, Math.min(1, strength)) * .9;
+    pan.pan.value = (Math.max(0, Math.min(1, position)) - .5) * .8;
+    source.connect(envelope);envelope.connect(pan);pan.connect(this.master!);
+    const cleanup = () => {source.disconnect();envelope.disconnect();pan.disconnect();this.voices.delete(source);};
+    this.voices.set(source, cleanup);source.onended = cleanup;
+    source.start(start);source.stop(start + source.buffer.duration);
+  }
+
+  /** Fallback plastic snap: a short noise crack followed by a pressure thump.
    * Each real pop gets a voice; rapid sweeps form a short string of pops,
    * rather than being swallowed by the decorative UI sound throttles.
    */
   private playBubblePop(ctx: AudioContext, position: number, strength: number) {
+    if (this.popSamples.length) {this.playRecordedBubblePop(ctx, position, strength);return;}
     const now = ctx.currentTime;
     const start = Math.max(now, this.nextPopAt);
     if (start > now + .8) return;
@@ -151,6 +209,7 @@ export class InteractionAudio {
   }
 
   suspend() {
+    this.popGeneration++;
     this.pending = null;
     this.pendingPops = []; this.nextPopAt = 0;
     this.last = -Infinity; this.byCue.clear();
