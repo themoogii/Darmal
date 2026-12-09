@@ -18,7 +18,15 @@ appears beside the desktop and phone name, replacing the later circular dots.
 `--brand-mark-size` (24px), `--brand-mark-depth` (3px), and
 `--brand-mark-shadow` define its scale and relief using the shared palette.
 Its corner uses `--radius-inset`; forced colors retain a bordered square.
-This small brand detail keeps the tactile treatment local to the identity.
+The same shallow relief now appears on homepage category tiles, orange primary
+actions, the selected Try mode, and the phone discovery family header. Orange
+surfaces use the mark's diagonal orange face and darker orange lower edge;
+the secondary category uses a pale neutral face and gray edge. A 3px base,
+fine top/left highlights, and a small contact shadow give depth without
+changing the layout. Clickable surfaces travel 2px on press, leaving a 1px
+edge. Hover changes color only; reduced motion removes travel/transitions,
+and forced colors use visible borders. Disabled primary actions have no relief.
+Shared `--relief-*` tokens define these faces, edges, shadows, and travel.
 
 ## Editorial motion
 
@@ -87,8 +95,8 @@ peach/olive gradient are removed.
 | Action text | `--accent-ink` | `#141414` |
 | Small accent text | `--accent-text` | `#A62E00` |
 
-Page chrome is flat: no module, field, or text-button shadows. Rows use quiet
-dividers instead of nested cards. Panels retain 12px corners, compact text
+Page chrome stays flat except for the selected raised surfaces described above.
+Rows use quiet dividers instead of nested cards. Panels retain 12px corners, compact text
 buttons 6px, primary actions 8px, and inset displays 4px. Nested control curves remain
 concentric:
 outer radius equals inner radius plus the gap and border. The script switch

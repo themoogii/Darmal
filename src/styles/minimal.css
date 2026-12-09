@@ -391,3 +391,48 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
   .home-title .vfc-word:last-child { background: Highlight; color: HighlightText; }
   .home-showcase .home-font { border-color: CanvasText; }
 }
+
+/* The brand mark's relief appears on a few actions and family surfaces. */
+:is(.pill.solid, .btn-primary, .home-page .home-category,
+    .try-heading .setting-choice[aria-pressed="true"], .phone-feed-heading) {
+  --tactile-face: var(--relief-orange-face);
+  --tactile-hover: var(--accent-hover);
+  --tactile-shadow: var(--relief-orange-shadow);
+  --tactile-pressed-shadow: var(--relief-orange-pressed-shadow);
+  background: var(--tactile-face);
+  box-shadow: var(--tactile-shadow);
+}
+.home-page .home-category:not([data-primary="true"]) {
+  --tactile-face: var(--relief-neutral-face);
+  --tactile-hover: var(--surface);
+  --tactile-shadow: var(--relief-neutral-shadow);
+  --tactile-pressed-shadow: var(--relief-neutral-pressed-shadow);
+}
+:is(.pill.solid, .btn-primary, .home-page .home-category,
+    .try-heading .setting-choice[aria-pressed="true"]):hover:not(:disabled, [aria-disabled="true"]) {
+  background: var(--tactile-hover);
+}
+:is(.pill.solid, .btn-primary, .home-page .home-category,
+    .try-heading .setting-choice[aria-pressed="true"]):active:not(:disabled, [aria-disabled="true"]) {
+  transform: translateY(var(--relief-travel));
+  box-shadow: var(--tactile-pressed-shadow);
+}
+:is(.pill.solid, .btn-primary):is(:disabled, [aria-disabled="true"]) {
+  opacity: .55; cursor: default; transform: none;
+  background: var(--tactile-face); box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.pill.solid, .btn-primary, .home-page .home-category,
+      .try-heading .setting-choice[aria-pressed="true"], .phone-feed-heading) { transition: none; }
+  :is(.pill.solid, .btn-primary, .home-page .home-category,
+      .try-heading .setting-choice[aria-pressed="true"]):active:not(:disabled, [aria-disabled="true"]) { transform: none; }
+}
+@media (forced-colors: active) {
+  :is(.pill.solid, .btn-primary, .home-page .home-category,
+      .try-heading .setting-choice[aria-pressed="true"], .phone-feed-heading) {
+    --tactile-face: ButtonFace; --tactile-hover: ButtonFace;
+    --tactile-shadow: none; --tactile-pressed-shadow: none;
+    color: ButtonText; border: var(--line-w) solid ButtonText;
+  }
+  .try-heading .setting-choice[aria-pressed="true"] { border-color: Highlight; color: Highlight; }
+}

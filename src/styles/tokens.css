@@ -120,6 +120,19 @@
   --brand-mark-size: 24px;
   --brand-mark-depth: 3px;
   --brand-mark-shadow: inset 0 var(--line-w) 0 color-mix(in srgb, var(--surface) 65%, transparent), inset var(--line-w) 0 0 color-mix(in srgb, var(--surface) 35%, transparent), 0 var(--brand-mark-depth) 0 var(--accent-text), 0 calc(var(--brand-mark-depth) + var(--line-w)) var(--s1) color-mix(in srgb, var(--ink) 18%, transparent);
+  /* Small raised surfaces echo the brand mark without changing layout. */
+  --relief-depth: var(--brand-mark-depth);
+  --relief-pressed-depth: var(--line-w);
+  --relief-travel: calc(var(--relief-depth) - var(--relief-pressed-depth));
+  --relief-bevel: inset 0 var(--line-w) 0 color-mix(in srgb, var(--surface) 65%, transparent), inset var(--line-w) 0 0 color-mix(in srgb, var(--surface) 35%, transparent);
+  --relief-orange-face: linear-gradient(var(--icon-gradient-angle), var(--accent), var(--accent-hover));
+  --relief-neutral-face: linear-gradient(var(--icon-gradient-angle), var(--control-fill), var(--paper));
+  --relief-neutral-edge: color-mix(in srgb, var(--press) 80%, var(--ink));
+  --relief-contact-shadow: 0 calc(var(--relief-depth) + var(--line-w)) var(--s1) color-mix(in srgb, var(--ink) 14%, transparent);
+  --relief-orange-shadow: var(--relief-bevel), 0 var(--relief-depth) 0 var(--accent-text), var(--relief-contact-shadow);
+  --relief-neutral-shadow: var(--relief-bevel), 0 var(--relief-depth) 0 var(--relief-neutral-edge), var(--relief-contact-shadow);
+  --relief-orange-pressed-shadow: var(--relief-bevel), 0 var(--relief-pressed-depth) 0 var(--accent-text);
+  --relief-neutral-pressed-shadow: var(--relief-bevel), 0 var(--relief-pressed-depth) 0 var(--relief-neutral-edge);
   --t-h3: 22px;
   --t-h2: 32px;
   --t-word: 300px;
