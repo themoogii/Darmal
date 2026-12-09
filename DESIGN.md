@@ -240,7 +240,9 @@ missing cross uses `--support-cross-size` (16px) and `--support-missing-ink`
 ## Footer, loader, and stress page
 
 The footer retains its halftone lettering, 560px height, 420px wordmark reserve,
-contact details, audio behavior, and divider-free layout. License/Submit font
+audio behavior, and divider-free layout. Contact details (location, address,
+phone numbers and hours) are temporarily hidden as one restorable block.
+License/Submit font
 sit left in the action row; back-to-top then sound sit right. Phone gaps keep
 the row usable down to 320px. Secondary links use plain text treatment.
 The footer surface and its canvas use the body's `--bg` on desktop and phone.

@@ -80,7 +80,7 @@ export function SiteNav(props: Props) {
 export function SiteFoot(props: Props) {
   const {shared} = useLinks(props);
   return (
-    <HalftoneWordmarkFooter grain={0} actions={<SoundToggle />} location={<address className="hwf-address">
+    <HalftoneWordmarkFooter showContact={false} grain={0} actions={<SoundToggle />} location={<address className="hwf-address">
       Сүхбаатар дүүрэг, 1-р хороо,<br />Сөүлийн гудамж 12, 3 давхар
     </address>} secondary={<nav className="hwf-secondary" aria-label="Нэмэлт цэс">
       <Link activeOptions={pageActiveOptions} to="/license" search={shared}>Лиценз</Link>
