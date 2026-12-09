@@ -249,6 +249,7 @@
   /* Halftone footer */
   --footer-height: 560px;
   --footer-word-space: 420px;
+  --footer-compact-word-space: calc(16vw + var(--s5));
   --t-footer: 13px;
   --footer-tracking: var(--label-tracking);
   --footer-rule-opacity: 24%;

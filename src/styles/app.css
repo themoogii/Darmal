@@ -321,6 +321,10 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
   padding-bottom: clamp(var(--s10), 22vw, var(--footer-word-space));
   overflow: hidden; isolation: isolate; background: var(--hwf-bg); color: var(--hwf-ink); border-radius: var(--radius);
 }
+.hwf-root[data-contact="false"] {
+  min-height: 0;
+  padding-bottom: var(--footer-compact-word-space);
+}
 .hwf-root canvas { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
 .hwf-top {
   position: relative; z-index: 1; display: grid;

@@ -239,9 +239,13 @@ missing cross uses `--support-cross-size` (16px) and `--support-missing-ink`
 
 ## Footer, loader, and stress page
 
-The footer retains its halftone lettering, 560px height, 420px wordmark reserve,
-audio behavior, and divider-free layout. Contact details (location, address,
-phone numbers and hours) are temporarily hidden as one restorable block.
+The footer retains its halftone lettering, audio behavior, and divider-free
+layout. Contact details (location, address, phone numbers and hours) are
+temporarily hidden as one restorable block. Without contacts, the footer has
+no minimum height and reserves only `--footer-compact-word-space`
+(`16vw + 24px`) below the action row for the width-fitted wordmark and a small
+gap. Restoring contacts restores the original 560px minimum height and 420px
+maximum wordmark reserve.
 License/Submit font
 sit left in the action row; back-to-top then sound sit right. Phone gaps keep
 the row usable down to 320px. Secondary links use plain text treatment.

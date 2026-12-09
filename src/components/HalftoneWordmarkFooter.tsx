@@ -276,7 +276,7 @@ export default function HalftoneWordmarkFooter({
   }, [wordmark, dotGap, radius, crop, grain, interactive, fontFamily, fontWeight]);
 
   return (
-    <footer ref={rootRef} className={`hwf-root ${className}`} id="holboo" aria-label="Дармалын хөл хэсэг">
+    <footer ref={rootRef} className={`hwf-root ${className}`} data-contact={showContact} id="holboo" aria-label="Дармалын хөл хэсэг">
       <canvas ref={canvasRef} aria-hidden="true" />
       <span className="sr">{wordmark}</span>
       {showContact && <div className="hwf-top">
