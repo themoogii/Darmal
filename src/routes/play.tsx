@@ -18,11 +18,10 @@ export const Route = createFileRoute("/play")({
 function Play() {
   return <div className="relax-shell">
     <SiteNav />
-    <main className="relax-page">
+    <main className="relax-page bubble-page">
       <h1 className="sr">Стрессээ тайлах</h1>
-      <div className="relax-controls"><SoundToggle /></div>
       <div className="relax-activities">
-        <section className="bubble-section" role="region" id="relax-panel-bubbles" aria-label="Хөөс хагалах"><BubbleWrap fill /></section>
+        <section className="bubble-section" role="region" id="relax-panel-bubbles" aria-label="Хөөс хагалах"><BubbleWrap fill actions={<SoundToggle />} /></section>
       </div>
     </main>
   </div>;

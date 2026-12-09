@@ -302,7 +302,8 @@
   --vector-tooltip-layer: 200;
   /* Owner-supplied clear bubble-wrap material, from xevrion/ui-lab. */
   --bubble-sheet-max: 440px;
-  --bubble-target-size: 56px;
+  --bubble-target-size: 48px;
+  --bubble-target-size-phone: var(--control-h);
   --bubble-fill-min-height: calc(var(--control-h) * 2 + var(--s5));
   --form-max-width: 720px;
   --login-max-width: 480px;

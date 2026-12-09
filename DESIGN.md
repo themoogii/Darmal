@@ -272,6 +272,12 @@ attributes and reuse its shared registry.
 
 `/play` stays footer-free and fills the dynamic viewport with bubble wrap only.
 Stress is a direct navigation link, with one sound control and no dropdown.
+The pop count, refill, and sound share a single compact toolbar directly below
+navigation. The sheet fills the remaining viewport edge to edge with square
+outer corners and no lower padding. `--bubble-target-size` (48px desktop) and
+`--bubble-target-size-phone` (44px) make the bubbles slightly smaller while
+retaining at least 44px pointer targets. The existing flex layout and measured
+hex packing fill the screen without a separate sound row or fixed height math.
 The owner's xevrion/ui-lab BubbleWrap keeps its original geometry, plastic
 materials, swipe hit testing, keyboard play, completion announcements,
 reduced motion, and cleanup. Phone bottom navigation and safe-area reserves remain.

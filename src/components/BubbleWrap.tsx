@@ -1,6 +1,6 @@
 // Bubble Wrap supplied by the owner, from xevrion/ui-lab.
 // Original hex packing, sweep hit testing, squash and diagonal refill retained.
-import {memo, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent} from "react";
+import {memo, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent, type ReactNode} from "react";
 import {motion} from "motion/react";
 import {interactionAudio} from "../lib/interaction-audio";
 
@@ -29,9 +29,9 @@ function layout(rows: number, cols: number) {
   return {cells, rows, cols, width: PAD * 2 + D + (cols - 1) * PITCH_X + PITCH_X / 2, height: PAD * 2 + D + (rows - 1) * PITCH_Y};
 }
 
-export function BubbleWrap({rows = 4, cols = 6, fill = false, label = "Хөөс хагалах", onPop, onComplete, className}: {
+export function BubbleWrap({rows = 4, cols = 6, fill = false, label = "Хөөс хагалах", onPop, onComplete, className, actions}: {
   rows?: number; cols?: number; label?: string; onPop?: (popped: number, total: number) => void;
-  onComplete?: () => void; className?: string; fill?: boolean;
+  onComplete?: () => void; className?: string; fill?: boolean; actions?: ReactNode;
 }) {
   const reduceMotion = !!useReducedMotion();
   const [board, setBoard] = useState(() => layout(rows, cols));
@@ -120,7 +120,7 @@ export function BubbleWrap({rows = 4, cols = 6, fill = false, label = "Хөөс 
       <p className="bubble-status"><span className={cn("bubble-count", done && "bubble-status-hidden")}>
         <span>{count}</span><span className="bubble-count-total"> / {total} хагарсан</span>
       </span><span aria-live="polite" className={cn("bubble-complete", !done && "bubble-status-hidden")}>{done ? "Бүгд хагарлаа" : ""}</span></p>
-      <button type="button" onClick={reset} disabled={count === 0} className="pill bubble-reset">Дахин дүүргэх</button>
+      <div className="bubble-toolbar-actions"><button type="button" onClick={reset} disabled={count === 0} className="pill bubble-reset">Дахин дүүргэх</button>{actions}</div>
     </div>
     <div ref={sheet} role="group" aria-label={`${label}, ${total - count} / ${total} үлдсэн`} className="bubble-sheet" style={fill ? undefined : {aspectRatio: `${width} / ${height}`}}
       onPointerDown={event => {
