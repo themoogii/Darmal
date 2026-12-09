@@ -41,6 +41,7 @@ function FontFix() {
       {failed && <p role="alert">Фонт ачаалагдсангүй. <button className="pill" type="button" onClick={retry}>Дахин оролдох</button></p>}
       {!loading && !failed && !font && <p role="alert">{state.font ? "Сонгосон фонт олдсонгүй. Өөр фонт сонгоно уу." : "Фонтын сан хоосон байна."}</p>}
       {font && <FontFixWorkspace key={`${font.id}/${text}/${state.fixGlyph ?? ""}`} font={font} text={text} target={state.fixGlyph} zoom={zoom} tool={state.vectorTool ?? "move"}
+        onZoom={value => set({zoom: value === GLYPH_ZOOM.default ? undefined : value}, true)}
         onTool={tool => set({vectorTool: tool === "move" ? undefined : tool})} />}
     </main>
   </div>;

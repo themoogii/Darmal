@@ -7,6 +7,7 @@ import {addNode, alignNodes, bendSegment, booleanGlyph, boundsOf, buildRegions, 
 import {VectorAction} from "./VectorAction";
 import {usePhoneLayout} from "../lib/phone-layout";
 import {VectorChoices, VectorNumber, VectorProperties} from "./VectorProperties";
+import {GLYPH_ZOOM} from "../lib/specimen";
 
 export interface VectorActions {reset: () => void; scatter: () => void}
 type Drag = {pointer: number; start: Point; scene: VectorScene; kind: "move" | "node" | "pen" | "bend" | "width" | "pan" | "lasso" | "eraser" | "builder";
@@ -43,8 +44,9 @@ const Shape = memo(function Shape({glyph, index, selected, scale}: {glyph: Vecto
   </g>;
 });
 
-export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onChange, ref}: {
+export function VectorBoard({scene, initial, scale: zoomScale, centerInitial = false, onZoom, tool, onTool, onChange, ref}: {
   scene: VectorScene; initial: VectorScene; scale: number; tool: VectorTool;
+  centerInitial?: boolean; onZoom?: (zoom: number) => void;
   onTool: (tool: VectorTool) => void; onChange: (scene: VectorScene) => void; ref?: Ref<VectorActions>;
 }) {
   const svg = useRef<SVGSVGElement>(null), scroll = useRef<HTMLDivElement>(null), live = useRef(scene);live.current = scene;
@@ -65,9 +67,23 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
   const [fit, setFit] = useState(1);
   const [viewport, setViewport] = useState({width: 0, height: 0});
   const scale = zoomScale * fit;
+  const initialCenter = useMemo(() => {
+    const box = initial.glyphs.length ? boundsOf(initial.glyphs) : {x: 0, y: 0, width: initial.width, height: initial.height};
+    return {x: box.x + box.width / 2, y: box.y + box.height / 2};
+  }, [initial]);
+  const [cameraCenter, setCameraCenter] = useState(initialCenter);
   // Zoom changes the artwork scale, not how much of the workspace is usable.
-  // Keep an SVG coordinate for every visible pixel, even beyond the document.
-  const surface = {width: Math.max(scene.width, viewport.width / scale), height: Math.max(scene.height, viewport.height / scale)};
+  // Center the camera on the source outlines, with room to pan on either side.
+  // The viewBox moves; drawing coordinates and exported bounds stay unchanged.
+  const surface = {width: Math.max(scene.width, viewport.width / scale) + (centerInitial ? viewport.width / scale : 0),
+    height: Math.max(scene.height, viewport.height / scale) + (centerInitial ? viewport.height / scale : 0)};
+  const origin = centerInitial ? {x: cameraCenter.x - surface.width / 2, y: cameraCenter.y - surface.height / 2} : {x: 0, y: 0};
+  const zoomAnchor = useRef<{world: Point; offset: Point} | null>(null);
+  const zoomInput = useRef({value: zoomScale * 100, onZoom});zoomInput.current.onZoom = onZoom;
+  useLayoutEffect(() => {
+    // Keep fractional input when acknowledging our rounded URL update.
+    if (Math.round(zoomInput.current.value) !== zoomScale * 100) zoomInput.current.value = zoomScale * 100;
+  }, [zoomScale]);
   useLayoutEffect(() => {
     const el = scroll.current;if (!el) return;
     const update = () => {
@@ -84,16 +100,69 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
   const graphs = useMemo(() => scene.glyphs.map(contours), [scene]);
   const previewScene = useMemo(() => preview ? {...scene, glyphs: scene.glyphs.map((g, i) => indices.includes(i) ? simplifyGlyph(g, strength) : g)} : null, [scene, preview, strength, selection]);
   const total = indices.reduce((n, i) => n + nodeCount(scene.glyphs[i]), 0), reduced = previewScene ? indices.reduce((n, i) => n + nodeCount(previewScene.glyphs[i]), 0) : total;
-  const view = useRef({scale, width: 0, height: 0});
+  const view = useRef({scale, width: 0, height: 0, origin});
   useLayoutEffect(() => {
-    if (!scroll.current) return;
+    if (!scroll.current || !viewport.width || !viewport.height) return;
     const element = scroll.current, old = view.current;
-    if (old.width && old.scale !== scale) {
-      element.scrollLeft = (element.scrollLeft + old.width / 2) * scale / old.scale - element.clientWidth / 2;
-      element.scrollTop = (element.scrollTop + old.height / 2) * scale / old.scale - element.clientHeight / 2;
+    const anchor = zoomAnchor.current;
+    if (anchor) {
+      element.scrollLeft = (anchor.world.x - origin.x) * scale - anchor.offset.x;
+      element.scrollTop = (anchor.world.y - origin.y) * scale - anchor.offset.y;
+      zoomAnchor.current = null;
+    } else if (old.width) {
+      element.scrollLeft = (old.origin.x + (element.scrollLeft + old.width / 2) / old.scale - origin.x) * scale - element.clientWidth / 2;
+      element.scrollTop = (old.origin.y + (element.scrollTop + old.height / 2) / old.scale - origin.y) * scale - element.clientHeight / 2;
+    } else if (centerInitial) {
+      element.scrollLeft = (cameraCenter.x - origin.x) * scale - element.clientWidth / 2;
+      element.scrollTop = (cameraCenter.y - origin.y) * scale - element.clientHeight / 2;
     }
-    view.current = {scale, width: element.clientWidth, height: element.clientHeight};
-  }, [scale, inspector]);
+    view.current = {scale, width: element.clientWidth, height: element.clientHeight, origin};
+  }, [scale, viewport.width, viewport.height, origin.x, origin.y, centerInitial, cameraCenter]);
+  const canZoom = Boolean(onZoom);
+  useEffect(() => {
+    const element = scroll.current;if (!element || !canZoom) return;
+    let gestureZoom: number | null = null;
+    const zoomTo = (value: number, event: {clientX: number; clientY: number}) => {
+      if (element.inert || !svg.current || !Number.isFinite(value)) return;
+      const clamped = Math.max(GLYPH_ZOOM.min, Math.min(GLYPH_ZOOM.max, value)), next = Math.round(clamped);
+      const previous = Math.round(zoomInput.current.value);
+      // Fine trackpad deltas must accumulate even before the next whole percent.
+      zoomInput.current.value = clamped;
+      if (next === previous) return;
+      const matrix = svg.current.getScreenCTM();if (!matrix) return;
+      const point = new DOMPoint(event.clientX, event.clientY).matrixTransform(matrix.inverse()), rect = element.getBoundingClientRect();
+      zoomAnchor.current = {world: {x: point.x, y: point.y}, offset: {x: event.clientX - rect.left, y: event.clientY - rect.top}};
+      zoomInput.current.onZoom?.(next);
+    };
+    const wheel = (event: WheelEvent) => {
+      if (!event.ctrlKey && !event.metaKey) return;
+      event.preventDefault();
+      if (gestureZoom !== null) return;
+      const delta = event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? element.clientHeight : 1);
+      zoomTo(zoomInput.current.value * Math.exp(-delta * .01), event);
+    };
+    // Safari sends GestureEvents; Chromium/Firefox send Ctrl+wheel for pinches.
+    const gestureStart = (event: Event) => {event.preventDefault();gestureZoom = zoomInput.current.value;};
+    const gestureChange = (event: Event) => {
+      event.preventDefault();const gesture = event as Event & {scale: number; clientX: number; clientY: number};
+      if (gestureZoom !== null && Number.isFinite(gesture.scale)) zoomTo(gestureZoom * gesture.scale, gesture);
+    };
+    const gestureEnd = (event: Event) => {event.preventDefault();gestureZoom = null;};
+    element.addEventListener("wheel", wheel, {passive: false});
+    element.addEventListener("gesturestart", gestureStart, {passive: false});
+    element.addEventListener("gesturechange", gestureChange, {passive: false});
+    element.addEventListener("gestureend", gestureEnd, {passive: false});
+    return () => {
+      element.removeEventListener("wheel", wheel);element.removeEventListener("gesturestart", gestureStart);
+      element.removeEventListener("gesturechange", gestureChange);element.removeEventListener("gestureend", gestureEnd);
+    };
+  }, [canZoom]);
+  const centerCamera = (next: VectorScene) => {
+    if (!centerInitial) return;
+    const box = next.glyphs.length ? boundsOf(next.glyphs) : {x: 0, y: 0, width: next.width, height: next.height};
+    view.current.width = 0;zoomAnchor.current = null;
+    setCameraCenter({x: box.x + box.width / 2, y: box.y + box.height / 2});
+  };
   const change = (next: VectorScene) => {live.current = next;onChange(next);};
   const record = (before: VectorScene) => {past.current = [...past.current.slice(-199), before];future.current = [];renderHistory(v => v + 1);};
   const commit = (next: VectorScene, preserve = false) => {
@@ -105,7 +174,7 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
   const undo = () => {const previous = past.current.pop();if (!previous) return;future.current.push(live.current);change(previous);setNodes([]);setSegment(null);pen.current = null;setPreview(false);renderHistory(v => v + 1);};
   const redo = () => {const next = future.current.pop();if (!next) return;past.current.push(live.current);change(next);setNodes([]);setSegment(null);pen.current = null;setPreview(false);renderHistory(v => v + 1);};
   const setTool = (next: VectorTool) => {pen.current = null;setPreview(false);setSegment(null);onTool(next);svg.current?.focus();};
-  useImperativeHandle(ref, () => ({reset: () => {commit(initial);setSelection(initial.glyphs.length ? [0] : []);pen.current = null;},
+  useImperativeHandle(ref, () => ({reset: () => {commit(initial);centerCamera(initial);setSelection(initial.glyphs.length ? [0] : []);pen.current = null;},
     scatter: () => commit({...live.current, glyphs: live.current.glyphs.map(g => {
       const box = geometryBounds(g);return translateGlyph(g, Math.random() * Math.max(0, scene.width - box.width) - box.x, Math.random() * Math.max(0, scene.height - box.height) - box.y);
     })}),
@@ -321,7 +390,7 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
   };
   const importFile = async (file?: File) => {
     if (!file) return;
-    try {const imported = importVectorSvg(await file.text());commit(imported);setSelection(imported.glyphs.length ? [0] : []);pen.current = null;setNotice(`Imported ${imported.glyphs.length} vector layers.`);}
+    try {const imported = importVectorSvg(await file.text());commit(imported);centerCamera(imported);setSelection(imported.glyphs.length ? [0] : []);pen.current = null;setNotice(`Imported ${imported.glyphs.length} vector layers.`);}
     catch (e) {setNotice(e instanceof Error ? e.message : "Could not import this SVG.");}
     if (importInput.current) importInput.current.value = "";
   };
@@ -342,7 +411,7 @@ export function VectorBoard({scene, initial, scale: zoomScale, tool, onTool, onC
     <div className="vector-workspace">
       <div className="vector-canvas-scroll" ref={scroll} inert={phone && inspector} aria-hidden={phone && inspector ? true : undefined}>
       <svg ref={svg} className="vector-board" data-tool={tool} data-document-width={scene.width} data-document-height={scene.height}
-        viewBox={`0 0 ${surface.width} ${surface.height}`} width={surface.width * scale} height={surface.height * scale}
+        viewBox={`${origin.x} ${origin.y} ${surface.width} ${surface.height}`} width={surface.width * scale} height={surface.height * scale}
         style={{"--vector-scale": scale} as CSSProperties} role="group" aria-label="Vector editing canvas" aria-describedby={`${id}-hint`} tabIndex={0}
         onPointerDown={down} onPointerMove={queueMove} onPointerUp={() => up()} onPointerCancel={() => up(true)} onLostPointerCapture={() => up()}
         onDoubleClick={e => safe(() => {if (tool !== "nodes") {onTool("nodes");return;}const hit = hitSegment(local(e));if (hit) {setSelection([hit.glyph]);commit({...scene, glyphs: scene.glyphs.map((g, i) => i === hit.glyph ? addNode(g, hit.hit) : g)});}})}

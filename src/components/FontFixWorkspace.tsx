@@ -9,8 +9,8 @@ import type {Font} from "../server/types";
 import type {VectorActions} from "./VectorBoard";
 const VectorBoard = lazy(() => import("./VectorBoard").then(module => ({default: module.VectorBoard})));
 
-export function FontFixWorkspace({font, text, target, zoom, tool, onTool}: {
-  font: Font; text: string; target?: ExplorerSearch["fixGlyph"]; zoom: number; tool: VectorTool; onTool: (tool: VectorTool) => void;
+export function FontFixWorkspace({font, text, target, zoom, tool, onTool, onZoom}: {
+  font: Font; text: string; target?: ExplorerSearch["fixGlyph"]; zoom: number; tool: VectorTool; onTool: (tool: VectorTool) => void; onZoom: (zoom: number) => void;
 }) {
   const outlines = useQuery({queryKey: ["font-fix-outlines", font.id, font.displayWeight, text],
     queryFn: () => letterOutlines({data: {fontId: font.id, letters: Array.from(text)}}), staleTime: Infinity, retry: false});
@@ -30,7 +30,7 @@ export function FontFixWorkspace({font, text, target, zoom, tool, onTool}: {
     {outlines.isPending && <p role="status">Үсгийн дүрсийг ачаалж байна…</p>}
     {outlines.error && <div className="state" role="alert"><p>{outlines.error.message}</p><button className="pill" type="button" onClick={() => void outlines.refetch()}>Дахин оролдох</button><p>Эх үсэг эсвэл фонтоо солино уу.</p></div>}
     {scene && initial && <Suspense fallback={<p role="status">Loading vector tools…</p>}>
-      <VectorBoard ref={actions} scene={scene} initial={initial} scale={zoom / 100} tool={tool} onTool={onTool} onChange={setDraft} />
+      <VectorBoard ref={actions} scene={scene} initial={initial} scale={zoom / 100} centerInitial onZoom={onZoom} tool={tool} onTool={onTool} onChange={setDraft} />
     </Suspense>}
     <div className="relax-actions"><span className="sr" role="status">{notice}</span><div>
       <button className="pill" type="button" disabled={!scene} onClick={() => void download()}>SVG татах</button>

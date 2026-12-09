@@ -306,6 +306,13 @@ On phones, the selection status remains available to screen readers while
 its visible row is folded away when the inspector is open, leaving room for fields.
 The white dotted working surface fills the viewport at every zoom independently
 of document/export dimensions. Desktop tools wrap; phone tools scroll.
+The Fix camera starts centered on the actual source-outline bounds, including
+single-letter presets and custom text, with space to pan on either side.
+Centering moves the viewBox rather than the drawing or its SVG export bounds.
+Trackpad pinches over the whiteboard zoom around the pointer through the same
+50–200% URL-backed control. Ctrl/Command-wheel and Safari gesture events cancel
+browser page zoom only within the whiteboard, including at the zoom limits;
+ordinary two-finger scrolling still pans. Zoom keeps edits and undo history.
 
 Pen, Move, Nodes, Bend, Width, Shape builder, Cut, Eraser, and Lasso all operate
 on the same editable anchor/handle model. Shift selects multiple objects or
