@@ -235,6 +235,8 @@ The footer retains its halftone lettering, 560px height, 420px wordmark reserve,
 contact details, audio behavior, and divider-free layout. License/Submit font
 sit left in the action row; back-to-top then sound sit right. Phone gaps keep
 the row usable down to 320px. Secondary links use plain text treatment.
+The footer surface and its canvas use the body's `--bg` on desktop and phone.
+The shared site footer disables background grain for a seamless flat transition.
 
 The supplied Louis Studios metaball loader retains its credit, original
 12-second solver/shader, standalone startup runtime, SVG fallback, visibility

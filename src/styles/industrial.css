@@ -239,7 +239,7 @@ input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: 
 .admin-details { padding-block: var(--s4); border-block: var(--line-w) solid var(--line-soft); }
 
 /* Grey rear panel with grouped icon controls and unchanged halftone/sound behavior. */
-.hwf-root { --hwf-bg: var(--press); --hwf-ink: var(--ink); --hwf-warm: var(--accent); border-radius: 0; }
+.hwf-root { --hwf-bg: var(--bg); --hwf-ink: var(--ink); --hwf-warm: var(--accent); border-radius: 0; }
 .hwf-top { width: 100%; max-width: var(--page-max-width); margin-inline: auto; padding-top: var(--s6); font-family: var(--font-body); font-weight: 400; }
 .hwf-brand strong { font-weight: 500; text-transform: none; }
 .hwf-brand span, .hwf-address, .hwf-hours { color: var(--ink-muted); }

@@ -99,7 +99,7 @@
   .tester-selection, .sample-layout-picker { box-shadow: none; }
   .tester-page > .word, .reference-page > .word, .real-specimen, .glyph-closeup, .cmp-word, .weights .wrow,
   .tester-page > .vertical-stage, .reference-page > .vertical-stage { --ink: var(--carbon); --ink-muted: var(--carbon); background: var(--on-ink); color: var(--carbon); }
-  .hwf-root { --hwf-bg: var(--press); --hwf-ink: var(--phone-ink); }
+  .hwf-root { --hwf-bg: var(--bg); --hwf-ink: var(--phone-ink); }
   .hwf-top, .hwf-rule { color: var(--phone-ink); }
   .hwf-root .hwf-address, .hwf-root .hwf-brand span, .hwf-hours { color: var(--phone-muted); }
   .f-page, .adm-page, .license-page { padding-top: var(--s5); }
