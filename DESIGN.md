@@ -12,6 +12,14 @@ Large decorative instrument panels and the decorative home glyph display
 have been removed. The materials are independently implemented in React/CSS;
 no reference assets or external audio are embedded.
 
+The header wordmark includes the orange square from the original instrument
+direction, with a small bevel and visible lower edge for depth. The same mark
+appears beside the desktop and phone name, replacing the later circular dots.
+`--brand-mark-size` (24px), `--brand-mark-depth` (3px), and
+`--brand-mark-shadow` define its scale and relief using the shared palette.
+Its corner uses `--radius-inset`; forced colors retain a bordered square.
+This small brand detail keeps the tactile treatment local to the identity.
+
 ## Editorial motion
 
 The [Fullstack-Empire GSAP Awwwards reference](https://github.com/Fullstack-Empire/GSAP-Awwwards-Website)
