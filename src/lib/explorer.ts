@@ -4,6 +4,8 @@ import {specimenSearch, type SpecimenSearch} from "./specimen";
 import type {VectorTool} from "./vector-engine";
 
 export interface ExplorerSearch extends SpecimenSearch {
+  saved?: "favourites" | "collections";
+  collection?: number;
   ug?: string;
   font?: string;
   view?: "grid";
@@ -23,6 +25,8 @@ export function explorerSearch(s: Record<string, unknown>): ExplorerSearch {
   const valid = parseList(raw).filter((id) => CATEGORIES.some((c) => c.id === id));
   return {
     ...specimenSearch(s),
+    saved: s.saved === "favourites" || s.saved === "collections" ? s.saved : undefined,
+    collection: s.saved === "collections" && Number.isSafeInteger(Number(s.collection)) && Number(s.collection) > 0 ? Number(s.collection) : undefined,
     ug: str(s.ug),
     font: str(s.font) || undefined,
     q: str(s.q)?.slice(0, 100) || undefined,

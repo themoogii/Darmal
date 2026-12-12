@@ -463,3 +463,44 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
     }
   }
 }
+
+/* Private saved libraries and bulk imports share the existing paper controls. */
+.saved-library { margin-block: var(--s4); padding: 0; }
+.saved-library > .tool-note a { text-decoration: underline; }
+.collection-manager { display: grid; gap: var(--s4); padding: var(--s4); margin-block: var(--s3); background: var(--paper); border: var(--line-w) solid var(--line); border-radius: var(--radius); }
+.collection-form { display: flex; flex-wrap: wrap; gap: var(--s2); align-items: end; }
+.saved-library > .card-actions > .filter-reset { margin-inline-start: auto; }
+.collection-form > button { min-height: var(--control-h-lg); }
+.collection-form .f-field { flex: 1 1 var(--saved-name-width); min-width: 0; }
+.collection-edit { display: grid; gap: var(--s3); }
+.collection-choices { display: grid; gap: var(--s2); padding-block: var(--s2); }
+.font-save-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--s2); width: 100%; max-width: 100%; }
+.font-collection-picker { min-width: 0; max-width: 100%; }
+.font-collection-picker summary { display: inline-flex; align-items: center; cursor: pointer; list-style: none; }
+.font-collection-picker summary::-webkit-details-marker { display: none; }
+.font-collection-picker[open] summary { background: var(--press); }
+.collection-choices .sample-choice { width: 100%; text-align: left; overflow-wrap: anywhere; }
+.saved-library .sample-choice[aria-pressed="true"], .font-save-actions .sample-choice[aria-pressed="true"] { background: var(--press); border-color: var(--ink); }
+.font-save-actions > button { white-space: normal; padding-inline: var(--s2); }
+.bulk-upload { margin-block: var(--s5); }
+.bulk-files { display: grid; }
+.bulk-file { display: grid; grid-template-columns: var(--bulk-file-tracks); gap: var(--s4); align-items: center; padding-block: var(--s3); border-top: var(--line-w) solid var(--line); }
+.bulk-file > *, .bulk-file-choice > span { min-width: 0; overflow-wrap: anywhere; }
+.bulk-file-choice { display: flex; align-items: center; gap: var(--s3); min-height: var(--control-h); cursor: pointer; }
+.bulk-file-choice input { accent-color: var(--accent); width: var(--s5); height: var(--s5); flex-shrink: 0; }
+.bulk-file-choice strong, .bulk-file-choice .tool-note { display: block; }
+.bulk-file-choice strong { font-size: var(--t-body); font-weight: 500; }
+.bulk-weight { font: 400 var(--t-small)/1.5 var(--font-technical); }
+.bulk-upload .card-actions > *, .saved-library .card-actions > * { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
+@media (max-width: 760px) {
+  .bulk-file { grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
+  .collection-form > button { flex: 1 1 auto; }
+  .font-save-actions { justify-content: flex-start; width: 100%; }
+  .catalogue-page .library-card-end { flex-wrap: wrap; }
+  .font-collection-picker { flex: 1; }
+}
+.font-save-actions > *, .font-save-actions .sample-choice { min-width: 0; width: 100%; }
+.font-collection-picker summary { justify-content: center; padding-inline: var(--s2); }
+.font-collection-picker[open] { grid-column: 1 / -1; }
+.catalogue-page .is-grid .library-card-end { flex-wrap: wrap; }
+.font-save-actions button:disabled, .saved-library button:disabled { opacity: .5; cursor: default; }

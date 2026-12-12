@@ -28,7 +28,24 @@ export const coverageNote = (category: FontCategory): string =>
 export const FALLBACK_NOTE = "Дутуу үсгийг хөтөч өөр фонтоор орлуулж харуулж болно.";
 
 /** What a specimen needs to be drawn. */
-export type Face = Pick<Font, "name" | "displayWeight"> & Partial<Pick<Font, "id" | "previewUrl">>;
+export type Face = Pick<Font, "name" | "displayWeight"> & Partial<Pick<Font, "id" | "previewUrl" | "faces">>;
+
+export function fontStyle(font: Partial<Pick<Font, "faces">>, weight: number): "normal" | "italic" {
+  const choices = font.faces?.filter(f => f.weights.includes(weight));
+  return choices?.length && !choices.some(f => f.style === "normal") ? "italic" : "normal";
+}
+
+export function loadUploadedFaces(font: Font) {
+  const definitions = font.faces?.length ? font.faces : font.previewUrl ? [{url: font.previewUrl, weights: font.weights, style: "normal" as const}] : [];
+  return definitions.map(f => {
+    const face = new FontFace(`Darmal-${font.id}`, `url(${JSON.stringify(f.url)})`, {
+      weight: f.weights.length > 1 ? `${Math.min(...f.weights)} ${Math.max(...f.weights)}` : String(f.weights[0]), style: f.style,
+    });
+    document.fonts.add(face);
+    void face.load().catch(() => {});
+    return face;
+  });
+}
 
 // Drawn while the catalogue is on its way, so screen one is never empty.
 export const FALLBACK_FONT: Font = {
@@ -93,14 +110,7 @@ export function useFonts() {
     return () => link.remove();
   }, [faces]);
   useEffect(() => {
-    const faces = (q.data ?? []).filter((f) => f.previewUrl).map((f) => {
-      const face = new FontFace(`Darmal-${f.id}`, `url(${JSON.stringify(f.previewUrl)})`, {
-        weight: f.weights.length > 1 ? `${Math.min(...f.weights)} ${Math.max(...f.weights)}` : String(f.displayWeight),
-      });
-      document.fonts.add(face);
-      void face.load().catch(() => {});
-      return face;
-    });
+    const faces = (q.data ?? []).flatMap(loadUploadedFaces);
     return () => {for (const face of faces) document.fonts.delete(face);};
   }, [q.data]);
   return {

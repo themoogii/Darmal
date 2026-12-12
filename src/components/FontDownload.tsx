@@ -145,7 +145,8 @@ export function FontDownload({fontId, name, open, onOpenChange}: {
       {ready && state?.status === "READY" && <>
         <p role="status">Phone verified. Your download source is ready.</p>
         <p className="f-hint">Follow the font’s license and any purchase terms on the source page. This access lasts 10 minutes.</p>
-        <a className="pill solid big" href={state.url} target="_blank" rel="noopener noreferrer">Open {name} download ↗</a>
+        {state.files?.length ? <div className="card-actions">{state.files.map(f => <a key={f.url} className="pill" href={f.url} target="_blank" rel="noopener noreferrer">Download {f.name} ↗</a>)}</div>
+          : <a className="pill solid big" href={state.url} target="_blank" rel="noopener noreferrer">Open {name} download ↗</a>}
       </>}
       {state?.status === "READY" && !ready && <><p role="status">Download access expired.</p><button className="pill" onClick={() => void query.refetch()}>Verify again</button></>}
       {copied && <p className="f-hint" role="status">{copied}</p>}

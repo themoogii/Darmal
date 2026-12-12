@@ -1,7 +1,7 @@
 import {useEffect} from "react";
 import type {CSSProperties} from "react";
 import type {Font} from "../server/types";
-import {family, isGoogleFont} from "../lib/catalog";
+import {fontStyle, family, isGoogleFont} from "../lib/catalog";
 import {specimenLang, specimenStyle, support, type SpecimenSearch} from "../lib/specimen";
 import {readingWeight, SAMPLE_LAYOUTS, sampleText} from "../lib/real-specimen";
 import {FontSpecimen, MissingGlyphNotice} from "./SpecimenTools";
@@ -22,7 +22,7 @@ export function RealSpecimen({font, state}: {font: Font; state: SpecimenSearch})
   const vertical = state.vertical === "on";
   if (vertical && support(font, "traditional") === false) return <FontSpecimen font={font} text={text} state={state} hero />;
   const style: CSSProperties = {...specimenStyle(state), fontFamily: family(font),
-    fontWeight: state.sample === "paragraph" ? bodyWeight : font.displayWeight};
+    fontStyle: fontStyle(font, state.sample === "paragraph" ? bodyWeight : font.displayWeight), fontWeight: state.sample === "paragraph" ? bodyWeight : font.displayWeight};
   const posterNote = vertical ? "" : "Хэлбэр · Зай · Хэмнэл";
   return <>
     <div className={`real-specimen sample-${state.sample}${vertical ? " sample-vertical" : ""}`}

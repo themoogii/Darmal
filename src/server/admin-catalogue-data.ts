@@ -8,7 +8,9 @@ export interface CatalogueRow {
   source_url: string; capabilities: FontCapabilities | null; published: boolean;
   designer_name: string; description: string; license_url: string; license_notes: string;
   preview_path: string | null; sort: number; revision: number; submission_id: number | null; updated_at: Date;
+  uploaded_faces?: StoredFace[];
 }
+export interface StoredFace {path: string; weights: number[]; style: "normal" | "italic"; name: string; hash: string}
 export function showFont(r: CatalogueRow): AdminFont {
   return {
     id: Number(r.id), name: r.name, slug: r.slug, category: r.font_group ?? "cyrillic",
@@ -16,6 +18,7 @@ export function showFont(r: CatalogueRow): AdminFont {
     displayWeight: Number(r.display_weight), license: r.license, price: Number(r.price),
     sourceUrl: r.source_url || (r.preview_path ? storedFontUrl(r.preview_path) : ""),
     previewUrl: r.preview_path ? storedFontUrl(r.preview_path) : undefined,
+    faces: r.uploaded_faces?.map(f => ({url: storedFontUrl(f.path), weights: f.weights, style: f.style, name: f.name})),
     capabilities: r.capabilities, published: r.published, designerName: r.designer_name,
     description: r.description, licenseUrl: r.license_url, licenseNotes: r.license_notes,
     sort: r.sort, revision: r.revision, submissionId: r.submission_id,
@@ -33,6 +36,11 @@ export async function fileMetadata(bytes: Buffer) {
     ...Array.from({length: 10}, (_, i) => (i + 1) * 100).filter((w) => w >= axis.min && w <= axis.max), Math.floor(axis.max)])].sort((a, b) => a - b) : [weight];
   const {inspectFontBytes} = await import("./font-inspection");
   const capabilities = inspectFontBytes(bytes, weight);
-  return {weights, displayWeight: weight, capabilities,
+  // Name IDs 16/17 group extended static weights that use different legacy families.
+  const names = font as typeof font & {getName?: (key: string) => string | undefined};
+  const familyName = (names.getName?.("preferredFamily") || font.familyName || font.fullName || "Unnamed font").normalize("NFKC").trim().slice(0, 120);
+  const styleName = names.getName?.("preferredSubfamily") || font.subfamilyName || "Regular";
+  const style = font.italicAngle || /italic|oblique/i.test(styleName) ? "italic" as const : "normal" as const;
+  return {familyName, style, styleName, weights, displayWeight: weight, capabilities,
     category: ["Ө", "ө", "Ү", "ү"].every((ch) => capabilities.glyphs[ch]) ? "mongolian" : "cyrillic"};
 }

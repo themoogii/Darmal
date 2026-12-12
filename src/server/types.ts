@@ -31,6 +31,7 @@ export interface Font {
   price         : number;          // ₮, 0 for an open licence
   capabilities  : FontCapabilities | null;
   previewUrl?   : string;
+  faces?        : {url: string; weights: number[]; style: "normal" | "italic"; name: string}[];
   designerName? : string;
   description?  : string;
   licenseUrl?   : string;

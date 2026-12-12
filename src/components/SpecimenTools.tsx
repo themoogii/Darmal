@@ -5,7 +5,7 @@ import {useAuth} from "../lib/auth";
 import {auditFont} from "../server/fonts";
 import type {CSSProperties} from "react";
 import type {Font} from "../server/types";
-import {family} from "../lib/catalog";
+import {fontStyle, family} from "../lib/catalog";
 import {FitWord} from "./FitWord";
 import {SupportBadge} from "./SupportBadge";
 import {
@@ -111,10 +111,10 @@ const wordMax = () => Math.min(
   parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--word-fit-max")),
   window.innerHeight * .4,
 );
-export function FontSpecimen({font, text, state, hero = false, tag = "p", className = "spec", weight}: {
-  font: Font; text: string; state: SpecimenSearch; hero?: boolean; tag?: "h1" | "p"; className?: string; weight?: number;
+export function FontSpecimen({font, text, state, hero = false, tag = "p", className = "spec", weight, faceStyle}: {
+  font: Font; text: string; state: SpecimenSearch; hero?: boolean; tag?: "h1" | "p"; className?: string; weight?: number; faceStyle?: "normal" | "italic";
 }) {
-  const style: CSSProperties = {...specimenStyle(state), fontFamily: family(font), fontWeight: weight ?? font.displayWeight};
+  const style: CSSProperties = {...specimenStyle(state), fontFamily: family(font), fontStyle: faceStyle ?? fontStyle(font, weight ?? font.displayWeight), fontWeight: weight ?? font.displayWeight};
   if (state.vertical === "on") {
     const supported = support(font, "traditional");
     return <div className={`vertical-stage ${hero ? "vertical-hero" : ""}`}>
@@ -153,7 +153,7 @@ export function GlyphInspector({font, state, onChange}: {font: Font; state: Spec
   const glyph = state.glyph ?? "₮";
   const checked = font.capabilities?.glyphs[glyph];
   const code = `U+${glyph.codePointAt(0)!.toString(16).toUpperCase().padStart(4, "0")}`;
-  const style = {...specimenStyle(state), fontFamily: family(font), fontWeight: font.displayWeight};
+  const style = {...specimenStyle(state), fontFamily: family(font), fontStyle: fontStyle(font, font.displayWeight), fontWeight: font.displayWeight};
   return <section className="glyph-inspector" aria-label="Глифийг ойроос шалгах" id="glyphs">
     <div className="san-head"><h2>Үсгийн дэмжлэг</h2></div>
     <div className="glyph-options" role="group" aria-label="Шалгах глиф">

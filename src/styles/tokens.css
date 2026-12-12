@@ -1,5 +1,7 @@
 /* Darmal · clear reading surfaces and orange actions — shared visual values. */
 :root {
+  --saved-name-width: 240px;
+  --bulk-file-tracks: minmax(0, 1fr) minmax(0, .7fr) minmax(0, .7fr);
   /* colour */
   --bg: #EBEBEB;
   --paper: #F4F4F2;

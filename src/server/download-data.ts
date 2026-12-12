@@ -13,6 +13,7 @@ interface VerificationRow {
 }
 interface DownloadFont {
   id: number; revision: number; source_url: string; preview_path: string | null; published: boolean; font_group: string | null;
+  uploaded_faces?: {path: string; name: string; weights: number[]}[];
 }
 const MISSING = "This font is no longer available for download.";
 const EXPIRED = "Verification expired. Please start again.";
@@ -39,7 +40,7 @@ function shown(row: VerificationRow | undefined, font: DownloadFont): DownloadSt
   if (!row || row.font_revision !== font.revision) return {status: "IDLE", available};
   if (row.redeemed_at) {
     if (row.grant_expires_at && time(row.grant_expires_at) > Date.now())
-      return {status: "READY", available, url: destination(font), expiresAt: new Date(row.grant_expires_at).toISOString()};
+      return {status: "READY", available, url: destination(font), files: !font.source_url && font.uploaded_faces?.length ? font.uploaded_faces.map(f => ({name: `${f.name} · ${f.weights.join(", ")}`, url: storedFontUrl(f.path)})) : undefined, expiresAt: new Date(row.grant_expires_at).toISOString()};
     return {status: "IDLE", available};
   }
   if (!row.session_id || !row.shortcode || !row.message)

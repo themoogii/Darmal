@@ -1,9 +1,8 @@
 import {useState, type FormEvent} from "react";
 import {useAuth}                  from "../lib/auth";
 
-export default function LoginPage() {
+export default function LoginPage({mode, onModeChange}: {mode: "login" | "register"; onModeChange: (mode: "login" | "register") => void}) {
   const {login, register} = useAuth();
-  const [mode, setMode]         = useState<"login" | "register">("login");
   const [name, setName]         = useState("");
   const [email, setEmail]       = useState("");
   const [password, setPassword] = useState("");
@@ -27,8 +26,8 @@ export default function LoginPage() {
   return (
     <main className="wrap f-page f-login">
       <h1 className="f-title">{mode === "login" ? "Нэвтрэх" : "Бүртгүүлэх"}</h1>
-      <p className="f-lead login-intro">Сангийн удирдлагад нэвтрэх.</p>
-      <form className="f-panel f-form f-narrow" onSubmit={onSubmit}>
+      <p className="f-lead login-intro">Sign in to save fonts and manage your collections.</p>
+      <form className="f-panel f-form f-narrow" noValidate onSubmit={onSubmit}>
         {mode === "register" && (
           <div className="f-field">
             <label className="f-label" htmlFor="l-name">Нэр</label>
@@ -75,7 +74,7 @@ export default function LoginPage() {
           <button
             type      = "button"
             className = "pill"
-            onClick   = {() => setMode(mode === "login" ? "register" : "login")}
+            onClick   = {() => onModeChange(mode === "login" ? "register" : "login")}
           >
             {mode === "login" ? "Бүртгэл үүсгэх" : "Нэвтрэх рүү буцах"}
           </button>

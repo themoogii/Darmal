@@ -23,7 +23,7 @@ test("external links cannot point at private destinations or carry credentials",
 
 test("admin locations restore valid filters and discard malformed selections", () => {
   assert.deepEqual(adminSearch({tab:'catalogue',visibility:'draft',q:'Inter',edit:12,status:'checking',submission:'3'}),
-    {tab:'catalogue',visibility:'draft',q:'Inter',edit:'12',status:'checking',submission:3});
+    {bulk:undefined,tab:'catalogue',visibility:'draft',q:'Inter',edit:'12',status:'checking',submission:3});
   const malformed = adminSearch({tab:'unknown',visibility:'bad',status:'bad',edit:'../../',submission:-1});
   assert.equal(malformed.tab,undefined);assert.equal(malformed.visibility,undefined);
   assert.equal(malformed.edit,undefined);assert.equal(malformed.submission,undefined);

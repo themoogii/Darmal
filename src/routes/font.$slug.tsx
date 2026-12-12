@@ -10,7 +10,7 @@ import {ProximityTitle} from "../components/ProximityTitle";
 import {SiteFoot, SiteNav}     from "../components/Site";
 import {FontDownload} from "../components/FontDownload";
 import {
-  FALLBACK_NOTE, catLabel, family, isGoogleFont, money, useFonts,
+  FALLBACK_NOTE, catLabel, family, fontStyle, isGoogleFont, money, useFonts,
 } from "../lib/catalog";
 import type {Font} from "../server/types";
 
@@ -119,10 +119,10 @@ function FontPage() {
         <section className="wrap weights" id="zuzaan">
           <h2>Зузаанууд</h2>
           <p className="tool-note">{font.capabilities ? `Дэмжлэгийн шалгалт ${font.capabilities.weight} зузаанд хийгдсэн. Бусад зузааныг харагдах байдлаар нь харьцуулна.` : "Энэ фонтын дэмжлэгийг хараахан шалгаагүй."}</p>
-          {font.weights.map((w) => (
-            <div className="wrow" key={w}>
-              <span className="w">{w}</span>
-              <FontSpecimen font={font} text={word} state={{}} weight={w} />
+          {(font.faces?.length ? font.faces.flatMap(f => f.weights.map(w => ({weight: w, style: f.style}))) : font.weights.map(w => ({weight: w, style: "normal" as const}))).map(({weight: w, style}) => (
+            <div className="wrow" key={`${w}-${style}`}>
+              <span className="w">{w}{style === "italic" ? " Italic" : ""}</span>
+              <FontSpecimen font={font} text={word} state={{}} weight={w} faceStyle={style} />
             </div>
           ))}
         </section>
@@ -130,7 +130,7 @@ function FontPage() {
         <section className="abc">
           <div
             className = "wrap"
-            style     = {{...specimenStyle({}), fontFamily: family(font), fontWeight: font.displayWeight}}
+            style     = {{...specimenStyle({}), fontFamily: family(font), fontWeight: font.displayWeight, fontStyle: fontStyle(font, font.displayWeight)}}
           >
             <h2 style={{fontFamily: "var(--font-display)"}}>Цагаан толгой</h2>
             {font.category === "cyrillic" && <p className="abc-note">{FALLBACK_NOTE}</p>}

@@ -1,3 +1,4 @@
+import {useSavedLibrary, SavedLibraryPanel, SaveFontActions} from "../components/SavedLibrary";
 import {CompareToggle, positionHint} from "../components/CompareToggle";
 import {LoadingState} from "../components/LoadingState";
 import {Link} from "@tanstack/react-router";
@@ -15,7 +16,9 @@ export default function LibraryPage({s, onChange: set}: {
   onChange: (patch: ExplorerSearch, replace?: boolean) => void;
 }) {
   const {fonts, loading, failed, retry} = useFonts();
-  const filtered = fonts.filter((font) => matchesLibraryFont(font, s));
+  const saved = useSavedLibrary();
+  const savedIds = s.saved === "favourites" ? saved.data?.favourites : s.saved === "collections" ? saved.data?.collections.find(c => c.id === s.collection)?.fontIds : undefined;
+  const filtered = fonts.filter((font) => matchesLibraryFont(font, s) && (!s.saved || !!savedIds?.includes(font.id)));
   const picks = comparisonPicks({cmp: s.cmp});
   const available = picks.filter((slug) => fonts.some((f) => f.slug === slug));
   const open = s.cats === undefined ? CATEGORIES.filter(category => filtered.some(font => font.category === category.id)).map(category => category.id) : parseList(s.cats);
@@ -46,6 +49,7 @@ export default function LibraryPage({s, onChange: set}: {
           </button>
         </div>
       </div>
+      <SavedLibraryPanel saved={saved} s={s} onChange={set} />
       <div className="library-toolbar">
         <form className="library-search" role="search" onSubmit={(e) => e.preventDefault()}>
           <label className="sr" htmlFor="font-search">Фонтын нэрээр хайх</label>
@@ -74,8 +78,8 @@ export default function LibraryPage({s, onChange: set}: {
       </div>}
       {loading && <LoadingState label="Фонтуудыг ачаалж байна…" />}
       {failed && <div className="state" role="alert"><p>Фонтын жагсаалт ачаалагдсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
-      {!loading && !failed && !filtered.length && <div className="state">
-        <p>{!fonts.length ? "Фонтын сан одоогоор хоосон байна." : s.vertical === "on" && !fonts.some((font) => support(font, "traditional") === true)
+      {!loading && !failed && (!s.saved || (saved.user && saved.query.isSuccess)) && !filtered.length && <div className="state">
+        <p>{s.saved ? "No fonts here yet. Save fonts from All fonts, or adjust your search and filters." : !fonts.length ? "Фонтын сан одоогоор хоосон байна." : s.vertical === "on" && !fonts.some((font) => support(font, "traditional") === true)
           ? "Монгол бичгийн баталгаажсан фонт одоогоор алга." : "Хайлт, шүүлтэд тохирох фонт алга."}</p>
       </div>}
       <div className={s.view === "grid" ? "is-grid" : undefined}>
@@ -106,6 +110,7 @@ export default function LibraryPage({s, onChange: set}: {
                 </div>
                 <div className="library-card-end">
                   {font.price > 0 && <span className="price">{money(font.price)}</span>}
+                  <SaveFontActions font={font} saved={saved} />
                   <div className="card-actions">
                     <Link className="pill solid library-try" to="/try" search={{...s, font: font.slug, mode: undefined}} aria-label={`${font.name} турших`}>Турших ↗</Link>
                     <CompareToggle name={font.name} selected={picks.includes(font.slug)}

@@ -90,12 +90,13 @@ export const saveAdminFont = createServerFn({method: "POST"})
         const record = {
           name: values.name, slug: values.slug, category: "custom",
           font_group: metadata?.category ?? values.category,
-          weights: JSON.stringify(metadata?.weights ?? [...new Set(values.weights)].sort((a, b) => a - b)),
+          weights: JSON.stringify(!uploaded && old?.uploaded_faces?.length ? (typeof old.weights === "string" ? JSON.parse(old.weights) : old.weights) : metadata?.weights ?? [...new Set(values.weights)].sort((a, b) => a - b)),
           display_weight: metadata?.displayWeight ?? values.displayWeight,
           license: values.license, price: values.price, source_url: values.sourceUrl,
           designer_name: values.designerName, description: values.description,
           license_url: values.licenseUrl, license_notes: values.licenseNotes,
           published: values.published, sort: values.sort, preview_path: previewPath,
+          uploaded_faces: JSON.stringify(uploaded ? [] : old?.uploaded_faces ?? []),
           capabilities: capabilities ? JSON.stringify(capabilities) : null,
           updated_at: trx.fn.now(), revision: (old?.revision ?? 0) + 1,
         };

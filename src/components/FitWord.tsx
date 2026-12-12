@@ -1,7 +1,7 @@
 import {
   useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties,
 } from "react";
-import {family, motionOK, type Face} from "../lib/catalog";
+import {fontStyle, family, motionOK, type Face} from "../lib/catalog";
 
 // The look's signature: a word set as large as the width allows, whose
 // letters change font one at a time.
@@ -60,7 +60,7 @@ export function FitWord({
   const [faces, setFaces] = useState<Face[]>(() => chars.map(() => font));
   const timers  = useRef<number[]>([]);
   const last    = useRef<{text: string; key: string} | null>(null);
-  const key     = `${font.name}/${font.displayWeight}`;
+  const key     = `${font.id ?? font.name}/${font.previewUrl ?? ""}/${font.displayWeight}`;
 
   const clear = () => {
     timers.current.forEach((t) => window.clearTimeout(t));
@@ -152,7 +152,7 @@ export function FitWord({
             <span
               key       = {i}
               className = "l"
-              style     = {{fontFamily: family(f), fontWeight: f.displayWeight}}
+              style     = {{fontFamily: family(f), fontStyle: fontStyle(f, f.displayWeight), fontWeight: f.displayWeight}}
             >
               {ch === " " ? " " : ch}
             </span>

@@ -407,3 +407,17 @@ are followed by `industrial.css`, then `phone.css`, `play.css`, and finally
 `minimal.css`. The last file defines the current restrained page layout and
 chrome; it preserves native specimen rendering, supplied bubble materials,
 and loader animation.
+
+## Saved fonts and bulk upload
+
+The library offers account-private favourites and named collections. All fonts,
+favourites, and collection filters use the address; collection names and unsaved
+forms stay private. Font rows keep word-labeled save controls and an inline
+collection picker. The collection manager uses the existing paper surface,
+spacing, and focus styles. `--saved-name-width` sets the flexible form-field basis.
+
+Admin bulk uploads show detected family, style, and actual weights before import.
+`--bulk-file-tracks` aligns file, weight, and outcome columns; phones stack them.
+Families are unpublished drafts until their licenses are reviewed. Static and
+variable faces retain their individual files and CSS weight/style descriptors.
+Duplicate imports reuse the existing draft, and overlapping faces require a choice.

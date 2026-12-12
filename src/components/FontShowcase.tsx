@@ -1,6 +1,6 @@
 import {useEffect, useId, useRef, useState} from "react";
 import {Link} from "@tanstack/react-router";
-import {family} from "../lib/catalog";
+import {fontStyle, family} from "../lib/catalog";
 import {support} from "../lib/specimen";
 import {SupportBadge} from "./SupportBadge";
 import type {ExplorerSearch} from "../lib/explorer";
@@ -40,7 +40,7 @@ export function FontShowcase({fonts, state}: {fonts: Font[]; state: ExplorerSear
     <div id={id} ref={track} className="home-font-grid" role="region" aria-label="Фонтын жишээний галерей" tabIndex={0}>
       {fonts.map(font => <article className="home-font" key={font.slug}>
         <div className="home-font-caption"><span>{font.license}</span><span aria-hidden="true">Aa</span></div>
-        <p className="home-font-word" lang="mn" style={{fontFamily: family(font), fontWeight: font.displayWeight}}>Монгол</p>
+        <p className="home-font-word" lang="mn" style={{fontFamily: family(font), fontStyle: fontStyle(font, font.displayWeight), fontWeight: font.displayWeight}}>Монгол</p>
         <div className="home-font-end">
           <h3><Link to="/font/$slug" params={{slug: font.slug}} search={{...state, font: font.slug}}>{font.name} ↗</Link></h3>
           <p className="home-font-support"><SupportBadge label="Ө/Ү" value={font.category === "mongolian"} /><SupportBadge label="₮" value={support(font, "tugrik")} /></p>

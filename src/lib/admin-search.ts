@@ -6,6 +6,7 @@ export const SUBMISSION_STATES: {value: SubmissionStatus; label: string}[] = [
 ];
 
 export interface AdminSearch {
+  bulk?: "on";
   tab?: "catalogue";
   status?: SubmissionStatus;
   visibility?: "draft" | "published";
@@ -15,6 +16,7 @@ export interface AdminSearch {
 }
 export function adminSearch(s: Record<string, unknown>): AdminSearch {
   return {
+    bulk: s.bulk === "on" ? "on" : undefined,
     tab: s.tab === "catalogue" ? "catalogue" : undefined,
     status: SUBMISSION_STATES.find((v) => v.value === s.status)?.value,
     visibility: s.visibility === "draft" || s.visibility === "published" ? s.visibility : undefined,

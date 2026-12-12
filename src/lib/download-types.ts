@@ -11,4 +11,4 @@ export type DownloadState =
   | {status: "IDLE"; available: boolean}
   | {status: "STARTING"; available: boolean}
   | {status: "PENDING" | "EXPIRED"; available: boolean; session: DownloadSession}
-  | {status: "READY"; available: boolean; url: string; expiresAt: string};
+  | {status: "READY"; available: boolean; url: string; files?: {name: string; url: string}[]; expiresAt: string};

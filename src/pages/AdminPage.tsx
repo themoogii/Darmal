@@ -1,4 +1,5 @@
 import {useEffect, useRef, useState, type FormEvent, type ReactNode} from "react";
+import {BulkFontUpload} from "../components/BulkFontUpload";
 import {LoadingState} from "../components/LoadingState";
 import {Link} from "@tanstack/react-router";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
@@ -6,7 +7,7 @@ import {listSubmissions, setSubmissionStatus} from "../server/submissions";
 import {draftFromSubmission, listAdminFonts, saveAdminFont} from "../server/admin-catalogue";
 import {auditFont} from "../server/fonts";
 import {useAuth} from "../lib/auth";
-import {catLabel, CATEGORIES, family, money} from "../lib/catalog";
+import {catLabel, CATEGORIES, family, money, loadUploadedFaces, fontStyle} from "../lib/catalog";
 import {FontEdit} from "../lib/admin-font";
 import {SUBMISSION_STATES} from "../lib/admin-search";
 import type {AdminFont, AdminSearch, FontEditInput} from "../lib/admin-font";
@@ -59,6 +60,7 @@ export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange:
     <div className="admin-toolbar">
       <label className="f-field admin-search"><span className="f-label">{catalogue ? "Фонт, дизайнераар хайх" : "Фонтын нэрээр хайх"}</span>
         <input className="f-input" type="search" value={s.q ?? ""} maxLength={100} onChange={(e) => set({q: e.target.value || undefined}, true)} /></label>
+      {catalogue && <button className="pill" type="button" onClick={() => set({bulk: "on", edit: undefined})}>Bulk upload</button>}
       {catalogue && <button className="pill solid" type="button" onClick={() => {setNotice("");set({edit: "new"});}}>Фонт нэмэх</button>}
     </div>
     <div className="adm-filters" role="group" aria-label="Жагсаалт шүүх">
@@ -67,6 +69,7 @@ export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange:
         : [{value: undefined, label: "Бүгд"}, ...SUBMISSION_STATES].map((v) =>
           <button key={v.value ?? "all"} className="pill" type="button" aria-pressed={s.status === v.value} onClick={() => set({status: v.value})}>{v.label}</button>)}
     </div>
+    {catalogue && s.bulk === "on" && <BulkFontUpload onClose={() => set({bulk: undefined})} onImported={refresh} onEdit={id => set({bulk: undefined, edit: String(id), q: undefined, visibility: undefined})} />}
     <div className="admin-workspace" data-open={Boolean(catalogue ? s.edit : s.submission)}>
       <section aria-label={catalogue ? "Фонтын жагсаалт" : "Илгээлтийн жагсаалт"}>
         {(catalogue ? fonts : submissions).isPending ? <LoadingState />
@@ -147,12 +150,8 @@ function FontEditor({font, onClose, onSaved}: {font?: AdminFont; onClose: () => 
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     if (!font?.previewUrl) return;
-    const face = new FontFace(`Darmal-${font.id}`, `url(${JSON.stringify(font.previewUrl)})`, {
-      weight: font.weights.length > 1 ? `${Math.min(...font.weights)} ${Math.max(...font.weights)}` : String(font.displayWeight),
-    });
-    document.fonts.add(face);
-    void face.load().catch(() => {});
-    return () => {document.fonts.delete(face);};
+    const faces = loadUploadedFaces(font);
+    return () => {for (const face of faces) document.fonts.delete(face);};
   }, [font?.id, font?.previewUrl, font?.displayWeight]);
   const cache = useQueryClient();
   const dirty = !font || Boolean(file) || weights !== font.weights.join(", ") ||
@@ -166,10 +165,10 @@ function FontEditor({font, onClose, onSaved}: {font?: AdminFont; onClose: () => 
     if (!parsed.success) {setError(parsed.error.issues[0]?.message ?? "Маягтыг шалгана уу.");return;}
     const data = new FormData();data.set("values", JSON.stringify(parsed.data));if (file) data.set("file", file);save.mutate(data);
   };
-  return <form className="f-form" onSubmit={submit}>
+  return <form className="f-form" noValidate onSubmit={submit}>
     <div className="admin-editor-head"><h2>{font ? "Фонт засах" : "Шинэ фонт"}</h2><button className="pill" type="button" onClick={onClose}>Хаах</button></div>
     {font?.published && <Link className="pill" to="/font/$slug" params={{slug: font.slug}}>Нийтийн хуудас нээх ↗</Link>}
-    {font?.previewUrl && <p className="admin-font-preview" style={{fontFamily: family(font), fontWeight: font.displayWeight}}>Өгөөж · Монгол</p>}
+    {font?.previewUrl && <p className="admin-font-preview" style={{fontFamily: family(font), fontWeight: font.displayWeight, fontStyle: fontStyle(font, font.displayWeight)}}>Өгөөж · Монгол</p>}
     <div className="f-grid">
       <Field label="Фонтын нэр"><input className="f-input" value={v.name} maxLength={120} required onChange={(e) => patch("name", e.target.value)} /></Field>
       <Field label="Хуудасны хаяг"><input className="f-input" value={v.slug} maxLength={80} placeholder="font-name" required pattern="[a-z0-9]+(-[a-z0-9]+)*" onChange={(e) => patch("slug", e.target.value)} /></Field>
@@ -177,6 +176,7 @@ function FontEditor({font, onClose, onSaved}: {font?: AdminFont; onClose: () => 
       <Field label="Эрэмбэ"><input className="f-input" type="number" min={0} max={1000000} value={v.sort} onChange={(e) => patch("sort", Number(e.target.value))} /></Field>
     </div>
     <fieldset className="admin-fieldset"><legend className="f-label">Кирилл ангилал</legend><div className="f-choices">{CATEGORIES.map((c) => <button className="pill" type="button" key={c.id} aria-pressed={v.category === c.id} onClick={() => patch("category", c.id)}>{c.label}</button>)}</div></fieldset>
+    {!!font?.faces?.length && <p className="f-hint">{font.faces.length} uploaded faces · {font.weights.join(", ")}. Replacing the file replaces the family’s uploaded faces.</p>}
     <div className="f-upload">
       <input ref={input} className="sr" tabIndex={-1} aria-label="Сорьцын фонтын файл" type="file" accept={FONT_FILE_ACCEPT} onChange={(e) => {
         const next = e.target.files?.[0];if (next) {const problem = fontFileError(next);setError(problem ?? "");if (!problem) setFile(next);} e.target.value = "";
