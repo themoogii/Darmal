@@ -37,11 +37,14 @@ async function ensureBucket(storage: ReturnType<typeof config>) {
   const endpoint = `${storage.base}/bucket/${encodeURIComponent(storage.bucket)}`;
   const request = () => fetch(endpoint, {headers: storage.headers, redirect: "error", signal: AbortSignal.timeout(10000)});
   const existing = await request();
+  const body = await existing.json().catch(() => null);
   if (existing.ok) {
-    if ((await existing.json()).public !== true) throw new Error("Use a public font-preview bucket in Supabase Storage.");
+    if (body?.public !== true) throw new Error("Use a public font-preview bucket in Supabase Storage.");
     return;
   }
-  if (existing.status !== 404) throw unavailable();
+  // Storage can wrap a missing bucket's 404 in an HTTP 400 response.
+  const missing = existing.status === 404 || (existing.status === 400 && String(body?.statusCode) === "404" && body?.error === "Bucket not found");
+  if (!missing) throw unavailable();
   const created = await fetch(`${storage.base}/bucket`, {method: "POST", redirect: "error",
     headers: {...storage.headers, "Content-Type": "application/json"}, signal: AbortSignal.timeout(10000),
     body: JSON.stringify({id: storage.bucket, name: storage.bucket, public: true, file_size_limit: FONT_FILE_LIMIT,

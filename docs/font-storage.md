@@ -41,3 +41,12 @@ pnpm exec tsx --test tests/submission-upload.test.ts tests/supabase-font-storage
 pnpm typecheck
 pnpm build
 ```
+
+After configuring the environment, verify the actual connection with:
+
+```sh
+pnpm exec tsx scripts/verify-font-storage.ts
+```
+
+This uploads one temporary Inter font, verifies authenticated and public reads,
+then removes it. It does not add a catalogue entry or expose credentials.

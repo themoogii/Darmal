@@ -59,6 +59,18 @@ test("a missing bucket is created for public font previews with MIME and size li
   await storeFontFile(new File(["x"], "face.woff2"), Buffer.from("x"));assert.equal(calls.length, 3);
 }));
 
+test("Supabase's HTTP 400 wrapped bucket-not-found response creates the missing bucket", () => fixture(async () => {
+  let created = false, uploaded = false;
+  globalThis.fetch = async (input, init) => {
+    credentials(init);
+    if (String(input).endsWith("/bucket/fonts")) return Response.json({statusCode: "404", error: "Bucket not found", message: "Bucket not found"}, {status: 400});
+    if (String(input).endsWith("/bucket")) {created = true;return Response.json({name: "fonts"});}
+    uploaded = true;return Response.json({Key: "stored"});
+  };
+  assert.match(await storeFontFile(new File(["x"], "font.ttf"), Buffer.from("x")), /^supabase:/);
+  assert.ok(created && uploaded);
+}));
+
 test("private buckets and failed writes stay failures without provider details or fallback uploads", () => fixture(async () => {
   process.env.FILES_URL = "https://storage.example";process.env.FILES_APP = "legacy";process.env.FILES_KEY = "legacy-test";
   let calls = 0;
