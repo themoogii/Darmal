@@ -1,7 +1,9 @@
 import {create} from "fontkit";
 import {fontFileError} from "../lib/submission-files";
+import {usesSupabaseFonts, supabaseFontsAvailable, supabaseFontPath, supabaseFontUrl, storeSupabaseFont, readSupabaseFont, removeSupabaseFont} from "./supabase-font-storage";
 
 export function fontUploadAvailable() {
+  if (usesSupabaseFonts()) return supabaseFontsAvailable();
   return Boolean(process.env.FILES_URL && process.env.FILES_APP && process.env.FILES_KEY);
 }
 
@@ -12,6 +14,7 @@ function storage() {
 }
 
 export function storedFontUrl(path: string) {
+  if (supabaseFontPath(path)) return supabaseFontUrl(path);
   return `${storage().base}/${path.split("/").map(encodeURIComponent).join("/")}`;
 }
 
@@ -31,6 +34,10 @@ export async function validatedFontBytes(file: File): Promise<Buffer> {
 }
 
 export async function storeFontFile(file: File, bytes: Buffer): Promise<string> {
+  if (usesSupabaseFonts()) {
+    try {return await storeSupabaseFont(file, bytes);}
+    catch {throw new Error("Файлыг хадгалж чадсангүй. Supabase Storage тохиргоог шалгана уу.");}
+  }
   const {base, headers} = storage();
   const form = new FormData();
   form.append("file", new Blob([new Uint8Array(bytes)], {type: `font/${file.name.split(".").at(-1)!.toLowerCase()}`}), file.name);
@@ -44,6 +51,7 @@ export async function storeFontFile(file: File, bytes: Buffer): Promise<string> 
 }
 
 export async function removeStoredFont(path: string) {
+  if (supabaseFontPath(path)) return removeSupabaseFont(path);
   const {base, headers} = storage();
   const response = await fetch(`${base}/${path.split("/").map(encodeURIComponent).join("/")}`, {method: "DELETE", headers, signal: AbortSignal.timeout(10000)});
   if (!response.ok) throw new Error("Файлыг устгаж чадсангүй.");
@@ -51,7 +59,8 @@ export async function removeStoredFont(path: string) {
 
 // Only server-owned storage paths are read here, never submitted external URLs.
 export async function readStoredFont(path: string): Promise<Buffer> {
-  const response = await fetch(storedFontUrl(path), {redirect: "error", signal: AbortSignal.timeout(30000)});
+  const response = supabaseFontPath(path) ? await readSupabaseFont(path)
+    : await fetch(storedFontUrl(path), {redirect: "error", signal: AbortSignal.timeout(30000)});
   if (!response.ok || Number(response.headers.get("content-length")) > 20 * 1024 * 1024)
     throw new Error("Фонтын файлыг уншиж чадсангүй.");
   const reader = response.body?.getReader();

@@ -18,9 +18,10 @@ test("font validation rejects renamed documents and incomplete font headers", as
 });
 
 test("storage forwards multipart bytes server-side and returns only the durable path", async () => {
-  const previous = Object.fromEntries(["FILES_URL", "FILES_APP", "FILES_KEY"].map((key) => [key, process.env[key]]));
+  const previous = Object.fromEntries(["FILES_URL", "FILES_APP", "FILES_KEY", "SUPABASE_URL", "SUPABASE_SERVICE_ROLE_KEY", "SUPABASE_STORAGE_BUCKET"].map((key) => [key, process.env[key]]));
   const nativeFetch = globalThis.fetch;
   try {
+    delete process.env.SUPABASE_URL;delete process.env.SUPABASE_SERVICE_ROLE_KEY;delete process.env.SUPABASE_STORAGE_BUCKET;
     process.env.FILES_URL = "https://storage.example";
     process.env.FILES_APP = "font-library";
     process.env.FILES_KEY = "test-only";
