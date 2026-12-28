@@ -28,6 +28,7 @@ export default function AddLettersPage() {
   const [text, setText] = useState(TEXT);
   // Drawings belong to one weight, so moving the weight slider never mixes them.
   const [drawings, setDrawings] = useState<Record<string, Drawing>>({});
+  const [added, setAdded] = useState<Record<string, Drawing>>({});
   const [editing, setEditing] = useState<Letter | null>(null);
   const [options, setOptions] = useState<StartOption[]>([]);
   const mine = (letter: Letter) => `${weight}/${letter}`;
@@ -50,7 +51,7 @@ export default function AddLettersPage() {
     const first = loaded.weights.includes(400) ? 400 : loaded.weights[0];
     const ready = first ? await tools.atWeight(loaded, first) : loaded;
     if (!current()) return;
-    setSource(loaded);setFont(ready);setDone(null);setFace("");setWeight(first ?? 400);setTuning(TUNING);setDrawings({});setEditing(null);
+    setSource(loaded);setFont(ready);setDone(null);setFace("");setWeight(first ?? 400);setTuning(TUNING);setDrawings({});setAdded({});setEditing(null);
   });
 
   const choose = (next: number) => source && void work(async (tools, current) => {
@@ -59,10 +60,10 @@ export default function AddLettersPage() {
   });
 
   // Draw again whenever the font, a slider or a drawing changes, and preview the very file that will be saved.
-  const hands = useMemo(() => LETTERS.flatMap(letter => drawings[`${weight}/${letter}`] ? [{letter, drawing: drawings[`${weight}/${letter}`]}] : []), [drawings, weight]);
+  const hands = useMemo(() => LETTERS.flatMap(letter => added[`${weight}/${letter}`] ? [{letter, drawing: added[`${weight}/${letter}`]}] : []), [added, weight]);
   useEffect(() => {
     if (!font) return;
-    let live = true, added: FontFace | undefined;
+    let live = true, shownFace: FontFace | undefined;
     const timer = setTimeout(async () => {
       const {finishFont, glyphOfScene, FontError} = await engine();
       try {
@@ -76,14 +77,14 @@ export default function AddLettersPage() {
         const name = `darmal-mn-${Date.now()}`, next = new FontFace(name, (made?.font ?? font.bytes) as BufferSource);
         await next.load();
         if (!live) return;
-        added = next;document.fonts.add(next);
+        shownFace = next;document.fonts.add(next);
         setFace(name);setDone(made);setError("");
       } catch (problem) {
         if (live) {setDone(null);setError(problem instanceof FontError ? problem.message : "Энэ фонтод үсэг нэмж чадсангүй. Зургаа шалгах эсвэл өөр файлаар оролдоно уу.");}
       }
     }, 40);
     // The old face goes a moment later, once the new one is on the page.
-    return () => {live = false;clearTimeout(timer);if (added) {const old = added;setTimeout(() => document.fonts.delete(old), 1000);}};
+    return () => {live = false;clearTimeout(timer);if (shownFace) {const old = shownFace;setTimeout(() => document.fonts.delete(old), 1000);}};
   }, [font, tuning, hands]);
 
   useEffect(() => {
@@ -122,7 +123,9 @@ export default function AddLettersPage() {
   };
   const tune = (patch: Partial<Tuning>) => setTuning(value => ({...value, ...patch}));
   // Sliders move the automatic letters only.
-  const has = (letters: string) => font?.missing.some(letter => letters.includes(letter) && !drawings[mine(letter)]);
+  const has = (letters: string) => font?.missing.some(letter => letters.includes(letter) && !added[mine(letter)]);
+  const waiting = LETTERS.filter(letter => drawings[mine(letter)] && drawings[mine(letter)] !== added[mine(letter)]);
+  const without = (all: Record<string, Drawing>, letter: Letter) => Object.fromEntries(Object.entries(all).filter(([key]) => key !== mine(letter)));
 
   return <>
     <SiteNav />
@@ -160,6 +163,7 @@ export default function AddLettersPage() {
             {done && <button className="print-button" type="button" disabled={busy} onClick={() => void save()}>{done.extension.toUpperCase()} татах</button>}
             <button className="print-button add-second" type="button" aria-expanded={Boolean(editing)} onClick={() => {setOptions([]);setEditing(editing ? null : font.missing[0] ?? "Ө");}}>{editing ? "Зурахыг хаах" : "Үсгийг гараар зурах"}</button>
           </div>
+          {waiting.length > 0 && <p className="add-warning">{list(waiting)} үсгийн зураг фонтод хараахан нэмэгдээгүй.</p>}
           {done && <p>Шинэ фонт «{done.family}» нэртэй тул эх фонттойгоо зэрэг суулгаж болно. {source.weights.length > 1 ? "Зөвхөн сонгосон зузаан хадгалагдана. " : ""}Эх фонтын лиценз өөрчлөхийг зөвшөөрдөг эсэхийг шалгаарай.</p>}
         </div>
         <div className="add-sheet" style={{fontFamily: `"${face}", var(--font-body)`} as CSSProperties}>
@@ -168,7 +172,9 @@ export default function AddLettersPage() {
         </div>
         {editing && <LetterEditor key={weight} letter={editing} onLetter={letter => {setOptions([]);setEditing(letter);}} options={options} drawing={drawings[mine(editing)]}
           onDraw={drawing => setDrawings(all => ({...all, [mine(editing)]: drawing}))}
-          onClear={() => setDrawings(all => Object.fromEntries(Object.entries(all).filter(([key]) => key !== mine(editing))))} />}
+          added={Boolean(drawings[mine(editing)]) && drawings[mine(editing)] === added[mine(editing)]} onAdd={() => setAdded(all => ({...all, [mine(editing)]: drawings[mine(editing)]}))}
+          onClear={() => {setDrawings(all => without(all, editing));setAdded(all => without(all, editing));}}
+          download={done && !busy ? {label: `${done.extension.toUpperCase()} татах`, save: () => void save()} : undefined} />}
       </section>}
     </main>
     <SiteFoot />

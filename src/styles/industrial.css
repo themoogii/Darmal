@@ -262,6 +262,7 @@ button.hardware-icon > svg { width: var(--nav-icon-size); height: var(--nav-icon
 @media (max-width: 760px) {
   .hwf-rule, .hwf-secondary { gap: var(--s2); }
   .hwf-secondary a { padding-inline: var(--s2); }
+  .hwf-secondary { flex-wrap: wrap; flex: 1; min-width: 0; }
   .top { padding-block: var(--s3); gap: var(--s2); }
   .top nav .pill { padding-inline: var(--s3); }
   .library-toolbar { grid-template-columns: minmax(0, 1fr) auto; border-end-start-radius: var(--library-toolbar-radius-end); }

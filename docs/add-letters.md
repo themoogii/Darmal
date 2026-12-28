@@ -13,7 +13,8 @@ file is never uploaded. Code: `src/lib/mongol-letters/`, page: `src/pages/AddLet
 
 Drawing by hand (`LetterEditor.tsx`, `hand.ts`) uses the same `VectorBoard` as `/fix`. It starts
 from the font's own letter; without one, from its О or У, with the automatic letter one click
-away. The first change puts the drawing into the preview and the saved file in place of the font's or the automatic letter.
+away. "Фонтод нэмэх" puts the drawing into the preview and the saved file in place of the font's or the
+automatic letter; until then it is a draft.
 Drawings are kept per weight until another font is opened.
 
 Limits: the new letters have no kerning pairs. Only these four letters are drawn; a font without

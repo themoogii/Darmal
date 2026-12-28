@@ -90,7 +90,7 @@ export function SiteFoot(props: Props) {
     <HalftoneWordmarkFooter key={night ? "night" : "day"} showContact={false} grain={0} actions={<SoundToggle />} location={<address className="hwf-address">
       Сүхбаатар дүүрэг, 1-р хороо,<br />Сөүлийн гудамж 12, 3 давхар
     </address>} secondary={<nav className="hwf-secondary" aria-label="Нэмэлт цэс">
-      <Link activeOptions={pageActiveOptions} to="/add" search={shared}>Фонтод Ө, Ү нэмэх</Link>
+      <Link activeOptions={pageActiveOptions} to="/add" search={shared}>Ө, Ү нэмэх</Link>
       <Link activeOptions={pageActiveOptions} to="/license" search={shared}>Лиценз</Link>
       <Link activeOptions={pageActiveOptions} to="/submit" search={shared}>Фонт илгээх</Link>
     </nav>}>
