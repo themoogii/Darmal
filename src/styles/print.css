@@ -9,7 +9,7 @@
 .print-page :focus-visible { outline: 3px solid var(--field-ink); outline-offset: 3px; }
 
 /* The header belongs to the press on these pages. */
-body:has(.print-page) .top { max-width: none; padding-inline: var(--print-edge); background: var(--field-press); color: var(--field-ink); border: 0; }
+body:has(.print-page) .top { background: var(--field-press); color: var(--field-ink); border: 0; }
 body:has(.print-page) .site-identity .brand::before { background: var(--field-ink); border-radius: 0; box-shadow: none; }
 
 .print-top { padding: var(--s5) var(--print-edge) var(--s4); background: var(--field-press); }

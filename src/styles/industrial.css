@@ -46,6 +46,9 @@ section { padding-block: var(--catalogue-section-gap); }
 /* A quiet chassis header with orange selector indicators. */
 .top { min-height: var(--header-height); padding-block: var(--s4); gap: var(--s4); border-bottom: var(--line-w) solid var(--line-soft); background: var(--bg); }
 .site-identity { gap: var(--s3); }
+/* One place for the menu on every page, whatever the width of the page below. */
+.wrap.top { max-width: none; padding-inline: var(--print-edge); }
+html { scrollbar-gutter: stable; }
 .top .brand { font-weight: 600; letter-spacing: -.04em; padding-block: var(--s2); }
 .top nav { align-items: center; gap: var(--s2); }
 .top nav .pill.page { position: relative; display: inline-flex; flex-direction: row; align-items: center; justify-content: center; gap: var(--s2); padding-inline: var(--s3); border-color: transparent; background: transparent; box-shadow: none; color: var(--ink-muted); font-size: var(--t-control); }

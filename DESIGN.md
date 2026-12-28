@@ -55,6 +55,10 @@ above, facts below. Its text, colours, fonts and drawings are not used.
   The drop area is the largest thing on the page until a font is open (owner's request), then it shrinks.
   On narrow screens the sheet comes before the sliders.
 
+**The menu sits in the same place on every page** (owner's rule): full width, `--print-edge`
+from both sides, set once on `.wrap.top`. Only its colours change with the page. The
+scrollbar's space is always kept, so short pages do not shift it.
+
 **Night** is one switch for the whole site (`src/lib/night.ts`), kept in the
 browser, off by default. It only replaces tokens, under `:root[data-night]`,
 so a new colour needs a night value too. The letter editor's canvas stays white.
