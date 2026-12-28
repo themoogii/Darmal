@@ -7,6 +7,8 @@ export interface ExplorerSearch extends SpecimenSearch {
   saved?: "favourites" | "collections";
   collection?: number;
   ug?: string;
+  /** The phone's one-font-at-a-time browser on the home page. */
+  feed?: "on";
   font?: string;
   view?: "grid";
   cmp?: string;
@@ -28,6 +30,7 @@ export function explorerSearch(s: Record<string, unknown>): ExplorerSearch {
     saved: s.saved === "favourites" || s.saved === "collections" ? s.saved : undefined,
     collection: s.saved === "collections" && Number.isSafeInteger(Number(s.collection)) && Number(s.collection) > 0 ? Number(s.collection) : undefined,
     ug: str(s.ug),
+    feed: s.feed === "on" ? "on" : undefined,
     font: str(s.font) || undefined,
     q: str(s.q)?.slice(0, 100) || undefined,
     filters: s.filters === "on" ? "on" : undefined,

@@ -7,6 +7,8 @@ import industrial         from "../styles/industrial.css?url";
 import phone              from "../styles/phone.css?url";
 import play               from "../styles/play.css?url";
 import minimal            from "../styles/minimal.css?url";
+import print              from "../styles/print.css?url";
+import {NIGHT_BOOT}       from "../lib/night";
 import loaderRuntime      from "../lib/metaball-runtime.js?url";
 import {AuthProvider}     from "../lib/auth";
 import {SiteNav}          from "../components/Site";
@@ -27,6 +29,7 @@ const FONTS = "https://fonts.googleapis.com/css2" +
   "&family=IBM+Plex+Sans:wght@700&family=PT+Sans:wght@700" +
   "&family=PT+Serif:wght@700&family=Noto+Serif:wght@900" +
   "&family=Literata:wght@900&family=JetBrains+Mono:wght@400;500;600;800&family=PT+Mono" +
+  "&family=Fira+Sans+Extra+Condensed:wght@900" +
   "&family=Noto+Sans+Mongolian:wght@400&display=swap";
 
 // ssr: false — the page is drawn in the browser. The server only answers
@@ -64,6 +67,7 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
       {rel: "stylesheet", href: phone},
       {rel: "stylesheet", href: play},
       {rel: "stylesheet", href: minimal},
+      {rel: "stylesheet", href: print},
     ],
   }),
   shellComponent    : Document,
@@ -82,9 +86,10 @@ export const Route = createRootRouteWithContext<{queryClient: QueryClient}>()({
 
 function Document({children}: {children: ReactNode}) {
   return (
-    <html lang="mn">
+    <html lang="mn" suppressHydrationWarning>
       <head>
         <HeadContent />
+        <script dangerouslySetInnerHTML={{__html: NIGHT_BOOT}} />
         <script type="module" src={loaderRuntime} />
       </head>
       <body>

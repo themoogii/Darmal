@@ -169,24 +169,8 @@
   --loader-size-inline: 96px;
   --loader-fallback-duration: 4s;
 
-  /* Discovery home page */
-  --t-home-hero: clamp(48px, 6vw, 80px);
-  --t-home-intro: clamp(20px, 1.8vw, 24px);
-  --t-home-signature: clamp(64px, 12vw, 176px);
-  --font-home-signature: "Inter", var(--font-body);
-  --home-title-weight-rest: 400;
-  --t-home-sample: clamp(24px, 3vw, 44px);
-  --home-project-action-width: 208px;
-  /* Editorial GSAP motion, kept separate from the compact font tools. */
-  --home-title-measure: 14ch;
-  --home-gallery-card-width: 66%;
-  --home-gallery-card-min: 420px;
-  --home-gallery-height: 336px;
-  --t-home-gallery: clamp(64px, 7.4vw, 104px);
-  --home-section-rule-size: 4px;
-  --motion-rise: 24px;
+  /* Motion */
   --motion-reveal-seconds: .8;
-  --motion-stagger-seconds: .08;
   --motion-ease: cubic-bezier(.16, 1, .3, 1);
 
   /* In-page filters and specimen settings */
@@ -320,8 +304,62 @@
   --ease: cubic-bezier(.2, 0, .2, 1);
 }
 
+/* The print shop: home and font pages. */
+:root {
+  --field-press: #FF4D00;
+  --field-ground: #A9C6FA;
+  --field-ink: #141414;
+  --ground-ink: #141414;
+  --strip: #FFFFFF;
+  --strip-ink: #141414;
+  --print-solid: #141414;
+  --print-solid-ink: #FFFFFF;
+  --font-poster: "Fira Sans Extra Condensed", "Inter", sans-serif;
+  --print-edge: clamp(16px, 4vw, 72px);
+  --print-band: 88px;
+  --print-word: clamp(88px, 9vw, 168px);
+  --print-word-small: clamp(64px, 5.6vw, 104px);
+  --t-print-title: clamp(72px, 9.5vw, 300px);
+  --t-print-h2: clamp(44px, 5vw, 80px);
+  --t-print-font: clamp(80px, 10vw, 180px);
+  --t-print-font-long: clamp(56px, 6vw, 108px);
+  --t-print-own: clamp(24px, 2.6vw, 40px);
+}
+
+/* Night turns the shop over: a dark press, orange paper, pale interface ink. */
+:root[data-night] {
+  color-scheme: dark;
+  --field-press: #1B1D4A;
+  --field-ground: #0D0E26;
+  --field-ink: #FFFFFF;
+  --ground-ink: #E4E8F7;
+  --strip: #FF4D00;
+  --print-solid: #FFFFFF;
+  --bg: #12132B;
+  --paper: #1B1D3A;
+  --surface: #20223F;
+  --press: #2A2D50;
+  --ink: #F1F3FB;
+  --ink-soft: #D5DAEC;
+  --ink-muted: #AEB6D3;
+  --line: #474C78;
+  --line-soft: #30345A;
+  --graphite: #7F88AE;
+  --on-ink: #12132B;
+  --accent-text: #FF9466;
+  --control-fill: #262949;
+  --control-edge: #7F88AE;
+  --control-highlight: #3A3E68;
+  --switch-well: #30345A;
+  --support-present-ink: #5FD38A;
+  --support-missing-ink: #FF8A8A;
+  --print-solid-ink: #141414;
+}
+
 @media (max-width: 760px) {
   :root {
+    --print-band: 72px;
+    --t-print-title: 21vw;
     --option-wheel-height: 200px;
     --option-wheel-inset: 24px;
     --pad: 16px;
