@@ -93,9 +93,10 @@ export default function AddLettersPage() {
     setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
   }
 
+  // The whole page takes the file, so a near miss still lands.
   const drop = {
     onDragOver: (event: DragEvent) => {event.preventDefault();setOver(true);},
-    onDragLeave: () => setOver(false),
+    onDragLeave: (event: DragEvent) => {if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setOver(false);},
     onDrop: (event: DragEvent) => {event.preventDefault();setOver(false);open(event.dataTransfer.files[0]);},
   };
   const tune = (patch: Partial<Tuning>) => setTuning(value => ({...value, ...patch}));
@@ -103,18 +104,17 @@ export default function AddLettersPage() {
 
   return <>
     <SiteNav />
-    <main className="print-page">
+    <main className="print-page" {...drop}>
       <section className="print-top" aria-labelledby="add-title">
         <h1 className="print-title add-title" id="add-title">Фонтод Ө, Ү нэмэх</h1>
-        <div className="add-intro">
-          <p>Дутуу Ө ө Ү ү үсгийг таны фонтын өөрийнх нь О, Y, v, р үсгээс зурж, шинэ файл болгож өгнө.</p>
-          <div className="add-drop" data-over={over || undefined} {...drop}>
-            <input className="sr" id="add-file" type="file" accept={FONT_FILE_ACCEPT} aria-describedby="add-note"
-              onChange={event => {open(event.target.files?.[0]);event.target.value = "";}} />
-            <label className="print-button" htmlFor="add-file">{source ? "Өөр фонт сонгох" : "Фонт сонгох"}</label>
-            <p id="add-note">Эсвэл файлаа энд чирж тавь. TTF, OTF, WOFF, WOFF2. Файл таны төхөөрөмжөөс гарахгүй.</p>
-          </div>
-        </div>
+        <p className="add-lead">Дутуу Ө ө Ү ү үсгийг таны фонтын өөрийнх нь О, Y, v, р үсгээс зурж, шинэ файл болгож өгнө.</p>
+        <input className="sr" id="add-file" type="file" accept={FONT_FILE_ACCEPT} aria-describedby="add-note"
+          onChange={event => {open(event.target.files?.[0]);event.target.value = "";}} />
+        <label className="add-drop" htmlFor="add-file" data-over={over || undefined} data-small={source ? true : undefined}>
+          <b>{over ? "Энд тавь" : source ? "Өөр фонт оруулах" : "Фонтоо энд тавь"}</b>
+          <span className="print-button">Фонт сонгох</span>
+          <span id="add-note">TTF, OTF, WOFF, WOFF2. Файл таны төхөөрөмжөөс гарахгүй.</span>
+        </label>
         <p className="add-status" role="status">{busy ? "Фонтыг уншиж байна…" : ""}</p>
         {error && <p className="add-error" role="alert">{error}</p>}
       </section>

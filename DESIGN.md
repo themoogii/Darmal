@@ -52,6 +52,7 @@ above, facts below. Its text, colours, fonts and drawings are not used.
 - `/add` ("Фонтод Ө, Ү нэмэх") is a print page too: the file goes in at the orange
   top, the new letters come out on the white sheet beside their sliders. The idea
   follows ou-font.pages.dev at the owner's request; the code, text and look are our own.
+  The drop area is the largest thing on the page until a font is open (owner's request), then it shrinks.
   On narrow screens the sheet comes before the sliders.
 
 **Night** is one switch for the whole site (`src/lib/night.ts`), kept in the

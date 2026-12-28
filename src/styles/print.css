@@ -123,13 +123,14 @@ a.print-drop:hover .print-strip { background: var(--strip-ink); color: var(--str
 
 /* Adding Ө Ү: the file goes into the press, the new letters come out on the sheet. */
 .add-title { line-height: 1; }
-.add-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); align-items: stretch; gap: var(--s5) var(--s8); margin-top: var(--s5); }
-.add-intro > p { max-width: 30ch; font-size: var(--t-h3); font-weight: 600; line-height: 1.3; }
-.add-drop { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s4) var(--s5); padding: var(--s5); border: 3px dashed var(--field-ink); }
-.add-drop[data-over] { border-style: solid; background: var(--strip); color: var(--strip-ink); }
-.add-drop .print-button { cursor: pointer; }
-.add-drop p { flex: 1 1 24ch; max-width: 44ch; font-size: var(--t-control); }
-.add-drop input:focus-visible + .print-button { outline: 3px solid var(--field-ink); outline-offset: 3px; }
+.add-lead { max-width: 44ch; margin-top: var(--s4); font-size: var(--t-h3); font-weight: 600; line-height: 1.3; }
+.add-drop { display: grid; place-content: center; justify-items: center; gap: var(--s5); min-height: max(320px, 52vh); margin-top: var(--s5); padding: var(--s6) var(--s5); border: 4px dashed var(--field-ink); text-align: center; cursor: pointer; transition: background-color .2s, color .2s; }
+.add-drop b { font: 900 var(--t-print-font)/1 var(--font-poster); text-wrap: balance; }
+.add-drop > :last-child { font-size: var(--t-body); font-weight: 600; }
+.add-drop[data-small] { min-height: 180px; gap: var(--s3); }
+.add-drop[data-small] b { font-size: var(--t-print-h2); }
+.add-drop:is(:hover, [data-over]) { border-style: solid; background: var(--strip); color: var(--strip-ink); }
+input:focus-visible + .add-drop { outline: 3px solid var(--field-ink); outline-offset: 3px; }
 .add-status { min-height: 1.5em; margin-top: var(--s3); font-weight: 600; }
 .add-error { width: fit-content; padding: var(--s3) var(--s4); background: var(--strip); color: var(--strip-ink); font-weight: 600; }
 .add-warning { padding-left: var(--s4); border-left: 3px solid currentColor; font-weight: 600; }
@@ -138,7 +139,6 @@ a.print-drop:hover .print-strip { background: var(--strip-ink); color: var(--str
 .add-letters { display: flex; flex-wrap: wrap; gap: 0 var(--s6); font-size: var(--t-add-letters); line-height: 1.45; }
 .print-try .add-sheet textarea { min-height: 260px; padding: var(--s4) 0 0; border-top: 3px solid currentColor; background: transparent; font-family: inherit; font-size: var(--t-print-line); }
 @media (max-width: 1100px) {
-  .add-intro { grid-template-columns: minmax(0, 1fr); }
   /* The letters come first, so the sliders below change something in view. */
   .add-sheet { order: -1; padding: var(--s4); }
   .print-try .add-sheet textarea { min-height: 150px; }
