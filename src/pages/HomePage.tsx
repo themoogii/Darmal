@@ -11,9 +11,9 @@ import type {ExplorerSearch} from "../lib/explorer";
 import {usePhoneLayout} from "../lib/phone-layout";
 
 /** The home page prints the first fonts of the catalogue; the library has all. */
-const PRINTED = 10;
+const PRINTED = 9;
 // Words of the print shop: letter, ink, paper, book, colour, line, margin…
-const WORDS = ["Үсэг", "Бэх", "Цаас", "Ном", "Өнгө", "Мөр", "Хөвөө", "Хэвлэл", "Үг", "Дармал"];
+const WORDS = ["Үсэг", "Бэх", "Цаас", "Дармал", "Өнгө", "Мөр", "Хөвөө", "Хэвлэл", "Үг"];
 
 /** Discover the library and choose a workflow. Editing lives on /try. */
 export default function HomePage({state}: {state: ExplorerSearch}) {
@@ -57,6 +57,7 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
             </div>
           </article>;
         })}
+        {fonts.length > printed.length && <Link className="print-button print-all" to="/fonts" search={browse}>Бүх {fonts.length} фонтыг үзэх</Link>}
       </section>}
 
       <section className="print-more" aria-labelledby="home-library-title">

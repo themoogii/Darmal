@@ -32,17 +32,18 @@ Shared `--relief-*` tokens define these faces, edges, shadows, and travel.
 
 "Дармал" means printed, so these two pages are a print shop. An orange press
 fills the top, blue ground lies below, and each font's word feeds down out of
-the press on white paper. The layout follows the owner's reference,
-fonts.thumblesstype.workers.dev: a flat horizon, words hanging from it, names
+the press on white paper. **Cyrillic always reads horizontally** (owner's rule);
+only traditional Mongolian script runs vertically. The layout follows the owner's reference,
+fonts.thumblesstype.workers.dev: a flat horizon, sheets hanging from it, names
 above, facts below. Its text, colours, fonts and drawings are not used.
 
 - Styles live in `print.css`, values in the print block of `tokens.css`.
   Colours are flat, corners are square, and there is no relief here.
 - Headings use Fira Sans Extra Condensed 900 (`--font-poster`). Do not swap in
   a face with Bulgarian default forms: Mongolian readers misread its д, г, л.
-- Home prints the first ten catalogue fonts. The word field writes `ug` and
+- Home prints the first nine catalogue fonts, three to a row, and links to the rest. The word field writes `ug` and
   prints that word on every strip. Long words shrink to fit the strip.
-- A font page prints one strip per weight, or four words when there are fewer
+- A font page prints one sheet with a line per weight, or four words when there are fewer
   than four weights. "Туршаад үз" is a short try-out; `/try` has all the tools.
 - The strips feed out once, in order. Reduced motion shows them at once.
 - Phones get the same home page. The older one-font-at-a-time browser opens

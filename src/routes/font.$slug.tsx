@@ -6,7 +6,6 @@ import {FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
 import {specimenStyle} from "../lib/specimen";
 import {explorerSearch, type ExplorerSearch} from "../lib/explorer";
 import {comparisonPicks, togglePick} from "../lib/workflow";
-import {PrintStrip} from "../components/PrintStrip";
 import {PrintTry} from "../components/PrintTry";
 import {SiteFoot, SiteNav}     from "../components/Site";
 import {FontDownload} from "../components/FontDownload";
@@ -81,10 +80,10 @@ function FontPage() {
     );
   }
 
-  // A family with few weights shows more words instead of an empty row.
+  // A family with few weights shows more words instead of an empty sheet.
   const strips = font.weights.length > 3
-    ? font.weights.map(weight => ({weight, word}))
-    : ["Монгол", "Үсэг", "Өнгө", "Хэвлэл"].map((word, i) => ({weight: font.weights[i % font.weights.length], word}));
+    ? font.weights.map(weight => ({weight, word: "Монгол үсэг"}))
+    : ["Монгол үсэг", "Хөх тэнгэр", "Үүлэн чөлөө", "Цагаан сар"].map((word, i) => ({weight: font.weights[i % font.weights.length], word}));
 
   return (
     <>
@@ -107,8 +106,8 @@ function FontPage() {
           </div>
           <ol className="print-weights" aria-label="Зузаанууд">
             {strips.map(({weight, word}, i) => <li key={i}>
-              <span className="print-drop" aria-hidden="true"><PrintStrip font={font} text={word} weight={weight} order={i} /></span>
               <span className="print-weight">{weight}</span>
+              <span className="print-line" lang="mn" aria-hidden="true" style={{fontFamily: family(font), fontWeight: weight, fontStyle: fontStyle(font, weight)}}>{word}</span>
             </li>)}
           </ol>
         </div>

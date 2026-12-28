@@ -317,8 +317,9 @@
   --font-poster: "Fira Sans Extra Condensed", "Inter", sans-serif;
   --print-edge: clamp(16px, 4vw, 72px);
   --print-band: 88px;
-  --print-word: clamp(88px, 9vw, 168px);
-  --print-word-small: clamp(64px, 5.6vw, 104px);
+  --print-word: clamp(88px, 8.6vw, 168px);
+  --print-sheet: clamp(180px, 17vw, 320px);
+  --t-print-line: clamp(38px, 5vw, 92px);
   --t-print-title: clamp(72px, 9.5vw, 300px);
   --t-print-h2: clamp(44px, 5vw, 80px);
   --t-print-font: clamp(80px, 10vw, 180px);
@@ -359,6 +360,7 @@
 @media (max-width: 760px) {
   :root {
     --print-band: 72px;
+    --t-print-line: min(38px, 9.6vw);
     --t-print-title: 21vw;
     --option-wheel-height: 200px;
     --option-wheel-inset: 24px;
