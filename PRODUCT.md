@@ -11,6 +11,7 @@ symbols, compare candidates, then check its license and source.
 | Font `/font/<slug>` | What does this family include and how can I use it? | Family, coverage, weights, alphabet, license and source. Use the header to continue testing; toggle shortlist selection in place. |
 | Compare `/compare` | Which of my candidates works best? | Display explicitly selected fonts with the same text, settings and size. Remove candidates, test one further, or return to the library to add more. Share the URL. |
 | License `/license` | What usage rights should I check? | General guidance; the chosen font's source remains authoritative. |
+| Add letters `/add` | My font has no Ө or Ү. Can I still use it? | Open a font file in the browser, draw the missing Ө ө Ү ү from its own letters, adjust them, download a new font file. Nothing is uploaded. |
 | Submit `/submit` | How do I contribute a font? | Submit a font for review. |
 
 ## Main journeys

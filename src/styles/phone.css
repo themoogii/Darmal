@@ -12,7 +12,7 @@
   }
   .top .brand { font-size: var(--t-h3); }
   .top .site-identity { flex-basis: auto; justify-content: start; }
-  .top .desktop-brand, .top nav .desktop-admin { display: none; }
+  .top .desktop-brand, .top nav .desktop-admin, .top nav .pill.desktop-add { display: none; }
   .top .phone-only { display: inline-flex; }
   .top nav .pill.phone-only { display: flex; }
   .top .phone-admin { margin-left: auto; font-size: var(--phone-label-size); }

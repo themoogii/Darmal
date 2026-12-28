@@ -49,6 +49,11 @@ above, facts below. Its text, colours, fonts and drawings are not used.
 - Phones get the same home page. The older one-font-at-a-time browser opens
   from its last link as `/?feed=on`.
 
+- `/add` ("Фонтод Ө, Ү нэмэх") is a print page too: the file goes in at the orange
+  top, the new letters come out on the white sheet beside their sliders. The idea
+  follows ou-font.pages.dev at the owner's request; the code, text and look are our own.
+  On narrow screens the sheet comes before the sliders.
+
 **Night** is one switch for the whole site (`src/lib/night.ts`), kept in the
 browser, off by default. It only replaces tokens, under `:root[data-night]`,
 so a new colour needs a night value too. The letter editor's canvas stays white.
