@@ -21,8 +21,10 @@ export default function LibraryPage({s, onChange: set}: {
   const filtered = fonts.filter((font) => matchesLibraryFont(font, s) && (!s.saved || !!savedIds?.includes(font.id)));
   const picks = comparisonPicks({cmp: s.cmp});
   const available = picks.filter((slug) => fonts.some((f) => f.slug === slug));
-  const open = s.cats === undefined ? CATEGORIES.filter(category => filtered.some(font => font.category === category.id)).map(category => category.id) : parseList(s.cats);
-  const visibleSlugs = new Set(filtered.filter((font) => open.includes(font.category)).map((font) => font.slug));
+  // A link can ask for one group; otherwise every group that has fonts is shown.
+  const only = parseList(s.cats);
+  const groups = CATEGORIES.filter(category => only.length ? only.includes(category.id) : filtered.some(font => font.category === category.id));
+  const visibleSlugs = new Set(filtered.filter((font) => groups.some(group => group.id === font.category)).map((font) => font.slug));
   const specimen = s.vertical === "on" ? {vertical: "on" as const} : {};
   const sample = s.vertical === "on" ? MONGOLIAN_SAMPLE : "Монгол";
   const activeFilters = needed(s);
@@ -83,22 +85,19 @@ export default function LibraryPage({s, onChange: set}: {
           ? "Монгол бичгийн баталгаажсан фонт одоогоор алга." : "Хайлт, шүүлтэд тохирох фонт алга."}</p>
       </div>}
       <div className={s.view === "grid" ? "is-grid" : undefined}>
-        {CATEGORIES.filter((category) => s.vertical !== "on" || filtered.some((font) => font.category === category.id)).map((category) => {
+        {groups.map((category) => {
           const items = filtered.filter((f) => f.category === category.id);
-          const expanded = open.includes(category.id);
-          return <div className="cat" key={category.id}>
-            <button className="cat-h" type="button" aria-expanded={expanded} aria-controls={`category-${category.id}`}
-              onClick={() => set({cats: (expanded ? open.filter((c) => c !== category.id) : [...open, category.id]).join(",")})}>
-              <span>{category.label}</span><span className="count">{items.length}</span>
-            </button>
-            {expanded && <div className="cat-b" id={`category-${category.id}`}>
-              {!loading && !failed && !items.length && <p className="category-note">Энэ ангилалд фонт алга.</p>}
+          return <section className="cat" key={category.id} aria-labelledby={`category-${category.id}`}>
+            <div className="cat-title"><h2 id={`category-${category.id}`}>{category.label}</h2><span className="count">{items.length}</span>
+              {only.length > 0 && <button className="filter-reset" type="button" onClick={() => set({cats: undefined})}>Бүх фонтыг үзэх</button>}</div>
+            <div className="cat-b">
+              {!loading && !failed && !items.length && fonts.length > 0 && <p className="category-note">Энэ ангилалд фонт алга.</p>}
               {items.map((font) => <article className="fnt" key={font.slug}>
                 <div className="library-specimen" data-traditional={String(support(font, "traditional"))}>
                   <FontSpecimen font={font} text={sample} state={specimen} />
                 </div>
                 <div className="library-font-identity">
-                  <h2 className="library-font-name"><Link className="name" to="/font/$slug" params={{slug: font.slug}} search={{...s, font: font.slug}}>{font.name}</Link></h2>
+                  <h3 className="library-font-name"><Link className="name" to="/font/$slug" params={{slug: font.slug}} search={{...s, font: font.slug}}>{font.name}</Link></h3>
                   <div className="library-font-details">
                     {font.designerName && <span>{font.designerName}</span>}
                     <span>{font.weights.length} зузаан</span>
@@ -118,8 +117,8 @@ export default function LibraryPage({s, onChange: set}: {
                   </div>
                 </div>
               </article>)}
-            </div>}
-          </div>;
+            </div>
+          </section>;
         })}
       </div>
       {picks.length > 0 && <section className="shortlist" aria-label="Харьцуулах сонголт">

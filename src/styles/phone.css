@@ -73,8 +73,6 @@
   .library-preview-choice .darmal-script-switch input:checked + .darmal-script-switch__slider::after { color: var(--accent-ink); }
   .library-search .type input, .type input, .share input, .f-input, .sample-editor textarea { background: var(--surface); color: var(--phone-ink); border-color: var(--phone-line); box-shadow: none; }
   .cat { background: var(--phone-panel); border-color: var(--phone-line); box-shadow: none; }
-  .cat-h { padding: var(--s2) var(--s3); background: transparent; }
-  .cat-h .count { color: var(--phone-ink); background: var(--phone-bg); }
   .cat-b { padding: 0; }
   .category-note { padding: var(--s3); margin: 0; }
   .catalogue-page .fnt, .catalogue-page .is-grid .fnt {

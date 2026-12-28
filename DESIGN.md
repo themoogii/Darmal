@@ -76,13 +76,13 @@ layout remain. These are composition targets rather than a pixel quota for
 every state.
 White surfaces must remain visibly distinct from the canvas; making every
 panel transparent loses the secondary layer. Orange belongs to category
-destinations, expanded library headings, the selected font, active navigation,
+destinations, the selected font, active navigation,
 and primary actions. Native specimens retain neutral backgrounds.
 
 Home and font pages use the print shop colours above. Phone
 discovery uses an orange selected-family header, a white native specimen and
 editor, and grey surrounding space. Library previews and the toolbar supply
-the secondary surfaces; expanded category headings carry orange. Tester uses
+the secondary surfaces; category headings are plain ink. Tester uses
 the same orange family band and white preview. The glyph editor uses a
 pale-grey frame and white dotted canvas with orange tool selection. By day,
 dark backgrounds are limited to small hardware controls and ink. The former black phone theme and
@@ -160,9 +160,9 @@ semantics as well as color. Forced-color and reduced-motion support remain.
 
 - **Home:** see "The print shop" above. Category and use-case links below
   the strips open specific filtered results.
-- **Library:** search and script/filter controls precede compact collapsible
-  categories. Counts sit beside category names; plus/minus shows expansion.
-  Empty categories start collapsed. Default list rows align family/credits,
+- **Library:** search and script/filter controls precede the
+  categories. Counts sit beside category names; the names are plain headings and never open or close (owner's rule).
+  Empty categories are left out. A link with `cats` shows one category and a way back to all. Default list rows align family/credits,
   native specimen, and actions. Grid mode uses aligned specimen cards. Previews
   have breathing room above and below. Repeated coverage text is omitted;
   concise capability marks retain full accessible descriptions. Free fonts omit
