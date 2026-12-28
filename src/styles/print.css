@@ -135,6 +135,13 @@ input:focus-visible + .add-drop { outline: 3px solid var(--field-ink); outline-o
 .add-error { width: fit-content; padding: var(--s3) var(--s4); background: var(--strip); color: var(--strip-ink); font-weight: 600; }
 .add-warning { padding-left: var(--s4); border-left: 3px solid currentColor; font-weight: 600; }
 .print-try .print-button { justify-self: start; border: 0; border-radius: 0; cursor: pointer; }
+.add-actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
+.print-try .add-second { background: transparent; color: inherit; box-shadow: inset 0 0 0 3px currentColor; }
+.print-try .add-second:hover { background: var(--strip); color: var(--strip-ink); }
+.add-hand { grid-column: 1 / -1; min-width: 0; display: grid; gap: var(--s4); }
+.add-hand-top { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3) var(--s7); }
+.add-hand .print-words button:disabled { opacity: .45; cursor: default; }
+.add-board { display: flex; flex-direction: column; height: max(520px, 74vh); min-width: 0; overflow: hidden; background: var(--strip); color: var(--strip-ink); }
 .add-sheet { min-width: 0; container-type: inline-size; padding: var(--s5); background: var(--strip); color: var(--strip-ink); }
 .add-letters { display: flex; flex-wrap: wrap; gap: 0 var(--s6); font-size: var(--t-add-letters); line-height: 1.45; }
 .print-try .add-sheet textarea { min-height: 260px; padding: var(--s4) 0 0; border-top: 3px solid currentColor; background: transparent; font-family: inherit; font-size: var(--t-print-line); }
@@ -143,3 +150,6 @@ input:focus-visible + .add-drop { outline: 3px solid var(--field-ink); outline-o
   .add-sheet { order: -1; padding: var(--s4); }
   .print-try .add-sheet textarea { min-height: 150px; }
 }
+/* The drawing tools keep their own small headings. */
+.print-page .vector-editor h2 { font: 600 var(--t-control)/1.3 var(--font-body); }
+.add-hand [aria-label="Зурах үсэг"] button { min-width: var(--control-h); font-size: var(--t-h3); }

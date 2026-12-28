@@ -11,6 +11,11 @@ file is never uploaded. Code: `src/lib/mongol-letters/`, page: `src/pages/AddLet
 - A variable font is saved as one chosen weight (`freeze`), without its hinting.
 - WOFF and WOFF2 come out as TTF or OTF.
 
+Drawing by hand (`LetterEditor.tsx`, `hand.ts`) uses the same `VectorBoard` as `/fix`. It starts
+from the font's own letter; without one, from its О or У, with the automatic letter one click
+away. The first change puts the drawing into the preview and the saved file in place of the font's or the automatic letter.
+Drawings are kept per weight until another font is opened.
+
 Limits: the new letters have no kerning pairs. Only these four letters are drawn; a font without
 the rest of the Cyrillic alphabet gets a warning. TTC collections and CFF2 fonts that
 are not variable are refused.

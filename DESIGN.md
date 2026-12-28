@@ -55,6 +55,9 @@ above, facts below. Its text, colours, fonts and drawings are not used.
   The drop area is the largest thing on the page until a font is open (owner's request), then it shrinks.
   On narrow screens the sheet comes before the sliders.
 
+- "Гараар зурах" on `/add` opens the letter editor on that page with the opened font's own Ө/Ү, or its
+  О/У when it has none (owner's rule). It never goes to `/fix`, which works on library fonts only.
+
 **The menu sits in the same place on every page** (owner's rule): full width, `--print-edge`
 from both sides, set once on `.wrap.top`. Only its colours change with the page. The
 scrollbar's space is always kept, so short pages do not shift it.

@@ -3,6 +3,8 @@ import {join, view} from "./bytes";
 import {addGlyphs, freeze, weightName, type NewGlyph} from "./sfnt";
 import {DEFAULT_TUNING, DrawError, barredO, bounds, crossbar, rounded, straightU, svgPath, type Contour, type Glyph, type Pt, type Tuning} from "./shapes";
 
+export {glyphOfScene, sceneOf} from "./hand";
+export type {Glyph};
 export {DEFAULT_TUNING, weightName, type Tuning};
 export const LETTERS = ["Ө", "ө", "Ү", "ү"] as const;
 export type Letter = typeof LETTERS[number];
@@ -122,27 +124,49 @@ export async function atWeight(loaded: LoadedFont, weight: number): Promise<Load
   return loadFont(freeze(bytes, glyphs, weight, family, (kit.italicAngle ?? 0) !== 0));
 }
 
-export function finishFont({bytes, kit, missing}: LoadedFont, tuning: Tuning = DEFAULT_TUNING): Finished {
-  const get = (...letters: string[]) => glyphOf(kit, ...letters.map(l => l.codePointAt(0)!));
-  const capBar = crossbar(get("Н", "H")?.glyph ?? null, "bar"), smallBar = crossbar(get("н")?.glyph ?? null, "bar") ?? crossbar(get("е", "e")?.glyph ?? null, "e");
-  const fallback = kit.unitsPerEm * .07;
-  const draw: Record<Letter, () => {glyph: Glyph; like: number}> = {
-    "Ө": () => {const o = get("О", "O");if (!o) throw new DrawError("О");return {glyph: barredO(o.glyph, capBar ?? smallBar ?? fallback, tuning), like: o.id};},
-    "ө": () => {const o = get("о", "o");if (!o) throw new DrawError("о");return {glyph: barredO(o.glyph, smallBar ?? capBar ?? fallback, tuning), like: o.id};},
-    // Ү is the Latin Y, letter for letter.
-    "Ү": () => {const y = get("Y", "Υ");if (!y) throw new DrawError("Y");return {glyph: y.glyph, like: y.id};},
-    "ү": () => {const v = get("v", "ν"), p = get("р", "p");if (!v || !p) throw new DrawError("v");
-      // All-capitals fonts keep capitals in the lowercase slots; there ү is Ү too.
-      const y = get("Y", "Υ");
-      if (y && bounds(v.glyph.contours).top > bounds(y.glyph.contours).top * .95) return {glyph: y.glyph, like: y.id};
-      return {glyph: straightU(v.glyph, p.glyph, kit.italicAngle ?? 0, tuning), like: v.id};},
-  };
+const BASES: Record<Letter, string[]> = {"Ө": ["О", "O"], "ө": ["о", "o"], "Ү": ["У", "Y"], "ү": ["у", "y"]};
+type Drawn = {glyph: Glyph; like: number};
+const find = (kit: KitFont, letters: readonly string[]) => glyphOf(kit, ...letters.map(l => l.codePointAt(0)!));
+
+/** One letter drawn automatically from the font's others; throws DrawError when the shapes do not allow it. */
+function draw(kit: KitFont, letter: Letter, tuning: Tuning): Drawn {
+  const need = (...letters: string[]) => {const found = find(kit, letters);if (!found) throw new DrawError(letters[0]);return found;};
+  if (letter === "Ө" || letter === "ө") {
+    const cap = crossbar(find(kit, ["Н", "H"])?.glyph ?? null, "bar");
+    const small = crossbar(find(kit, ["н"])?.glyph ?? null, "bar") ?? crossbar(find(kit, ["е", "e"])?.glyph ?? null, "e");
+    const o = need(...BASES[letter]), bar = (letter === "Ө" ? cap ?? small : small ?? cap) ?? kit.unitsPerEm * .07;
+    return {glyph: barredO(o.glyph, bar, tuning), like: o.id};
+  }
+  // Ү is the Latin Y, letter for letter.
+  if (letter === "Ү") {const y = need("Y", "Υ");return {glyph: y.glyph, like: y.id};}
+  const v = need("v", "ν"), p = need("р", "p"), y = find(kit, ["Y", "Υ"]);
+  // All-capitals fonts keep capitals in the lowercase slots; there ү is Ү too.
+  if (y && bounds(v.glyph.contours).top > bounds(y.glyph.contours).top * .95) return {glyph: y.glyph, like: y.id};
+  return {glyph: straightU(v.glyph, p.glyph, kit.italicAngle ?? 0, tuning), like: v.id};
+}
+
+/** Where drawing by hand can begin: the font's own letter, its О or У, or our automatic one. */
+export type Start = "own" | "base" | "auto";
+export function startsFor({kit, missing}: LoadedFont, letter: Letter): {start: Start; from: string; glyph: Glyph}[] {
+  const list: {start: Start; from: string; glyph: Glyph}[] = [];
+  const own = missing.includes(letter) ? null : find(kit, [letter]), base = find(kit, BASES[letter]);
+  if (own) list.push({start: "own", from: letter, glyph: own.glyph});
+  if (base) list.push({start: "base", from: BASES[letter][0], glyph: base.glyph});
+  if (!own) try {list.push({start: "auto", from: letter, glyph: draw(kit, letter, DEFAULT_TUNING).glyph});}
+  catch (error) {if (!(error instanceof DrawError)) throw error;}
+  return list;
+}
+
+/** Writes the font with its missing letters, and with any letter drawn by hand in place of the font's or ours. */
+export function finishFont({bytes, kit, missing}: LoadedFont, tuning: Tuning = DEFAULT_TUNING, byHand: Partial<Record<Letter, Glyph>> = {}): Finished {
   const glyphs: (NewGlyph & {letter: Letter})[] = [], failed: Letter[] = [];
-  for (const letter of missing) {
-    try {glyphs.push({letter, code: letter.codePointAt(0)!, ...draw[letter]()});}
+  for (const letter of LETTERS) {
+    const hand = byHand[letter], code = letter.codePointAt(0)!;
+    if (hand) glyphs.push({letter, code, glyph: hand, like: find(kit, [letter, ...BASES[letter]])?.id ?? 0});
+    else if (missing.includes(letter)) try {glyphs.push({letter, code, ...draw(kit, letter, tuning)});}
     catch (error) {if (!(error instanceof DrawError)) throw error;failed.push(letter);}
   }
-  if (!glyphs.length) throw new FontError("Энэ фонтын үсгийн хэлбэрээс Ө, Ү-г автоматаар зурж чадсангүй.");
+  if (!glyphs.length) throw new FontError("Энэ фонтын үсгийн хэлбэрээс Ө, Ү-г автоматаар зурж чадсангүй. Гараар зурж болно.");
   const characters = new Map(kit.characterSet.map(code => [code, kit.glyphForCodePoint(code).id]));
   const {font, family, truetype} = addGlyphs(bytes, glyphs, characters);
   return {font, family, extension: truetype ? "ttf" : "otf", failed,

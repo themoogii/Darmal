@@ -118,14 +118,16 @@ export function renamed(name: Uint8Array): {table: Uint8Array; family: string; p
   });
   const pick = (id: number) => (records.find(r => r.id === id && r.platform === 3 && r.language === 0x409) ?? records.find(r => r.id === id))?.text;
   const family = pick(16) ?? pick(1) ?? "Font", old = pick(6) ?? family.replace(/[^\w-]/g, "");
-  const dash = old.indexOf("-"), postscript = (dash < 0 ? `${old}MN` : `${old.slice(0, dash)}MN${old.slice(dash)}`).slice(0, 63);
+  const dash = old.indexOf("-"), done = / MN$/.test(family);
+  const postscript = done ? old : (dash < 0 ? `${old}MN` : `${old.slice(0, dash)}MN${old.slice(dash)}`).slice(0, 63);
   const bodies = new Bytes(), table = new Bytes();
   // Language-tag records (format 1) point into the old storage; plain records are enough.
   const list = records.filter(r => r.language < 0x8000);
   table.u16(0, list.length, 6 + list.length * 12);
   for (const r of list) {
     let text = r.text;
-    if (r.id === 1 || r.id === 16 || r.id === 21) text = /\bMN$/.test(text) ? text : `${text} MN`;
+    if (done) text = r.text; // opened again after an earlier save: the name is already ours
+    else if (r.id === 1 || r.id === 16 || r.id === 21) text = /\bMN$/.test(text) ? text : `${text} MN`;
     else if (r.id === 4 || r.id === 18) text = text.startsWith(family) ? `${family} MN${text.slice(family.length)}` : `${text} MN`;
     else if (r.id === 3) text = `${text};MN`;
     else if (r.id === 6) text = postscript;
@@ -133,7 +135,7 @@ export function renamed(name: Uint8Array): {table: Uint8Array; family: string; p
     table.u16(r.platform, r.encoding, r.language, r.id, bytes.length, bodies.length);
     bodies.add(bytes);
   }
-  return {table: join(table.done(), bodies.done()), family: `${family} MN`, postscript};
+  return {table: join(table.done(), bodies.done()), family: done ? family : `${family} MN`, postscript};
 }
 
 /** Points at variation data by offset; zero means there is none. */

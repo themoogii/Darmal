@@ -1,9 +1,8 @@
-import {useEffect, useRef, useState, type CSSProperties, type DragEvent} from "react";
-import {Link} from "@tanstack/react-router";
+import {useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent} from "react";
+import {LetterEditor, type Drawing, type StartOption} from "../components/LetterEditor";
 import {SiteFoot, SiteNav} from "../components/Site";
-import {explorerSearch} from "../lib/explorer";
 import {FONT_FILE_ACCEPT} from "../lib/submission-files";
-import type {Finished, LoadedFont, Tuning} from "../lib/mongol-letters";
+import type {Finished, Glyph, Letter, LoadedFont, Tuning} from "../lib/mongol-letters";
 
 const TEXT = "Өвөлжөө, үүр, Түмэн-Өлзий, өнгөлөг үсэг";
 const TUNING: Tuning = {bar: 1, barHeight: 0, tail: 1};
@@ -11,6 +10,7 @@ const TUNING: Tuning = {bar: 1, barHeight: 0, tail: 1};
 const engine = () => import("../lib/mongol-letters");
 
 const percent = (value: number) => `${Math.round(value * 100)}%`;
+const LETTERS: readonly Letter[] = ["Ө", "ө", "Ү", "ү"];
 const list = (letters: readonly string[]) => letters.join(" ");
 
 /** Give a font its missing Ө ө Ү ү. The file never leaves the browser. */
@@ -26,6 +26,11 @@ export default function AddLettersPage() {
   const [busy, setBusy] = useState(false);
   const [over, setOver] = useState(false);
   const [text, setText] = useState(TEXT);
+  // Drawings belong to one weight, so moving the weight slider never mixes them.
+  const [drawings, setDrawings] = useState<Record<string, Drawing>>({});
+  const [editing, setEditing] = useState<Letter | null>(null);
+  const [options, setOptions] = useState<StartOption[]>([]);
+  const mine = (letter: Letter) => `${weight}/${letter}`;
 
   /** Runs one step at a time; a newer file or weight wins over an older one. */
   async function work(step: (tools: Awaited<ReturnType<typeof engine>>, current: () => boolean) => Promise<void>) {
@@ -43,40 +48,56 @@ export default function AddLettersPage() {
     if (file.size > tools.MAX_FILE) throw new tools.FontError("Файл 20 МБ-аас том байна.");
     const loaded = await tools.loadFont(new Uint8Array(await file.arrayBuffer()));
     const first = loaded.weights.includes(400) ? 400 : loaded.weights[0];
-    const ready = first && loaded.missing.length ? await tools.atWeight(loaded, first) : loaded;
+    const ready = first ? await tools.atWeight(loaded, first) : loaded;
     if (!current()) return;
-    setSource(loaded);setFont(ready);setDone(null);setWeight(first ?? 400);setTuning(TUNING);
+    setSource(loaded);setFont(ready);setDone(null);setFace("");setWeight(first ?? 400);setTuning(TUNING);setDrawings({});setEditing(null);
   });
 
   const choose = (next: number) => source && void work(async (tools, current) => {
-    setWeight(next);
     const ready = await tools.atWeight(source, next);
-    if (current()) setFont(ready);
+    if (current()) {setWeight(next);setFont(ready);}
   });
 
-  // Draw again whenever the font or a slider changes, and preview the very file that will be saved.
+  // Draw again whenever the font, a slider or a drawing changes, and preview the very file that will be saved.
+  const hands = useMemo(() => LETTERS.flatMap(letter => drawings[`${weight}/${letter}`] ? [{letter, drawing: drawings[`${weight}/${letter}`]}] : []), [drawings, weight]);
   useEffect(() => {
-    if (!font?.missing.length) return;
+    if (!font) return;
     let live = true, added: FontFace | undefined;
     const timer = setTimeout(async () => {
+      const {finishFont, glyphOfScene, FontError} = await engine();
       try {
-        const {finishFont} = await engine(), made = finishFont(font, tuning);
-        const name = `darmal-mn-${Date.now()}`, next = new FontFace(name, made.font as BufferSource);
+        const byHand: Partial<Record<Letter, Glyph>> = {};
+        for (const {letter, drawing} of hands) {
+          const glyph = glyphOfScene(drawing.scene, drawing.from, font.kit.unitsPerEm);
+          if (!glyph) throw new FontError(`${letter} үсгийн зураг хоосон байна. Дүрс нэмэх эсвэл зургаа арилгана уу.`);
+          byHand[letter] = glyph;
+        }
+        const made = font.missing.length || hands.length ? finishFont(font, tuning, byHand) : null;
+        const name = `darmal-mn-${Date.now()}`, next = new FontFace(name, (made?.font ?? font.bytes) as BufferSource);
         await next.load();
         if (!live) return;
         added = next;document.fonts.add(next);
         setFace(name);setDone(made);setError("");
       } catch (problem) {
-        const {FontError} = await engine();
-        if (live) {setDone(null);setError(problem instanceof FontError ? problem.message : "Энэ фонтод үсэг нэмж чадсангүй. Өөр файлаар оролдоно уу.");}
+        if (live) {setDone(null);setError(problem instanceof FontError ? problem.message : "Энэ фонтод үсэг нэмж чадсангүй. Зургаа шалгах эсвэл өөр файлаар оролдоно уу.");}
       }
     }, 40);
     // The old face goes a moment later, once the new one is on the page.
     return () => {live = false;clearTimeout(timer);if (added) {const old = added;setTimeout(() => document.fonts.delete(old), 1000);}};
-  }, [font, tuning]);
+  }, [font, tuning, hands]);
+
+  useEffect(() => {
+    if (!font || !editing) return;
+    let live = true;
+    void engine().then(({startsFor, sceneOf}) => {
+      if (live) setOptions(startsFor(font, editing).map(item => ({...item, scene: sceneOf(item.glyph, font.kit.unitsPerEm, editing)})));
+    });
+    return () => {live = false;};
+  }, [font, editing]);
+
 
   // On a phone the new letters start below the fold.
-  const shown = Boolean(source && done);
+  const shown = Boolean(source && face);
   useEffect(() => {
     const section = result.current;
     if (section && section.getBoundingClientRect().top > window.innerHeight * .6) section.scrollIntoView();
@@ -100,7 +121,8 @@ export default function AddLettersPage() {
     onDrop: (event: DragEvent) => {event.preventDefault();setOver(false);open(event.dataTransfer.files[0]);},
   };
   const tune = (patch: Partial<Tuning>) => setTuning(value => ({...value, ...patch}));
-  const has = (letters: string) => done?.added.some(item => letters.includes(item.letter));
+  // Sliders move the automatic letters only.
+  const has = (letters: string) => font?.missing.some(letter => letters.includes(letter) && !drawings[mine(letter)]);
 
   return <>
     <SiteNav />
@@ -119,15 +141,11 @@ export default function AddLettersPage() {
         {error && <p className="add-error" role="alert">{error}</p>}
       </section>
 
-      {source && !source.missing.length && <section className="print-try add-full">
-        <div className="print-try-tools"><h2>{source.family}</h2><p>Энэ фонтод Ө ө Ү ү бүгд байна. Юу ч нэмэх шаардлагагүй.</p></div>
-      </section>}
-
-      {source && font && done && <section ref={result} className="print-try" aria-labelledby="add-font">
+      {source && font && (face || error) && <section ref={result} className="print-try" aria-labelledby="add-font">
         <div className="print-try-tools">
           <h2 id="add-font">{source.family}</h2>
-          <p>Нэмсэн үсэг: {list(done.added.map(item => item.letter))}</p>
-          {done.failed.length > 0 && <p><b>{list(done.failed)}</b> үсгийг зурж чадсангүй. Энэ фонтын хэлбэр хэт өвөрмөц байна.</p>}
+          {font.missing.length > 0 ? <p>Нэмсэн үсэг: {done ? list(done.added.map(item => item.letter)) : "алга"}</p> : <p>Энэ фонтод Ө ө Ү ү бүгд байна. Хүсвэл гараар засаж болно.</p>}
+          {done && done.failed.length > 0 && <p><b>{list(done.failed)}</b> үсгийг автоматаар зурж чадсангүй. Гараар зурж болно.</p>}
           {!source.cyrillic && <p className="add-warning">Энэ фонтод кирилл цагаан толгой бүрэн алга. Ө, Ү нэмэгдэнэ, харин бусад дутуу кирилл үсэг өөр фонтоор харагдана.</p>}
           {source.weights.length > 1 && <label><span>Фонтын зузаан <output>{weight}</output></span>
             <input type="range" min={0} max={source.weights.length - 1} value={source.weights.indexOf(weight)} aria-valuetext={String(weight)}
@@ -138,14 +156,19 @@ export default function AddLettersPage() {
             <input type="range" min={-1} max={1} step={.05} value={tuning.barHeight} onChange={event => tune({barHeight: Number(event.target.value)})} /></label>}
           {has("ү") && <label><span>ү-ийн сүүлний урт <output>{percent(tuning.tail)}</output></span>
             <input type="range" min={.65} max={1} step={.05} value={tuning.tail} onChange={event => tune({tail: Number(event.target.value)})} /></label>}
-          <button className="print-button" type="button" disabled={busy} onClick={() => void save()}>{done.extension.toUpperCase()} татах</button>
-          <p>Шинэ фонт «{done.family}» нэртэй тул эх фонттойгоо зэрэг суулгаж болно. {source.weights.length > 1 ? "Зөвхөн сонгосон зузаан хадгалагдана. " : ""}Эх фонтын лиценз өөрчлөхийг зөвшөөрдөг эсэхийг шалгаарай.</p>
-          <Link className="print-more-tools" to="/fix" search={prev => ({...explorerSearch(prev), feed: undefined, fixGlyph: "Ө"})}>Үсгийг гараар зурах</Link>
+          <div className="add-actions">
+            {done && <button className="print-button" type="button" disabled={busy} onClick={() => void save()}>{done.extension.toUpperCase()} татах</button>}
+            <button className="print-button add-second" type="button" aria-expanded={Boolean(editing)} onClick={() => {setOptions([]);setEditing(editing ? null : font.missing[0] ?? "Ө");}}>{editing ? "Зурахыг хаах" : "Үсгийг гараар зурах"}</button>
+          </div>
+          {done && <p>Шинэ фонт «{done.family}» нэртэй тул эх фонттойгоо зэрэг суулгаж болно. {source.weights.length > 1 ? "Зөвхөн сонгосон зузаан хадгалагдана. " : ""}Эх фонтын лиценз өөрчлөхийг зөвшөөрдөг эсэхийг шалгаарай.</p>}
         </div>
         <div className="add-sheet" style={{fontFamily: `"${face}", var(--font-body)`} as CSSProperties}>
-          <p className="add-letters" aria-hidden="true">{done.added.map(item => <span key={item.letter}>{item.letter}</span>)}</p>
+          <p className="add-letters" aria-hidden="true">{LETTERS.map(letter => <span key={letter}>{letter}</span>)}</p>
           <textarea aria-label="Туршиж бичих" lang="mn" spellCheck={false} maxLength={400} value={text} onChange={event => setText(event.target.value)} />
         </div>
+        {editing && <LetterEditor key={weight} letter={editing} onLetter={letter => {setOptions([]);setEditing(letter);}} options={options} drawing={drawings[mine(editing)]}
+          onDraw={drawing => setDrawings(all => ({...all, [mine(editing)]: drawing}))}
+          onClear={() => setDrawings(all => Object.fromEntries(Object.entries(all).filter(([key]) => key !== mine(editing))))} />}
       </section>}
     </main>
     <SiteFoot />

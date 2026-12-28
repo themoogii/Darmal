@@ -2,7 +2,7 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {create} from "fontkit";
-import {FontError, finishFont, loadFont} from "../src/lib/mongol-letters";
+import {FontError, finishFont, glyphOfScene, loadFont, sceneOf, startsFor} from "../src/lib/mongol-letters";
 
 // A font of plain boxes drawn for this test, as TrueType and as PostScript outlines.
 const files = JSON.parse(readFileSync(new URL("./fixtures/plain-font.json", import.meta.url), "utf8")) as Record<"ttf" | "otf", string>;
@@ -41,4 +41,32 @@ test("the bar takes the thickness of H and follows its sliders", async () => {
 test("files that are not fonts are refused with a readable message", async () => {
   for (const file of [new Uint8Array(), new Uint8Array(200), bytes("ttf").slice(0, 300)])
     await assert.rejects(loadFont(file), FontError);
+});
+
+test("drawing by hand starts from the font's own letter, or from its О and У", async () => {
+  const bare = await loadFont(bytes("ttf")), added = await loadFont(finishFont(bare).font);
+  assert.deepEqual(startsFor(bare, "Ө").map(item => item.start), ["base", "auto"]);
+  assert.deepEqual(startsFor(added, "Ө").map(item => item.start), ["own", "base"]);
+  // An untouched drawing is the same letter again.
+  const {glyph} = startsFor(added, "Ө")[0], again = glyphOfScene(sceneOf(glyph, 1000, "Ө"), glyph, 1000)!;
+  const area = (font: Uint8Array) => reopen(font).glyphForCodePoint("Ө".codePointAt(0)!).path.bbox;
+  assert.equal(again.advance, glyph.advance);
+  assert.equal(again.contours.length, glyph.contours.length);
+  const done = finishFont(added, undefined, {"Ө": again});
+  assert.deepEqual({...area(done.font)}, {...area(finishFont(bare).font)});
+  assert.equal(done.family, "Fixture MN");
+});
+
+test("a drawn bar laid over О becomes part of one letter and replaces the automatic one", async () => {
+  const font = await loadFont(bytes("otf")), {glyph} = startsFor(font, "Ө")[0], scene = sceneOf(glyph, 1000, "Ө");
+  const at = (x: number, y: number) => ({x: 260 + (x - 350) * .36, y: 260 - (y - 350) * .36});
+  const bar = {letter: "bar", color: "black", commands: [
+    {kind: "M" as const, points: [at(100, 330)]}, {kind: "L" as const, points: [at(600, 330)]}, {kind: "L" as const, points: [at(600, 370)]},
+    {kind: "L" as const, points: [at(100, 370)]}, {kind: "Z" as const, points: []}]};
+  const hand = glyphOfScene({...scene, glyphs: [...scene.glyphs, bar]}, glyph, 1000)!;
+  assert.equal(hand.contours.length, 3);
+  const done = finishFont(font, undefined, {"Ө": hand});
+  assert.deepEqual(done.added.map(item => item.letter), ["Ө", "ө", "Ү", "ү"]);
+  assert.match(done.added[0].path, /330/);
+  assert.equal(glyphOfScene({...scene, glyphs: []}, glyph, 1000), null);
 });

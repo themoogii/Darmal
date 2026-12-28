@@ -185,8 +185,19 @@ function fromPaper(item: paper.PathItem): Contour[] {
     : [c.point1, c.point2].map(p => [p.x, p.y] as Pt))).filter(c => c.length > 1);
 }
 
+const direction = (contours: Contour[]) => Math.sign(contours.map(signedArea).sort((x, y) => Math.abs(y) - Math.abs(x))[0]);
+
+/** The same filled shape with no contour crossing itself or another. */
+export const resolved = (contours: Contour[]): Contour[] =>
+  fromPaper(toPaper(contours).unite(undefined as unknown as paper.PathItem, {insert: false}));
+
+/** One shape out of many, with its outlines running the way `like` does. */
+export function uniteAll(parts: Contour[][], like: Contour[]): Contour[] {
+  const joined = parts.slice(1).reduce((a, b) => fromPaper(toPaper(a).unite(toPaper(b), {insert: false})), parts[0]);
+  return direction(joined) === direction(like) ? joined : joined.map(reverse);
+}
+
 function unite(a: Contour[], b: Contour[]): Contour[] {
-  const direction = (contours: Contour[]) => Math.sign(contours.map(signedArea).sort((x, y) => Math.abs(y) - Math.abs(x))[0]);
   const joined = fromPaper(toPaper(a).unite(toPaper(b), {insert: false}));
   if (!joined.length) throw new DrawError("union");
   return direction(joined) === direction(a) ? joined : joined.map(reverse);
