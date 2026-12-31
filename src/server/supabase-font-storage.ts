@@ -4,7 +4,9 @@ import {FONT_FILE_LIMIT} from "../lib/submission-files";
 const PREFIX = "supabase:";
 const unavailable = () => new Error("Supabase font storage is not configured correctly.");
 const validBucket = (value: string) => /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,99}$/.test(value);
-export const usesSupabaseFonts = () => Boolean(process.env.SUPABASE_URL || process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_STORAGE_BUCKET);
+// Vercel's integration names the newer kind of key SUPABASE_SECRET_KEY.
+const serverKey = () => process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_SECRET_KEY;
+export const usesSupabaseFonts = () => Boolean(process.env.SUPABASE_URL || serverKey() || process.env.SUPABASE_STORAGE_BUCKET);
 
 function projectUrl() {
   try {
@@ -14,7 +16,7 @@ function projectUrl() {
   } catch {throw unavailable();}
 }
 function config() {
-  const key = process.env.SUPABASE_SERVICE_ROLE_KEY, bucket = process.env.SUPABASE_STORAGE_BUCKET || "fonts";
+  const key = serverKey(), bucket = process.env.SUPABASE_STORAGE_BUCKET || "fonts";
   if (!key || !validBucket(bucket)) throw unavailable();
   return {base: `${projectUrl()}/storage/v1`, bucket, headers: {apikey: key, Authorization: `Bearer ${key}`}};
 }

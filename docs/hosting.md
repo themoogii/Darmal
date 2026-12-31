@@ -5,15 +5,18 @@ builds only), then builds with the Nitro plugin, which `vite.config.ts` adds
 only when `VERCEL` is set. `pnpm dev`, `pnpm build` and `pnpm start` work as
 before on any other host.
 
-Environment variables, for **Production** only:
+Settings come from Supabase's own Vercel integration (Supabase → organization →
+Integrations → Vercel → add a project connection). It fills in `POSTGRES_URL`,
+`SUPABASE_URL` and the server key, so no password is copied by hand. The app
+checks Supabase's certificate with the root in `src/server/supabase-ca.ts`.
 
-- `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, `DB_PASS`: Supabase's transaction
-  pooler (Project → Connect). The direct address needs IPv6, which Vercel lacks.
-- `DB_CA`: the project's CA certificate (Database settings → SSL). With it the
-  connection is encrypted and the certificate is checked.
-- `DB_POOL`: connections per instance; `3` suits serverless.
-- `SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`: font files, see `font-storage.md`.
+Add by hand, for **Production** only:
+
 - `API_KEY`: Verify.MN, for the SMS step before a download.
+
+For another Postgres host, set `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER` and
+`DB_PASS` instead, plus `DB_CA` (PEM) for TLS. They win over `POSTGRES_URL`.
+`DB_POOL` sets connections per instance (3 on Vercel, else 10).
 
 Migrating also turns on row security for every table. Supabase otherwise lets
 anyone with the public key read the `public` schema through its web API; the
