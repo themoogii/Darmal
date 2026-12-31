@@ -4,7 +4,7 @@ import {useMutation, useQuery}       from "@tanstack/react-query";
 import {fontUploadStatus, submitFont} from "../server/submissions";
 import {CATEGORIES} from "../lib/catalog";
 import type {SubmissionInput} from "../server/types";
-import {FONT_FILE_ACCEPT, fontFileError} from "../lib/submission-files";
+import {FONT_FILE_ACCEPT, UPLOAD_MB, fontFileError} from "../lib/submission-files";
 
 const EMPTY: SubmissionInput = {
   designerName : "",
@@ -189,7 +189,7 @@ export default function SubmitPage() {
                   <button type="button" className="pill" disabled={send.isPending} onClick={() => {setFile(null); send.reset();}}>Хасах</button>
                 </>}
               </div>
-              <p className="f-hint" id="f-file-hint">TTF, OTF, WOFF, WOFF2 · 20 МБ хүртэл</p>
+              <p className="f-hint" id="f-file-hint">TTF, OTF, WOFF, WOFF2 · {UPLOAD_MB} МБ хүртэл</p>
               {!upload.isPending && !canUpload && <p className="f-hint" role="status">Файл байршуулах түр боломжгүй байна. Холбоосоор илгээнэ үү.</p>}
               {errors.file && <p className="f-error" id="f-file-err" role="alert">{errors.file}</p>}
             </div>

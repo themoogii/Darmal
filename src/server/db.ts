@@ -1,7 +1,7 @@
 import knex, {type Knex} from "knex";
 
-// Postgres from the DB_* env maestro provisions: the staging database in the
-// preview, the production one on the deployed site.
+// Postgres from the DB_* env. DB_CA (the provider's CA certificate, PEM) turns
+// on TLS with the certificate checked; hosted databases need it.
 const REQUIRED = ["DB_HOST", "DB_PORT", "DB_NAME", "DB_USER", "DB_PASS"];
 
 export function dbConfig(): Knex.Config {
@@ -16,8 +16,10 @@ export function dbConfig(): Knex.Config {
       database : process.env.DB_NAME,
       user     : process.env.DB_USER,
       password : process.env.DB_PASS,
+      ssl      : process.env.DB_CA
+        ? {ca: process.env.DB_CA.replace(/\\n/g, "\n")} : undefined,
     },
-    pool       : {min: 0, max: 10},
+    pool       : {min: 0, max: Number(process.env.DB_POOL) || 10},
     migrations : {
       directory      : "db/migrations",
       loadExtensions : [".ts"],
