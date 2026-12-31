@@ -1,7 +1,7 @@
 import {useRef, useState} from "react";
 import {inspectUpload, importFontFamily} from "../server/bulk-fonts";
 import {BULK_BYTE_LIMIT, BULK_FILE_LIMIT, faceConflict, importKey, type DetectedFont} from "../lib/bulk-font";
-import {FONT_FILE_ACCEPT, fontFileError} from "../lib/submission-files";
+import {FONT_FILE_ACCEPT, REQUEST_LIMIT, UPLOAD_MB, fontFileError} from "../lib/submission-files";
 
 type Entry = {file: File; meta?: DetectedFont; error?: string; selected: boolean; result?: {id: number; existing: boolean}};
 const message = (e: unknown) => e instanceof Error ? e.message : "Could not process this font. Please retry.";
@@ -21,7 +21,7 @@ export function BulkFontUpload({onClose, onImported, onEdit}: {onClose: () => vo
     if (!files.length) return;
     setError("");setStatus("");
     if (files.length > BULK_FILE_LIMIT || files.reduce((sum, f) => sum + f.size, 0) > BULK_BYTE_LIMIT) {
-      setError("Choose up to 40 files, totalling at most 100 MB. Each file can be up to 20 MB.");return;
+      setError(`Choose up to 40 files, totalling at most 100 MB. Each file can be up to ${UPLOAD_MB} MB.`);return;
     }
     setBusy(true);
     const next: Entry[] = files.map(file => ({file, selected: false}));
@@ -46,6 +46,8 @@ export function BulkFontUpload({onClose, onImported, onEdit}: {onClose: () => vo
     for (const items of groups.values()) {
       setStatus(`Importing ${items[0]!.meta!.familyName}…`);
       try {
+        if (items.reduce((sum, e) => sum + e.file.size, 0) > REQUEST_LIMIT)
+          throw new Error(`One family can total at most ${UPLOAD_MB} MB here. Import fewer of its styles.`);
         const data = new FormData();items.forEach(e => data.append("files", e.file));
         const result = await importFontFamily({data});
         setEntries(old => old.map(e => items.some(item => item.file === e.file) ? {...e, result, error: undefined} : e));
@@ -60,7 +62,7 @@ export function BulkFontUpload({onClose, onImported, onEdit}: {onClose: () => vo
   const imported = [...new Map(entries.filter(e => e.result).map(e => [e.result!.id, e])).values()];
   return <section className="f-panel f-form bulk-upload" aria-labelledby="bulk-heading" aria-busy={busy}>
     <div className="admin-editor-head"><h2 id="bulk-heading">Bulk font upload</h2><button className="pill" disabled={busy} onClick={onClose}>Close</button></div>
-    <p className="tool-note">TTF, OTF, WOFF, WOFF2 · 40 files · 20 MB per file · 100 MB total. Family names, styles, and weights are detected from the files.</p>
+    <p className="tool-note">TTF, OTF, WOFF, WOFF2 · 40 files · {UPLOAD_MB} MB per {REQUEST_LIMIT < Infinity ? "family" : "file"} · 100 MB total. Family names, styles, and weights are detected from the files.</p>
     <input ref={input} className="sr" tabIndex={-1} type="file" multiple accept={FONT_FILE_ACCEPT} aria-label="Bulk font files" disabled={busy}
       onChange={e => {void choose(Array.from(e.target.files ?? []));e.target.value = "";}} />
     <div className="card-actions"><button className="pill" disabled={busy} onClick={() => input.current?.click()}>Choose font files</button></div>

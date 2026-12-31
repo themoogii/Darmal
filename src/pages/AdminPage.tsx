@@ -12,7 +12,7 @@ import {FontEdit} from "../lib/admin-font";
 import {SUBMISSION_STATES} from "../lib/admin-search";
 import type {AdminFont, AdminSearch, FontEditInput} from "../lib/admin-font";
 import type {Submission, SubmissionStatus} from "../server/types";
-import {FONT_FILE_ACCEPT, fontFileError} from "../lib/submission-files";
+import {FONT_FILE_ACCEPT, UPLOAD_MB, fontFileError} from "../lib/submission-files";
 
 const date = (value: string) => new Intl.DateTimeFormat("mn-MN", {dateStyle: "medium"}).format(new Date(value));
 const errorText = (error: unknown) => error instanceof Error ? error.message : "Хадгалж чадсангүй. Дахин оролдоно уу.";
@@ -181,7 +181,7 @@ function FontEditor({font, onClose, onSaved}: {font?: AdminFont; onClose: () => 
       <input ref={input} className="sr" tabIndex={-1} aria-label="Сорьцын фонтын файл" type="file" accept={FONT_FILE_ACCEPT} onChange={(e) => {
         const next = e.target.files?.[0];if (next) {const problem = fontFileError(next);setError(problem ?? "");if (!problem) setFile(next);} e.target.value = "";
       }} />
-      <span className="f-upload-name">{file?.name ?? (font?.previewUrl ? "Сорьцын файл холбогдсон" : "TTF, OTF, WOFF, WOFF2 · 20 МБ хүртэл")}</span>
+      <span className="f-upload-name">{file?.name ?? (font?.previewUrl ? "Сорьцын файл холбогдсон" : `TTF, OTF, WOFF, WOFF2 · ${UPLOAD_MB} МБ хүртэл`)}</span>
       <button className="pill" type="button" onClick={() => input.current?.click()}>{file || font?.previewUrl ? "Файл солих" : "Файл сонгох"}</button>
       {file && <button className="pill" type="button" onClick={() => setFile(null)}>Сонгосон файл хасах</button>}
     </div>

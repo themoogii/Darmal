@@ -1,6 +1,7 @@
 import react          from "@vitejs/plugin-react";
 import {defineConfig} from "vite";
 import {tanstackStart} from "@tanstack/react-start/plugin/vite";
+import {nitro}        from "nitro/vite";
 
 // Node-only packages: never scanned or prebundled for the browser. knex's
 // optional dialects otherwise make the dev server hunt for mysql and sqlite.
@@ -9,7 +10,7 @@ const SERVER_ONLY = ["knex", "pg"];
 export default defineConfig({
   optimizeDeps : {exclude: SERVER_ONLY},
   ssr          : {external: SERVER_ONLY},
-  plugins      : [tanstackStart({start: {entry: "start"}}), react()],
+  plugins      : [tanstackStart({start: {entry: "start"}}), react(), ...(process.env.VERCEL ? [nitro({traceDeps: SERVER_ONLY})] : [])],
   server       : {
     host         : "0.0.0.0",
     allowedHosts : true,
