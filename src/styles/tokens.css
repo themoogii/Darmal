@@ -320,6 +320,7 @@
   --print-word: clamp(88px, 8.6vw, 168px);
   --print-sheet: clamp(180px, 17vw, 320px);
   --t-print-line: clamp(38px, 5vw, 92px);
+  --t-add-letters: clamp(80px, 15vw, 260px);
   --t-print-title: clamp(72px, 9.5vw, 300px);
   --t-print-h2: clamp(44px, 5vw, 80px);
   --t-print-font: clamp(80px, 10vw, 180px);

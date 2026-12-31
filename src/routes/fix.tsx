@@ -1,5 +1,5 @@
 import {useId} from "react";
-import {createFileRoute} from "@tanstack/react-router";
+import {Link, createFileRoute} from "@tanstack/react-router";
 import {SiteNav} from "../components/Site";
 import {FontFixWorkspace} from "../components/FontFixWorkspace";
 import {PlayFontPicker} from "../components/PlayFontPicker";
@@ -24,7 +24,7 @@ function FontFix() {
   return <div className="relax-shell font-fix-shell">
     <SiteNav />
     <main className="relax-page font-fix-page">
-      <div className="font-fix-intro"><h1 className="h2">Үсэг засах</h1><p className="tool-note">Ө/Ү үсгийг эх дүрсээс зурж, SVG болгон хадгална. Фонтын файл өөрчлөгдөхгүй.</p></div>
+      <div className="font-fix-intro"><h1 className="h2">Үсэг засах</h1><p className="tool-note">Ө/Ү үсгийг эх дүрсээс зурж, SVG болгон хадгална. Фонтын файл өөрчлөгдөхгүй. <Link to="/add" search={previous => ({...explorerSearch(previous), feed: undefined})}>Өөрийн фонтод үсэг нэмэх</Link></p></div>
       <div className="font-fix-presets setting-options" role="group" aria-label="Нөхөх үсэг">
         {Object.entries(FIX_BASES).map(([target, base]) => <button className="setting-choice" key={target} type="button" aria-pressed={state.fixGlyph === target}
           onClick={() => set({fixGlyph: target as ExplorerSearch["fixGlyph"], ug: undefined})}>{target} ← {base}</button>)}

@@ -68,6 +68,10 @@ export function SiteNav(props: Props) {
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="m5 19 3-9 6-6 6 6-6 6-9 3Zm3-9 6 6M5 19l6-6" /><circle cx="11" cy="13" r="1" /></svg>
           <span className="nav-label-wide">Үсэг засах</span><span className="nav-label-short" aria-hidden="true">Засах</span>
         </Link>
+        <Link activeOptions={pageActiveOptions} className="pill page desktop-add" to="/add" search={shared}>
+          <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true"><path d="M12 4v16M4 12h16" /></svg>
+          Ө, Ү нэмэх
+        </Link>
         <StressNav state={shared} />
         {user?.role === "admin" && <Link activeOptions={pageActiveOptions} className="pill page desktop-admin" to="/admin" search={{}}>
           <svg className="site-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" aria-hidden="true"><path d="M3 3h18v18H3zM3 9h18M9 9v12" /></svg>
@@ -86,6 +90,7 @@ export function SiteFoot(props: Props) {
     <HalftoneWordmarkFooter key={night ? "night" : "day"} showContact={false} grain={0} actions={<SoundToggle />} location={<address className="hwf-address">
       Сүхбаатар дүүрэг, 1-р хороо,<br />Сөүлийн гудамж 12, 3 давхар
     </address>} secondary={<nav className="hwf-secondary" aria-label="Нэмэлт цэс">
+      <Link activeOptions={pageActiveOptions} to="/add" search={shared}>Ө, Ү нэмэх</Link>
       <Link activeOptions={pageActiveOptions} to="/license" search={shared}>Лиценз</Link>
       <Link activeOptions={pageActiveOptions} to="/submit" search={shared}>Фонт илгээх</Link>
     </nav>}>

@@ -114,13 +114,6 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 .view-toggle-hint { position: absolute; top: calc(100% + var(--s2)); right: 0; z-index: 2; padding: var(--s1) var(--s3); border-radius: var(--pill); background: var(--ink); color: var(--accent-ink); font: 500 var(--t-small)/1.4 var(--font-body); white-space: nowrap; pointer-events: none; opacity: 0; visibility: hidden; }
 .view-toggle button:is(:hover, :focus-visible) .view-toggle-hint, .library-filter-toggle:is(:hover, :focus-visible) .view-toggle-hint { opacity: 1; visibility: visible; }
 .cat { background: var(--surface); border-radius: var(--radius); margin-bottom: var(--s2); }
-.cat-h {
-  display: flex; width: 100%; align-items: center; justify-content: space-between; gap: var(--s4);
-  padding: 18px var(--card-pad); border: 0; background: transparent; border-radius: var(--radius); cursor: pointer; text-align: left;
-  font: 400 var(--t-row)/1.1 var(--font-display); text-transform: uppercase;
-}
-.cat-h .count { display: inline-flex; align-items: center; justify-content: center; min-width: 78px; height: 50px; border: var(--line-w) solid var(--ink); border-radius: var(--pill); font-size: var(--t-h3); font-variant-numeric: tabular-nums; }
-.cat-h[aria-expanded="true"] .count { background: var(--ink); color: var(--surface); }
 .cat-b { padding: 0 var(--card-pad) 10px; }
 .fnt { display: grid; grid-template-columns: 1fr auto; gap: var(--s2) var(--s5); align-items: center; padding-block: var(--s4); border-top: var(--line-w) solid var(--ink); }
 .fnt .spec { font-size: var(--t-spec); line-height: 1.1; white-space: nowrap; overflow: hidden; grid-column: 1 / -1; padding-bottom: .05em; }
@@ -203,9 +196,7 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 .abc p + p { margin-top: var(--s5); }
 
 @media (max-width: 760px) {
-  .cat-h { padding: 14px var(--card-pad); }
   .cat-b { padding: 0 var(--card-pad) 6px; }
-  .cat-h .count { min-width: 58px; height: var(--control-h); font-size: var(--t-input); }
   .fnt { grid-template-columns: 1fr; }
   .is-grid .cat-b { grid-template-columns: 1fr 1fr; gap: 0 var(--s4); }
   .is-grid .fnt .pill { padding: 0 12px; font-size: var(--t-small); white-space: normal; line-height: 1.15; }
@@ -364,7 +355,6 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 .category-note { padding-block: var(--s2); font-size: var(--t-body); color: var(--ink-muted); }
 .coverage-note { padding-bottom: var(--s5); font-size: var(--t-body); color: var(--ink-muted); }
 .abc .abc-note { font-family: var(--font-body); font-size: var(--t-body); margin-bottom: var(--s5); }
-.cat-h > span:first-child { min-width: 0; overflow-wrap: anywhere; }
 
 /* Mongolian specimen workbench */
 .preview-head { padding-top: var(--s5); }

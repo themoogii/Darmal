@@ -49,6 +49,19 @@ above, facts below. Its text, colours, fonts and drawings are not used.
 - Phones get the same home page. The older one-font-at-a-time browser opens
   from its last link as `/?feed=on`.
 
+- `/add` ("Фонтод Ө, Ү нэмэх") is a print page too: the file goes in at the orange
+  top, the new letters come out on the white sheet beside their sliders. The idea
+  follows ou-font.pages.dev at the owner's request; the code, text and look are our own.
+  The drop area is the largest thing on the page until a font is open (owner's request), then it shrinks.
+  On narrow screens the sheet comes before the sliders.
+
+- "Гараар зурах" on `/add` opens the letter editor on that page with the opened font's own Ө/Ү, or its
+  О/У when it has none (owner's rule). It never goes to `/fix`, which works on library fonts only.
+
+**The menu sits in the same place on every page** (owner's rule): full width, `--print-edge`
+from both sides, set once on `.wrap.top`. Only its colours change with the page. The
+scrollbar's space is always kept, so short pages do not shift it.
+
 **Night** is one switch for the whole site (`src/lib/night.ts`), kept in the
 browser, off by default. It only replaces tokens, under `:root[data-night]`,
 so a new colour needs a night value too. The letter editor's canvas stays white.
@@ -63,13 +76,13 @@ layout remain. These are composition targets rather than a pixel quota for
 every state.
 White surfaces must remain visibly distinct from the canvas; making every
 panel transparent loses the secondary layer. Orange belongs to category
-destinations, expanded library headings, the selected font, active navigation,
+destinations, the selected font, active navigation,
 and primary actions. Native specimens retain neutral backgrounds.
 
 Home and font pages use the print shop colours above. Phone
 discovery uses an orange selected-family header, a white native specimen and
 editor, and grey surrounding space. Library previews and the toolbar supply
-the secondary surfaces; expanded category headings carry orange. Tester uses
+the secondary surfaces; category headings are plain ink. Tester uses
 the same orange family band and white preview. The glyph editor uses a
 pale-grey frame and white dotted canvas with orange tool selection. By day,
 dark backgrounds are limited to small hardware controls and ink. The former black phone theme and
@@ -147,9 +160,9 @@ semantics as well as color. Forced-color and reduced-motion support remain.
 
 - **Home:** see "The print shop" above. Category and use-case links below
   the strips open specific filtered results.
-- **Library:** search and script/filter controls precede compact collapsible
-  categories. Counts sit beside category names; plus/minus shows expansion.
-  Empty categories start collapsed. Default list rows align family/credits,
+- **Library:** search and script/filter controls precede the
+  categories. Counts sit beside category names; the names are plain headings and never open or close (owner's rule).
+  Empty categories are left out. A link with `cats` shows one category and a way back to all. Default list rows align family/credits,
   native specimen, and actions. Grid mode uses aligned specimen cards. Previews
   have breathing room above and below. Repeated coverage text is omitted;
   concise capability marks retain full accessible descriptions. Free fonts omit

@@ -77,6 +77,7 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
             <b className="print-bichig" lang="mn-Mong" aria-hidden="true">ᠮᠣᠩᠭᠣᠯ</b>
           </Link>
         </div>
+        <Link className="print-button" to="/add" search={browse}>Өөрийн фонтод Ө, Ү нэмэх</Link>
         {phone && fonts.length > 0 && <Link className="print-button" to="/" search={{...state, feed: "on"}}>Нэг нэгээр нь шударч үзэх</Link>}
       </section>
     </main>
