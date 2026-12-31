@@ -28,35 +28,30 @@ edge. Hover changes color only; reduced motion removes travel/transitions,
 and forced colors use visible borders. Disabled primary actions have no relief.
 Shared `--relief-*` tokens define these faces, edges, shadows, and travel.
 
-## Editorial motion
+## The print shop: home and font pages
 
-The [Fullstack-Empire GSAP Awwwards reference](https://github.com/Fullstack-Empire/GSAP-Awwwards-Website)
-adds a typographic reveal, an orange masked headline band, large horizontal
-specimen panels, and gentle scroll-linked specimen movement to discovery.
-Its product-gallery rhythm is adapted to actual catalogue fonts. The Rams
-influence remains in aligned grids, quiet rules, honest labels, neutral
-materials, orange emphasis and the existing hardware controls. Cards stay
-level and readable. Reference product imagery, fonts and videos are not used.
+"Дармал" means printed, so these two pages are a print shop. An orange press
+fills the top, blue ground lies below, and each font's word feeds down out of
+the press on white paper. **Cyrillic always reads horizontally** (owner's rule);
+only traditional Mongolian script runs vertically. The layout follows the owner's reference,
+fonts.thumblesstype.workers.dev: a flat horizon, sheets hanging from it, names
+above, facts below. Its text, colours, fonts and drawings are not used.
 
-The desktop homepage has an asymmetric headline/introduction, a native
-horizontal gallery with labeled Previous/Next controls, and unchanged
-category and use-case destinations. ScrollTrigger animates short reveals
-and small specimen offsets within this page only. The baseline HTML is
-visible, including when the motion module cannot load. Native scrolling,
-keyboard focus, history and document flow remain browser-owned. GSAP is
-loaded lazily; its context and media query listeners are reverted on unmount.
-Reduced motion and forced colors receive the static complete layout.
-The phone discovery feed keeps all of its controls and adds a brief native
-specimen arrival when changing family; reduced motion disables it.
+- Styles live in `print.css`, values in the print block of `tokens.css`.
+  Colours are flat, corners are square, and there is no relief here.
+- Headings use Fira Sans Extra Condensed 900 (`--font-poster`). Do not swap in
+  a face with Bulgarian default forms: Mongolian readers misread its д, г, л.
+- Home prints the first nine catalogue fonts, three to a row, and links to the rest. The word field writes `ug` and
+  prints that word on every strip. Long words shrink to fit the strip.
+- A font page prints one sheet with a line per weight, or four words when there are fewer
+  than four weights. "Туршаад үз" is a short try-out; `/try` has all the tools.
+- The strips feed out once, in order. Reduced motion shows them at once.
+- Phones get the same home page. The older one-font-at-a-time browser opens
+  from its last link as `/?feed=on`.
 
-The gallery tokens are `--home-gallery-card-width` (66%),
-`--home-gallery-card-min` (420px), `--home-gallery-height` (336px), and
-`--t-home-gallery` (64–104px). `--home-title-measure` (14ch) controls wrapping;
-the approved 48–80px home headline size is retained. `--home-section-rule-size`
-(4px) matches the orange identification rule. Motion uses `--motion-rise`
-(24px), `--motion-reveal-seconds` (.8), `--motion-stagger-seconds` (.08), and
-`--motion-ease`. Font editing, comparison, download verification, submission,
-admin, glyph tools, wheel selection, footer and loader keep their behavior.
+**Night** is one switch for the whole site (`src/lib/night.ts`), kept in the
+browser, off by default. It only replaces tokens, under `:root[data-night]`,
+so a new colour needs a night value too. The letter editor's canvas stays white.
 
 ## Color and materials
 
@@ -71,14 +66,13 @@ panel transparent loses the secondary layer. Orange belongs to category
 destinations, expanded library headings, the selected font, active navigation,
 and primary actions. Native specimens retain neutral backgrounds.
 
-Desktop home has white font panels, a neutral secondary category, and orange
-for the primary Ө/Ү category and filtered-search actions. Phone
+Home and font pages use the print shop colours above. Phone
 discovery uses an orange selected-family header, a white native specimen and
 editor, and grey surrounding space. Library previews and the toolbar supply
 the secondary surfaces; expanded category headings carry orange. Tester uses
 the same orange family band and white preview. The glyph editor uses a
-pale-grey frame and white dotted canvas with orange tool selection. Dark
-backgrounds are limited to small hardware controls and ink. The former black phone theme and
+pale-grey frame and white dotted canvas with orange tool selection. By day,
+dark backgrounds are limited to small hardware controls and ink. The former black phone theme and
 peach/olive gradient are removed.
 
 | Role | Token | Value |
@@ -118,8 +112,8 @@ hints remain accessible. Text choices are standard compact buttons; there are no
 
 Inter 400 is body text; 500 is headings and controls. Body and inputs are 16px,
 controls 14px, metadata 13px, leads 18px, small headings 22px, and page headings
-32px (28px on phones). The home title scales from 48–80px, with a 20–24px supporting line
-(`--t-home-hero` and `--t-home-intro`). Technical metadata
+32px (28px on phones). Home and font pages use the larger
+`--t-print-*` sizes. Technical metadata
 uses JetBrains Mono. Supporting text must remain readable rather than becoming
 a decorative label. Native font specimens keep their own family, real weight,
 features, language, joining, and fitted sizes. `--word-fit-max` caps fitted hero
@@ -151,9 +145,8 @@ semantics as well as color. Forced-color and reduced-motion support remain.
 
 ## Page structure
 
-- **Home:** an asymmetric type-led introduction followed by a native horizontal
-  gallery of real catalogue examples. Family links open their reference pages. Category links and the
-  later use-case rows open specific filtered results. No decorative hero panel.
+- **Home:** see "The print shop" above. Category and use-case links below
+  the strips open specific filtered results.
 - **Library:** search and script/filter controls precede compact collapsible
   categories. Counts sit beside category names; plus/minus shows expansion.
   Empty categories start collapsed. Default list rows align family/credits,

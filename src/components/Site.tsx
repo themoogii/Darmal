@@ -6,6 +6,7 @@ import {comparisonPicks} from "../lib/workflow";
 import {useAuth} from "../lib/auth";
 import {SoundToggle} from "./SoundControls";
 import {StressNav} from "./StressNav";
+import {useNight} from "../lib/night";
 
 // The menu at the top and the close at the foot — the same on every page.
 
@@ -24,7 +25,7 @@ function useLinks({word, cmp}: Props) {
   const route = useParams({strict: false}) as {slug?: string};
   const ug = word === undefined ? state.ug : wordParam(word);
   const picks = cmp ?? comparisonPicks({cmp: state.cmp});
-  const shared = {...state, font: route.slug ?? state.font, ug, cmp: picks.length ? picks.join(",") : undefined};
+  const shared = {...state, feed: undefined, font: route.slug ?? state.font, ug, cmp: picks.length ? picks.join(",") : undefined};
   const onFix = useRouterState({select: router => router.location.pathname === "/fix"});
   const fix = {...shared, activity: undefined, vector: undefined,
     ...(!onFix ? {ug: undefined, fixGlyph: "Ө" as const} : {})};
@@ -79,8 +80,10 @@ export function SiteNav(props: Props) {
 
 export function SiteFoot(props: Props) {
   const {shared} = useLinks(props);
+  // The halftone canvas reads its colours once, so a new night needs a new canvas.
+  const night = useNight();
   return (
-    <HalftoneWordmarkFooter showContact={false} grain={0} actions={<SoundToggle />} location={<address className="hwf-address">
+    <HalftoneWordmarkFooter key={night ? "night" : "day"} showContact={false} grain={0} actions={<SoundToggle />} location={<address className="hwf-address">
       Сүхбаатар дүүрэг, 1-р хороо,<br />Сөүлийн гудамж 12, 3 давхар
     </address>} secondary={<nav className="hwf-secondary" aria-label="Нэмэлт цэс">
       <Link activeOptions={pageActiveOptions} to="/license" search={shared}>Лиценз</Link>

@@ -6,7 +6,7 @@ import {FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
 import {specimenStyle} from "../lib/specimen";
 import {explorerSearch, type ExplorerSearch} from "../lib/explorer";
 import {comparisonPicks, togglePick} from "../lib/workflow";
-import {ProximityTitle} from "../components/ProximityTitle";
+import {PrintTry} from "../components/PrintTry";
 import {SiteFoot, SiteNav}     from "../components/Site";
 import {FontDownload} from "../components/FontDownload";
 import {
@@ -80,59 +80,67 @@ function FontPage() {
     );
   }
 
+  // A family with few weights shows more words instead of an empty sheet.
+  const strips = font.weights.length > 3
+    ? font.weights.map(weight => ({weight, word: "Монгол үсэг"}))
+    : ["Монгол үсэг", "Хөх тэнгэр", "Үүлэн чөлөө", "Цагаан сар"].map((word, i) => ({weight: font.weights[i % font.weights.length], word}));
+
   return (
     <>
       <SiteNav />
-      <main>
-        <div className="wrap hero reference-page">
-          <ProximityTitle as="h1" className="h2">{font.name}</ProximityTitle>
-          <FontSpecimen font={font} text={word} state={{}} hero />
-          <CapabilityBadges font={font} />
-          {font.designerName && <p className="coverage-note">{font.designerName}</p>}
-          {font.description && <p className="reference-description">{font.description}</p>}
-          <div className="fact">
-            <span>
-              {catLabel(font.category)} ·{" "}
-              <a href="#zuzaan">{font.weights.length} зузаан</a>
-            </span>
-            <span className="now">
-              {font.license}{" · "}
-              <span className="price">{money(font.price)}</span>
-            </span>
-          </div>
-          {font.category === "cyrillic" && <p className="coverage-note">{FALLBACK_NOTE}</p>}
-          {(font.licenseNotes || font.licenseUrl) && <section className="reference-license" aria-label="Ашиглах эрх">
-            <h2>{font.license}</h2>
-            {font.licenseNotes && <p>{font.licenseNotes}</p>}
-            {font.licenseUrl && font.licenseUrl !== font.sourceUrl && <a className="pill" href={font.licenseUrl} target="_blank" rel="noopener noreferrer">Лицензийн нөхцөл ↗</a>}
-          </section>}
-          <div className="acts">
-            <Link className="pill" to="/fix" search={{...s, font: slug, ug: undefined, fixGlyph: "Ө"}}>Үсэг засах ↗</Link>
+      <main className="print-page">
+        <div className="print-font-top">
+          <div className="print-font-intro">
+            <h1 className="print-title" data-long={font.name.length > 9 || undefined}>{font.name}</h1>
+            {font.description && <p>{font.description}</p>}
+            <p>{catLabel(font.category)}. {font.license}. <span className="price">{money(font.price)}</span>.{font.designerName ? ` ${font.designerName}.` : ""}</p>
+            {font.category === "cyrillic" && <p>{FALLBACK_NOTE}</p>}
             <FontDownload key={font.id} fontId={font.id} name={font.name} open={s.download === "on"}
               onOpenChange={open => void navigate({search: prev => ({...prev, download: open ? "on" : undefined}), resetScroll: false})} />
-            <CompareToggle name={font.name} selected={picks.includes(slug)} onToggle={() => void navigate({
-              search: (prev) => ({...prev, cmp: togglePick(picks, slug)}), resetScroll: false,
-            })} />
+            <div className="acts">
+              <Link className="pill" to="/fix" search={{...s, font: slug, ug: undefined, fixGlyph: "Ө"}}>Үсэг засах</Link>
+              <CompareToggle name={font.name} selected={picks.includes(slug)} onToggle={() => void navigate({
+                search: (prev) => ({...prev, cmp: togglePick(picks, slug)}), resetScroll: false,
+              })} />
+            </div>
           </div>
+          <ol className="print-weights" aria-label="Зузаанууд">
+            {strips.map(({weight, word}, i) => <li key={i}>
+              <span className="print-weight">{weight}</span>
+              <span className="print-line" lang="mn" aria-hidden="true" style={{fontFamily: family(font), fontWeight: weight, fontStyle: fontStyle(font, weight)}}>{word}</span>
+            </li>)}
+          </ol>
         </div>
 
-        <section className="wrap weights" id="zuzaan">
-          <h2>Зузаанууд</h2>
+        <PrintTry key={font.id} font={font} text={s.ug} onText={ug => void navigate({search: prev => ({...prev, ug}), replace: true, resetScroll: false})} />
+
+        <section className="wrap print-coverage">
+          <h2>Юу дэмждэг вэ</h2>
+          <CapabilityBadges font={font} />
           <p className="tool-note">{font.capabilities ? `Дэмжлэгийн шалгалт ${font.capabilities.weight} зузаанд хийгдсэн. Бусад зузааныг харагдах байдлаар нь харьцуулна.` : "Энэ фонтын дэмжлэгийг хараахан шалгаагүй."}</p>
-          {(font.faces?.length ? font.faces.flatMap(f => f.weights.map(w => ({weight: w, style: f.style}))) : font.weights.map(w => ({weight: w, style: "normal" as const}))).map(({weight: w, style}) => (
+          {(font.licenseNotes || font.licenseUrl) && <div className="reference-license" role="group" aria-label="Ашиглах эрх">
+            <h3>{font.license}</h3>
+            {font.licenseNotes && <p>{font.licenseNotes}</p>}
+            {font.licenseUrl && font.licenseUrl !== font.sourceUrl && <a className="pill" href={font.licenseUrl} target="_blank" rel="noopener noreferrer">Лицензийн нөхцөл ↗</a>}
+          </div>}
+        </section>
+
+        {font.faces?.some(f => f.style === "italic") && <section className="wrap weights">
+          <h2>Зузаан ба налуу</h2>
+          {font.faces.flatMap(f => f.weights.map(w => ({weight: w, style: f.style}))).map(({weight: w, style}) => (
             <div className="wrow" key={`${w}-${style}`}>
               <span className="w">{w}{style === "italic" ? " Italic" : ""}</span>
               <FontSpecimen font={font} text={word} state={{}} weight={w} faceStyle={style} />
             </div>
           ))}
-        </section>
+        </section>}
 
         <section className="abc">
           <div
             className = "wrap"
             style     = {{...specimenStyle({}), fontFamily: family(font), fontWeight: font.displayWeight, fontStyle: fontStyle(font, font.displayWeight)}}
           >
-            <h2 style={{fontFamily: "var(--font-display)"}}>Цагаан толгой</h2>
+            <h2 style={{fontFamily: "var(--font-poster)", fontStyle: "normal"}}>Цагаан толгой</h2>
             {font.category === "cyrillic" && <p className="abc-note">{FALLBACK_NOTE}</p>}
             <p>{UPPER}</p>
             <p>{LOWER}</p>
