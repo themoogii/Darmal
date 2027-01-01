@@ -1,4 +1,4 @@
-import {useEffect, useRef, useState, type FormEvent, type ReactNode} from "react";
+import {useEffect, useRef, useState, type DragEvent, type FormEvent, type ReactNode} from "react";
 import {BulkFontUpload} from "../components/BulkFontUpload";
 import {styleCount, stylesOf} from "../lib/family";
 import {ManyFontsEditor} from "../components/ManyFontsEditor";
@@ -14,7 +14,9 @@ import {FontEdit} from "../lib/admin-font";
 import {SUBMISSION_STATES} from "../lib/admin-search";
 import type {AdminFont, AdminSearch, FontEditInput} from "../lib/admin-font";
 import type {Submission, SubmissionStatus} from "../server/types";
-import {FONT_FILE_ACCEPT, UPLOAD_MB, fontFileError} from "../lib/submission-files";
+import {fontSlug} from "../lib/font-draft";
+import {addFontStyles, draftFont} from "../server/bulk-fonts";
+import {FONT_FILE_ACCEPT, UPLOAD_LIMIT, UPLOAD_MB, fontFileError} from "../lib/submission-files";
 
 const date = (value: string) => new Intl.DateTimeFormat("mn-MN", {dateStyle: "medium"}).format(new Date(value));
 const errorText = (error: unknown) => error instanceof Error ? error.message : "Хадгалж чадсангүй. Дахин оролдоно уу.";
@@ -152,10 +154,16 @@ function SubmissionReview({s, linked, busy, onDraft, onClose, onSaved, onEdit}: 
 function FontEditor({font, onClose, onSaved}: {font?: AdminFont; onClose: () => void; onSaved: (id: number) => Promise<void>}) {
   const [v, setV] = useState<FontEditInput>(font ? {...font, sourceUrl: font.previewUrl === font.sourceUrl ? "" : font.sourceUrl} : {
     name: "", slug: "", category: "mongolian", weights: [400], displayWeight: 400,
-    license: "", price: 0, sourceUrl: "", designerName: "", description: "", licenseUrl: "", licenseNotes: "", sort: 0, published: false, revision: 0,
+    license: "", price: 0, sourceUrl: "", designerName: "", description: "", licenseUrl: "", licenseNotes: "", sort: 1000, published: false, revision: 0,
   });
   const [weights, setWeights] = useState(v.weights.join(", "));
-  const [file, setFile] = useState<File | null>(null);
+  const [files, setFiles] = useState<File[]>([]);
+  // A new font starts from its file; the form appears once it is filled in.
+  const [started, setStarted] = useState(Boolean(font));
+  const [more, setMore] = useState(Boolean(font));
+  const [over, setOver] = useState(false);
+  const [typedSlug, setTypedSlug] = useState(false);
+  const [face, setFace] = useState("");
   const [error, setError] = useState("");
   const input = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -164,60 +172,100 @@ function FontEditor({font, onClose, onSaved}: {font?: AdminFont; onClose: () => 
     return () => {for (const face of faces) document.fonts.delete(face);};
   }, [font?.id, font?.previewUrl, font?.displayWeight]);
   const cache = useQueryClient();
-  const dirty = !font || Boolean(file) || weights !== font.weights.join(", ") ||
+  const dirty = !font || files.length > 0 || weights !== font.weights.join(", ") ||
     JSON.stringify(v) !== JSON.stringify({...font, sourceUrl: font.previewUrl === font.sourceUrl ? "" : font.sourceUrl});
   const patch = <K extends keyof FontEditInput>(key: K, value: FontEditInput[K]) => setV((old) => ({...old, [key]: value}));
   const save = useMutation({mutationFn: (data: FormData) => saveAdminFont({data}), onSuccess: ({id}) => onSaved(id)});
   const audit = useMutation({mutationFn: () => auditFont({data: {id: font!.id}}), onSuccess: async () => {await cache.invalidateQueries({queryKey: ["admin-fonts"]});await cache.invalidateQueries({queryKey: ["fonts"]});}});
-  const submit = (e: FormEvent) => {
-    e.preventDefault();setError("");
-    const parsed = FontEdit.safeParse({...v, weights: weights.split(/[,\s]+/).filter(Boolean).map(Number)});
-    if (!parsed.success) {setError(parsed.error.issues[0]?.message ?? "Маягтыг шалгана уу.");return;}
-    const data = new FormData();data.set("values", JSON.stringify(parsed.data));if (file) data.set("file", file);save.mutate(data);
+  const read = useMutation({mutationFn: (data: FormData) => draftFont({data}), onSuccess: ({values}) => {
+    setV(values);setWeights(values.weights.join(", "));setTypedSlug(false);setStarted(true);
+  }});
+  const join = useMutation({mutationFn: (data: FormData) => addFontStyles({data}), onSuccess: ({id}) => onSaved(id)});
+  const busy = save.isPending || audit.isPending || read.isPending || join.isPending;
+  const packed = (chosen: File[]) => {const data = new FormData();for (const f of chosen) data.append("files", f);return data;};
+  const pick = (chosen: File[]) => {
+    if (!chosen.length || busy) return;
+    const problem = chosen.map(fontFileError).find(Boolean) ?? (chosen.reduce((n, f) => n + f.size, 0) > UPLOAD_LIMIT ? `Файлууд нийлээд ${UPLOAD_MB} МБ-аас бага байна.` : "");
+    setError(problem);save.reset();join.reset();read.reset();
+    if (problem) return;
+    setFiles(chosen);
+    if (!font) read.mutate(packed(chosen));
   };
+  // The new font's own letters, before anything is uploaded for good.
+  useEffect(() => {
+    if (!files[0]) {setFace("");return;}
+    let live = true, shown: FontFace | undefined;
+    void files[0].arrayBuffer().then(bytes => new FontFace(`darmal-new-${Date.now()}`, bytes).load()).then(loaded => {
+      if (live) {shown = loaded;document.fonts.add(loaded);setFace(loaded.family);}
+    }).catch(() => {});
+    return () => {live = false;if (shown) document.fonts.delete(shown);};
+  }, [files]);
+  const store = (published: boolean) => {
+    setError("");
+    const parsed = FontEdit.safeParse({...v, published, weights: weights.split(/[,\s]+/).filter(Boolean).map(Number)});
+    if (!parsed.success) {setError(parsed.error.issues[0]?.message ?? "Маягтыг шалгана уу.");setMore(true);return;}
+    const data = packed(files);data.set("values", JSON.stringify(parsed.data));save.mutate(data);
+  };
+  const submit = (e: FormEvent) => {e.preventDefault();if (started && !busy) store(font ? v.published : true);};
+  const drop = {
+    onDragOver: (e: DragEvent) => {e.preventDefault();setOver(true);},
+    onDragLeave: () => setOver(false),
+    onDrop: (e: DragEvent) => {e.preventDefault();setOver(false);pick([...e.dataTransfer.files]);},
+  };
+  const existing = font ? null : read.data?.existing;
   return <form className="f-form" noValidate onSubmit={submit}>
     <div className="admin-editor-head"><h2>{font ? "Фонт засах" : "Шинэ фонт"}</h2><button className="pill" type="button" onClick={onClose}>Хаах</button></div>
     {font?.published && <Link className="pill" to="/font/$slug" params={{slug: font.slug}}>Нийтийн хуудас нээх ↗</Link>}
     {font?.previewUrl && <p className="admin-font-preview" style={{fontFamily: family(font), fontWeight: font.displayWeight, fontStyle: fontStyle(font, font.displayWeight)}}>Өгөөж · Монгол</p>}
+    <div className="f-upload font-drop" data-over={over || undefined} data-first={!started || undefined} {...drop}>
+      <input ref={input} className="sr" tabIndex={-1} aria-label="Фонтын файл" type="file" multiple accept={FONT_FILE_ACCEPT} onChange={(e) => {pick([...e.target.files ?? []]);e.target.value = "";}} />
+      <span className="f-upload-name">{read.isPending ? "Фонтыг уншиж байна…" : files.length ? files.map((f) => f.name).join(", ") : font?.previewUrl ? "Сорьцын файл холбогдсон"
+        : `Фонтоо энд тавь. Нэг гэр бүлийн хэд хэдэн файл болно. TTF, OTF, WOFF, WOFF2 · ${UPLOAD_MB} МБ хүртэл`}</span>
+      <button className={started ? "pill" : "pill solid"} type="button" disabled={busy} onClick={() => input.current?.click()}>{files.length || font?.previewUrl ? "Файл солих" : "Файл сонгох"}</button>
+      {font && files.length > 0 && <button className="pill" type="button" onClick={() => setFiles([])}>Сонгосон файл хасах</button>}
+    </div>
+    {!started && <button className="filter-reset" type="button" disabled={busy} onClick={() => {setStarted(true);setMore(true);}}>Файлгүйгээр гараар бөглөх</button>}
+    {!font && face && <p className="admin-font-preview" style={{fontFamily: `"${face}", var(--font-body)`}}>Өгөөж · Монгол</p>}
+    {existing && <div className="state" role="status"><p>{existing.name} Дармалд аль хэдийн байна. Шинэ загвар бол түүн дээр нэмээрэй. Доорх товч тусдаа шинэ фонт үүсгэнэ.</p>
+      <div className="f-actions"><button className="pill solid" type="button" disabled={busy} onClick={() => {const data = packed(files);data.set("id", String(existing.id));join.mutate(data);}}>{join.isPending ? "Нэмж байна…" : `${existing.name} дээр нэмэх`}</button></div></div>}
+    {started && <>
+    {!font && read.data && <p className="f-hint">Мэдээллийг фонтын файлаас бөглөлөө ({read.data.styles.join(", ")}). Хүссэнээ засаад нийтэлнэ үү.</p>}
     <div className="f-grid">
-      <Field label="Фонтын нэр"><input className="f-input" value={v.name} maxLength={120} required onChange={(e) => patch("name", e.target.value)} /></Field>
-      <Field label="Хуудасны хаяг"><input className="f-input" value={v.slug} maxLength={80} placeholder="font-name" required pattern="[a-z0-9]+(-[a-z0-9]+)*" onChange={(e) => patch("slug", e.target.value)} /></Field>
+      <Field label="Фонтын нэр"><input className="f-input" value={v.name} maxLength={120} required onChange={(e) => setV((old) => ({...old, name: e.target.value, ...(!font && !typedSlug && {slug: e.target.value.trim() ? fontSlug(e.target.value) : ""})}))} /></Field>
       <Field label="Дизайнер"><input className="f-input" value={v.designerName} maxLength={200} onChange={(e) => patch("designerName", e.target.value)} /></Field>
+      <Field label="Лицензийн нэр"><input className="f-input" value={v.license} maxLength={120} onChange={(e) => patch("license", e.target.value)} /></Field>
+      <Field label="Үнэ · ₮"><input className="f-input" type="number" min={0} max={2000000000} step={1} value={v.price} onChange={(e) => patch("price", Number(e.target.value))} /></Field>
+    </div>
+    <details className="font-more" open={more} onToggle={(e) => setMore(e.currentTarget.open)}><summary>Дэлгэрэнгүй</summary><div className="f-form">
+    <div className="f-grid">
+      <Field label="Хуудасны хаяг"><input className="f-input" value={v.slug} maxLength={80} placeholder="font-name" required pattern="[a-z0-9]+(-[a-z0-9]+)*" onChange={(e) => {setTypedSlug(true);patch("slug", e.target.value);}} /></Field>
       <Field label="Эрэмбэ"><input className="f-input" type="number" min={0} max={1000000} value={v.sort} onChange={(e) => patch("sort", Number(e.target.value))} /></Field>
     </div>
     <fieldset className="admin-fieldset"><legend className="f-label">Кирилл ангилал</legend><div className="f-choices">{CATEGORIES.map((c) => <button className="pill" type="button" key={c.id} aria-pressed={v.category === c.id} onClick={() => patch("category", c.id)}>{c.label}</button>)}</div></fieldset>
     {!!font?.faces?.length && <p className="f-hint">{styleCount(font)}: {stylesOf(font).map(s => s.name).join(", ")}. Replacing the file replaces the family’s uploaded faces.</p>}
-    <div className="f-upload">
-      <input ref={input} className="sr" tabIndex={-1} aria-label="Сорьцын фонтын файл" type="file" accept={FONT_FILE_ACCEPT} onChange={(e) => {
-        const next = e.target.files?.[0];if (next) {const problem = fontFileError(next);setError(problem ?? "");if (!problem) setFile(next);} e.target.value = "";
-      }} />
-      <span className="f-upload-name">{file?.name ?? (font?.previewUrl ? "Сорьцын файл холбогдсон" : `TTF, OTF, WOFF, WOFF2 · ${UPLOAD_MB} МБ хүртэл`)}</span>
-      <button className="pill" type="button" onClick={() => input.current?.click()}>{file || font?.previewUrl ? "Файл солих" : "Файл сонгох"}</button>
-      {file && <button className="pill" type="button" onClick={() => setFile(null)}>Сонгосон файл хасах</button>}
-    </div>
-    <p className="f-hint">Оруулсан файлаас зузаан, Ө/Ү болон үсгийн дэмжлэгийг шалгана.</p>
-    {!font?.previewUrl && !file && <div className="f-grid">
+    {!font?.previewUrl && !files.length && <div className="f-grid">
       <Field label="Зузаанууд"><input className="f-input" value={weights} placeholder="400, 700" required onChange={(e) => setWeights(e.target.value)} /></Field>
       <Field label="Сорьцын зузаан"><input className="f-input" type="number" min={1} max={1000} value={v.displayWeight} onChange={(e) => patch("displayWeight", Number(e.target.value))} /></Field>
     </div>}
     <Field label="Эх сурвалж / татах холбоос"><input className="f-input" type="url" maxLength={500} value={v.sourceUrl} placeholder="https://" onChange={(e) => patch("sourceUrl", e.target.value)} /></Field>
     <Field label="Танилцуулга"><textarea className="f-input f-textarea" value={v.description} maxLength={4000} onChange={(e) => patch("description", e.target.value)} /></Field>
-    <div className="f-grid">
-      <Field label="Лицензийн нэр"><input className="f-input" value={v.license} maxLength={120} onChange={(e) => patch("license", e.target.value)} /></Field>
-      <Field label="Үнэ · ₮"><input className="f-input" type="number" min={0} max={2000000000} step={1} value={v.price} onChange={(e) => patch("price", Number(e.target.value))} /></Field>
-    </div>
     <Field label="Лицензийн холбоос"><input className="f-input" type="url" value={v.licenseUrl} maxLength={1000} onChange={(e) => patch("licenseUrl", e.target.value)} /></Field>
     <Field label="Ашиглах эрх, нөхцөл"><textarea className="f-input f-textarea" value={v.licenseNotes} maxLength={4000} onChange={(e) => patch("licenseNotes", e.target.value)} /></Field>
+    </div></details>
+    </>}
+    {font && <>
     <fieldset className="admin-fieldset"><legend className="f-label">Нийтлэх төлөв</legend><div className="f-choices">
       <button className="pill" type="button" aria-pressed={!v.published} onClick={() => patch("published", false)}>Ноорог</button>
       <button className="pill" type="button" aria-pressed={v.published} onClick={() => patch("published", true)}>Нийтлэх</button>
     </div></fieldset>
     <p className="f-hint">{v.published ? `Хадгалсны дараа фонт нийтэд харагдана.${v.license.trim() ? "" : " Лицензийн нэргүй тул \"Лиценз тодорхойгүй\" гэж гарна."}` : "Ноорог нь нийтэд харагдахгүй."}</p>
+    </>}
     {font?.capabilities && <p className="f-hint">Үсгийн дэмжлэг шалгасан · {date(font.capabilities.checkedAt)}</p>}
-    {(error || save.isError || audit.isError) && <p className="f-status" role="alert">{error || errorText(save.error ?? audit.error)}</p>}
+    {(error || save.isError || audit.isError || read.isError || join.isError) && <p className="f-status" role="alert">{error || errorText(save.error ?? audit.error ?? read.error ?? join.error)}</p>}
     {audit.isSuccess && <p role="status">Дэмжлэгийн шалгалт шинэчлэгдлээ.</p>}
-    <div className="f-actions"><button className="pill solid" type="submit" disabled={save.isPending || audit.isPending}>{save.isPending ? "Хадгалж байна…" : "Хадгалах"}</button>
-      {font && !font.previewUrl && font.sourceUrl.startsWith("https://fonts.google.com/specimen/") && <button className="pill" type="button" disabled={save.isPending || audit.isPending || dirty} onClick={() => audit.mutate()}>Дэмжлэг дахин шалгах</button>}
-    </div>
+    {started && <div className="f-actions"><button className={existing ? "pill" : "pill solid"} type="submit" disabled={busy}>{save.isPending ? "Хадгалж байна…" : font ? "Хадгалах" : "Нийтлэх"}</button>
+      {!font && <button className="pill" type="button" disabled={busy} onClick={() => store(false)}>Ноорогт хадгалах</button>}
+      {font && !font.previewUrl && font.sourceUrl.startsWith("https://fonts.google.com/specimen/") && <button className="pill" type="button" disabled={busy || dirty} onClick={() => audit.mutate()}>Дэмжлэг дахин шалгах</button>}
+    </div>}
   </form>;
 }

@@ -453,3 +453,10 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 .library-styles a { padding-block: var(--s1); color: var(--ink); }
 .related-fonts { padding-block: var(--s5); }
 .related-fonts h2 { font-size: var(--t-h3); margin-bottom: var(--s4); }
+
+/* Adding a font starts from its file; the rest is filled in. */
+.font-drop[data-first] { flex-direction: column; justify-content: center; gap: var(--s4); min-height: var(--s10); padding: var(--s6) var(--s4); text-align: center; }
+.font-drop[data-first] .f-upload-name { flex: none; font-size: var(--t-body); }
+.font-drop[data-over] { border-style: solid; border-color: var(--accent); background: var(--surface); }
+.font-more > summary { width: fit-content; padding-block: var(--s2); font-weight: 600; cursor: pointer; }
+.font-more > .f-form { padding-top: var(--s3); }

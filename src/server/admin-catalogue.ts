@@ -58,22 +58,23 @@ export const saveAdminFont = createServerFn({method: "POST"})
     const values = parsed.data;
     if (values.sourceUrl.length > 500) throw new Error("Эх сурвалжийн холбоос хэт урт байна.");
     const {db} = await import("./db");
-    const {validatedFontBytes, storeFontFile, removeStoredFont} = await import("./font-upload");
-    const file = data.get("file");
-    let uploaded: string | undefined;
+    const files = data.getAll("files").filter((f) => f instanceof File && f.name);
+    let stored: Awaited<ReturnType<typeof import("./bulk-font-data").storeFamily>> | undefined;
+    let family = "", familyWeights: number[] | undefined;
     try {
       let metadata: Awaited<ReturnType<typeof fileMetadata>> | undefined;
-      if (file instanceof File && file.name) {
-        const bytes = await validatedFontBytes(file);
-        const {fileMetadata} = await import("./admin-catalogue-data");
-        metadata = await fileMetadata(bytes);
-        uploaded = await storeFontFile(file, bytes);
+      if (files.length) {
+        const {prepareFamily, storeFamily} = await import("./bulk-font-data");
+        const ready = await prepareFamily(files);
+        ({family, weights: familyWeights} = ready);
+        metadata = ready.primary.metadata;
+        stored = await storeFamily(ready);
       }
       return await db().transaction(async (trx) => {
         const old = values.id ? await trx<CatalogueRow>("fonts").where({id: values.id}).forUpdate().first() : undefined;
         if (values.id && !old) throw new Error("Фонт олдсонгүй.");
         if (old && old.revision !== values.revision) throw new Error("Энэ фонтыг өөр цонхонд өөрчилсөн байна. Дахин нээгээд хадгална уу.");
-        const previewPath = uploaded ?? old?.preview_path ?? null;
+        const previewPath = stored?.previewPath ?? old?.preview_path ?? null;
         const google = values.sourceUrl === `https://fonts.google.com/specimen/${values.name.replace(/ /g, "+")}`;
         if (values.published && !previewPath && !google)
           throw new Error("Нийтлэхийн өмнө сорьцын файл эсвэл Google Fonts эх сурвалж оруулна уу.");
@@ -90,22 +91,24 @@ export const saveAdminFont = createServerFn({method: "POST"})
         const record = {
           name: values.name, slug: values.slug, category: "custom",
           font_group: metadata?.category ?? values.category,
-          weights: JSON.stringify(!uploaded && old?.uploaded_faces?.length ? (typeof old.weights === "string" ? JSON.parse(old.weights) : old.weights) : metadata?.weights ?? [...new Set(values.weights)].sort((a, b) => a - b)),
+          weights: JSON.stringify(familyWeights ?? (!stored && old?.uploaded_faces?.length ? (typeof old.weights === "string" ? JSON.parse(old.weights) : old.weights) : metadata?.weights ?? [...new Set(values.weights)].sort((a, b) => a - b))),
           display_weight: metadata?.displayWeight ?? values.displayWeight,
           license: values.license, price: values.price, source_url: values.sourceUrl,
           designer_name: values.designerName, description: values.description,
           license_url: values.licenseUrl, license_notes: values.licenseNotes,
           published: values.published, sort: values.sort, preview_path: previewPath,
-          uploaded_faces: JSON.stringify(uploaded ? [] : old?.uploaded_faces ?? []),
+          uploaded_faces: JSON.stringify(stored?.faces ?? old?.uploaded_faces ?? []),
           capabilities: capabilities ? JSON.stringify(capabilities) : null,
           updated_at: trx.fn.now(), revision: (old?.revision ?? 0) + 1,
+          // A later folder import then recognises this family.
+          ...(!old && family && !await trx("fonts").where({import_key: family}).first("id") && {import_key: family}),
         };
         const [saved] = old ? await trx("fonts").where({id: old.id}).update(record).returning("id") : await trx("fonts").insert(record).returning("id");
         if (old?.submission_id) await trx("submissions").where({id: old.submission_id}).update({status: values.published ? "accepted" : "checking"});
         return {id: Number(saved.id)};
       });
     } catch (error) {
-      if (uploaded) await removeStoredFont(uploaded).catch(() => {});
+      await stored?.remove();
       if (error && typeof error === "object" && "code" in error && error.code === "23505")
         throw new Error("Энэ хаягтай фонт байна. Өөр хаяг сонгоно уу.");
       throw error;
