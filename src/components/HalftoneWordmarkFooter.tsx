@@ -15,13 +15,9 @@ export interface HalftoneWordmarkFooterProps {
   actions?: React.ReactNode;
   secondary?: React.ReactNode;
   backToTop?: boolean;
-  dotGap?: number;
   radius?: number;
-  crop?: number;
   grain?: number;
   interactive?: boolean;
-  fontFamily?: string;
-  fontWeight?: number;
   className?: string;
 }
 
@@ -32,9 +28,6 @@ export function hwfHex(hex: string) {
   return [parseInt(h.slice(0, 2), 16), parseInt(h.slice(2, 4), 16), parseInt(h.slice(4, 6), 16)];
 }
 
-export function hwfRadius(coverage: number, gap: number) {
-  return Math.sqrt(Math.max(0, Math.min(1, coverage))) * gap * .56;
-}
 
 export function hwfStep(
   x: number, y: number, vx: number, vy: number,
@@ -58,15 +51,24 @@ export function hwfWarmth(x: number, y: number, hx: number, hy: number, span: nu
   return span > 0 ? Math.min(1, Math.hypot(x - hx, y - hy) / span) : 0;
 }
 
-export function hwfFitSize(measured: number, width: number) {
-  return measured > 0 ? width / measured * 100 : 0;
-}
+/** "дармал" from the logo, one character per printed cell; "o" is the orange full stop. */
+const NAME = [
+  "..###...###..####..#...#..###....###...",
+  "..#.#......#.#...#.##.##.....#...#.#...",
+  "..#.#...####.#...#.#.#.#..####...#.#...",
+  ".#..#..#...#.#...#.#...#.#...#...#.#.oo",
+  "######..####.####..#...#..####.##..#.oo",
+  "#....#.......#.........................",
+  ".............#.........................",
+];
+/** Every cell is printed as 3 × 3 square dots. */
+const DOTS = 3;
 
-/** Coverage-based halftone lettering with pointer springs and click ripples. */
+/** The logo's name in square dots, with pointer springs and click ripples. */
 export default function HalftoneWordmarkFooter({
   wordmark = "Дармал", label = "Дармал · Darmal", meta = "Улаанбаатар",
-  columns = [], children, actions, secondary, location, showContact = true, backToTop = true, dotGap = 6, radius = 80,
-  crop = .2, grain = .5, interactive = true, fontFamily, fontWeight = 800, className = "",
+  columns = [], children, actions, secondary, location, showContact = true, backToTop = true, radius = 80,
+  grain = .5, interactive = true, className = "",
 }: HalftoneWordmarkFooterProps) {
   const rootRef = React.useRef<HTMLElement>(null);
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
@@ -84,16 +86,15 @@ export default function HalftoneWordmarkFooter({
       ink: style.getPropertyValue("--hwf-ink").trim(),
       warm: style.getPropertyValue("--hwf-warm").trim(),
     };
-    const face = fontFamily || style.getPropertyValue("--font-display").trim();
     const ink = hwfHex(colors.ink);
     const warm = hwfHex(colors.warm);
     const media = window.matchMedia("(prefers-reduced-motion: reduce)");
     let reduced = media.matches;
-    let w = 0, h = 0, dpr = 1, px = -1e5, py = -1e5, raf = 0;
-    let visible = false, awake = true, alive = true;
+    let w = 0, h = 0, gap = 6, dpr = 1, px = -1e5, py = -1e5, raf = 0;
+    let visible = false, awake = true;
     let ring = {x: 0, y: 0, t: -1};
     let soundX = -1e5, soundY = -1e5;
-    // x, y, vx, vy, home x, home y, radius per dot.
+    // x, y, vx, vy, home x, home y, size per dot; a negative size is the orange full stop.
     let dots = new Float32Array(0);
     let grainTile: HTMLCanvasElement | null = null;
 
@@ -104,39 +105,19 @@ export default function HalftoneWordmarkFooter({
       dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
-      const mask = document.createElement("canvas");
-      mask.width = w;
-      mask.height = h;
-      const m = mask.getContext("2d", {willReadFrequently: true});
-      if (!m) return;
-      m.font = `${fontWeight} 100px ${face}`;
-      const word = wordmark || " ";
-      const fit = hwfFitSize(m.measureText(word).width, w * 1.02);
-      m.font = `${fontWeight} ${fit}px ${face}`;
-      const box = m.measureText(word);
-      const cap = box.actualBoundingBoxAscent || fit * .72;
-      m.fillStyle = colors.ink;
-      m.textBaseline = "alphabetic";
-      m.fillText(word, (w - box.width) / 2, h + cap * Math.max(0, Math.min(.6, crop)));
-      const img = m.getImageData(0, 0, w, h).data;
-      const gap = Math.max(3, dotGap);
+      // The same side margins as the page, and one cell of air below.
+      const edge = parseFloat(style.getPropertyValue("padding-left")) || 0;
+      const cell = (w - edge * 2) / NAME[0].length;
+      const top = h - cell * (NAME.length + 1);
+      gap = cell / DOTS;
       const tmp: number[] = [];
-      for (let gy = 0; gy < Math.ceil(h / gap); gy++) {
-        for (let gx = 0; gx < Math.ceil(w / gap); gx++) {
-          let sum = 0;
-          for (let sy = 0; sy < 3; sy++) {
-            for (let sx = 0; sx < 3; sx++) {
-              const x = Math.min(w - 1, Math.floor(gx * gap + (sx + .5) * gap / 3));
-              const y = Math.min(h - 1, Math.floor(gy * gap + (sy + .5) * gap / 3));
-              sum += img[(y * w + x) * 4 + 3];
-            }
-          }
-          const cov = sum / (9 * 255);
-          if (cov < .06) continue;
-          const hx = gx * gap + gap / 2, hy = gy * gap + gap / 2;
-          tmp.push(hx, hy, 0, 0, hx, hy, hwfRadius(cov, gap));
+      NAME.forEach((row, cy) => [...row].forEach((mark, cx) => {
+        if (mark === ".") return;
+        for (let i = 0; i < DOTS * DOTS; i++) {
+          const x = edge + cx * cell + (i % DOTS + .5) * gap, y = top + cy * cell + (Math.floor(i / DOTS) + .5) * gap;
+          tmp.push(x, y, 0, 0, x, y, gap * (mark === "o" ? -.8 : .8));
         }
-      }
+      }));
       dots = new Float32Array(tmp);
       if (!grainTile && grain > 0) {
         grainTile = document.createElement("canvas");
@@ -181,13 +162,11 @@ export default function HalftoneWordmarkFooter({
           else { x = hx; y = hy; vx = vy = 0; }
           dots[j] = x; dots[j + 1] = y; dots[j + 2] = vx; dots[j + 3] = vy;
         }
-        const k = hwfWarmth(x, y, hx, hy, 28);
-        ctx.fillStyle = k > .02 && ink && warm
+        const k = hwfWarmth(x, y, hx, hy, 28), size = Math.abs(dots[j + 6]);
+        ctx.fillStyle = dots[j + 6] < 0 ? colors.warm : k > .02 && ink && warm
           ? `rgb(${ink.map((v, i) => Math.round(v + (warm[i] - v) * k)).join(",")})`
           : colors.ink;
-        ctx.beginPath();
-        ctx.arc(x, y, dots[j + 6], 0, Math.PI * 2);
-        ctx.fill();
+        ctx.fillRect(x - size / 2, y - size / 2, size, size);
       }
       if (grainTile && grain > 0) {
         ctx.globalAlpha = Math.min(1, grain) * .09;
@@ -216,7 +195,7 @@ export default function HalftoneWordmarkFooter({
     const onMove = (e: PointerEvent) => {
       if (!interactive || reduced || !visible || document.hidden || e.pointerType === "touch") return;
       [px, py] = local(e);
-      if (e.isTrusted && !(e.target as Element).closest("a,button") && Math.hypot(px - soundX, py - soundY) > dotGap * 4) {
+      if (e.isTrusted && !(e.target as Element).closest("a,button") && Math.hypot(px - soundX, py - soundY) > gap * 4) {
         let nearDot = false;
         for (let i = 0; i < dots.length; i += 7) {
           if (Math.hypot(dots[i + 4] - px, dots[i + 5] - py) < radius) {nearDot = true; break;}
@@ -258,12 +237,8 @@ export default function HalftoneWordmarkFooter({
       else {cancelAnimationFrame(raf); raf = 0;}
     });
     io.observe(root);
-    const onFonts = () => {if (alive) {layout(); wake();}};
-    void document.fonts.ready.then(onFonts);
-    document.fonts.addEventListener("loadingdone", onFonts);
 
     return () => {
-      alive = false;
       cancelAnimationFrame(raf);
       ro.disconnect(); io.disconnect();
       root.removeEventListener("pointermove", onMove);
@@ -271,9 +246,8 @@ export default function HalftoneWordmarkFooter({
       root.removeEventListener("pointerdown", onDown);
       media.removeEventListener("change", onMotion);
       document.removeEventListener("visibilitychange", wake);
-      document.fonts.removeEventListener("loadingdone", onFonts);
     };
-  }, [wordmark, dotGap, radius, crop, grain, interactive, fontFamily, fontWeight]);
+  }, [radius, grain, interactive]);
 
   return (
     <footer ref={rootRef} className={`hwf-root ${className}`} data-contact={showContact} id="holboo" aria-label="Дармалын хөл хэсэг">

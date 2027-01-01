@@ -1,36 +1,39 @@
-/* The print shop: an orange press above, blue ground below, and each font's
-   word printed across a sheet of white paper that feeds down out of the press. Home and font pages. */
+/* Printed pages: a quiet ground, calm type, and each font's word on a white sheet.
+   Home, font and add pages. Only the specimens are loud. */
 .print-page { color: var(--field-ink); }
-.print-page h2, .print-title { font-family: var(--font-poster); font-weight: 900; letter-spacing: 0; text-wrap: balance; }
+.print-page h2, .print-title { font-family: var(--font-display); font-weight: 400; letter-spacing: -.035em; text-wrap: balance; }
 .print-page h2 { font-size: var(--t-print-h2); line-height: 1; }
-.print-title { font-size: var(--t-print-title); line-height: .84; text-transform: uppercase; }
-.print-button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-h); padding: var(--s2) var(--s4); background: var(--print-solid); color: var(--print-solid-ink); font-size: var(--t-control); font-weight: 600; text-decoration: none; }
-.print-button:hover { background: var(--strip); color: var(--strip-ink); }
+.print-title { font-size: var(--t-print-title); line-height: 1; }
+.print-button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-h); padding: var(--s2) var(--s4); background: var(--print-solid); color: var(--print-solid-ink); font-size: var(--t-control); font-weight: 500; text-decoration: none; }
+.print-button:hover { background: var(--accent); color: var(--accent-ink); }
 .print-page :focus-visible { outline: 3px solid var(--field-ink); outline-offset: 3px; }
 
-/* The header belongs to the press on these pages. */
-body:has(.print-page) .top { background: var(--field-press); color: var(--field-ink); border: 0; }
-body:has(.print-page) .top { --brand-dot: var(--strip); }
+/* No rule under the header here: it stands on the same ground as the page. */
+body:has(.print-page) .top { border-color: transparent; }
 
+/* The letter of the logo in its fine dots. It takes the ink of the page. */
+.print-letter { width: calc(var(--print-letter) * 1.112); height: var(--print-letter); background: currentColor; mask: url("/letter-dots.svg") center / contain no-repeat; }
+.print-top:has(.print-letter) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s7); align-items: end; }
+.print-letter { grid-column: 2; grid-row: 1 / span 2; }
+.print-top:has(.print-letter) > :is(.print-title, .print-intro) { grid-column: 1; }
 .print-top { padding: var(--s5) var(--print-edge) var(--s4); background: var(--field-press); }
 .print-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; align-items: end; gap: var(--s5) var(--s8); margin-top: var(--s5); }
-.print-intro > p { max-width: 22ch; font-size: var(--t-h3); font-weight: 600; line-height: 1.3; }
-.print-own { display: block; font-size: var(--t-control); font-weight: 600; }
-.print-own input { display: block; width: 100%; min-height: var(--control-h-xl); padding: 0; border: 0; border-bottom: 3px solid currentColor; border-radius: 0; background: transparent; color: inherit; font: 600 var(--t-print-own)/1.2 var(--font-body); }
+.print-intro > p { max-width: 22ch; font-size: var(--t-lead); font-weight: 400; line-height: 1.5; color: var(--ink-muted); }
+.print-own { display: block; font-size: var(--t-control); font-weight: 500; }
+.print-own input { display: block; width: 100%; min-height: var(--control-h-xl); padding: 0; border: 0; border-bottom: var(--line-w) solid currentColor; border-radius: 0; background: transparent; color: inherit; font: 400 var(--t-print-own)/1.2 var(--font-body); }
 .print-own input::placeholder { color: inherit; opacity: .45; }
-.print-page .print-own input:focus-visible { outline: 0; border-bottom-width: 6px; }
-.night-switch { display: inline-flex; align-items: center; gap: var(--s3); min-height: var(--control-h-xl); padding: 0; border: 0; background: none; color: inherit; font-size: var(--t-control); font-weight: 600; cursor: pointer; }
+.print-page .print-own input:focus-visible { outline: 0; border-bottom-width: 3px; }
+.night-switch { display: inline-flex; align-items: center; gap: var(--s3); min-height: var(--control-h-xl); padding: 0; border: 0; background: none; color: inherit; font-size: var(--t-control); font-weight: 500; cursor: pointer; }
 .night-switch:hover span { text-decoration: underline; }
-.night-switch i { width: var(--control-h-xl); height: var(--control-h-xl); background: linear-gradient(90deg, var(--field-ink) 50%, var(--strip) 50%); transition: transform .4s var(--ease); }
+.night-switch i { width: var(--s5); height: var(--s5); border: var(--line-w) solid var(--field-ink); background: linear-gradient(90deg, var(--field-ink) 50%, var(--strip) 50%); transition: transform .4s var(--ease); }
 :root[data-night] .night-switch i { transform: rotate(180deg); }
 
-/* Each row of the grid has its own horizon: names on the press, paper below. */
+/* Names stand above, sheets hang below them from one line. */
 .print-ground { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--s5); padding: 0 var(--print-edge); position: relative; isolation: isolate; overflow: clip; background: var(--field-ground); }
 .print-ground article { position: relative; display: grid; grid-row: span 3; grid-template-rows: subgrid; padding-bottom: var(--s7); }
-.print-ground article::before { content: ""; position: absolute; z-index: -1; inset: 0 -100vw auto; height: var(--print-band); background: var(--field-press); }
-.print-ground h2 { display: flex; align-items: end; height: var(--print-band); padding-bottom: var(--s3); font: 700 var(--t-h3)/1.1 var(--font-body); }
+.print-ground h2 { display: flex; align-items: end; height: var(--print-band); padding-bottom: var(--s3); font: 500 var(--t-lead)/1.2 var(--font-body); letter-spacing: 0; }
 .print-ground h2 a { text-decoration: none; }
-.print-ground h2 a:hover { text-decoration: underline; text-decoration-thickness: 3px; }
+.print-ground h2 a:hover { text-decoration: underline; text-decoration-thickness: var(--line-w); }
 .print-drop { display: block; container-type: inline-size; min-height: calc(var(--print-sheet) * 1.25); text-decoration: none; color: inherit; }
 .print-strip { display: flex; align-items: end; min-height: var(--print-sheet); padding: var(--s6) var(--s5) var(--s5); background: var(--strip); color: var(--strip-ink); }
 .print-ground article:nth-of-type(3n + 2) .print-strip { min-height: calc(var(--print-sheet) * 1.25); }
@@ -38,46 +41,50 @@ body:has(.print-page) .top { --brand-dot: var(--strip); }
 .print-word { white-space: nowrap; line-height: 1.15; font-size: min(var(--print-word), calc((100cqw - var(--s5) * 2) / (var(--letters) * .74))); }
 .print-word[data-down] { writing-mode: vertical-lr; font-size: min(var(--print-word), calc(var(--print-sheet) * 1.6 / var(--letters))); }
 a.print-drop:hover .print-strip { background: var(--strip-ink); color: var(--strip); }
-.print-facts { display: grid; justify-items: start; align-content: start; gap: var(--s3); padding-top: var(--s4); color: var(--ground-ink); font-size: var(--t-control); }
+.print-facts { display: grid; justify-items: start; align-content: start; gap: var(--s3); padding-top: var(--s4); color: var(--ink-muted); font-size: var(--t-control); }
+.print-facts > p:first-child { font: 400 var(--t-small)/1.5 var(--font-technical); }
 .print-ground > .print-all { grid-column: 1 / -1; justify-self: start; margin-bottom: var(--s7); }
+/* Nine of these stand together, so they stay quiet until pointed at. */
+.print-facts .print-button { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 var(--line-w) var(--control-edge); }
+.print-facts .print-button:hover { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
 .print-support { display: flex; flex-wrap: wrap; gap: var(--s2); }
 
-.print-more { padding: var(--section-space) var(--print-edge); background: var(--surface); color: var(--ink); }
+.print-more { padding: var(--section-space) var(--print-edge); background: var(--paper); color: var(--ink); }
 .print-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--s6) var(--s5); margin-top: var(--s6); }
-.print-links a { display: flex; flex-direction: column; gap: var(--s2); padding-top: var(--s4); border-top: 3px solid var(--ink); text-decoration: none; }
-.print-links h3 { font-size: var(--t-lead); font-weight: 600; }
+.print-links a { display: flex; flex-direction: column; gap: var(--s2); padding-top: var(--s4); border-top: var(--line-w) solid var(--ink); text-decoration: none; }
+.print-links h3 { font-size: var(--t-lead); font-weight: 500; }
 .print-links p { color: var(--ink-muted); font-size: var(--t-control); }
-.print-links b { margin-top: auto; padding-top: var(--s4); font: 700 var(--t-row)/1.1 var(--font-body); }
+.print-links b { margin-top: auto; padding-top: var(--s4); font: 400 var(--t-row)/1.1 var(--font-body); }
 .print-links .print-bichig { writing-mode: vertical-lr; font-family: var(--font-mongolian-reference); font-weight: 400; }
-.print-links a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; }
+.print-links a:hover h3 { text-decoration: underline; text-decoration-thickness: var(--line-w); }
 .print-more > .print-button { margin-top: var(--s6); }
 
-/* A font's page: its name on the press, one line of the sheet for every weight. */
+/* A font's page: its name beside one line of the sheet for every weight. */
 .print-font-top { display: grid; grid-template-columns: minmax(280px, 1fr) 2.6fr; gap: 0 var(--s7); padding: var(--s5) var(--print-edge) var(--s6); position: relative; isolation: isolate; overflow: clip; background: var(--field-press); }
 .print-font-intro { display: grid; justify-items: start; align-content: start; gap: var(--s4); padding-bottom: var(--s6); }
-.print-font-intro .print-title { font-size: var(--t-print-font); text-transform: none; }
+.print-font-intro .print-title { font-size: var(--t-print-font); overflow-wrap: anywhere; }
 .print-font-intro .print-title[data-long] { font-size: var(--t-print-font-long); }
 .print-font-intro > p { max-width: 34ch; }
 .print-font-intro:has(.download-panel), .print-font-intro:has(.download-panel) + .print-weights { grid-column: 1 / -1; margin-top: 0; }
-.print-font-intro .pill.solid { --tactile-face: var(--print-solid); --tactile-hover: var(--strip-ink); --tactile-shadow: none; --tactile-pressed-shadow: none; border-radius: 0; color: var(--print-solid-ink); }
+.print-font-intro .pill.solid { padding-inline: var(--s5); }
 .print-font-intro .download-panel { color: var(--ink); }
 .print-font-intro .acts { margin: 0; }
-.print-weights { min-width: 0; margin: calc(var(--s5) * -1) 0 0; padding: var(--s5); list-style: none; background: var(--strip); color: var(--strip-ink); display: grid; grid-template-columns: minmax(var(--s8), max-content) minmax(0, 1fr); column-gap: var(--s4); align-content: start; }
+.print-weights { min-width: 0; margin: 0; padding: var(--s5); list-style: none; background: var(--strip); color: var(--strip-ink); display: grid; grid-template-columns: minmax(var(--s8), max-content) minmax(0, 1fr); column-gap: var(--s4); align-content: start; }
 .print-weights li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
 .print-line { white-space: nowrap; font-size: var(--t-print-line); line-height: 1.2; }
-.print-weight { font-size: var(--t-control); font-weight: 600; }
+.print-weight { font: 400 var(--t-small)/1.5 var(--font-technical); color: var(--ink-muted); }
 
 .print-try { display: grid; grid-template-columns: minmax(280px, 1fr) 2.6fr; gap: var(--s5) var(--s7); padding: var(--section-space) var(--print-edge); background: var(--field-ground); color: var(--ground-ink); }
 .print-try-tools { display: grid; align-content: start; gap: var(--s4); }
 .print-words { display: flex; flex-wrap: wrap; gap: var(--s2) var(--s4); }
-.print-words button { min-height: var(--control-h); padding: 0; border: 0; border-bottom: 3px solid currentColor; border-radius: 0; background: none; color: inherit; font-size: var(--t-body); cursor: pointer; }
-.print-words button:is(:hover, [aria-pressed="true"]) { font-weight: 700; }
-.print-try label > span { display: flex; justify-content: space-between; font-size: var(--t-control); font-weight: 600; }
+.print-words button { min-height: var(--control-h); padding: 0; border: 0; border-bottom: var(--line-w) solid var(--control-edge); border-radius: 0; background: none; color: inherit; font-size: var(--t-body); cursor: pointer; }
+.print-words button:is(:hover, [aria-pressed="true"]) { border-color: currentColor; box-shadow: inset 0 calc(-1 * var(--line-w)) currentColor; }
+.print-try label > span { display: flex; justify-content: space-between; font-size: var(--t-control); font-weight: 500; }
 .print-try input[type="range"] { display: block; width: 100%; margin: 0; }
 .print-more-tools { justify-self: start; min-height: var(--control-h); display: inline-flex; align-items: center; }
 .print-try textarea { display: block; width: 100%; min-height: 420px; padding: var(--s5); border: 0; border-radius: 0; background: var(--strip); color: var(--strip-ink); font-size: var(--try-size); line-height: 1.15; resize: vertical; overflow-wrap: anywhere; }
 .print-coverage { padding-block: var(--section-space) 0; color: var(--ink); display: grid; gap: var(--s4); }
-.print-page .wrap, body:has(.print-page) .hwf-top { max-width: none; padding-inline: var(--print-edge); }
+.print-page .wrap { max-width: none; padding-inline: var(--print-edge); }
 .print-page > .weights, .print-page > .abc { color: var(--ink); }
 .print-page > .abc { background: var(--surface); border-radius: 0; margin-top: var(--section-space); }
 
@@ -88,12 +95,16 @@ a.print-drop:hover .print-strip { background: var(--strip-ink); color: var(--str
 }
 
 @media (max-width: 1100px) {
+  .print-letter { grid-row: 1; }
+  .print-top:has(.print-letter) { align-items: center; }
+  .print-top:has(.print-letter) > .print-intro { grid-column: 1 / -1; }
   .print-ground { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .print-intro { gap: var(--s5); }
   .print-font-top, .print-try { grid-template-columns: minmax(0, 1fr); }
   .print-weights { margin-top: 0; }
 }
 @media (max-width: 760px) {
+  .print-top:has(.print-letter) { column-gap: var(--s4); }
   .print-intro { grid-template-columns: minmax(0, 1fr) auto; }
   .print-own { grid-column: 1 / -1; grid-row: 2; }
   .print-ground { grid-template-columns: minmax(0, 1fr); }
@@ -102,57 +113,56 @@ a.print-drop:hover .print-strip { background: var(--strip-ink); color: var(--str
   .print-weights { padding: var(--s4); }
   .print-weights li { grid-template-columns: minmax(0, 1fr); }
   .print-try textarea { min-height: 280px; padding: var(--s4); }
-  body:has(.print-page) .top nav { background: var(--field-press); border-color: transparent; }
-  body:has(.print-page) .top nav .pill.page { color: var(--field-ink); }
-  body:has(.print-page) .top nav .pill.page[aria-current] { background: var(--print-solid); color: var(--print-solid-ink); }
 }
 @media (max-width: 380px) {
+  .print-letter { --print-letter: var(--print-letter-small); }
   .print-intro { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
   .print-own { grid-row: auto; }
 }
-@media (min-width: 761px) {
-  body:has(.print-page) .top nav .pill.page { border-color: transparent; border-radius: 0; color: var(--field-ink); }
-  body:has(.print-page) .top nav .pill.page:is(:hover, [aria-current]) { background: var(--print-solid); color: var(--print-solid-ink); }
-}
 @media (forced-colors: active) {
+  .print-letter { forced-color-adjust: none; background: CanvasText; }
   .print-strip, .print-button, .night-switch i { border: 1px solid CanvasText; }
 }
 
 /* Drawings are black outlines, so the letter editor keeps white paper at night. */
-:root[data-night] .vector-canvas-scroll { --surface: #FFFFFF; --ink: #1E293B; --line: #CBD5E1; --line-soft: #E2E8F0; }
+:root[data-night] .vector-canvas-scroll { --surface: #FFFFFF; --ink: #141414; --line: #C4C4C1; --line-soft: #D8D8D5; }
 
-/* Adding Ө Ү: the file goes into the press, the new letters come out on the sheet. */
+/* Adding Ө Ү: the file goes in above, the new letters come out on the sheet. */
 .add-title { line-height: 1; }
-.add-lead { max-width: 44ch; margin-top: var(--s4); font-size: var(--t-h3); font-weight: 600; line-height: 1.3; }
-.add-drop { display: grid; place-content: center; justify-items: center; gap: var(--s5); min-height: max(320px, 52vh); margin-top: var(--s5); padding: var(--s6) var(--s5); border: 4px dashed var(--field-ink); text-align: center; cursor: pointer; transition: background-color .2s, color .2s; }
-.add-drop b { font: 900 var(--t-print-font)/1 var(--font-poster); text-wrap: balance; }
-.add-drop > :last-child { font-size: var(--t-body); font-weight: 600; }
+.add-lead { max-width: 44ch; margin-top: var(--s4); font-size: var(--t-lead); line-height: 1.5; color: var(--ink-muted); }
+.add-drop { display: grid; place-content: center; justify-items: center; gap: var(--s5); min-height: max(320px, 52vh); margin-top: var(--s5); padding: var(--s6) var(--s5); border: var(--line-w) solid var(--field-ink); background: var(--dot-ground); text-align: center; cursor: pointer; transition: background-color .2s, color .2s; }
+.add-drop > * { background: var(--field-press); }
+.add-drop b { padding: var(--s2) var(--s4); font: 400 var(--t-print-font)/1.1 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
+.add-drop[data-small] .print-button { color: var(--field-ink); box-shadow: inset 0 0 0 var(--line-w) currentColor; }
+/* One orange action: choosing a font first, then downloading it. */
+:is(.add-drop:not([data-small]), .add-actions) .print-button:not(.add-second) { background: var(--accent); color: var(--accent-ink); }
+.add-drop > :last-child { padding: var(--s1) var(--s3); font: 400 var(--t-small)/1.5 var(--font-technical); color: var(--ink-muted); }
 .add-drop[data-small] { min-height: 180px; gap: var(--s3); }
 .add-drop[data-small] b { font-size: var(--t-print-h2); }
-.add-drop:is(:hover, [data-over]) { border-style: solid; background: var(--strip); color: var(--strip-ink); }
+.add-drop:is(:hover, [data-over]) { outline: 3px solid var(--accent); outline-offset: calc(var(--line-w) * -1); }
 input:focus-visible + .add-drop { outline: 3px solid var(--field-ink); outline-offset: 3px; }
-.add-status { min-height: 1.5em; margin-top: var(--s3); font-weight: 600; }
-.add-error { width: fit-content; padding: var(--s3) var(--s4); background: var(--strip); color: var(--strip-ink); font-weight: 600; }
-.add-warning { padding-left: var(--s4); border-left: 3px solid currentColor; font-weight: 600; }
+.add-status { min-height: 1.5em; margin-top: var(--s3); font-weight: 500; }
+.add-error { width: fit-content; padding: var(--s3) var(--s4); background: var(--strip); color: var(--strip-ink); font-weight: 500; }
+.add-warning { padding-left: var(--s4); border-left: 3px solid var(--accent); font-weight: 500; }
 .print-try .print-button { justify-self: start; border: 0; border-radius: 0; cursor: pointer; }
 .add-actions { display: flex; flex-wrap: wrap; gap: var(--s3); }
-.print-try .add-second { background: transparent; color: inherit; box-shadow: inset 0 0 0 3px currentColor; }
+.print-try .add-second { background: transparent; color: inherit; box-shadow: inset 0 0 0 var(--line-w) currentColor; }
 .print-try .add-second:hover { background: var(--strip); color: var(--strip-ink); }
 .add-hand { grid-column: 1 / -1; min-width: 0; display: grid; gap: var(--s4); }
 .add-hand-top { display: flex; flex-wrap: wrap; align-items: end; gap: var(--s3) var(--s7); }
 .add-hand .print-words button:disabled { opacity: .45; cursor: default; }
 .add-next { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s3); }
-.add-next p { flex: 1 1 28ch; font-size: var(--t-lead); font-weight: 600; }
+.add-next p { flex: 1 1 28ch; font-size: var(--t-lead); font-weight: 500; }
 .add-next .print-button:disabled { opacity: .45; cursor: default; }
 .add-board { display: flex; flex-direction: column; height: max(520px, 74vh); min-width: 0; overflow: hidden; background: var(--strip); color: var(--strip-ink); }
 .add-sheet { min-width: 0; container-type: inline-size; padding: var(--s5); background: var(--strip); color: var(--strip-ink); }
 .add-letters { display: flex; flex-wrap: wrap; gap: 0 var(--s6); font-size: var(--t-add-letters); line-height: 1.45; }
-.print-try .add-sheet textarea { min-height: 260px; padding: var(--s4) 0 0; border-top: 3px solid currentColor; background: transparent; font-family: inherit; font-size: var(--t-print-line); }
+.print-try .add-sheet textarea { min-height: 260px; padding: var(--s4) 0 0; border-top: var(--line-w) solid var(--line); background: transparent; font-family: inherit; font-size: var(--t-print-line); }
 @media (max-width: 1100px) {
   /* The letters come first, so the sliders below change something in view. */
   .add-sheet { order: -1; padding: var(--s4); }
   .print-try .add-sheet textarea { min-height: 150px; }
 }
 /* The drawing tools keep their own small headings. */
-.print-page .vector-editor h2 { font: 600 var(--t-control)/1.3 var(--font-body); }
+.print-page .vector-editor h2 { font: 500 var(--t-control)/1.3 var(--font-body); }
 .add-hand [aria-label="Зурах үсэг"] button { min-width: var(--control-h); font-size: var(--t-h3); }

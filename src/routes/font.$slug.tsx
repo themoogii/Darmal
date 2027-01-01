@@ -121,7 +121,7 @@ function FontPage() {
             className = "wrap"
             style     = {{...specimenStyle({}), fontFamily: family(font), fontWeight: drawn.displayWeight, fontStyle: fontStyle(drawn, drawn.displayWeight)}}
           >
-            <h2 style={{fontFamily: "var(--font-poster)", fontStyle: "normal"}}>Цагаан толгой</h2>
+            <h2 style={{fontFamily: "var(--font-display)", fontStyle: "normal"}}>Цагаан толгой</h2>
             {font.category === "cyrillic" && <p className="abc-note">{FALLBACK_NOTE}</p>}
             <p>{UPPER}</p>
             <p>{LOWER}</p>

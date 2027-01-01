@@ -409,15 +409,6 @@ h2, .h2 { font-size: var(--t-h2); font-weight: 600; letter-spacing: 0; }
 
 /* Variable weight on editorial headings only; layout reserves the heavy state. */
 .proximity-title { font-family: var(--font-display); font-weight: var(--title-weight-static); }
-.title-ink-mark { display: inline-flex; width: var(--title-ink-mark-size); height: var(--title-ink-mark-size); margin-inline-end: var(--s3); vertical-align: middle; color: var(--accent); pointer-events: none; }
-.title-ink-mark svg { width: 100%; height: 100%; stroke-width: var(--title-ink-mark-stroke); }
-@media (prefers-reduced-motion: no-preference) {
-  .title-ink-mark { animation: title-ink-arrive var(--title-ink-mark-duration) var(--ease) both; }
-}
-@keyframes title-ink-arrive {
-  from { opacity: 0; transform: rotate(-90deg) scale(.55); }
-  to { opacity: 1; transform: rotate(0) scale(1); }
-}
 .vfc-root { font-kerning: none; }
 .vfc-word { display: inline-block; white-space: nowrap; }
 .vfc-letter { position: relative; display: inline-grid; vertical-align: baseline; grid-template-areas: "glyph"; justify-items: center; }
