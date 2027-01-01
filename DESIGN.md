@@ -435,8 +435,10 @@ family is already in the catalogue, the form offers to add the new styles to it.
 
 The library offers account-private favourites and named collections. All fonts,
 favourites, and collection filters use the address; collection names and unsaved
-forms stay private. Font rows keep word-labeled save controls and an inline
-collection picker. The collection manager uses the existing paper surface,
+forms stay private. A font's actions (save, collections, try, compare) are
+one grid of equal keys, two across and `--control-h` high, with the same gap both ways,
+in every view and at every width. The collection picker opens over the page, so the
+keys never move; a press outside or Escape closes it. The collection manager uses the existing paper surface,
 spacing, and focus styles. `--saved-name-width` sets the flexible form-field basis.
 
 Admin bulk uploads show detected family, style, and actual weights before import.
