@@ -41,8 +41,8 @@ export function loadUploadedFaces(font: Font) {
     const face = new FontFace(`Darmal-${font.id}`, `url(${JSON.stringify(f.url)})`, {
       weight: f.weights.length > 1 ? `${Math.min(...f.weights)} ${Math.max(...f.weights)}` : String(f.weights[0]), style: f.style,
     });
+    // Downloaded only when a page draws with it: the library can hold 1,000 fonts.
     document.fonts.add(face);
-    void face.load().catch(() => {});
     return face;
   });
 }

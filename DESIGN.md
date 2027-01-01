@@ -427,3 +427,8 @@ Admin bulk uploads show detected family, style, and actual weights before import
 Families are unpublished drafts until their licenses are reviewed. Static and
 variable faces retain their individual files and CSS weight/style descriptors.
 Duplicate imports reuse the existing draft, and overlapping faces require a choice.
+A folder import groups files by maker, each with one checkbox and its own file list.
+Commercial makers start unticked. Long lists start closed. "Олноор засах" fills in
+the designer and license of every ticked font and publishes them together.
+The library draws 48 fonts per group, then a "Дараагийн … фонт" button; a font file
+downloads only when a specimen uses it.
