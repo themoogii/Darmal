@@ -10,7 +10,7 @@ import {PrintTry} from "../components/PrintTry";
 import {SiteFoot, SiteNav}     from "../components/Site";
 import {FontDownload} from "../components/FontDownload";
 import {
-  FALLBACK_NOTE, catLabel, family, fontStyle, isGoogleFont, money, useFonts,
+  FALLBACK_NOTE, catLabel, family, fontStyle, isGoogleFont, money, useFonts, licenseName,
 } from "../lib/catalog";
 import type {Font} from "../server/types";
 
@@ -93,7 +93,7 @@ function FontPage() {
           <div className="print-font-intro">
             <h1 className="print-title" data-long={font.name.length > 9 || undefined}>{font.name}</h1>
             {font.description && <p>{font.description}</p>}
-            <p>{catLabel(font.category)}. {font.license}. <span className="price">{money(font.price)}</span>.{font.designerName ? ` ${font.designerName}.` : ""}</p>
+            <p>{catLabel(font.category)}. {licenseName(font)}. <span className="price">{money(font.price)}</span>.{font.designerName ? ` ${font.designerName}.` : ""}</p>
             {font.category === "cyrillic" && <p>{FALLBACK_NOTE}</p>}
             <FontDownload key={font.id} fontId={font.id} name={font.name} open={s.download === "on"}
               onOpenChange={open => void navigate({search: prev => ({...prev, download: open ? "on" : undefined}), resetScroll: false})} />
@@ -119,7 +119,7 @@ function FontPage() {
           <CapabilityBadges font={font} />
           <p className="tool-note">{font.capabilities ? `Дэмжлэгийн шалгалт ${font.capabilities.weight} зузаанд хийгдсэн. Бусад зузааныг харагдах байдлаар нь харьцуулна.` : "Энэ фонтын дэмжлэгийг хараахан шалгаагүй."}</p>
           {(font.licenseNotes || font.licenseUrl) && <div className="reference-license" role="group" aria-label="Ашиглах эрх">
-            <h3>{font.license}</h3>
+            <h3>{licenseName(font)}</h3>
             {font.licenseNotes && <p>{font.licenseNotes}</p>}
             {font.licenseUrl && font.licenseUrl !== font.sourceUrl && <a className="pill" href={font.licenseUrl} target="_blank" rel="noopener noreferrer">Лицензийн нөхцөл ↗</a>}
           </div>}

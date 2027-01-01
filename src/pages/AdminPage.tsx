@@ -45,7 +45,7 @@ export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange:
   const query = (s.q ?? "").toLocaleLowerCase();
   const visibleFonts = (fonts.data ?? []).filter((f) => (!s.visibility || f.published === (s.visibility === "published")) && `${f.name} ${f.designerName}`.toLocaleLowerCase().includes(query));
   const visibleSubmissions = (submissions.data ?? []).filter((v) => (!s.status || v.status === s.status) && v.fontName.toLocaleLowerCase().includes(query));
-  const ticked = visibleFonts.filter((f) => !unticked.has(f.id)).map((f) => f.id);
+  const ticked = visibleFonts.filter((f) => !unticked.has(f.id));
   const selected = fonts.data?.find((f) => String(f.id) === s.edit);
   const submission = submissions.data?.find((v) => v.id === s.submission);
   const newCount = submissions.data?.filter((v) => v.status === "new").length ?? 0;
@@ -76,7 +76,7 @@ export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange:
     </div>
     {catalogue && s.bulk === "on" && <BulkFontUpload onClose={() => set({bulk: undefined})} onImported={refresh} onEdit={id => set({bulk: undefined, edit: String(id), q: undefined, visibility: undefined})}
       onReview={() => {setUnticked(new Set());setMany(true);set({bulk: undefined, edit: undefined, q: undefined, visibility: "draft"});}} />}
-    {catalogue && many && <ManyFontsEditor ids={ticked} onSaved={refresh} onClose={() => setMany(false)} />}
+    {catalogue && many && <ManyFontsEditor fonts={ticked} onSaved={refresh} onClose={() => setMany(false)} />}
     <div className="admin-workspace" data-open={Boolean(catalogue ? s.edit : s.submission)}>
       <section aria-label={catalogue ? "Фонтын жагсаалт" : "Илгээлтийн жагсаалт"}>
         {(catalogue ? fonts : submissions).isPending ? <LoadingState />
@@ -202,7 +202,7 @@ function FontEditor({font, onClose, onSaved}: {font?: AdminFont; onClose: () => 
     <Field label="Эх сурвалж / татах холбоос"><input className="f-input" type="url" maxLength={500} value={v.sourceUrl} placeholder="https://" onChange={(e) => patch("sourceUrl", e.target.value)} /></Field>
     <Field label="Танилцуулга"><textarea className="f-input f-textarea" value={v.description} maxLength={4000} onChange={(e) => patch("description", e.target.value)} /></Field>
     <div className="f-grid">
-      <Field label="Лицензийн нэр"><input className="f-input" value={v.license} maxLength={120} required onChange={(e) => patch("license", e.target.value)} /></Field>
+      <Field label="Лицензийн нэр"><input className="f-input" value={v.license} maxLength={120} onChange={(e) => patch("license", e.target.value)} /></Field>
       <Field label="Үнэ · ₮"><input className="f-input" type="number" min={0} max={2000000000} step={1} value={v.price} onChange={(e) => patch("price", Number(e.target.value))} /></Field>
     </div>
     <Field label="Лицензийн холбоос"><input className="f-input" type="url" value={v.licenseUrl} maxLength={1000} onChange={(e) => patch("licenseUrl", e.target.value)} /></Field>
@@ -211,7 +211,7 @@ function FontEditor({font, onClose, onSaved}: {font?: AdminFont; onClose: () => 
       <button className="pill" type="button" aria-pressed={!v.published} onClick={() => patch("published", false)}>Ноорог</button>
       <button className="pill" type="button" aria-pressed={v.published} onClick={() => patch("published", true)}>Нийтлэх</button>
     </div></fieldset>
-    <p className="f-hint">{v.published ? "Хадгалсны дараа фонт нийтэд харагдана." : "Ноорог нь нийтэд харагдахгүй."}</p>
+    <p className="f-hint">{v.published ? `Хадгалсны дараа фонт нийтэд харагдана.${v.license.trim() ? "" : " Лицензийн нэргүй тул \"Лиценз тодорхойгүй\" гэж гарна."}` : "Ноорог нь нийтэд харагдахгүй."}</p>
     {font?.capabilities && <p className="f-hint">Үсгийн дэмжлэг шалгасан · {date(font.capabilities.checkedAt)}</p>}
     {(error || save.isError || audit.isError) && <p className="f-status" role="alert">{error || errorText(save.error ?? audit.error)}</p>}
     {audit.isSuccess && <p role="status">Дэмжлэгийн шалгалт шинэчлэгдлээ.</p>}

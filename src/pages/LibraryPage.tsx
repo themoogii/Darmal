@@ -7,7 +7,7 @@ import {ProximityTitle} from "../components/ProximityTitle";
 import {ScriptSwitch} from "../components/ui/ScriptSwitch";
 import {SiteFoot, SiteNav} from "../components/Site";
 import {CapabilityFilters, FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
-import {CATEGORIES, money, parseList, useFonts} from "../lib/catalog";
+import {CATEGORIES, licenseName, money, parseList, useFonts} from "../lib/catalog";
 import type {ExplorerSearch} from "../lib/explorer";
 import {FILTERS, matchesLibraryFont, MONGOLIAN_SAMPLE, needed, support} from "../lib/specimen";
 import {comparisonPicks, togglePick} from "../lib/workflow";
@@ -107,7 +107,7 @@ export default function LibraryPage({s, onChange: set}: {
                   <div className="library-font-details">
                     {font.designerName && <span>{font.designerName}</span>}
                     <span>{font.weights.length} зузаан</span>
-                    <span className="library-license-tag">{font.license}</span>
+                    <span className="library-license-tag">{licenseName(font)}</span>
                   </div>
                   <div className="library-stickers">
                     <CapabilityBadges font={font} />

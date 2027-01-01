@@ -30,6 +30,14 @@ export function fontMaker(manufacturer: string, copyright: string) {
 export const isCommercialMaker = (text: string) =>
   /microsoft|monotype|adobe|apple (inc|computer)|hoefler|linotype|bitstream|ascender|agfa|international typeface|\bitc\b|paratype|paragraph/i.test(text);
 
+/** Replaces every match of `find`, ignoring case; a name that would be empty or too long stays. */
+export function renamed(name: string, find: string, replace: string): string {
+  if (!find.trim()) return name;
+  const pattern = new RegExp(find.trim().replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "giu");
+  const next = name.replace(pattern, () => replace).replace(/\s+/g, " ").trim();
+  return next && next.length <= 120 ? next : name;
+}
+
 /** Splits files into requests that stay under both limits, in order. */
 export function inBatches<T extends {size: number}>(items: T[], maxFiles: number, maxBytes: number): T[][] {
   const batches: T[][] = [];
