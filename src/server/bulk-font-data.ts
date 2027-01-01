@@ -2,7 +2,16 @@ import {createHash, randomUUID} from "node:crypto";
 import {db} from "./db";
 import {fileMetadata, type StoredFace} from "./admin-catalogue-data";
 import {validatedFontBytes, storeFontFile, removeStoredFont} from "./font-upload";
-import {BULK_BYTE_LIMIT, BULK_FILE_LIMIT, faceConflict, importKey} from "../lib/bulk-font";
+import {BULK_BYTE_LIMIT, BULK_FILE_LIMIT, faceConflict, importKey, type Inspected} from "../lib/bulk-font";
+
+export async function inspectFile(file: File): Promise<Inspected> {
+  try {
+    const bytes = await validatedFontBytes(file);
+    const {familyName, style, styleName, weights, displayWeight, maker, commercial, category} = await fileMetadata(bytes);
+    return {meta: {familyName, style, styleName, weights, displayWeight, maker, commercial, mongolian: category === "mongolian",
+      hash: createHash("sha256").update(bytes).digest("hex")}};
+  } catch (error) {return {error: error instanceof Error ? error.message : "Could not read this font."};}
+}
 
 // A family is atomic: either every selected face is stored and linked, or none is.
 export async function importFamily(data: FormData) {
@@ -37,11 +46,13 @@ export async function importFamily(data: FormData) {
     const candidates = regular.length ? regular : prepared;
     const primary = [...candidates].sort((a, b) => Math.abs(a.metadata.displayWeight - 400) - Math.abs(b.metadata.displayWeight - 400))[0]!;
     const weights = [...new Set(prepared.flatMap(f => f.metadata.weights))].sort((a,b) => a-b);
-    const {familyName, displayWeight, capabilities, category} = primary.metadata;
+    const {familyName, displayWeight, capabilities, category, designerName} = primary.metadata;
     const slugBase = familyName.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "font";
     const [saved] = await db()("fonts").insert({
       name: familyName, slug: `${slugBase}-${randomUUID().slice(0, 8)}`, category: "custom", font_group: category,
       weights: JSON.stringify(weights), display_weight: displayWeight, license: "", price: 0, source_url: "",
+      // After the hand-picked fonts that open the home page.
+      sort: 1000, designer_name: designerName,
       published: false, preview_path: faces[prepared.indexOf(primary)]!.path,
       capabilities: JSON.stringify(capabilities), uploaded_faces: JSON.stringify(faces), import_key: family,
     }).returning("id");
@@ -55,4 +66,26 @@ export async function importFamily(data: FormData) {
     }
     throw new Error("The family could not be imported. Please retry.");
   }
+}
+
+/** Fills in the same details on many fonts, and publishes those that are ready. */
+export async function editFonts(edit: {ids: number[]; designerName: string; license: string; licenseNotes: string; published?: boolean}) {
+  return db().transaction(async trx => {
+    const text = {
+      ...(edit.designerName && {designer_name: edit.designerName}),
+      ...(edit.license && {license: edit.license}),
+      ...(edit.licenseNotes && {license_notes: edit.licenseNotes}),
+    };
+    const touch = {updated_at: trx.fn.now(), revision: trx.raw("revision + 1")};
+    const changed = Object.keys(text).length ? await trx("fonts").whereIn("id", edit.ids).update({...text, ...touch}) : 0;
+    if (edit.published === undefined) return {changed, published: 0, skipped: 0};
+    const target = trx("fonts").whereIn("id", edit.ids);
+    // The same rule as the single editor: a license, and a file to show.
+    if (edit.published) target.whereNot({license: ""}).where(q => q.whereNotNull("preview_path")
+      .orWhereRaw("source_url = 'https://fonts.google.com/specimen/' || replace(name, ' ', '+')"));
+    const rows = await target.update({published: edit.published, ...touch}).returning(["id", "submission_id"]);
+    const submissions = rows.map(r => r.submission_id).filter(Boolean);
+    if (submissions.length) await trx("submissions").whereIn("id", submissions).update({status: edit.published ? "accepted" : "checking"});
+    return {changed: Math.max(changed, rows.length), published: edit.published ? rows.length : 0, skipped: edit.ids.length - rows.length};
+  });
 }

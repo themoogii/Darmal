@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState, type FormEvent, type ReactNode} from "react";
 import {BulkFontUpload} from "../components/BulkFontUpload";
+import {ManyFontsEditor} from "../components/ManyFontsEditor";
 import {LoadingState} from "../components/LoadingState";
 import {Link} from "@tanstack/react-router";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
@@ -26,6 +27,8 @@ export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange:
   const submissions = useQuery({queryKey: ["submissions"], queryFn: () => listSubmissions({data: {}})});
   const [notice, setNotice] = useState("");
   const editor = useRef<HTMLElement>(null);
+  const [many, setMany] = useState(false);
+  const [unticked, setUnticked] = useState<Set<number>>(new Set());
   useEffect(() => {
     if (!s.edit && !s.submission) return;
     const panel = editor.current;
@@ -42,6 +45,7 @@ export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange:
   const query = (s.q ?? "").toLocaleLowerCase();
   const visibleFonts = (fonts.data ?? []).filter((f) => (!s.visibility || f.published === (s.visibility === "published")) && `${f.name} ${f.designerName}`.toLocaleLowerCase().includes(query));
   const visibleSubmissions = (submissions.data ?? []).filter((v) => (!s.status || v.status === s.status) && v.fontName.toLocaleLowerCase().includes(query));
+  const ticked = visibleFonts.filter((f) => !unticked.has(f.id)).map((f) => f.id);
   const selected = fonts.data?.find((f) => String(f.id) === s.edit);
   const submission = submissions.data?.find((v) => v.id === s.submission);
   const newCount = submissions.data?.filter((v) => v.status === "new").length ?? 0;
@@ -60,7 +64,8 @@ export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange:
     <div className="admin-toolbar">
       <label className="f-field admin-search"><span className="f-label">{catalogue ? "Фонт, дизайнераар хайх" : "Фонтын нэрээр хайх"}</span>
         <input className="f-input" type="search" value={s.q ?? ""} maxLength={100} onChange={(e) => set({q: e.target.value || undefined}, true)} /></label>
-      {catalogue && <button className="pill" type="button" onClick={() => set({bulk: "on", edit: undefined})}>Bulk upload</button>}
+      {catalogue && <button className="pill" type="button" onClick={() => {setMany(false);set({bulk: "on", edit: undefined});}}>Bulk upload</button>}
+      {catalogue && !many && <button className="pill" type="button" onClick={() => {setUnticked(new Set());setMany(true);set({bulk: undefined, edit: undefined});}}>Олноор засах</button>}
       {catalogue && <button className="pill solid" type="button" onClick={() => {setNotice("");set({edit: "new"});}}>Фонт нэмэх</button>}
     </div>
     <div className="adm-filters" role="group" aria-label="Жагсаалт шүүх">
@@ -69,7 +74,9 @@ export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange:
         : [{value: undefined, label: "Бүгд"}, ...SUBMISSION_STATES].map((v) =>
           <button key={v.value ?? "all"} className="pill" type="button" aria-pressed={s.status === v.value} onClick={() => set({status: v.value})}>{v.label}</button>)}
     </div>
-    {catalogue && s.bulk === "on" && <BulkFontUpload onClose={() => set({bulk: undefined})} onImported={refresh} onEdit={id => set({bulk: undefined, edit: String(id), q: undefined, visibility: undefined})} />}
+    {catalogue && s.bulk === "on" && <BulkFontUpload onClose={() => set({bulk: undefined})} onImported={refresh} onEdit={id => set({bulk: undefined, edit: String(id), q: undefined, visibility: undefined})}
+      onReview={() => {setUnticked(new Set());setMany(true);set({bulk: undefined, edit: undefined, q: undefined, visibility: "draft"});}} />}
+    {catalogue && many && <ManyFontsEditor ids={ticked} onSaved={refresh} onClose={() => setMany(false)} />}
     <div className="admin-workspace" data-open={Boolean(catalogue ? s.edit : s.submission)}>
       <section aria-label={catalogue ? "Фонтын жагсаалт" : "Илгээлтийн жагсаалт"}>
         {(catalogue ? fonts : submissions).isPending ? <LoadingState />
@@ -78,7 +85,9 @@ export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange:
             {(catalogue ? visibleFonts : visibleSubmissions).length === 0 && <p className="adm-state">{s.q || s.status || s.visibility ? "Шүүлтэд тохирох үр дүн алга." : catalogue ? "Фонт одоогоор алга." : "Илгээлт одоогоор алга."}</p>}
             <div className="admin-records" role="list">
               {catalogue ? visibleFonts.map((f) => <article className="admin-record" role="listitem" key={f.id} data-selected={s.edit === String(f.id)}>
-                <div><h2>{f.name}</h2><p className="adm-sub">{f.designerName || catLabel(f.category)}</p></div>
+                {many ? <label className="bulk-file-choice"><input type="checkbox" checked={!unticked.has(f.id)} onChange={() => setUnticked((old) => {const next = new Set(old);if (!next.delete(f.id)) next.add(f.id);return next;})} />
+                  <span><strong>{f.name}</strong><span className="adm-sub">{f.designerName || catLabel(f.category)}</span></span></label>
+                  : <div><h2>{f.name}</h2><p className="adm-sub">{f.designerName || catLabel(f.category)}</p></div>}
                 <span className="admin-badge" data-published={f.published}>{f.published ? "Нийтэлсэн" : "Ноорог"}</span>
                 <button className="pill" type="button" aria-label={`${f.name} засах`} onClick={() => {setNotice("");set({edit: String(f.id)});}}>Засах</button>
               </article>) : visibleSubmissions.map((v) => <article className="admin-record" role="listitem" key={v.id} data-selected={s.submission === v.id}>

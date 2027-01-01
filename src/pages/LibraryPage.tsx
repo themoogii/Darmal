@@ -1,6 +1,7 @@
 import {useSavedLibrary, SavedLibraryPanel, SaveFontActions} from "../components/SavedLibrary";
 import {CompareToggle, positionHint} from "../components/CompareToggle";
 import {LoadingState} from "../components/LoadingState";
+import {useState} from "react";
 import {Link} from "@tanstack/react-router";
 import {ProximityTitle} from "../components/ProximityTitle";
 import {ScriptSwitch} from "../components/ui/ScriptSwitch";
@@ -11,12 +12,16 @@ import type {ExplorerSearch} from "../lib/explorer";
 import {FILTERS, matchesLibraryFont, MONGOLIAN_SAMPLE, needed, support} from "../lib/specimen";
 import {comparisonPicks, togglePick} from "../lib/workflow";
 
+/** Rows drawn per group at a time; each one downloads its own font. */
+const PAGE = 48;
+
 export default function LibraryPage({s, onChange: set}: {
   s: ExplorerSearch;
   onChange: (patch: ExplorerSearch, replace?: boolean) => void;
 }) {
   const {fonts, loading, failed, retry} = useFonts();
   const saved = useSavedLibrary();
+  const [pages, setPages] = useState<Record<string, number>>({});
   const savedIds = s.saved === "favourites" ? saved.data?.favourites : s.saved === "collections" ? saved.data?.collections.find(c => c.id === s.collection)?.fontIds : undefined;
   const filtered = fonts.filter((font) => matchesLibraryFont(font, s) && (!s.saved || !!savedIds?.includes(font.id)));
   const picks = comparisonPicks({cmp: s.cmp});
@@ -87,12 +92,13 @@ export default function LibraryPage({s, onChange: set}: {
       <div className={s.view === "grid" ? "is-grid" : undefined}>
         {groups.map((category) => {
           const items = filtered.filter((f) => f.category === category.id);
+          const shown = PAGE * (pages[category.id] ?? 1);
           return <section className="cat" key={category.id} aria-labelledby={`category-${category.id}`}>
             <div className="cat-title"><h2 id={`category-${category.id}`}>{category.label}</h2><span className="count">{items.length}</span>
               {only.length > 0 && <button className="filter-reset" type="button" onClick={() => set({cats: undefined})}>Бүх фонтыг үзэх</button>}</div>
             <div className="cat-b">
               {!loading && !failed && !items.length && fonts.length > 0 && <p className="category-note">Энэ ангилалд фонт алга.</p>}
-              {items.map((font) => <article className="fnt" key={font.slug}>
+              {items.slice(0, shown).map((font) => <article className="fnt" key={font.slug}>
                 <div className="library-specimen" data-traditional={String(support(font, "traditional"))}>
                   <FontSpecimen font={font} text={sample} state={specimen} />
                 </div>
@@ -118,6 +124,9 @@ export default function LibraryPage({s, onChange: set}: {
                 </div>
               </article>)}
             </div>
+            {items.length > shown && <div className="card-actions library-more"><button className="pill" type="button"
+              onClick={() => setPages((old) => ({...old, [category.id]: (old[category.id] ?? 1) + 1}))}>Дараагийн {Math.min(PAGE, items.length - shown)} фонт</button>
+              <span className="tool-note">{shown} / {items.length}</span></div>}
           </section>;
         })}
       </div>

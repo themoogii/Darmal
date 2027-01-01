@@ -426,6 +426,11 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 .bulk-file-choice input { accent-color: var(--accent); width: var(--s5); height: var(--s5); flex-shrink: 0; }
 .bulk-file-choice strong, .bulk-file-choice .tool-note { display: block; }
 .bulk-file-choice strong { font-size: var(--t-body); font-weight: 500; }
+.bulk-maker { padding-block: var(--s3); border-top: var(--line-w) solid var(--line); }
+.bulk-maker-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s3) var(--s4); }
+.bulk-maker .bulk-file { padding-inline-start: var(--s5); }
+.many-fonts { margin-block: var(--s5); }
+.library-more { align-items: center; margin-block: var(--s5); }
 .bulk-weight { font: 400 var(--t-small)/1.5 var(--font-technical); }
 .bulk-upload .card-actions > *, .saved-library .card-actions > * { max-width: 100%; overflow-wrap: anywhere; white-space: normal; }
 @media (max-width: 760px) {
