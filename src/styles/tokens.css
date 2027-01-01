@@ -1,4 +1,4 @@
-/* Darmal · printed square dots, neutral greys and one orange square — shared visual values. */
+/* Darmal · printed square dots, neutral greys and orange — shared visual values. */
 :root {
   --saved-name-width: 240px;
   --bulk-file-tracks: minmax(0, 1fr) minmax(0, .7fr) minmax(0, .7fr);
@@ -282,15 +282,26 @@
 
 /* Printed pages: home, font and add. */
 :root {
-  --field-press: var(--bg);
+  --field-press: var(--accent);
   --field-ground: var(--bg);
-  --field-ink: var(--ink);
+  --field-ink: var(--accent-ink);
+  --field-stop: #FFFFFF;
+  --field-solid: var(--accent-ink);
+  --field-solid-ink: #FFFFFF;
+  --foot: var(--bg);
+  --foot-ink: var(--accent);
+  --foot-stop: var(--ink);
+  --band-top: var(--s7);
+  --band-bottom: var(--s5);
   --ground-ink: var(--ink);
   --strip: var(--surface);
   --strip-ink: var(--ink);
   --print-solid: var(--ink);
   --print-solid-ink: var(--on-ink);
   --print-letter: clamp(200px, 22vw, 400px);
+  --print-intro: 360px;
+  --print-letter-tablet: 150px;
+  --print-letter-phone: 120px;
   --print-letter-small: 92px;
   --print-edge: clamp(16px, 4vw, 72px);
   --print-band: 64px;
@@ -305,7 +316,8 @@
   --t-print-own: clamp(24px, 2vw, 32px);
 }
 
-/* Night is the black version of the brand. The print tokens above follow these. */
+/* Night is the black version of the brand. The orange
+   areas are the same by day and night. */
 :root[data-night] {
   color-scheme: dark;
   --bg: #0A0A0A;
@@ -332,7 +344,7 @@
 @media (max-width: 760px) {
   :root {
     --print-band: 56px;
-    --print-letter: 120px;
+    --band-top: var(--s5);
     --t-print-line: min(38px, 9.6vw);
     --t-print-title: clamp(40px, 12.4vw, 72px);
     --option-wheel-height: 200px;
