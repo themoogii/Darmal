@@ -6,7 +6,7 @@ so the actual type is the focus. Short Mongolian labels, readable supporting
 text, simple rows, and a clear heading make each page understandable.
 
 The look comes from the logo: small printed square dots, neutral greys, black, and
-one orange square. Day is the light grey version of the brand, night the black one.
+orange. Day is the light grey and orange version of the brand, night the black one.
 Everything is flat and square. Only the fonts on show may be loud.
 
 ## Logo
@@ -22,7 +22,8 @@ solid logo too bold and hard.
   one 16-row grid. Only the browser tab icon uses a solid letter.
 - Large-dot heights are multiples of 16 so every dot is sharp: `--brand-logo-h`
   (48px) and `--brand-logo-h-phone` (32px).
-- Dots take the surrounding ink. The full stop is `--brand-dot`, orange.
+- Dots take the surrounding ink. The full stop is `--brand-dot`: orange, and white
+  (`--field-stop`) on orange grounds.
 - The logo works on black and on the site's grey, white, orange and blue.
 - The large letter on the home page is `public/letter-dots.svg`, the fine cut, used as
   a mask so it takes the page's ink. Sizes: `--print-letter`, `--print-letter-small`.
@@ -34,8 +35,11 @@ The logo's full stop is the site's one ornament. It follows each page's main tit
 item's own padding, so the menu never moves. Slider handles, switches that are on,
 and published marks are the same square.
 
-Orange is otherwise kept for the one main action of a view: download, add, sign in.
-A chosen option is ink, not orange. There are no bevels, gradients, shadows or round
+The owner asked for more orange (2027-01-02). By day it fills the header and top of the
+home, font and add pages (`--field-press`) and the footer of every page (`--foot`), with
+black dots and a white square. By night those grounds are black and the dots turn orange
+(`--letter-ink`, `--foot-ink`). Main actions and chosen options are orange; on an orange
+ground the main action is black (`--field-solid`). Specimen sheets stay white. There are no bevels, gradients, shadows or round
 corners on controls.
 
 The second pattern is a ground of square dots (`--dot-ground`), used for the `/add`
@@ -82,7 +86,7 @@ so a new colour needs a night value too. The letter editor's canvas stays white.
 
 ## Color and materials
 
-Neutral greys without a blue or brown cast, black ink, and orange in small amounts.
+Neutral greys without a blue or brown cast, black ink, and orange grounds at the top and foot.
 White surfaces must remain visibly distinct from the canvas; making every panel
 transparent loses the secondary layer. Native specimens keep neutral backgrounds.
 The glyph editor uses a pale-grey frame and white dotted canvas.
@@ -110,7 +114,7 @@ grey and white. Small accent text uses the darker orange ink token, and primary
 actions use dark text on orange.
 
 Icon buttons (comparison, view, filtering, sound, back to top) are 44px flat squares
-with a thin line; chosen ones are filled with ink. Labels and keyboard/hover hints
+with a thin line; chosen ones are filled with orange. Labels and keyboard/hover hints
 remain accessible. Text choices are standard compact buttons.
 
 ## Typography and spacing
@@ -307,7 +311,7 @@ source or family rebuilds the document; geometry is transient until exported.
 
 The editor fills the remaining viewport using the existing spacing, typography,
 surface, control, and vector tokens. Figma-style icons, accessible names,
-hover/focus/touch tooltips, keyboard shortcuts, 44px targets, ink selection,
+hover/focus/touch tooltips, keyboard shortcuts, 44px targets, orange selection,
 and the contextual inspector remain. The Layers/Properties inspector has a
 sticky heading with a top-right × button; closing it restores focus to its
 toolbar trigger and preserves the drawing. Properties starts collapsed on

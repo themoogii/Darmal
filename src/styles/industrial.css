@@ -21,11 +21,11 @@ section { padding-block: var(--catalogue-section-gap); }
 .pill:active, .toggle button:active, .setting-choice:active, .sample-choice:active, .compare-toggle:active, .sound-toggle:active {
   transform: translateY(var(--control-travel)); box-shadow: var(--control-pressed-shadow);
 }
-/* Chosen is ink; orange is kept for the one main action. */
+/* The main action and every chosen option are orange. */
 .pill.solid { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .pill[aria-pressed="true"], .pill.on, .setting-choice[aria-pressed="true"],
 .sample-choice[aria-pressed="true"], .toggle button[aria-pressed="true"], .adm-filters .pill[aria-current] {
-  background: var(--ink); border-color: var(--ink); color: var(--on-ink);
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
 }
 .pill.solid:hover { background: var(--accent-hover); }
 .pill.big, .f-btn-lg { font-size: var(--t-ui); }
@@ -199,17 +199,17 @@ input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: 
 .admin-details { padding-block: var(--s4); border-block: var(--line-w) solid var(--line-soft); }
 
 /* Grey rear panel with grouped icon controls and unchanged halftone/sound behavior. */
-.hwf-root { --hwf-bg: var(--bg); --hwf-ink: var(--ink); --hwf-warm: var(--accent); padding-inline: var(--print-edge); border-radius: 0; }
+.hwf-root { --hwf-bg: var(--foot); --hwf-ink: var(--foot-ink); --hwf-warm: var(--foot-stop); padding-inline: var(--print-edge); border-radius: 0; }
 .hwf-top { width: 100%; margin-inline: 0; padding-inline: 0; padding-top: var(--s6); font-family: var(--font-body); font-weight: 400; }
 .hwf-brand strong { font-weight: 500; text-transform: none; }
-.hwf-brand span, .hwf-address, .hwf-hours { color: var(--ink-muted); }
+.hwf-root .hwf-brand span, .hwf-root .hwf-address, .hwf-root .hwf-hours { color: inherit; }
 .hwf-rule { margin-inline: 0; padding-inline: 0; padding-top: var(--s4); font-weight: 400; }
 .hwf-secondary { gap: var(--s3); font-size: var(--t-control); }
-.hwf-secondary a { min-height: var(--control-h); padding-inline: var(--s3); border: var(--line-w) solid var(--line); border-radius: var(--pill); background: var(--control-fill); color: var(--ink); box-shadow: var(--control-shadow); white-space: nowrap; }
-.hwf-secondary a:hover { background: var(--press); text-decoration: none; }
+.hwf-secondary a { min-height: var(--control-h); padding-inline: var(--s3); border: var(--line-w) solid var(--line); border-radius: var(--pill); background: var(--control-fill); color: inherit; box-shadow: var(--control-shadow); white-space: nowrap; }
+.hwf-secondary a:hover { text-decoration: underline; }
 .hwf-col a { min-height: var(--control-h); }
 
-/* Square icon buttons. Chosen ones are ink, like every other choice. */
+/* Square icon buttons. Chosen ones are orange, like every other choice. */
 button.hardware-icon, .library-toolbar button.hardware-icon {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
   flex: 0 0 var(--control-h); width: var(--control-h); height: var(--control-h);
@@ -219,7 +219,7 @@ button.hardware-icon, .library-toolbar button.hardware-icon {
 button.hardware-icon:hover { background: var(--surface); border-color: var(--control-edge); color: var(--ink); }
 button.hardware-icon:is([aria-pressed="true"], [aria-expanded="true"], [data-active="true"], :active),
 .library-toolbar button.hardware-icon:is([aria-expanded="true"], [data-active="true"], :active) {
-  background: var(--ink); border-color: var(--ink); color: var(--on-ink);
+  background: var(--accent); border-color: var(--accent); color: var(--accent-ink);
 }
 button.hardware-icon > svg { width: var(--nav-icon-size); height: var(--nav-icon-size); flex: none; }
 .hardware-icon:is(:hover, :focus-visible) .compare-toggle-hint { opacity: 1; visibility: visible; }

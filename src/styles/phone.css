@@ -17,6 +17,7 @@
   .top nav .pill.phone-only { display: flex; }
   .top .phone-admin { margin-left: auto; font-size: var(--phone-label-size); }
   .top nav {
+    --brand-dot: var(--accent);
     position: fixed; inset: auto 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0; height: calc(var(--phone-nav-height) + env(safe-area-inset-bottom));
     padding: var(--s2) var(--pad) calc(var(--s2) + env(safe-area-inset-bottom));
@@ -56,7 +57,7 @@
   .phone-feed-editor input { width: 100%; min-width: 0; min-height: var(--control-h); border: 0; border-radius: 0; background: transparent; color: var(--phone-ink); font-size: var(--t-input); }
   .phone-feed .native-missing { color: var(--carbon); font-size: var(--phone-label-size); padding: 0; }
   .phone-feed button.hardware-icon { background: var(--phone-control); color: var(--carbon); border: var(--line-w) solid transparent; box-shadow: none; }
-  .phone-feed button.hardware-icon[aria-pressed="true"] { background: var(--carbon); color: var(--on-ink); }
+  .phone-feed button.hardware-icon[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
   .phone-feed .state { font-size: var(--t-body); }
   .catalogue-page { padding-top: var(--s4); }
   .catalogue-page .san-head { margin-bottom: var(--s4); }
@@ -95,9 +96,6 @@
   .tester-selection, .sample-layout-picker { box-shadow: none; }
   .tester-page > .word, .reference-page > .word, .real-specimen, .glyph-closeup, .cmp-word, .weights .wrow,
   .tester-page > .vertical-stage, .reference-page > .vertical-stage { --ink: var(--carbon); --ink-muted: var(--carbon); background: var(--on-ink); color: var(--carbon); }
-  .hwf-root { --hwf-bg: var(--bg); --hwf-ink: var(--phone-ink); }
-  .hwf-top, .hwf-rule { color: var(--phone-ink); }
-  .hwf-root .hwf-address, .hwf-root .hwf-brand span, .hwf-hours { color: var(--phone-muted); }
   .f-page, .adm-page, .license-page { padding-top: var(--s5); }
   .phone-feed + .hwf-root { margin-top: 0; }
   @media (forced-colors: active) {

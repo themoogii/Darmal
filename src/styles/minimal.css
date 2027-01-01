@@ -19,7 +19,7 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 .top { padding-block: var(--s3); }
 /* The open page carries the logo's full stop. It hangs in the padding, so nothing moves. */
 .top nav .pill.page[aria-current] { background: transparent; border-color: transparent; color: var(--ink); }
-.top nav .pill.page[aria-current]::after { content: ""; position: absolute; right: calc(var(--s3) - var(--stop-nav) - 3px); bottom: 15px; width: var(--stop-nav); height: var(--stop-nav); background: var(--accent); }
+.top nav .pill.page[aria-current]::after { content: ""; position: absolute; right: calc(var(--s3) - var(--stop-nav) - 3px); bottom: 15px; width: var(--stop-nav); height: var(--stop-nav); background: var(--brand-dot); }
 /* So do page titles. The word joiner keeps the square on the last word's line. */
 :is(.print-title, h1.proximity-title, h1.f-title, .try-heading h1, .font-fix-intro h1, .adm-page h1)::after { content: "\2060"; margin-inline-start: .08em; padding-inline-start: var(--stop); background: linear-gradient(var(--brand-dot) 0 0) left bottom var(--stop-baseline) / var(--stop) var(--stop) no-repeat; }
 .nav-label-short { display: none; }
@@ -30,7 +30,7 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 .catalogue-page .san-head { margin-bottom: var(--s4); }
 .library-toolbar { background: var(--paper); border-color: var(--line-soft); }
 .cat { padding: 0; background: transparent; border: 0; border-radius: 0; margin-bottom: var(--s3); }
-.cat-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s3); padding-block: var(--s3); border-bottom: calc(var(--line-w) * 2) solid var(--ink); }
+.cat-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s2) var(--s3); padding-block: var(--s3); border-bottom: 3px solid var(--accent); }
 .cat-title h2 { font-size: var(--t-h3); }
 .cat-title .count { color: var(--ink-muted); font: 400 var(--t-control)/1 var(--font-technical); }
 .cat-title .filter-reset { margin-left: auto; }
@@ -146,7 +146,7 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 .stress-options { display: grid; min-width: var(--nav-dropdown-width); padding: var(--s1); background: var(--paper); border: var(--line-w) solid var(--line); border-radius: var(--nav-dropdown-radius); }
 .stress-option { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); min-height: var(--control-h); padding: var(--s2) var(--s3); border-radius: var(--pill); color: var(--ink); font-size: var(--t-control); text-decoration: none; }
 .stress-option:hover, .stress-option:focus-visible { background: var(--press); }
-.stress-option[aria-current="page"] { background: var(--ink); color: var(--on-ink); }
+.stress-option[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
 @media (max-width: 760px) {
   .top .stress-nav.desktop-play { display: none; }
 }
@@ -181,7 +181,7 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 .relax-font-options { position: absolute; top: calc(100% + var(--s1)); left: 0; z-index: var(--nav-dropdown-layer); width: var(--relax-font-width); max-width: calc(100vw - var(--pad) * 2); max-height: var(--relax-font-list-height); overflow: auto; padding: var(--s1); border: var(--line-w) solid var(--line); border-radius: var(--nav-dropdown-radius); background: var(--paper); }
 .relax-font-options[hidden] { display: none; }
 .relax-font-option { display: flex; align-items: center; justify-content: space-between; gap: var(--s2); width: 100%; min-height: var(--control-h); padding: var(--s2) var(--s3); border: 0; border-radius: var(--pill); background: transparent; color: var(--ink); font-size: var(--t-control); cursor: pointer; text-align: left; }
-.relax-font-option[aria-selected="true"] { background: var(--ink); color: var(--on-ink); }
+.relax-font-option[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); }
 .relax-font-option:hover { background: var(--press); color: var(--ink); }
 .relax-letter { width: calc(var(--relax-letter-size) * var(--relax-zoom, 1)); height: calc(var(--relax-letter-size) * var(--relax-zoom, 1)); font-size: calc(var(--relax-letter-size) * var(--relax-zoom, 1)); font-synthesis: none; }
 .relax-actions > div { flex-wrap: wrap; }
@@ -214,7 +214,7 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 .vector-action-tooltip { position: fixed; z-index: var(--vector-tooltip-layer); display: inline-flex; align-items: center; gap: var(--s5); max-width: calc(100vw - var(--vector-tooltip-inset) * 2); padding: var(--s2) var(--s3); background: var(--carbon); color: var(--on-ink); border-radius: var(--pill); font: 400 var(--t-small)/1.4 var(--font-body); pointer-events: none; }
 .vector-tooltip-shortcut { font-family: var(--font-technical); color: var(--on-ink); }
 .vector-editor .pill { min-height: var(--control-h); font: 500 var(--t-control)/1.3 var(--font-body); }
-.vector-editor .pill[aria-pressed="true"] { color: var(--on-ink); background: var(--ink); }
+.vector-editor .pill[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); }
 .vector-editor button:disabled { opacity: .5; cursor: default; }
 .vector-shortcut { color: inherit; opacity: .65; margin-left: var(--s2); font: 400 var(--t-small)/1 var(--font-technical); }
 .vector-workspace { position: relative; display: flex; flex: 1; min-width: 0; min-height: 0; overflow: hidden; }
@@ -238,7 +238,7 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 .vector-fill { display: grid; gap: var(--s2); border-bottom: var(--line-w) solid var(--line-soft); padding-bottom: var(--s3); }
 .vector-layer-list { display: grid; gap: var(--s1); max-height: var(--vector-panel-phone-height); overflow: auto; }
 .vector-layer-row { min-height: var(--control-h); display: block; width: 100%; padding: var(--s2); text-align: left; border: 0; border-radius: var(--pill); background: var(--surface); color: var(--ink); font: 400 var(--t-control)/1.4 var(--font-body); cursor: pointer; overflow-wrap: anywhere; }
-.vector-layer-row[aria-pressed="true"] { background: var(--ink); color: var(--on-ink); }
+.vector-layer-row[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); }
 .vector-status { display: flex; flex: none; flex-wrap: wrap; gap: var(--s2); justify-content: space-between; align-items: center; padding: var(--s2); border-top: var(--line-w) solid var(--line-soft); font-size: var(--t-small); }
 .vector-status > span { flex: 1; min-width: 0; }
 .vector-status > div { display: flex; flex-wrap: wrap; gap: var(--s1); }

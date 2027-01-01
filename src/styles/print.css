@@ -8,17 +8,18 @@
 .print-button:hover { background: var(--accent); color: var(--accent-ink); }
 .print-page :focus-visible { outline: 3px solid var(--field-ink); outline-offset: 3px; }
 
-/* No rule under the header here: it stands on the same ground as the page. */
-body:has(.print-page) .top { border-color: transparent; }
+/* The header stands on the same orange as the top of the page. */
+body:has(.print-page) .top { background: var(--field-press); color: var(--field-ink); border-color: transparent; }
+:is(.print-top, .print-font-top, body:has(.print-page) .top) { --brand-dot: var(--field-stop); }
 
 /* The letter of the logo in its fine dots. It takes the ink of the page. */
-.print-letter { width: calc(var(--print-letter) * 1.112); height: var(--print-letter); background: currentColor; mask: url("/letter-dots.svg") center / contain no-repeat; }
+.print-letter { width: calc(var(--print-letter) * 1.112); height: var(--print-letter); background: var(--letter-ink); mask: url("/letter-dots.svg") center / contain no-repeat; }
 .print-top:has(.print-letter) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s7); align-items: end; }
 .print-letter { grid-column: 2; grid-row: 1 / span 2; }
 .print-top:has(.print-letter) > :is(.print-title, .print-intro) { grid-column: 1; }
 .print-top { padding: var(--s5) var(--print-edge) var(--s4); background: var(--field-press); }
 .print-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; align-items: end; gap: var(--s5) var(--s8); margin-top: var(--s5); }
-.print-intro > p { max-width: 22ch; font-size: var(--t-lead); font-weight: 400; line-height: 1.5; color: var(--ink-muted); }
+.print-intro > p { max-width: 22ch; font-size: var(--t-lead); font-weight: 400; line-height: 1.5; }
 .print-own { display: block; font-size: var(--t-control); font-weight: 500; }
 .print-own input { display: block; width: 100%; min-height: var(--control-h-xl); padding: 0; border: 0; border-bottom: var(--line-w) solid currentColor; border-radius: 0; background: transparent; color: inherit; font: 400 var(--t-print-own)/1.2 var(--font-body); }
 .print-own input::placeholder { color: inherit; opacity: .45; }
@@ -40,7 +41,7 @@ body:has(.print-page) .top { border-color: transparent; }
 .print-ground article:nth-of-type(3n) .print-strip { min-height: calc(var(--print-sheet) * .85); }
 .print-word { white-space: nowrap; line-height: 1.15; font-size: min(var(--print-word), calc((100cqw - var(--s5) * 2) / (var(--letters) * .74))); }
 .print-word[data-down] { writing-mode: vertical-lr; font-size: min(var(--print-word), calc(var(--print-sheet) * 1.6 / var(--letters))); }
-a.print-drop:hover .print-strip { background: var(--strip-ink); color: var(--strip); }
+a.print-drop:hover .print-strip { background: var(--accent); color: var(--accent-ink); }
 .print-facts { display: grid; justify-items: start; align-content: start; gap: var(--s3); padding-top: var(--s4); color: var(--ink-muted); font-size: var(--t-control); }
 .print-facts > p:first-child { font: 400 var(--t-small)/1.5 var(--font-technical); }
 .print-ground > .print-all { grid-column: 1 / -1; justify-self: start; margin-bottom: var(--s7); }
@@ -66,7 +67,7 @@ a.print-drop:hover .print-strip { background: var(--strip-ink); color: var(--str
 .print-font-intro .print-title[data-long] { font-size: var(--t-print-font-long); }
 .print-font-intro > p { max-width: 34ch; }
 .print-font-intro:has(.download-panel), .print-font-intro:has(.download-panel) + .print-weights { grid-column: 1 / -1; margin-top: 0; }
-.print-font-intro .pill.solid { padding-inline: var(--s5); }
+.print-font-intro .pill.solid { background: var(--field-solid); border-color: transparent; color: var(--field-solid-ink); padding-inline: var(--s5); }
 .print-font-intro .download-panel { color: var(--ink); }
 .print-font-intro .acts { margin: 0; }
 .print-weights { min-width: 0; margin: 0; padding: var(--s5); list-style: none; background: var(--strip); color: var(--strip-ink); display: grid; grid-template-columns: minmax(var(--s8), max-content) minmax(0, 1fr); column-gap: var(--s4); align-content: start; }
@@ -119,6 +120,10 @@ a.print-drop:hover .print-strip { background: var(--strip-ink); color: var(--str
   .print-intro { grid-template-columns: minmax(0, 1fr); gap: var(--s4); }
   .print-own { grid-row: auto; }
 }
+@media (min-width: 761px) {
+  body:has(.print-page) .top nav .pill.page { color: var(--field-ink); }
+  body:has(.print-page) .top nav .pill.page:is(:hover, :focus-visible) { background: var(--field-solid); border-color: transparent; color: var(--field-solid-ink); }
+}
 @media (forced-colors: active) {
   .print-letter { forced-color-adjust: none; background: CanvasText; }
   .print-strip, .print-button, .night-switch i { border: 1px solid CanvasText; }
@@ -129,17 +134,18 @@ a.print-drop:hover .print-strip { background: var(--strip-ink); color: var(--str
 
 /* Adding Ө Ү: the file goes in above, the new letters come out on the sheet. */
 .add-title { line-height: 1; }
-.add-lead { max-width: 44ch; margin-top: var(--s4); font-size: var(--t-lead); line-height: 1.5; color: var(--ink-muted); }
+.add-lead { max-width: 44ch; margin-top: var(--s4); font-size: var(--t-lead); line-height: 1.5; }
 .add-drop { display: grid; place-content: center; justify-items: center; gap: var(--s5); min-height: max(320px, 52vh); margin-top: var(--s5); padding: var(--s6) var(--s5); border: var(--line-w) solid var(--field-ink); background: var(--dot-ground); text-align: center; cursor: pointer; transition: background-color .2s, color .2s; }
 .add-drop > * { background: var(--field-press); }
 .add-drop b { padding: var(--s2) var(--s4); font: 400 var(--t-print-font)/1.1 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
 .add-drop[data-small] .print-button { color: var(--field-ink); box-shadow: inset 0 0 0 var(--line-w) currentColor; }
 /* One orange action: choosing a font first, then downloading it. */
-:is(.add-drop:not([data-small]), .add-actions) .print-button:not(.add-second) { background: var(--accent); color: var(--accent-ink); }
-.add-drop > :last-child { padding: var(--s1) var(--s3); font: 400 var(--t-small)/1.5 var(--font-technical); color: var(--ink-muted); }
+.add-drop:not([data-small]) .print-button { background: var(--field-solid); color: var(--field-solid-ink); }
+.add-actions .print-button:not(.add-second) { background: var(--accent); color: var(--accent-ink); }
+.add-drop > :last-child { padding: var(--s1) var(--s3); font: 400 var(--t-small)/1.5 var(--font-technical); }
 .add-drop[data-small] { min-height: 180px; gap: var(--s3); }
 .add-drop[data-small] b { font-size: var(--t-print-h2); }
-.add-drop:is(:hover, [data-over]) { outline: 3px solid var(--accent); outline-offset: calc(var(--line-w) * -1); }
+.add-drop:is(:hover, [data-over]) { outline: 3px solid var(--field-ink); outline-offset: calc(var(--line-w) * -1); }
 input:focus-visible + .add-drop { outline: 3px solid var(--field-ink); outline-offset: 3px; }
 .add-status { min-height: 1.5em; margin-top: var(--s3); font-weight: 500; }
 .add-error { width: fit-content; padding: var(--s3) var(--s4); background: var(--strip); color: var(--strip-ink); font-weight: 500; }

@@ -1,4 +1,4 @@
-/* Darmal · printed square dots, neutral greys and one orange square — shared visual values. */
+/* Darmal · printed square dots, neutral greys and orange — shared visual values. */
 :root {
   --saved-name-width: 240px;
   --bulk-file-tracks: minmax(0, 1fr) minmax(0, .7fr) minmax(0, .7fr);
@@ -113,7 +113,7 @@
   /* A ground of printed dots, in the logo's square grid. */
   --dot-size: 2px;
   --dot-step: 12px;
-  --dot-ground: conic-gradient(from 270deg at var(--dot-size) var(--dot-size), var(--control-edge) 90deg, transparent 0) 0 0 / var(--dot-step) var(--dot-step);
+  --dot-ground: conic-gradient(from 270deg at var(--dot-size) var(--dot-size), color-mix(in srgb, var(--field-ink) 60%, transparent) 90deg, transparent 0) 0 0 / var(--dot-step) var(--dot-step);
   --t-h3: 22px;
   --t-h2: 32px;
   --t-word: 300px;
@@ -282,9 +282,16 @@
 
 /* Printed pages: home, font and add. */
 :root {
-  --field-press: var(--bg);
+  --field-press: var(--accent);
   --field-ground: var(--bg);
-  --field-ink: var(--ink);
+  --field-ink: var(--accent-ink);
+  --field-stop: #FFFFFF;
+  --field-solid: var(--accent-ink);
+  --field-solid-ink: #FFFFFF;
+  --letter-ink: var(--field-ink);
+  --foot: var(--accent);
+  --foot-ink: var(--accent-ink);
+  --foot-stop: #FFFFFF;
   --ground-ink: var(--ink);
   --strip: var(--surface);
   --strip-ink: var(--ink);
@@ -305,9 +312,19 @@
   --t-print-own: clamp(24px, 2vw, 32px);
 }
 
-/* Night is the black version of the brand. The print tokens above follow these. */
+/* Night is the black version of the brand. Black takes over the
+   orange grounds, and the dots themselves turn orange. */
 :root[data-night] {
   color-scheme: dark;
+  --field-press: var(--bg);
+  --field-ink: var(--ink);
+  --field-stop: var(--accent);
+  --field-solid: var(--accent);
+  --field-solid-ink: var(--accent-ink);
+  --letter-ink: var(--accent);
+  --foot: var(--bg);
+  --foot-ink: var(--accent);
+  --foot-stop: #F2F2F0;
   --bg: #0A0A0A;
   --paper: #141414;
   --surface: #1C1C1C;
