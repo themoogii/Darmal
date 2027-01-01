@@ -1,6 +1,6 @@
 import {useRef, type CSSProperties} from "react";
 import {Link, useNavigate} from "@tanstack/react-router";
-import {DEFAULT_WORD, MAX_WORD, fontStyle, family, wordParam} from "../lib/catalog";
+import {DEFAULT_WORD, MAX_WORD, fontStyle, family, licenseName, wordParam} from "../lib/catalog";
 import {FEED_TYPE, MONGOLIAN_SAMPLE, matchesLibraryFont, specimenLang, specimenStyle} from "../lib/specimen";
 import {comparisonPicks, togglePick} from "../lib/workflow";
 import type {ExplorerSearch} from "../lib/explorer";
@@ -36,7 +36,7 @@ export function PhoneFontFeed({state, fonts, loading, failed, retry}: {
       {loading ? <LoadingState label="Фонтуудыг ачаалж байна…" /> : failed ? <div className="state" role="alert"><p>Фонтын сан ачаалагдсангүй.</p><button className="pill" onClick={retry}>Дахин оролдох</button></div> : !font ? <div className="state"><p>Сонгосон шүүлтэд тохирох фонт алга.</p>{(state.q || state.needs || state.vertical) && <button className="pill" onClick={() => set({q: undefined, needs: undefined, vertical: undefined})}>Шүүлт цэвэрлэх</button>}</div> : <>
         <div className="phone-feed-heading">
           <div><Link className="phone-feed-name" to="/font/$slug" params={{slug: font.slug}} search={{...state, font: font.slug}}>{font.name} ↗</Link>
-            <p>{font.weights.length} зузаан · {font.license}</p></div>
+            <p>{font.weights.length} зузаан · {licenseName(font)}</p></div>
           <CompareToggle name={font.name} selected={picks.includes(font.slug)} onToggle={toggle} />
         </div>
         <p className="sr" role="status">{font.name} · {index + 1} / {available.length}</p>

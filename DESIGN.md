@@ -424,11 +424,13 @@ spacing, and focus styles. `--saved-name-width` sets the flexible form-field bas
 
 Admin bulk uploads show detected family, style, and actual weights before import.
 `--bulk-file-tracks` aligns file, weight, and outcome columns; phones stack them.
-Families are unpublished drafts until their licenses are reviewed. Static and
+Families are unpublished drafts until an administrator publishes them. A license
+name is optional; without one, public pages say "Лиценз тодорхойгүй". Static and
 variable faces retain their individual files and CSS weight/style descriptors.
 Duplicate imports reuse the existing draft, and overlapping faces require a choice.
 A folder import groups files by maker, each with one checkbox and its own file list.
 Commercial makers start unticked. Long lists start closed. "Олноор засах" fills in
-the designer and license of every ticked font and publishes them together.
+the designer and license of every ticked font, replaces a word in their names with
+a before/after preview, and publishes them together.
 The library draws 48 fonts per group, then a "Дараагийн … фонт" button; a font file
 downloads only when a specimen uses it.

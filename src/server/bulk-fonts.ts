@@ -32,6 +32,8 @@ const DraftEdit = z.object({
   designerName: z.string().trim().max(200).default(""),
   license: z.string().trim().max(120).default(""),
   licenseNotes: z.string().trim().max(4000).default(""),
+  renameFrom: z.string().trim().max(120).default(""),
+  renameTo: z.string().trim().max(120).default(""),
   published: z.boolean().optional(),
 });
 export type DraftEditInput = z.input<typeof DraftEdit>;

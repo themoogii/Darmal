@@ -64,6 +64,9 @@ export const FALLBACK_FONT: Font = {
 export const family = (f: Pick<Font, "name"> & Partial<Pick<Font, "id" | "previewUrl">>): string =>
   `${JSON.stringify(f.previewUrl ? `Darmal-${f.id}` : f.name)}, var(--font-body)`;
 
+/** A font published without a license says so, so nobody reads it as free to use. */
+export const licenseName = (f: Pick<Font, "license">) => f.license || "Лиценз тодорхойгүй";
+
 export const isGoogleFont = (f: Pick<Font, "sourceUrl" | "googleFont">) =>
   f.googleFont === true || f.sourceUrl.startsWith("https://fonts.google.com/specimen/");
 

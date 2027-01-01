@@ -2,7 +2,7 @@ import {createHash, randomUUID} from "node:crypto";
 import {db} from "./db";
 import {fileMetadata, type StoredFace} from "./admin-catalogue-data";
 import {validatedFontBytes, storeFontFile, removeStoredFont} from "./font-upload";
-import {BULK_BYTE_LIMIT, BULK_FILE_LIMIT, faceConflict, importKey, type Inspected} from "../lib/bulk-font";
+import {BULK_BYTE_LIMIT, BULK_FILE_LIMIT, faceConflict, importKey, renamed, type Inspected} from "../lib/bulk-font";
 
 export async function inspectFile(file: File): Promise<Inspected> {
   try {
@@ -68,8 +68,10 @@ export async function importFamily(data: FormData) {
   }
 }
 
-/** Fills in the same details on many fonts, and publishes those that are ready. */
-export async function editFonts(edit: {ids: number[]; designerName: string; license: string; licenseNotes: string; published?: boolean}) {
+const slugStart = (name: string) => name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60).replace(/-$/, "") || "font";
+
+/** Fills in the same details on many fonts, renames them, and publishes those that have a file. */
+export async function editFonts(edit: {ids: number[]; designerName: string; license: string; licenseNotes: string; renameFrom: string; renameTo: string; published?: boolean}) {
   return db().transaction(async trx => {
     const text = {
       ...(edit.designerName && {designer_name: edit.designerName}),
@@ -77,15 +79,28 @@ export async function editFonts(edit: {ids: number[]; designerName: string; lice
       ...(edit.licenseNotes && {license_notes: edit.licenseNotes}),
     };
     const touch = {updated_at: trx.fn.now(), revision: trx.raw("revision + 1")};
-    const changed = Object.keys(text).length ? await trx("fonts").whereIn("id", edit.ids).update({...text, ...touch}) : 0;
-    if (edit.published === undefined) return {changed, published: 0, skipped: 0};
+    let changed = Object.keys(text).length ? await trx("fonts").whereIn("id", edit.ids).update({...text, ...touch}) : 0;
+    let named = 0;
+    if (edit.renameFrom) {
+      // A font without its own file is found on Google Fonts by its name, so that name stays.
+      const rows = await trx("fonts").whereIn("id", edit.ids).whereNotNull("preview_path").forUpdate().select("id", "name", "slug", "published");
+      const names = rows.map(r => ({id: Number(r.id), old: r.name, name: renamed(r.name, edit.renameFrom, edit.renameTo),
+        // An imported draft's address follows its name; a public address never changes.
+        slug: r.published ? r.slug : String(r.slug).replace(/^.+(-[0-9a-f]{8})$/, (_, end) => slugStart(renamed(r.name, edit.renameFrom, edit.renameTo)) + end)}))
+        .filter(r => r.name !== r.old);
+      if (names.length) await trx.raw(`update fonts set name = n.name, slug = n.slug, updated_at = now(), revision = revision + 1
+        from jsonb_to_recordset(?::jsonb) as n(id bigint, name text, slug text) where fonts.id = n.id`, [JSON.stringify(names)]);
+      named = names.length;
+      changed = Math.max(changed, named);
+    }
+    if (edit.published === undefined) return {changed, named, published: 0, skipped: 0};
     const target = trx("fonts").whereIn("id", edit.ids);
-    // The same rule as the single editor: a license, and a file to show.
-    if (edit.published) target.whereNot({license: ""}).where(q => q.whereNotNull("preview_path")
+    // The same rule as the single editor: a file to show. The license is the administrator's decision.
+    if (edit.published) target.where(q => q.whereNotNull("preview_path")
       .orWhereRaw("source_url = 'https://fonts.google.com/specimen/' || replace(name, ' ', '+')"));
     const rows = await target.update({published: edit.published, ...touch}).returning(["id", "submission_id"]);
     const submissions = rows.map(r => r.submission_id).filter(Boolean);
     if (submissions.length) await trx("submissions").whereIn("id", submissions).update({status: edit.published ? "accepted" : "checking"});
-    return {changed: Math.max(changed, rows.length), published: edit.published ? rows.length : 0, skipped: edit.ids.length - rows.length};
+    return {changed: Math.max(changed, rows.length), named, published: edit.published ? rows.length : 0, skipped: edit.ids.length - rows.length};
   });
 }

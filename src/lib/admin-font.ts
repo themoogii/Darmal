@@ -21,7 +21,7 @@ export const FontEdit = z.object({
   category: z.enum(["cyrillic", "mongolian"]),
   weights: z.array(z.number().int().min(1).max(1000)).min(1).max(100),
   displayWeight: z.number().int().min(1).max(1000),
-  license: z.string().trim().min(1, "Лиценз оруулна уу.").max(120),
+  license: z.string().trim().max(120),
   price: z.number().int().min(0).max(2_000_000_000),
   sourceUrl: link,
   designerName: z.string().trim().max(200),

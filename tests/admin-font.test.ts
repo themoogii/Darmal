@@ -9,8 +9,9 @@ const font = {name: "Example", slug: "example-font", category: "mongolian", weig
 
 test("catalogue editing rejects unsafe links, slugs, prices and inconsistent weights", () => {
   assert.ok(FontEdit.safeParse(font).success);
+  assert.ok(FontEdit.safeParse({...font, license: '', published: true}).success, 'a license name is the administrator\'s choice');
   for (const patch of [{slug: '../bad'}, {slug: '<script>'}, {price: -1}, {price: 1.5}, {weights: []},
-    {displayWeight: 900}, {sourceUrl: 'javascript:alert(1)'}, {licenseUrl: 'https://localhost/license'}, {license: ''}])
+    {displayWeight: 900}, {sourceUrl: 'javascript:alert(1)'}, {licenseUrl: 'https://localhost/license'}])
     assert.equal(FontEdit.safeParse({...font, ...patch}).success, false);
 });
 
