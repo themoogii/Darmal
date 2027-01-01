@@ -17,6 +17,25 @@ export const inspectUploads = createServerFn({method: "POST"})
     return results;
   });
 
+/** Reads one family's files and returns a filled-in entry. Stores nothing. */
+export const draftFont = createServerFn({method: "POST"})
+  .inputValidator((data: FormData) => {if (!(data instanceof FormData)) throw new Error("Фонтын файл сонгоно уу.");return data;})
+  .handler(async ({data}) => {
+    const user = await (await import("./session")).requireUser();
+    if (user.role !== "admin") throw new Error("Зөвхөн админ");
+    const {draftFromFiles} = await import("./bulk-font-data");
+    return draftFromFiles(data.getAll("files"));
+  });
+
+export const addFontStyles = createServerFn({method: "POST"})
+  .inputValidator((data: FormData) => {if (!(data instanceof FormData)) throw new Error("Фонтын файл сонгоно уу.");return data;})
+  .handler(async ({data}) => {
+    const user = await (await import("./session")).requireUser();
+    if (user.role !== "admin") throw new Error("Зөвхөн админ");
+    const {addStyles} = await import("./bulk-font-data");
+    return addStyles(z.coerce.number().int().positive().parse(data.get("id")), data.getAll("files"));
+  });
+
 export const importFontFamily = createServerFn({method: "POST"})
   .inputValidator((data: FormData) => {if (!(data instanceof FormData)) throw new Error("Choose font files.");return data;})
   .handler(async ({data}) => {

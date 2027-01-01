@@ -424,6 +424,14 @@ Cards say "4 загвар", and families of two to four styles link each style t
 The library filter "Гэр бүл" keeps entries with two or more styles. Entries that are cuts
 of one design ("Arial", "Arial Black") link to each other under "Ойролцоо гэр бүл".
 
+## Adding one font
+
+"Фонт нэмэх" starts with a drop area. Darmal reads the files of one family and fills in every
+field (`src/lib/font-draft.ts`); a license the file doesn't state stays empty. "Нийтлэх" is the
+one primary button, "Ноорогт хадгалах" the second. Name, designer, license and price are in
+view; the rest sits under "Дэлгэрэнгүй", which opens when one of its fields needs a fix. If the
+family is already in the catalogue, the form offers to add the new styles to it.
+
 ## Saved fonts and bulk upload
 
 The library offers account-private favourites and named collections. All fonts,

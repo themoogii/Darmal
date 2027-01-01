@@ -47,6 +47,7 @@ export async function fileMetadata(bytes: Buffer) {
   const style = font.italicAngle || /italic|oblique/i.test(styleName) ? "italic" as const : "normal" as const;
   return {familyName, style, styleName, weights, displayWeight: weight, capabilities,
     maker: fontMaker(manufacturer, copyright), commercial: isCommercialMaker(`${manufacturer} ${copyright}`),
+    copyright: copyright.trim(), licenseText: (names.getName?.("license") || "").trim(), licenseUrl: (names.getName?.("licenseURL") || "").trim(),
     designerName: (names.getName?.("designer") || "").trim().slice(0, 200),
     category: ["Ө", "ө", "Ү", "ү"].every((ch) => capabilities.glyphs[ch]) ? "mongolian" : "cyrillic"};
 }
