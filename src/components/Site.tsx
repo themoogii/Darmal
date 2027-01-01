@@ -1,5 +1,6 @@
 import {Link, useSearch, useParams, useRouterState} from "@tanstack/react-router";
 import HalftoneWordmarkFooter from "./HalftoneWordmarkFooter";
+import {BrandLogo} from "./BrandLogo";
 import {wordParam} from "../lib/catalog";
 import {explorerSearch} from "../lib/explorer";
 import {comparisonPicks} from "../lib/workflow";
@@ -40,8 +41,8 @@ export function SiteNav(props: Props) {
   return (
     <header className="wrap top">
       <div className="site-identity">
-        <Link activeOptions={pageActiveOptions} className="brand desktop-brand" to="/" search={shared} aria-label="Дармал · Нүүр хуудас">Дармал</Link>
-        <span className="brand phone-only">Дармал</span>
+        <Link activeOptions={pageActiveOptions} className="brand desktop-brand" to="/" search={shared} aria-label="Дармал · Нүүр хуудас"><BrandLogo /></Link>
+        <span className="brand phone-only" role="img" aria-label="Дармал"><BrandLogo /></span>
       </div>
       <StressNav state={shared} phone />
       {user?.role === "admin" && <Link className="pill phone-only phone-admin" to="/admin" search={{}}>Удирдлага</Link>}

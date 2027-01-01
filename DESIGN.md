@@ -5,42 +5,56 @@ checking native glyph support, and comparing fonts. The interface stays quiet
 so the actual type is the focus. Short Mongolian labels, readable supporting
 text, simple rows, and a clear heading make each page understandable.
 
-The earlier midlife.engineering and Rams hardware references remain in the
-script switch and circular icon controls. Large housings use light materials;
-the selected family receives an orange band.
-Large decorative instrument panels and the decorative home glyph display
-have been removed. The materials are independently implemented in React/CSS;
-no reference assets or external audio are embedded.
+The look comes from the logo: small printed square dots, neutral greys, black, and
+one orange square. Day is the light grey version of the brand, night the black one.
+Everything is flat and square. Only the fonts on show may be loud.
 
-The header wordmark includes the orange square from the original instrument
-direction, with a small bevel and visible lower edge for depth. The same mark
-appears beside the desktop and phone name, replacing the later circular dots.
-`--brand-mark-size` (24px), `--brand-mark-depth` (3px), and
-`--brand-mark-shadow` define its scale and relief using the shared palette.
-Its corner uses `--radius-inset`; forced colors retain a bordered square.
-The same shallow relief now appears on homepage category tiles, orange primary
-actions, the selected Try mode, and the phone discovery family header. Orange
-surfaces use the mark's diagonal orange face and darker orange lower edge;
-the secondary category uses a pale neutral face and gray edge. A 3px base,
-fine top/left highlights, and a small contact shadow give depth without
-changing the layout. Clickable surfaces travel 2px on press, leaving a 1px
-edge. Hover changes color only; reduced motion removes travel/transitions,
-and forced colors use visible borders. Disabled primary actions have no relief.
-Shared `--relief-*` tokens define these faces, edges, shadows, and travel.
+## Logo
 
-## The print shop: home and font pages
+"Дармал" means printed, so the logo is made of printed square dots. The mark is
+the first letter of the word in traditional Mongolian script, drawn from scratch.
+Beside it is "darmal" in the same dots, with one orange square as the full stop.
+The direction comes from examples the owner sent. They found an earlier heavy,
+solid logo too bold and hard.
 
-"Дармал" means printed, so these two pages are a print shop. An orange press
-fills the top, blue ground lies below, and each font's word feeds down out of
-the press on white paper. **Cyrillic always reads horizontally** (owner's rule);
-only traditional Mongolian script runs vertically. The layout follows the owner's reference,
-fonts.thumblesstype.workers.dev: a flat horizon, sheets hanging from it, names
-above, facts below. Its text, colours, fonts and drawings are not used.
+- There are two cuts. Fine dots from 100px high (share card, posters, app icon).
+  Below that, the large-dot cut in `BrandLogo.tsx`, where letter and name share
+  one 16-row grid. Only the browser tab icon uses a solid letter.
+- Large-dot heights are multiples of 16 so every dot is sharp: `--brand-logo-h`
+  (48px) and `--brand-logo-h-phone` (32px).
+- Dots take the surrounding ink. The full stop is `--brand-dot`, orange.
+- The logo works on black and on the site's grey, white, orange and blue.
+- The large letter on the home page is `public/letter-dots.svg`, the fine cut, used as
+  a mask so it takes the page's ink. Sizes: `--print-letter`, `--print-letter-small`.
 
-- Styles live in `print.css`, values in the print block of `tokens.css`.
-  Colours are flat, corners are square, and there is no relief here.
-- Headings use Fira Sans Extra Condensed 900 (`--font-poster`). Do not swap in
+## The orange square
+
+The logo's full stop is the site's one ornament. It follows each page's main title
+(`--stop`) and the open page's name in the menu (`--stop-nav`). It hangs in the menu
+item's own padding, so the menu never moves. Slider handles, switches that are on,
+and published marks are the same square.
+
+Orange is otherwise kept for the one main action of a view: download, add, sign in.
+A chosen option is ink, not orange. There are no bevels, gradients, shadows or round
+corners on controls.
+
+The second pattern is a ground of square dots (`--dot-ground`), used for the `/add`
+drop area.
+
+## Printed pages: home, font and add
+
+"Дармал" means printed. Each font's word stands on a white sheet, and the sheets hang
+from one line, with names above and facts below. **Cyrillic always reads horizontally**
+(owner's rule); only traditional Mongolian script runs vertically. The layout follows the
+owner's reference, fonts.thumblesstype.workers.dev. Its text, colours, fonts and drawings
+are not used.
+
+- Styles live in `print.css`, values in the print block of `tokens.css`. The field,
+  sheet and ink tokens there point at the shared colours, so night needs no second set.
+- Titles use Inter 400 in sentence case with tight spacing. The owner found a heavy
+  first logo "too bold and hard", so headings stay light. Do not swap in
   a face with Bulgarian default forms: Mongolian readers misread its д, г, л.
+- The nine "Фонтыг үзэх" buttons are outlines until pointed at, so the words lead.
 - Home prints the first nine catalogue fonts, three to a row, and links to the rest. The word field writes `ug` and
   prints that word on every strip. Long words shrink to fit the strip.
 - A font page prints one sheet with a line per style, or four words when there are fewer
@@ -49,7 +63,7 @@ above, facts below. Its text, colours, fonts and drawings are not used.
 - Phones get the same home page. The older one-font-at-a-time browser opens
   from its last link as `/?feed=on`.
 
-- `/add` ("Фонтод Ө, Ү нэмэх") is a print page too: the file goes in at the orange
+- `/add` ("Фонтод Ө, Ү нэмэх") is a print page too: the file goes in at the
   top, the new letters come out on the white sheet beside their sliders. The idea
   follows ou-font.pages.dev at the owner's request; the code, text and look are our own.
   The drop area is the largest thing on the page until a font is open (owner's request), then it shrinks.
@@ -68,25 +82,10 @@ so a new colour needs a night value too. The letter editor's canvas stays white.
 
 ## Color and materials
 
-The palette uses one 60/30/10 hierarchy on desktop and phone: about 60%
-cool-grey canvas, 30% white and pale-grey working surfaces, and 10% orange emphasis.
-The original neutral backgrounds are retained: control fill is `#F7F7F5`
-and the script-switch well is `#CDCDCA`. Orange actions and the updated reading
-layout remain. These are composition targets rather than a pixel quota for
-every state.
-White surfaces must remain visibly distinct from the canvas; making every
-panel transparent loses the secondary layer. Orange belongs to category
-destinations, the selected font, active navigation,
-and primary actions. Native specimens retain neutral backgrounds.
-
-Home and font pages use the print shop colours above. Phone
-discovery uses an orange selected-family header, a white native specimen and
-editor, and grey surrounding space. Library previews and the toolbar supply
-the secondary surfaces; category headings are plain ink. Tester uses
-the same orange family band and white preview. The glyph editor uses a
-pale-grey frame and white dotted canvas with orange tool selection. By day,
-dark backgrounds are limited to small hardware controls and ink. The former black phone theme and
-peach/olive gradient are removed.
+Neutral greys without a blue or brown cast, black ink, and orange in small amounts.
+White surfaces must remain visibly distinct from the canvas; making every panel
+transparent loses the secondary layer. Native specimens keep neutral backgrounds.
+The glyph editor uses a pale-grey frame and white dotted canvas.
 
 | Role | Token | Value |
 | --- | --- | --- |
@@ -94,32 +93,25 @@ peach/olive gradient are removed.
 | Paper | `--paper` | `#F4F4F2` |
 | Native specimen/input | `--surface` | `#FFFFFF` |
 | Secondary surface | `--press` | `#DFDFDD` |
-| Primary ink | `--ink`, `--carbon` | `#1E293B` |
-| Secondary text | `--ink-muted` | `#475569` |
-| Structural line | `--line` | `#CBD5E1` |
-| Quiet divider | `--line-soft` | `#E2E8F0` |
+| Primary ink | `--ink`, `--carbon` | `#141414` |
+| Secondary text | `--ink-muted` | `#555553` |
+| Structural line | `--line` | `#C4C4C1` |
+| Quiet divider | `--line-soft` | `#D8D8D5` |
 | Action and focus | `--accent` | `#FF4D00` |
 | Action text | `--accent-ink` | `#141414` |
 | Small accent text | `--accent-text` | `#A62E00` |
 
-Page chrome stays flat except for the selected raised surfaces described above.
-Rows use quiet dividers instead of nested cards. Panels retain 12px corners, compact text
-buttons 6px, primary actions 8px, and inset displays 4px. Nested control curves remain
-concentric:
-outer radius equals inner radius plus the gap and border. The script switch
-retains a 17px track radius, a 26px thumb, equal 4px end gaps, and derived travel.
-The switch's original Uiverse attribution remains in its component stylesheet.
-Keyboard focus uses carbon ink so its outline remains visible on grey, white,
-and orange surfaces. Small accent text uses the darker orange ink token.
-Primary actions use dark text on orange for readable contrast, including
-hover states. Circular dark icon controls use `--icon-accent`, an alias of
-`--accent`, for their selected strokes and rims.
+Night values: canvas `#0A0A0A`, paper `#141414`, surface `#1C1C1C`, ink `#F2F2F0`.
 
-Circular icon controls retain the supplied Uiverse Yaya12085 treatment and
-credit in `industrial.css`: 44px targets, charcoal beveled faces, and orange
-selected rims/icons. They are used for recognizable secondary actions such as
-comparison, view, filtering, sound, and back-to-top. Labels and keyboard/hover
-hints remain accessible. Text choices are standard compact buttons; there are no keycaps.
+Rows use quiet dividers instead of nested cards. Every corner is square: the radius
+tokens are 0. The script switch keeps its Uiverse mechanism and attribution with a
+square track and thumb. Keyboard focus uses ink, so its outline remains visible on
+grey and white. Small accent text uses the darker orange ink token, and primary
+actions use dark text on orange.
+
+Icon buttons (comparison, view, filtering, sound, back to top) are 44px flat squares
+with a thin line; chosen ones are filled with ink. Labels and keyboard/hover hints
+remain accessible. Text choices are standard compact buttons.
 
 ## Typography and spacing
 
@@ -144,7 +136,7 @@ home sections, the catalogue, reference, license, and submission pages.
 Nested controls, the phone discovery feed, admin panes, and the viewport-filling
 editor/bubble workspaces retain compact spacing so their controls stay usable.
 Primary actions use `--primary-pad-y` (14px), `--primary-pad-x` (28px),
-`--primary-radius` (8px), `--primary-weight` (600), and 1.4 line height.
+`--primary-radius` (0), `--primary-weight` (500), and 1.4 line height.
 These styles apply to existing solid buttons and the `.btn-primary` utility.
 The desktop header is 72px; tablet navigation uses shorter labels. Forms use a 720px reading width; sign-in uses
 480px. Explanatory prose stays within 65ch. These values live in
@@ -167,7 +159,7 @@ semantics as well as color. Forced-color and reduced-motion support remain.
   have breathing room above and below. Repeated coverage text is omitted;
   concise capability marks retain full accessible descriptions. Free fonts omit
   the repeated price label in catalogue rows; paid fonts retain their price.
-  Each row's Try action has a neutral raised face at rest. Hovering anywhere
+  Each row's Try action has a neutral flat face at rest. Hovering anywhere
   in its row (or grid card) turns only that action orange; keyboard focus
   within the row does the same. Touch layouts retain the neutral action
   without a sticky hover state. Button dimensions and placement stay fixed.
@@ -257,12 +249,12 @@ missing cross uses `--support-cross-size` (16px) and `--support-missing-ink`
 
 ## Footer, loader, and stress page
 
-The footer retains its halftone lettering, audio behavior, and divider-free
-layout. Contact details (location, address, phone numbers and hours) are
+The footer ends every page with "дармал" in the logo's own dot letters and its orange
+full stop, drawn on a canvas that answers the pointer and clicks. Each letter cell is
+3 × 3 square dots. Audio behavior and the divider-free layout are unchanged. Contact details (location, address, phone numbers and hours) are
 temporarily hidden as one restorable block. Without contacts, the footer has
 no minimum height and reserves only `--footer-compact-word-space`
-(`16vw + 24px`) below the action row for the width-fitted wordmark and a small
-gap. Restoring contacts restores the original 560px minimum height and 420px
+below the action row for the width-fitted name and a small gap. Restoring contacts restores the original 560px minimum height and 420px
 maximum wordmark reserve.
 License/Submit font
 sit left in the action row; back-to-top then sound sit right. Phone gaps keep
@@ -315,7 +307,7 @@ source or family rebuilds the document; geometry is transient until exported.
 
 The editor fills the remaining viewport using the existing spacing, typography,
 surface, control, and vector tokens. Figma-style icons, accessible names,
-hover/focus/touch tooltips, keyboard shortcuts, 44px targets, orange selection,
+hover/focus/touch tooltips, keyboard shortcuts, 44px targets, ink selection,
 and the contextual inspector remain. The Layers/Properties inspector has a
 sticky heading with a top-right × button; closing it restores focus to its
 toolbar trigger and preserves the drawing. Properties starts collapsed on

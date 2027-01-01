@@ -33,6 +33,7 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
     <main className="print-page">
       <section className="print-top" aria-labelledby="home-purpose">
         <h1 className="print-title" id="home-purpose">Монгол кирилл фонт</h1>
+        <span className="print-letter" aria-hidden="true" />
         <div className="print-intro">
           <p>Фонт хайж, өөрийн үгээр туршаад харьцуул.</p>
           <label className="print-own"><span>Өөрийн үгээ хэвлэ</span>

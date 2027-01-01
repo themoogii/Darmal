@@ -29,7 +29,6 @@ const FONTS = "https://fonts.googleapis.com/css2" +
   "&family=IBM+Plex+Sans:wght@700&family=PT+Sans:wght@700" +
   "&family=PT+Serif:wght@700&family=Noto+Serif:wght@900" +
   "&family=Literata:wght@900&family=JetBrains+Mono:wght@400;500;600;800&family=PT+Mono" +
-  "&family=Fira+Sans+Extra+Condensed:wght@900" +
   "&family=Noto+Sans+Mongolian:wght@400&display=swap";
 
 // ssr: false — the page is drawn in the browser. The server only answers

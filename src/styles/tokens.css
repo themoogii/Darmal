@@ -1,4 +1,4 @@
-/* Darmal · clear reading surfaces and orange actions — shared visual values. */
+/* Darmal · printed square dots, neutral greys and one orange square — shared visual values. */
 :root {
   --saved-name-width: 240px;
   --bulk-file-tracks: minmax(0, 1fr) minmax(0, .7fr) minmax(0, .7fr);
@@ -7,27 +7,27 @@
   --paper: #F4F4F2;
   --surface: #FFFFFF;
   --press: #DFDFDD;
-  --ink: #1E293B;
-  --ink-soft: #334155;
-  --ink-muted: #475569;
-  --line: #CBD5E1;
-  --line-soft: #E2E8F0;
-  --graphite: #94A3B8;
-  --carbon: #1E293B;
+  --ink: #141414;
+  --ink-soft: #333331;
+  --ink-muted: #555553;
+  --line: #C4C4C1;
+  --line-soft: #D8D8D5;
+  --graphite: #8C8C89;
+  --carbon: #141414;
   --accent: #FF4D00;
   --accent-ink: #141414;
   --on-ink: #FFFFFF;
   --accent-hover: #E84600;
   --accent-text: #A62E00;
   --focus: var(--ink);
-  --control-fill: #F7F7F5;
-  --control-edge: #94A3B8;
+  --control-fill: #F4F4F2;
+  --control-edge: #7A7A78;
   --control-highlight: #FFFFFF;
   --control-shadow: none;
   --control-pressed-shadow: none;
   --well-shadow: none;
   --switch-well: #CDCDCA;
-  --switch-well-shadow: inset 0 2px 4px rgb(0 0 0 / 20%);
+  --switch-well-shadow: none;
   --module-edge: none;
   --instrument-face: var(--press);
   --instrument-screen: var(--surface);
@@ -39,22 +39,6 @@
   --instrument-caption-tracking: .08em;
   --instrument-screen-height: 240px;
   --control-travel: 1px;
-  /* Circular icon actuators, adapted from Uiverse.io by Yaya12085. */
-  --icon-face-dark: #171717;
-  --icon-face-light: #444245;
-  --icon-rim-dark: #090909;
-  --icon-rim-light: #606060;
-  --icon-highlight: #7D7C7E;
-  --icon-lowlight: #1C1C1C;
-  --icon-ink: #D7D6D2;
-  --icon-accent: var(--accent);
-  --icon-border-width: 3px;
-  --icon-bevel-width: 1px;
-  --icon-gradient-angle: 145deg;
-  --icon-face: linear-gradient(var(--icon-gradient-angle), var(--icon-face-dark), var(--icon-face-light));
-  --icon-rim: linear-gradient(var(--icon-gradient-angle), var(--icon-rim-dark), var(--icon-rim-light));
-  --icon-shadow: inset var(--icon-bevel-width) var(--icon-bevel-width) 0 var(--icon-highlight), inset calc(-1 * var(--icon-bevel-width)) calc(-1 * var(--icon-bevel-width)) 0 var(--icon-lowlight), 0 2px 3px rgb(0 0 0 / 24%);
-  --icon-pressed-shadow: inset var(--icon-bevel-width) var(--icon-bevel-width) 2px var(--icon-lowlight), inset calc(-1 * var(--icon-bevel-width)) calc(-1 * var(--icon-bevel-width)) 0 var(--icon-highlight);
   --hardware-accent-width: 48px;
   --hardware-accent-height: 6px;
   --photo-dark: #2B2B2B;
@@ -78,7 +62,7 @@
   --nav-icon-size: 20px;
   --nav-dropdown-width: 160px;
   --nav-dropdown-layer: 120;
-  --nav-dropdown-radius: calc(var(--pill) + var(--s1) + var(--line-w));
+  --nav-dropdown-radius: 0px;
   /* Curved catalogue font picker in Try. */
   --option-wheel-height: 224px;
   --option-wheel-width: 480px;
@@ -113,28 +97,23 @@
   --section-space: 80px;
   --primary-pad-y: 14px;
   --primary-pad-x: 28px;
-  --primary-radius: 8px;
-  --primary-weight: 600;
+  --primary-radius: 0px;
+  --primary-weight: 500;
   --primary-leading: 1.4;
   --t-input: 16px;
   --t-lead: 18px;
   --t-brand: 24px;
-  --brand-mark-size: 24px;
-  --brand-mark-depth: 3px;
-  --brand-mark-shadow: inset 0 var(--line-w) 0 color-mix(in srgb, var(--surface) 65%, transparent), inset var(--line-w) 0 0 color-mix(in srgb, var(--surface) 35%, transparent), 0 var(--brand-mark-depth) 0 var(--accent-text), 0 calc(var(--brand-mark-depth) + var(--line-w)) var(--s1) color-mix(in srgb, var(--ink) 18%, transparent);
-  /* Small raised surfaces echo the brand mark without changing layout. */
-  --relief-depth: var(--brand-mark-depth);
-  --relief-pressed-depth: var(--line-w);
-  --relief-travel: calc(var(--relief-depth) - var(--relief-pressed-depth));
-  --relief-bevel: inset 0 var(--line-w) 0 color-mix(in srgb, var(--surface) 65%, transparent), inset var(--line-w) 0 0 color-mix(in srgb, var(--surface) 35%, transparent);
-  --relief-orange-face: linear-gradient(var(--icon-gradient-angle), var(--accent), var(--accent-hover));
-  --relief-neutral-face: linear-gradient(var(--icon-gradient-angle), var(--control-fill), var(--paper));
-  --relief-neutral-edge: color-mix(in srgb, var(--press) 80%, var(--ink));
-  --relief-contact-shadow: 0 calc(var(--relief-depth) + var(--line-w)) var(--s1) color-mix(in srgb, var(--ink) 14%, transparent);
-  --relief-orange-shadow: var(--relief-bevel), 0 var(--relief-depth) 0 var(--accent-text), var(--relief-contact-shadow);
-  --relief-neutral-shadow: var(--relief-bevel), 0 var(--relief-depth) 0 var(--relief-neutral-edge), var(--relief-contact-shadow);
-  --relief-orange-pressed-shadow: var(--relief-bevel), 0 var(--relief-pressed-depth) 0 var(--accent-text);
-  --relief-neutral-pressed-shadow: var(--relief-bevel), 0 var(--relief-pressed-depth) 0 var(--relief-neutral-edge);
+  --brand-logo-h: 48px;
+  --brand-logo-h-phone: 32px;
+  --brand-dot: var(--accent);
+  /* The square full stop of the logo, reused after titles and the open menu item. */
+  --stop: .14em;
+  --stop-baseline: .2412em; /* Inter's descent, so the square stands on the baseline. */
+  --stop-nav: 6px;
+  /* A ground of printed dots, in the logo's square grid. */
+  --dot-size: 2px;
+  --dot-step: 12px;
+  --dot-ground: conic-gradient(from 270deg at var(--dot-size) var(--dot-size), var(--control-edge) 90deg, transparent 0) 0 0 / var(--dot-step) var(--dot-step);
   --t-h3: 22px;
   --t-h2: 32px;
   --t-word: 300px;
@@ -153,17 +132,17 @@
   --card-pad: 24px;
 
   /* shape */
-  --radius: 12px;
-  --radius-inset: 4px;
-  --pill: 6px;
+  --radius: 0px;
+  --radius-inset: 0px;
+  --pill: 0px;
   --line-w: 1px;
   --control-h: 44px;
   --control-h-lg: 48px;
   --control-h-xl: 56px;
-  --control-tray-radius: calc(var(--control-h) / 2 + var(--s1) + var(--line-w));
-  --control-rail-radius: calc(var(--control-tray-radius) + var(--s3) + var(--line-w));
-  --library-toolbar-radius-start: calc(var(--radius-inset) + var(--s4) + var(--line-w));
-  --library-toolbar-radius-end: calc(var(--control-h-lg) / 2 + var(--s4) + var(--line-w));
+  --control-tray-radius: 0px;
+  --control-rail-radius: 0px;
+  --library-toolbar-radius-start: 0px;
+  --library-toolbar-radius-end: 0px;
   --library-control-end-inset: calc(var(--s4) + (var(--control-h-lg) - var(--script-switch-track-height)) / 2);
   --loader-size: 160px;
   --loader-size-inline: 96px;
@@ -185,7 +164,7 @@
   --script-switch-width: 160px;
   --script-switch-track-height: 34px;
   --script-switch-thumb-size: 26px;
-  --script-switch-radius: calc(var(--script-switch-track-height) / 2);
+  --script-switch-radius: 0px;
   --script-switch-inset: calc((var(--script-switch-track-height) - var(--script-switch-thumb-size)) / 2 - var(--line-w));
   --script-switch-travel: calc(var(--script-switch-width) - var(--script-switch-track-height));
   --script-switch-off: var(--switch-well);
@@ -211,13 +190,10 @@
 
   /* Cursor-proximity section titles */
   --title-weight-rest: 400;
-  --title-weight-near: 700;
+  --title-weight-near: 600;
   --title-weight-static: 500;
   --title-proximity-radius: 240px;
   --title-proximity-response: .2;
-  --title-ink-mark-size: clamp(16px, .4em, 32px);
-  --title-ink-mark-stroke: 3;
-  --title-ink-mark-duration: var(--interaction-duration);
 
   /* Title-only difference cursor */
   --cursor-size: 112px;
@@ -248,7 +224,7 @@
   /* Halftone footer */
   --footer-height: 560px;
   --footer-word-space: 420px;
-  --footer-compact-word-space: calc(16vw + var(--s5));
+  --footer-compact-word-space: calc((100vw - var(--print-edge) * 2) * .28 + var(--s7));
   --t-footer: 13px;
   --footer-tracking: var(--label-tracking);
   --footer-rule-opacity: 24%;
@@ -271,7 +247,7 @@
 
   /* The letter playground shares the instrument palette. */
   --relax-letter-size: clamp(56px, 10vw, 128px);
-  --relax-screen-radius: calc(var(--radius) - var(--s2) - var(--line-w));
+  --relax-screen-radius: 0px;
   --relax-editor-min: 160px;
   --relax-font-width: 200px;
   --relax-font-list-height: 288px;
@@ -304,65 +280,61 @@
   --ease: cubic-bezier(.2, 0, .2, 1);
 }
 
-/* The print shop: home and font pages. */
+/* Printed pages: home, font and add. */
 :root {
-  --field-press: #FF4D00;
-  --field-ground: #A9C6FA;
-  --field-ink: #141414;
-  --ground-ink: #141414;
-  --strip: #FFFFFF;
-  --strip-ink: #141414;
-  --print-solid: #141414;
-  --print-solid-ink: #FFFFFF;
-  --font-poster: "Fira Sans Extra Condensed", "Inter", sans-serif;
+  --field-press: var(--bg);
+  --field-ground: var(--bg);
+  --field-ink: var(--ink);
+  --ground-ink: var(--ink);
+  --strip: var(--surface);
+  --strip-ink: var(--ink);
+  --print-solid: var(--ink);
+  --print-solid-ink: var(--on-ink);
+  --print-letter: clamp(200px, 22vw, 400px);
+  --print-letter-small: 92px;
   --print-edge: clamp(16px, 4vw, 72px);
-  --print-band: 88px;
+  --print-band: 64px;
   --print-word: clamp(88px, 8.6vw, 168px);
   --print-sheet: clamp(180px, 17vw, 320px);
   --t-print-line: clamp(38px, 5vw, 92px);
   --t-add-letters: clamp(80px, 15vw, 260px);
-  --t-print-title: clamp(72px, 9.5vw, 300px);
-  --t-print-h2: clamp(44px, 5vw, 80px);
-  --t-print-font: clamp(80px, 10vw, 180px);
-  --t-print-font-long: clamp(56px, 6vw, 108px);
-  --t-print-own: clamp(24px, 2.6vw, 40px);
+  --t-print-title: clamp(56px, 6.4vw, 132px);
+  --t-print-h2: clamp(32px, 3vw, 52px);
+  --t-print-font: clamp(48px, 5.2vw, 104px);
+  --t-print-font-long: clamp(40px, 3.8vw, 76px);
+  --t-print-own: clamp(24px, 2vw, 32px);
 }
 
-/* Night turns the shop over: a dark press, orange paper, pale interface ink. */
+/* Night is the black version of the brand. The print tokens above follow these. */
 :root[data-night] {
   color-scheme: dark;
-  --field-press: #1B1D4A;
-  --field-ground: #0D0E26;
-  --field-ink: #FFFFFF;
-  --ground-ink: #E4E8F7;
-  --strip: #FF4D00;
-  --print-solid: #FFFFFF;
-  --bg: #12132B;
-  --paper: #1B1D3A;
-  --surface: #20223F;
-  --press: #2A2D50;
-  --ink: #F1F3FB;
-  --ink-soft: #D5DAEC;
-  --ink-muted: #AEB6D3;
-  --line: #474C78;
-  --line-soft: #30345A;
-  --graphite: #7F88AE;
-  --on-ink: #12132B;
-  --accent-text: #FF9466;
-  --control-fill: #262949;
-  --control-edge: #7F88AE;
-  --control-highlight: #3A3E68;
-  --switch-well: #30345A;
+  --bg: #0A0A0A;
+  --paper: #141414;
+  --surface: #1C1C1C;
+  --press: #262626;
+  --ink: #F2F2F0;
+  --ink-soft: #D6D6D4;
+  --ink-muted: #A8A8A5;
+  --line: #3D3D3B;
+  --line-soft: #2A2A29;
+  --graphite: #7A7A78;
+  --carbon: #F2F2F0;
+  --on-ink: #0A0A0A;
+  --accent-text: #FF8A57;
+  --control-fill: #141414;
+  --control-edge: #7A7A78;
+  --control-highlight: #333331;
+  --switch-well: #333331;
   --support-present-ink: #5FD38A;
   --support-missing-ink: #FF8A8A;
-  --print-solid-ink: #141414;
 }
 
 @media (max-width: 760px) {
   :root {
-    --print-band: 72px;
+    --print-band: 56px;
+    --print-letter: 120px;
     --t-print-line: min(38px, 9.6vw);
-    --t-print-title: 21vw;
+    --t-print-title: clamp(40px, 12.4vw, 72px);
     --option-wheel-height: 200px;
     --option-wheel-inset: 24px;
     --pad: 16px;
