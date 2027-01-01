@@ -1,23 +1,40 @@
 /* Printed pages: a quiet ground, calm type, and each font's word on a white sheet.
    Home, font and add pages. Only the specimens are loud. */
-.print-page { color: var(--field-ink); }
+.print-page { color: var(--ink); }
 .print-page h2, .print-title { font-family: var(--font-display); font-weight: 400; letter-spacing: -.035em; text-wrap: balance; }
 .print-page h2 { font-size: var(--t-print-h2); line-height: 1; }
 .print-title { font-size: var(--t-print-title); line-height: 1; }
 .print-button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-h); padding: var(--s2) var(--s4); background: var(--print-solid); color: var(--print-solid-ink); font-size: var(--t-control); font-weight: 500; text-decoration: none; }
 .print-button:hover { background: var(--accent); color: var(--accent-ink); }
-.print-page :focus-visible { outline: 3px solid var(--field-ink); outline-offset: 3px; }
+.print-page :focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
 
-/* The header stands on the same orange as the top of the page. */
-body:has(.print-page) .top { background: var(--field-press); color: var(--field-ink); border-color: transparent; }
-:is(.print-top, .print-font-top, body:has(.print-page) .top) { --brand-dot: var(--field-stop); }
+/* About a fifth of a first screen is orange (owner's rule): the header on every page,
+   plus one area below it. Border images paint to the window's edges without scrolling. */
+body .top { background: var(--field-press); color: var(--field-ink); border-color: transparent; }
+:is(.san-head, .try-heading, .license-page > h1, .f-page > .f-head, .f-page > h1.f-title, .adm-head, .font-fix-intro, .add-title) {
+  border-image: conic-gradient(var(--field-press) 0 0) fill 0 / 0 / 0 100vmax; color: var(--field-ink);
+}
+:is(body .top, .san-head, .try-heading, .license-page > h1, .f-page > .f-head, .f-page > h1.f-title, .adm-head, .font-fix-intro, .add-title, .print-font-intro) { --brand-dot: var(--field-stop); }
+:is(.catalogue-page, .license-page, .f-page, .adm-page) { padding-top: 0; }
+:is(.san-head, .try-heading, .license-page > h1, .f-page > .f-head, .f-page > h1.f-title, .adm-head) { margin-top: 0; padding-block: var(--band-top) var(--band-bottom); }
+.catalogue-page .san-head, .license-page > h1, .f-page > h1.f-title, .adm-head { margin-bottom: var(--s5); }
+.f-page > .f-head .f-lead { margin-bottom: 0; }
+.font-fix-intro { margin-top: calc(-1 * var(--s3)); padding-block: var(--s4); }
+.font-fix-intro .tool-note { color: inherit; }
+/* On orange the options are outlines and the chosen one is black. */
+.san-head .toggle { background: none; border-color: transparent; }
+:is(.san-head, .try-heading, .adm-head) :is(.pill, .setting-choice, button.hardware-icon) { background: transparent; border-color: var(--field-ink); color: var(--field-ink); }
+:is(.san-head, .try-heading) [aria-pressed="true"]:is(button, .pill, .setting-choice) { background: var(--field-solid); border-color: var(--field-solid); color: var(--field-solid-ink); }
 
 /* The letter of the logo in its fine dots. It takes the ink of the page. */
-.print-letter { width: calc(var(--print-letter) * 1.112); height: var(--print-letter); background: var(--letter-ink); mask: url("/letter-dots.svg") center / contain no-repeat; }
+.print-letter { width: calc(var(--print-letter) * 1.112); height: var(--print-letter); background: var(--field-ink); mask: url("/letter-dots.svg") center / contain no-repeat; }
 .print-top:has(.print-letter) { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0 var(--s7); align-items: end; }
 .print-letter { grid-column: 2; grid-row: 1 / span 2; }
 .print-top:has(.print-letter) > :is(.print-title, .print-intro) { grid-column: 1; }
-.print-top { padding: var(--s5) var(--print-edge) var(--s4); background: var(--field-press); }
+.print-top { padding: var(--s5) var(--print-edge) var(--s4); background: var(--field-ground); }
+/* The letter's own orange ground, hanging from the header at the window's edge. */
+.print-top:has(.print-letter) { isolation: isolate; }
+.print-top:has(.print-letter)::before { content: ""; z-index: -1; grid-column: 2; grid-row: 1 / span 2; align-self: stretch; margin: calc(-1 * var(--s5)) calc(-1 * var(--print-edge)) calc(-1 * var(--s4)) calc(-1 * var(--s6)); background: var(--field-press); }
 .print-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; align-items: end; gap: var(--s5) var(--s8); margin-top: var(--s5); }
 .print-intro > p { max-width: 22ch; font-size: var(--t-lead); font-weight: 400; line-height: 1.5; }
 .print-own { display: block; font-size: var(--t-control); font-weight: 500; }
@@ -26,7 +43,7 @@ body:has(.print-page) .top { background: var(--field-press); color: var(--field-
 .print-page .print-own input:focus-visible { outline: 0; border-bottom-width: 3px; }
 .night-switch { display: inline-flex; align-items: center; gap: var(--s3); min-height: var(--control-h-xl); padding: 0; border: 0; background: none; color: inherit; font-size: var(--t-control); font-weight: 500; cursor: pointer; }
 .night-switch:hover span { text-decoration: underline; }
-.night-switch i { width: var(--s5); height: var(--s5); border: var(--line-w) solid var(--field-ink); background: linear-gradient(90deg, var(--field-ink) 50%, var(--strip) 50%); transition: transform .4s var(--ease); }
+.night-switch i { width: var(--s5); height: var(--s5); border: var(--line-w) solid var(--ink); background: linear-gradient(90deg, var(--ink) 50%, var(--strip) 50%); transition: transform .4s var(--ease); }
 :root[data-night] .night-switch i { transform: rotate(180deg); }
 
 /* Names stand above, sheets hang below them from one line. */
@@ -61,13 +78,18 @@ a.print-drop:hover .print-strip { background: var(--accent); color: var(--accent
 .print-more > .print-button { margin-top: var(--s6); }
 
 /* A font's page: its name beside one line of the sheet for every weight. */
-.print-font-top { display: grid; grid-template-columns: minmax(280px, 1fr) 2.6fr; gap: 0 var(--s7); padding: var(--s5) var(--print-edge) var(--s6); position: relative; isolation: isolate; overflow: clip; background: var(--field-press); }
-.print-font-intro { display: grid; justify-items: start; align-content: start; gap: var(--s4); padding-bottom: var(--s6); }
+.print-font-top { display: grid; grid-template-columns: minmax(280px, 1fr) 2.6fr; gap: 0 var(--s7); padding: var(--s5) var(--print-edge) var(--s6); position: relative; isolation: isolate; overflow: clip; background: var(--field-ground); }
+.print-font-intro { display: grid; justify-items: start; align-content: start; gap: var(--s4); align-self: start; min-height: var(--print-intro); margin: calc(-1 * var(--s5)) 0 0 calc(-1 * var(--print-edge)); padding: var(--s5) var(--s5) var(--s6) var(--print-edge); background: var(--field-press); color: var(--field-ink); }
 .print-font-intro .print-title { font-size: var(--t-print-font); overflow-wrap: anywhere; }
 .print-font-intro .print-title[data-long] { font-size: var(--t-print-font-long); }
 .print-font-intro > p { max-width: 34ch; }
-.print-font-intro:has(.download-panel), .print-font-intro:has(.download-panel) + .print-weights { grid-column: 1 / -1; margin-top: 0; }
+.print-font-intro:has(.download-panel), .print-font-intro:has(.download-panel) + .print-weights { grid-column: 1 / -1; }
+.print-font-intro:has(.download-panel) + .print-weights { margin-top: 0; }
+/* The open form takes the full width, so only the name keeps the orange. */
+.print-font-intro:has(.download-panel) { margin-right: calc(-1 * var(--print-edge)); padding: 0 var(--print-edge) var(--s6); background: none; color: var(--ink); }
+.print-font-intro:has(.download-panel) .print-title { justify-self: stretch; margin-inline: calc(-1 * var(--print-edge)); padding: var(--s5) var(--print-edge); background: var(--field-press); color: var(--field-ink); }
 .print-font-intro .pill.solid { background: var(--field-solid); border-color: transparent; color: var(--field-solid-ink); padding-inline: var(--s5); }
+.print-font-intro:has(.download-panel) .pill.solid { background: var(--accent); color: var(--accent-ink); }
 .print-font-intro .download-panel { color: var(--ink); }
 .print-font-intro .acts { margin: 0; }
 .print-weights { min-width: 0; margin: 0; padding: var(--s5); list-style: none; background: var(--strip); color: var(--strip-ink); display: grid; grid-template-columns: minmax(var(--s8), max-content) minmax(0, 1fr); column-gap: var(--s4); align-content: start; }
@@ -96,7 +118,15 @@ a.print-drop:hover .print-strip { background: var(--accent); color: var(--accent
 }
 
 @media (max-width: 1100px) {
-  .print-letter { grid-row: 1; }
+  :root { --print-letter: var(--print-letter-tablet); }
+  .print-letter, .print-top:has(.print-letter) > .print-title { grid-row: 1; }
+  .print-top:has(.print-letter)::before { grid-column: 1 / -1; grid-row: 1; margin-bottom: calc(-1 * var(--s5)); margin-left: calc(-1 * var(--print-edge)); }
+  .print-top:has(.print-letter) > .print-title { color: var(--field-ink); --brand-dot: var(--field-stop); }
+  .print-top:has(.print-letter) > .print-intro { padding-top: var(--s5); }
+  /* Stacked, only the name keeps the orange, so the share stays the same. */
+  .print-font-intro { min-height: 0; margin-right: calc(-1 * var(--print-edge)); padding: 0 var(--print-edge) var(--s6); background: none; color: var(--ink); }
+  .print-font-intro .print-title { justify-self: stretch; margin-inline: calc(-1 * var(--print-edge)); padding: var(--s5) var(--print-edge); background: var(--field-press); color: var(--field-ink); }
+  .print-font-intro .pill.solid { background: var(--accent); color: var(--accent-ink); }
   .print-top:has(.print-letter) { align-items: center; }
   .print-top:has(.print-letter) > .print-intro { grid-column: 1 / -1; }
   .print-ground { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -105,6 +135,7 @@ a.print-drop:hover .print-strip { background: var(--accent); color: var(--accent
   .print-weights { margin-top: 0; }
 }
 @media (max-width: 760px) {
+  :root { --print-letter: var(--print-letter-phone); }
   .print-top:has(.print-letter) { column-gap: var(--s4); }
   .print-intro { grid-template-columns: minmax(0, 1fr) auto; }
   .print-own { grid-column: 1 / -1; grid-row: 2; }
@@ -121,8 +152,8 @@ a.print-drop:hover .print-strip { background: var(--accent); color: var(--accent
   .print-own { grid-row: auto; }
 }
 @media (min-width: 761px) {
-  body:has(.print-page) .top nav .pill.page { color: var(--field-ink); }
-  body:has(.print-page) .top nav .pill.page:is(:hover, :focus-visible) { background: var(--field-solid); border-color: transparent; color: var(--field-solid-ink); }
+  body .top nav .pill.page:is(*, [aria-current]) { color: var(--field-ink); }
+  body .top nav .pill.page:is(:hover, :focus-visible, [aria-current]:hover) { background: var(--field-solid); border-color: transparent; color: var(--field-solid-ink); }
 }
 @media (forced-colors: active) {
   .print-letter { forced-color-adjust: none; background: CanvasText; }
@@ -133,20 +164,20 @@ a.print-drop:hover .print-strip { background: var(--accent); color: var(--accent
 :root[data-night] .vector-canvas-scroll { --surface: #FFFFFF; --ink: #141414; --line: #C4C4C1; --line-soft: #D8D8D5; }
 
 /* Adding Ө Ү: the file goes in above, the new letters come out on the sheet. */
-.add-title { line-height: 1; }
-.add-lead { max-width: 44ch; margin-top: var(--s4); font-size: var(--t-lead); line-height: 1.5; }
-.add-drop { display: grid; place-content: center; justify-items: center; gap: var(--s5); min-height: max(320px, 52vh); margin-top: var(--s5); padding: var(--s6) var(--s5); border: var(--line-w) solid var(--field-ink); background: var(--dot-ground); text-align: center; cursor: pointer; transition: background-color .2s, color .2s; }
-.add-drop > * { background: var(--field-press); }
+.print-top:has(.add-title) { padding-top: 0; }
+.add-title { padding-block: var(--s5) var(--s4); font-size: var(--t-print-font); line-height: 1; }
+.add-lead { max-width: 44ch; padding-block: var(--s4) var(--s5); font-size: var(--t-lead); line-height: 1.5; }
+.add-drop { display: grid; place-content: center; justify-items: center; gap: var(--s5); min-height: max(320px, 52vh); margin-top: var(--s5); padding: var(--s6) var(--s5); border: var(--line-w) solid var(--ink); background: var(--dot-ground); text-align: center; cursor: pointer; transition: background-color .2s, color .2s; }
+.add-drop > * { background: var(--field-ground); }
 .add-drop b { padding: var(--s2) var(--s4); font: 400 var(--t-print-font)/1.1 var(--font-display); letter-spacing: -.035em; text-wrap: balance; }
-.add-drop[data-small] .print-button { color: var(--field-ink); box-shadow: inset 0 0 0 var(--line-w) currentColor; }
+.add-drop[data-small] .print-button { color: var(--ink); box-shadow: inset 0 0 0 var(--line-w) currentColor; }
 /* One orange action: choosing a font first, then downloading it. */
-.add-drop:not([data-small]) .print-button { background: var(--field-solid); color: var(--field-solid-ink); }
-.add-actions .print-button:not(.add-second) { background: var(--accent); color: var(--accent-ink); }
+.add-drop:not([data-small]) .print-button, .add-actions .print-button:not(.add-second) { background: var(--accent); color: var(--accent-ink); }
 .add-drop > :last-child { padding: var(--s1) var(--s3); font: 400 var(--t-small)/1.5 var(--font-technical); }
 .add-drop[data-small] { min-height: 180px; gap: var(--s3); }
 .add-drop[data-small] b { font-size: var(--t-print-h2); }
-.add-drop:is(:hover, [data-over]) { outline: 3px solid var(--field-ink); outline-offset: calc(var(--line-w) * -1); }
-input:focus-visible + .add-drop { outline: 3px solid var(--field-ink); outline-offset: 3px; }
+.add-drop:is(:hover, [data-over]) { outline: 3px solid var(--ink); outline-offset: calc(var(--line-w) * -1); }
+input:focus-visible + .add-drop { outline: 3px solid var(--ink); outline-offset: 3px; }
 .add-status { min-height: 1.5em; margin-top: var(--s3); font-weight: 500; }
 .add-error { width: fit-content; padding: var(--s3) var(--s4); background: var(--strip); color: var(--strip-ink); font-weight: 500; }
 .add-warning { padding-left: var(--s4); border-left: 3px solid var(--accent); font-weight: 500; }

@@ -35,11 +35,14 @@ The logo's full stop is the site's one ornament. It follows each page's main tit
 item's own padding, so the menu never moves. Slider handles, switches that are on,
 and published marks are the same square.
 
-The owner asked for more orange (2027-01-02). By day it fills the header and top of the
-home, font and add pages (`--field-press`) and the footer of every page (`--foot`), with
-black dots and a white square. By night those grounds are black and the dots turn orange
-(`--letter-ink`, `--foot-ink`). Main actions and chosen options are orange; on an orange
-ground the main action is black (`--field-solid`). Specimen sheets stay white. There are no bevels, gradients, shadows or round
+**About a fifth of a page's first screen is orange** (owner's rule, 2027-01-02), day and
+night alike. The header is orange on every page (`--field-press`), plus one area under it:
+the letter's ground on home, the intro on a font page, the title band elsewhere
+(`--band-top`, `--band-bottom`). `/play` has only the header. Text on orange is black
+(`--field-ink`), the square is white (`--field-stop`), options are outlines and the chosen
+one is black (`--field-solid`). Elsewhere main actions and chosen options are orange. The
+footer's name is set in orange dots (`--foot-ink`) on the page's own ground. Specimen
+sheets stay white. There are no bevels, gradients, shadows or round
 corners on controls.
 
 The second pattern is a ground of square dots (`--dot-ground`), used for the `/add`
@@ -86,7 +89,7 @@ so a new colour needs a night value too. The letter editor's canvas stays white.
 
 ## Color and materials
 
-Neutral greys without a blue or brown cast, black ink, and orange grounds at the top and foot.
+Neutral greys without a blue or brown cast, black ink, and about a fifth of orange.
 White surfaces must remain visibly distinct from the canvas; making every panel
 transparent loses the secondary layer. Native specimens keep neutral backgrounds.
 The glyph editor uses a pale-grey frame and white dotted canvas.

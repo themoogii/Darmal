@@ -199,7 +199,7 @@ input[type="range"]::-moz-range-thumb { width: var(--range-thumb-size); height: 
 .admin-details { padding-block: var(--s4); border-block: var(--line-w) solid var(--line-soft); }
 
 /* Grey rear panel with grouped icon controls and unchanged halftone/sound behavior. */
-.hwf-root { --hwf-bg: var(--foot); --hwf-ink: var(--foot-ink); --hwf-warm: var(--foot-stop); padding-inline: var(--print-edge); border-radius: 0; }
+.hwf-root { color: var(--ink); --hwf-bg: var(--foot); --hwf-ink: var(--foot-ink); --hwf-warm: var(--foot-stop); padding-inline: var(--print-edge); border-radius: 0; }
 .hwf-top { width: 100%; margin-inline: 0; padding-inline: 0; padding-top: var(--s6); font-family: var(--font-body); font-weight: 400; }
 .hwf-brand strong { font-weight: 500; text-transform: none; }
 .hwf-root .hwf-brand span, .hwf-root .hwf-address, .hwf-root .hwf-hours { color: inherit; }

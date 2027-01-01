@@ -113,7 +113,7 @@
   /* A ground of printed dots, in the logo's square grid. */
   --dot-size: 2px;
   --dot-step: 12px;
-  --dot-ground: conic-gradient(from 270deg at var(--dot-size) var(--dot-size), color-mix(in srgb, var(--field-ink) 60%, transparent) 90deg, transparent 0) 0 0 / var(--dot-step) var(--dot-step);
+  --dot-ground: conic-gradient(from 270deg at var(--dot-size) var(--dot-size), var(--control-edge) 90deg, transparent 0) 0 0 / var(--dot-step) var(--dot-step);
   --t-h3: 22px;
   --t-h2: 32px;
   --t-word: 300px;
@@ -288,16 +288,20 @@
   --field-stop: #FFFFFF;
   --field-solid: var(--accent-ink);
   --field-solid-ink: #FFFFFF;
-  --letter-ink: var(--field-ink);
-  --foot: var(--accent);
-  --foot-ink: var(--accent-ink);
-  --foot-stop: #FFFFFF;
+  --foot: var(--bg);
+  --foot-ink: var(--accent);
+  --foot-stop: var(--ink);
+  --band-top: var(--s7);
+  --band-bottom: var(--s5);
   --ground-ink: var(--ink);
   --strip: var(--surface);
   --strip-ink: var(--ink);
   --print-solid: var(--ink);
   --print-solid-ink: var(--on-ink);
   --print-letter: clamp(200px, 22vw, 400px);
+  --print-intro: 360px;
+  --print-letter-tablet: 150px;
+  --print-letter-phone: 120px;
   --print-letter-small: 92px;
   --print-edge: clamp(16px, 4vw, 72px);
   --print-band: 64px;
@@ -312,19 +316,10 @@
   --t-print-own: clamp(24px, 2vw, 32px);
 }
 
-/* Night is the black version of the brand. Black takes over the
-   orange grounds, and the dots themselves turn orange. */
+/* Night is the black version of the brand. The orange
+   areas are the same by day and night. */
 :root[data-night] {
   color-scheme: dark;
-  --field-press: var(--bg);
-  --field-ink: var(--ink);
-  --field-stop: var(--accent);
-  --field-solid: var(--accent);
-  --field-solid-ink: var(--accent-ink);
-  --letter-ink: var(--accent);
-  --foot: var(--bg);
-  --foot-ink: var(--accent);
-  --foot-stop: #F2F2F0;
   --bg: #0A0A0A;
   --paper: #141414;
   --surface: #1C1C1C;
@@ -349,7 +344,7 @@
 @media (max-width: 760px) {
   :root {
     --print-band: 56px;
-    --print-letter: 120px;
+    --band-top: var(--s5);
     --t-print-line: min(38px, 9.6vw);
     --t-print-title: clamp(40px, 12.4vw, 72px);
     --option-wheel-height: 200px;
