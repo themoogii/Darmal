@@ -62,8 +62,8 @@ a.print-drop:hover .print-strip { background: var(--strip-ink); color: var(--str
 .print-font-intro .pill.solid { --tactile-face: var(--print-solid); --tactile-hover: var(--strip-ink); --tactile-shadow: none; --tactile-pressed-shadow: none; border-radius: 0; color: var(--print-solid-ink); }
 .print-font-intro .download-panel { color: var(--ink); }
 .print-font-intro .acts { margin: 0; }
-.print-weights { min-width: 0; margin: calc(var(--s5) * -1) 0 0; padding: var(--s5); list-style: none; background: var(--strip); color: var(--strip-ink); }
-.print-weights li { display: grid; grid-template-columns: var(--s8) minmax(0, 1fr); align-items: baseline; }
+.print-weights { min-width: 0; margin: calc(var(--s5) * -1) 0 0; padding: var(--s5); list-style: none; background: var(--strip); color: var(--strip-ink); display: grid; grid-template-columns: minmax(var(--s8), max-content) minmax(0, 1fr); column-gap: var(--s4); align-content: start; }
+.print-weights li { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: baseline; }
 .print-line { white-space: nowrap; font-size: var(--t-print-line); line-height: 1.2; }
 .print-weight { font-size: var(--t-control); font-weight: 600; }
 
@@ -100,7 +100,7 @@ a.print-drop:hover .print-strip { background: var(--strip-ink); color: var(--str
   .print-ground article { padding-bottom: var(--s6); }
   .print-drop { min-height: 0; }
   .print-weights { padding: var(--s4); }
-  .print-weights li { grid-template-columns: var(--s7) minmax(0, 1fr); }
+  .print-weights li { grid-template-columns: minmax(0, 1fr); }
   .print-try textarea { min-height: 280px; padding: var(--s4); }
   body:has(.print-page) .top nav { background: var(--field-press); border-color: transparent; }
   body:has(.print-page) .top nav .pill.page { color: var(--field-ink); }

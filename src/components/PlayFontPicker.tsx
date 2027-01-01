@@ -1,4 +1,5 @@
 import {useEffect, useId, useRef, useState} from "react";
+import {styleCount, stylesOf} from "../lib/family";
 import type {Font} from "../server/types";
 
 export function PlayFontPicker({fonts, font, onChange}: {fonts: Font[]; font: Font; onChange: (slug: string) => void}) {
@@ -37,7 +38,7 @@ export function PlayFontPicker({fonts, font, onChange}: {fonts: Font[]; font: Fo
     <div className="relax-font-options" id={id} role="listbox" aria-labelledby={`${id}-label`} hidden={!open}>
       {fonts.map(option => <button className="relax-font-option" type="button" role="option" key={option.slug}
         aria-selected={option.slug === font.slug} tabIndex={-1} onClick={() => {onChange(option.slug);setOpen(false);trigger.current?.focus();}}>
-        <span>{option.name}</span><span aria-hidden="true">{option.slug === font.slug ? "✓" : ""}</span>
+        <span>{option.name}{stylesOf(option).length > 1 && <small> · {styleCount(option)}</small>}</span><span aria-hidden="true">{option.slug === font.slug ? "✓" : ""}</span>
       </button>)}
     </div>
   </div>;

@@ -2,6 +2,7 @@ import {useId} from "react";
 import {Link, createFileRoute} from "@tanstack/react-router";
 import {SiteNav} from "../components/Site";
 import {FontFixWorkspace} from "../components/FontFixWorkspace";
+import {StylePicker} from "../components/StylePicker";
 import {PlayFontPicker} from "../components/PlayFontPicker";
 import {explorerSearch, type ExplorerSearch} from "../lib/explorer";
 import {DEFAULT_FIX_TEXT, FIX_BASES, fixSource} from "../lib/font-fix";
@@ -37,10 +38,11 @@ function FontFix() {
           <input id={zoomId} type="range" min={GLYPH_ZOOM.min} max={GLYPH_ZOOM.max} value={zoom} aria-valuetext={`${zoom}%`}
             onChange={event => {const value = Number(event.currentTarget.value);set({zoom: value === GLYPH_ZOOM.default ? undefined : value}, true);}} /></div>
       </div>
+      {font && <StylePicker fonts={[font]} face={state.face} onFace={face => set({face}, true)} />}
       {loading && <p role="status">Фонтуудыг ачаалж байна…</p>}
       {failed && <p role="alert">Фонт ачаалагдсангүй. <button className="pill" type="button" onClick={retry}>Дахин оролдох</button></p>}
       {!loading && !failed && !font && <p role="alert">{state.font ? "Сонгосон фонт олдсонгүй. Өөр фонт сонгоно уу." : "Фонтын сан хоосон байна."}</p>}
-      {font && <FontFixWorkspace key={`${font.id}/${text}/${state.fixGlyph ?? ""}`} font={font} text={text} target={state.fixGlyph} zoom={zoom} tool={state.vectorTool ?? "move"}
+      {font && <FontFixWorkspace key={`${font.id}/${state.face ?? ""}/${text}/${state.fixGlyph ?? ""}`} font={font} face={state.face} text={text} target={state.fixGlyph} zoom={zoom} tool={state.vectorTool ?? "move"}
         onZoom={value => set({zoom: value === GLYPH_ZOOM.default ? undefined : value}, true)}
         onTool={tool => set({vectorTool: tool === "move" ? undefined : tool})} />}
     </main>

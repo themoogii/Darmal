@@ -9,8 +9,18 @@ import {SiteFoot, SiteNav} from "../components/Site";
 import {CapabilityFilters, FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
 import {CATEGORIES, licenseName, money, parseList, useFonts} from "../lib/catalog";
 import type {ExplorerSearch} from "../lib/explorer";
+import {styleCount, stylesOf} from "../lib/family";
+import type {Font} from "../server/types";
 import {FILTERS, matchesLibraryFont, MONGOLIAN_SAMPLE, needed, support} from "../lib/specimen";
 import {comparisonPicks, togglePick} from "../lib/workflow";
+
+/** The styles of a small family, each opening in the tester. */
+function StyleLinks({font, s}: {font: Font; s: ExplorerSearch}) {
+  const styles = stylesOf(font);
+  if (styles.length < 2 || styles.length > 4) return null;
+  return <p className="library-styles">{styles.map(style => <Link key={style.key} to="/try" search={{...s, font: font.slug, mode: undefined, face: style.key}}
+    aria-label={`${font.name} ${style.name} турших`}>{style.name}</Link>)}</p>;
+}
 
 /** Rows drawn per group at a time; each one downloads its own font. */
 const PAGE = 48;
@@ -32,7 +42,7 @@ export default function LibraryPage({s, onChange: set}: {
   const visibleSlugs = new Set(filtered.filter((font) => groups.some(group => group.id === font.category)).map((font) => font.slug));
   const specimen = s.vertical === "on" ? {vertical: "on" as const} : {};
   const sample = s.vertical === "on" ? MONGOLIAN_SAMPLE : "Монгол";
-  const activeFilters = needed(s);
+  const activeFilters = needed(s), filterCount = activeFilters.length + Number(s.styles === "on");
   const filtersOpen = s.filters === "on";
 
   return <>
@@ -64,13 +74,13 @@ export default function LibraryPage({s, onChange: set}: {
             placeholder="Фонтын нэрээр хайх" autoComplete="off" onChange={(e) => set({q: e.target.value || undefined}, true)} /></div>
         </form>
         <button className="sample-choice library-filter-toggle hardware-icon" type="button" aria-expanded={filtersOpen} aria-controls="library-filters"
-          aria-label={`Дэмжлэгээр шүүх${activeFilters.length ? ` · ${activeFilters.length} сонгосон` : ""}`} data-active={activeFilters.length > 0}
+          aria-label={`Дэмжлэгээр шүүх${filterCount ? ` · ${filterCount} сонгосон` : ""}`} data-active={filterCount > 0}
           onPointerEnter={(e) => positionHint(e.currentTarget, ".view-toggle-hint")} onFocus={(e) => positionHint(e.currentTarget, ".view-toggle-hint")}
           onClick={() => set({filters: filtersOpen ? undefined : "on"})}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M3 5h18l-7 8v6l-4 2v-8L3 5Z" />
           </svg>
-          {activeFilters.length > 0 && <span className="library-filter-count" aria-hidden="true">{activeFilters.length}</span>}
+          {filterCount > 0 && <span className="library-filter-count" aria-hidden="true">{filterCount}</span>}
           <span className="view-toggle-hint" aria-hidden="true">Дэмжлэгээр шүүх</span>
         </button>
         <div className="library-preview-choice setting-options" role="group" aria-label="Бичгээр шүүх">
@@ -78,10 +88,11 @@ export default function LibraryPage({s, onChange: set}: {
         </div>
       </div>
       <div id="library-filters" hidden={!filtersOpen}><CapabilityFilters state={s} onChange={set} /></div>
-      {!filtersOpen && activeFilters.length > 0 && <div className="active-filter-summary" aria-label="Сонгосон шүүлт">
+      {!filtersOpen && filterCount > 0 && <div className="active-filter-summary" aria-label="Сонгосон шүүлт">
         {FILTERS.filter((f) => activeFilters.includes(f.id)).map((filter) => <button key={filter.id} className="sample-choice" type="button"
           aria-label={`${filter.label} шүүлт хасах`} onClick={() => set({needs: activeFilters.filter((id) => id !== filter.id).join(",") || undefined})}>{filter.label} ×</button>)}
-        {activeFilters.length > 1 && <button className="filter-reset" type="button" onClick={() => set({needs: undefined})}>Цэвэрлэх</button>}
+        {s.styles === "on" && <button className="sample-choice" type="button" aria-label="Гэр бүлийн шүүлт хасах" onClick={() => set({styles: undefined})}>Гэр бүл ×</button>}
+        {filterCount > 1 && <button className="filter-reset" type="button" onClick={() => set({needs: undefined, styles: undefined})}>Цэвэрлэх</button>}
       </div>}
       {loading && <LoadingState label="Фонтуудыг ачаалж байна…" />}
       {failed && <div className="state" role="alert"><p>Фонтын жагсаалт ачаалагдсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
@@ -106,9 +117,10 @@ export default function LibraryPage({s, onChange: set}: {
                   <h3 className="library-font-name"><Link className="name" to="/font/$slug" params={{slug: font.slug}} search={{...s, font: font.slug}}>{font.name}</Link></h3>
                   <div className="library-font-details">
                     {font.designerName && <span>{font.designerName}</span>}
-                    <span>{font.weights.length} зузаан</span>
+                    <span>{styleCount(font)}</span>
                     <span className="library-license-tag">{licenseName(font)}</span>
                   </div>
+                  <StyleLinks font={font} s={s} />
                   <div className="library-stickers">
                     <CapabilityBadges font={font} />
                   </div>

@@ -2,7 +2,7 @@ import {CompareToggle} from "../components/CompareToggle";
 import {LoadingState} from "../components/LoadingState";
 import {useEffect}             from "react";
 import {Link, createFileRoute} from "@tanstack/react-router";
-import {FontSpecimen, CapabilityBadges} from "../components/SpecimenTools";
+import {CapabilityBadges} from "../components/SpecimenTools";
 import {specimenStyle} from "../lib/specimen";
 import {explorerSearch, type ExplorerSearch} from "../lib/explorer";
 import {comparisonPicks, togglePick} from "../lib/workflow";
@@ -10,9 +10,9 @@ import {PrintTry} from "../components/PrintTry";
 import {SiteFoot, SiteNav}     from "../components/Site";
 import {FontDownload} from "../components/FontDownload";
 import {
-  FALLBACK_NOTE, catLabel, family, fontStyle, isGoogleFont, money, useFonts, licenseName,
+  FALLBACK_NOTE, catLabel, family, fontStyle, money, useFonts, licenseName,
 } from "../lib/catalog";
-import type {Font} from "../server/types";
+import {inStyle, relatedFonts, styleCount, stylesOf, useFamilyWeights} from "../lib/family";
 
 // Reference sheet. Editing and glyph inspection live on /try.
 export const Route = createFileRoute("/font/$slug")({
@@ -25,20 +25,6 @@ const UPPER  = "АБВГДЕЁЖЗИЙКЛМНОӨПРСТУҮФХЦЧШЩЪЫЬ
 const LOWER  = "абвгдеёжзийклмноөпрстуүфхцчшщъыьэюя";
 const DIGITS = "0123456789 ₮ № « » — ?!";
 
-/** Bring in every weight of this one family; the site loads one of each. */
-function useAllWeights(font: Font | undefined) {
-  useEffect(() => {
-    if (!font || font.weights.length < 2 || !isGoogleFont(font)) return;
-    const link = document.createElement("link");
-    link.rel   = "stylesheet";
-    link.href  = "https://fonts.googleapis.com/css2?family=" +
-      `${font.name.replace(/ /g, "+")}:wght@${font.weights.join(";")}` +
-      "&display=swap";
-    document.head.appendChild(link);
-    return () => link.remove();
-  }, [font]);
-}
-
 function FontPage() {
   const {slug}   = Route.useParams();
   const s        = Route.useSearch();
@@ -46,8 +32,7 @@ function FontPage() {
   const {fonts, loading, failed, retry} = useFonts();
   const font  = fonts.find((f) => f.slug === slug);
   const picks = comparisonPicks({cmp: s.cmp});
-  const word = "Монгол";
-  useAllWeights(font);
+  useFamilyWeights(font ? [font] : []);
   useEffect(() => {
     document.title = font ? `${font.name} — Дармал (Darmal)`
       : !loading && !failed ? "Фонт олдсонгүй — Дармал (Darmal)" : "Фонтын мэдээлэл — Дармал (Darmal)";
@@ -80,10 +65,11 @@ function FontPage() {
     );
   }
 
-  // A family with few weights shows more words instead of an empty sheet.
-  const strips = font.weights.length > 3
-    ? font.weights.map(weight => ({weight, word: "Монгол үсэг"}))
-    : ["Монгол үсэг", "Хөх тэнгэр", "Үүлэн чөлөө", "Цагаан сар"].map((word, i) => ({weight: font.weights[i % font.weights.length], word}));
+  const styles = stylesOf(font), drawn = inStyle(font, s.face), related = relatedFonts(font, fonts);
+  // A family with few styles shows more words instead of an empty sheet.
+  const strips = styles.length > 3
+    ? styles.map(style => ({style, word: "Монгол үсэг"}))
+    : ["Монгол үсэг", "Хөх тэнгэр", "Үүлэн чөлөө", "Цагаан сар"].map((word, i) => ({style: styles[i % styles.length], word}));
 
   return (
     <>
@@ -93,7 +79,7 @@ function FontPage() {
           <div className="print-font-intro">
             <h1 className="print-title" data-long={font.name.length > 9 || undefined}>{font.name}</h1>
             {font.description && <p>{font.description}</p>}
-            <p>{catLabel(font.category)}. {licenseName(font)}. <span className="price">{money(font.price)}</span>.{font.designerName ? ` ${font.designerName}.` : ""}</p>
+            <p>{catLabel(font.category)}. {styleCount(font)}. {licenseName(font)}. <span className="price">{money(font.price)}</span>.{font.designerName ? ` ${font.designerName}.` : ""}</p>
             {font.category === "cyrillic" && <p>{FALLBACK_NOTE}</p>}
             <FontDownload key={font.id} fontId={font.id} name={font.name} open={s.download === "on"}
               onOpenChange={open => void navigate({search: prev => ({...prev, download: open ? "on" : undefined}), resetScroll: false})} />
@@ -104,15 +90,15 @@ function FontPage() {
               })} />
             </div>
           </div>
-          <ol className="print-weights" aria-label="Зузаанууд">
-            {strips.map(({weight, word}, i) => <li key={i}>
-              <span className="print-weight">{weight}</span>
-              <span className="print-line" lang="mn" aria-hidden="true" style={{fontFamily: family(font), fontWeight: weight, fontStyle: fontStyle(font, weight)}}>{word}</span>
+          <ol className="print-weights" aria-label="Загварууд">
+            {strips.map(({style, word}, i) => <li key={i}>
+              <span className="print-weight">{style.name}</span>
+              <span className="print-line" lang="mn" aria-hidden="true" style={{fontFamily: family(font), fontWeight: style.weight, fontStyle: style.style}}>{word}</span>
             </li>)}
           </ol>
         </div>
 
-        <PrintTry key={font.id} font={font} text={s.ug} onText={ug => void navigate({search: prev => ({...prev, ug}), replace: true, resetScroll: false})} />
+        <PrintTry key={font.id} font={font} text={s.ug} face={s.face} onFace={face => void navigate({search: prev => ({...prev, face}), replace: true, resetScroll: false})} onText={ug => void navigate({search: prev => ({...prev, ug}), replace: true, resetScroll: false})} />
 
         <section className="wrap print-coverage">
           <h2>Юу дэмждэг вэ</h2>
@@ -125,20 +111,15 @@ function FontPage() {
           </div>}
         </section>
 
-        {font.faces?.some(f => f.style === "italic") && <section className="wrap weights">
-          <h2>Зузаан ба налуу</h2>
-          {font.faces.flatMap(f => f.weights.map(w => ({weight: w, style: f.style}))).map(({weight: w, style}) => (
-            <div className="wrow" key={`${w}-${style}`}>
-              <span className="w">{w}{style === "italic" ? " Italic" : ""}</span>
-              <FontSpecimen font={font} text={word} state={{}} weight={w} faceStyle={style} />
-            </div>
-          ))}
+        {related.length > 0 && <section className="wrap related-fonts">
+          <h2>Ойролцоо гэр бүл</h2>
+          <div className="card-actions">{related.map(f => <Link className="pill" key={f.slug} to="/font/$slug" params={{slug: f.slug}} search={{...s, font: f.slug, download: undefined}}>{f.name}</Link>)}</div>
         </section>}
 
         <section className="abc">
           <div
             className = "wrap"
-            style     = {{...specimenStyle({}), fontFamily: family(font), fontWeight: font.displayWeight, fontStyle: fontStyle(font, font.displayWeight)}}
+            style     = {{...specimenStyle({}), fontFamily: family(font), fontWeight: drawn.displayWeight, fontStyle: fontStyle(drawn, drawn.displayWeight)}}
           >
             <h2 style={{fontFamily: "var(--font-poster)", fontStyle: "normal"}}>Цагаан толгой</h2>
             {font.category === "cyrillic" && <p className="abc-note">{FALLBACK_NOTE}</p>}
