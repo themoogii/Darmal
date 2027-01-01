@@ -256,8 +256,8 @@ missing cross uses `--support-cross-size` (16px) and `--support-missing-ink`
 
 ## Footer, loader, and stress page
 
-The footer ends every page with "дармал" in the logo's own dot letters and its orange
-full stop, drawn on a canvas that answers the pointer and clicks. Each letter cell is
+The footer ends every page with "дармал" in the logo's own dot letters, in orange with a black
+(at night white) full stop, drawn on a canvas that answers the pointer and clicks. Each letter cell is
 3 × 3 square dots. Audio behavior and the divider-free layout are unchanged. Contact details (location, address, phone numbers and hours) are
 temporarily hidden as one restorable block. Without contacts, the footer has
 no minimum height and reserves only `--footer-compact-word-space`
