@@ -119,10 +119,9 @@
   --t-input: 16px;
   --t-lead: 18px;
   --t-brand: 24px;
-  /* Logo heights are multiples of 10 so its edges land on whole pixels. */
-  --brand-logo-h: 30px;
-  --brand-logo-h-phone: 20px;
-  --brand-key: var(--accent);
+  --brand-logo-h: 48px;
+  --brand-logo-h-phone: 32px;
+  --brand-dot: var(--accent);
   /* Small raised surfaces add depth without changing layout. */
   --relief-depth: 3px;
   --relief-pressed-depth: var(--line-w);

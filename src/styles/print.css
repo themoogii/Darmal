@@ -10,7 +10,7 @@
 
 /* The header belongs to the press on these pages. */
 body:has(.print-page) .top { background: var(--field-press); color: var(--field-ink); border: 0; }
-body:has(.print-page) .top { --brand-key: var(--strip); }
+body:has(.print-page) .top { --brand-dot: var(--strip); }
 
 .print-top { padding: var(--s5) var(--print-edge) var(--s4); background: var(--field-press); }
 .print-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; align-items: end; gap: var(--s5) var(--s8); margin-top: var(--s5); }

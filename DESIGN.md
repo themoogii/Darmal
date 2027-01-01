@@ -14,17 +14,20 @@ no reference assets or external audio are embedded.
 
 ## Logo
 
-"Дармал" means printed, so the logo's Д is a small press: a housing, an orange
-key, a bed, and two feet the paper comes out between. The word's first letter
-is also the icon. `BrandLogo.tsx` draws it for the header; the icon files and
-share card are in `public/`.
+"Дармал" means printed, so the logo is made of printed square dots. The mark is
+the first letter of the word in traditional Mongolian script, drawn from scratch.
+Beside it is "darmal" in the same dots, with one orange square as the full stop.
+The direction comes from examples the owner sent. They found an earlier heavy,
+solid logo too bold and hard.
 
-- The mark is a 10 by 10 grid with strokes 2 units thick. The feet and the tail
-  of р end on the same line. Do not redraw, round, slant or outline it.
-- The word takes the surrounding ink. The key is `--brand-key`: orange, and white
-  on orange grounds. Only the key has an accent colour.
-- Heights are `--brand-logo-h` (30px) and `--brand-logo-h-phone` (20px), always
-  multiples of 10. Never smaller than 20px. Leave two units clear on all sides.
+- There are two cuts. Fine dots from 100px high (share card, posters, app icon).
+  Below that, the large-dot cut in `BrandLogo.tsx`, where letter and name share
+  one 16-row grid. Only the browser tab icon uses a solid letter.
+- Large-dot heights are multiples of 16 so every dot is sharp: `--brand-logo-h`
+  (48px) and `--brand-logo-h-phone` (32px).
+- Dots take the surrounding ink. The full stop is `--brand-dot`: orange, and white
+  on orange grounds.
+- The logo works on black and on the site's grey, white, orange and blue.
 - The logo is flat. Pages use relief on their controls, never on the logo.
 
 ## Relief
