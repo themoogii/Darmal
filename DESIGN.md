@@ -12,15 +12,26 @@ Large decorative instrument panels and the decorative home glyph display
 have been removed. The materials are independently implemented in React/CSS;
 no reference assets or external audio are embedded.
 
-The header wordmark includes the orange square from the original instrument
-direction, with a small bevel and visible lower edge for depth. The same mark
-appears beside the desktop and phone name, replacing the later circular dots.
-`--brand-mark-size` (24px), `--brand-mark-depth` (3px), and
-`--brand-mark-shadow` define its scale and relief using the shared palette.
-Its corner uses `--radius-inset`; forced colors retain a bordered square.
-The same shallow relief now appears on homepage category tiles, orange primary
+## Logo
+
+"Дармал" means printed, so the logo's Д is a small press: a housing, an orange
+key, a bed, and two feet the paper comes out between. The word's first letter
+is also the icon. `BrandLogo.tsx` draws it for the header; the icon files and
+share card are in `public/`.
+
+- The mark is a 10 by 10 grid with strokes 2 units thick. The feet and the tail
+  of р end on the same line. Do not redraw, round, slant or outline it.
+- The word takes the surrounding ink. The key is `--brand-key`: orange, and white
+  on orange grounds. Only the key has an accent colour.
+- Heights are `--brand-logo-h` (30px) and `--brand-logo-h-phone` (20px), always
+  multiples of 10. Never smaller than 20px. Leave two units clear on all sides.
+- The logo is flat. Pages use relief on their controls, never on the logo.
+
+## Relief
+
+A shallow relief appears on homepage category tiles, orange primary
 actions, the selected Try mode, and the phone discovery family header. Orange
-surfaces use the mark's diagonal orange face and darker orange lower edge;
+surfaces use a diagonal orange face and darker orange lower edge;
 the secondary category uses a pale neutral face and gray edge. A 3px base,
 fine top/left highlights, and a small contact shadow give depth without
 changing the layout. Clickable surfaces travel 2px on press, leaving a 1px

@@ -119,11 +119,12 @@
   --t-input: 16px;
   --t-lead: 18px;
   --t-brand: 24px;
-  --brand-mark-size: 24px;
-  --brand-mark-depth: 3px;
-  --brand-mark-shadow: inset 0 var(--line-w) 0 color-mix(in srgb, var(--surface) 65%, transparent), inset var(--line-w) 0 0 color-mix(in srgb, var(--surface) 35%, transparent), 0 var(--brand-mark-depth) 0 var(--accent-text), 0 calc(var(--brand-mark-depth) + var(--line-w)) var(--s1) color-mix(in srgb, var(--ink) 18%, transparent);
-  /* Small raised surfaces echo the brand mark without changing layout. */
-  --relief-depth: var(--brand-mark-depth);
+  /* Logo heights are multiples of 10 so its edges land on whole pixels. */
+  --brand-logo-h: 30px;
+  --brand-logo-h-phone: 20px;
+  --brand-key: var(--accent);
+  /* Small raised surfaces add depth without changing layout. */
+  --relief-depth: 3px;
   --relief-pressed-depth: var(--line-w);
   --relief-travel: calc(var(--relief-depth) - var(--relief-pressed-depth));
   --relief-bevel: inset 0 var(--line-w) 0 color-mix(in srgb, var(--surface) 65%, transparent), inset var(--line-w) 0 0 color-mix(in srgb, var(--surface) 35%, transparent);

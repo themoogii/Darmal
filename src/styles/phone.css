@@ -10,7 +10,7 @@
     height: var(--phone-header-height); min-height: var(--phone-header-height);
     padding-block: 0; border: 0; background: var(--phone-bg); color: var(--phone-ink); flex-wrap: nowrap;
   }
-  .top .brand { font-size: var(--t-h3); }
+  .top .brand { --brand-logo-h: var(--brand-logo-h-phone); }
   .top .site-identity { flex-basis: auto; justify-content: start; }
   .top .desktop-brand, .top nav .desktop-admin, .top nav .pill.desktop-add { display: none; }
   .top .phone-only { display: inline-flex; }

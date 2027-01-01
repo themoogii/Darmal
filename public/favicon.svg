@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <rect width="32" height="32" rx="8" fill="#BEBEBE"/>
-  <path d="M16 3v26M4.75 9.5l22.5 13M4.75 22.5l22.5-13" fill="none" stroke="#D93A12" stroke-width="3" stroke-linecap="round"/>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><title>Дармал</title><path fill="#FF4D00" d="M0 0H16V16H0Z"/><g transform="translate(3 3)"><path fill="#141414" fill-rule="evenodd" d="M1 0H9V6H10V10H8V8H2V10H0V6H1ZM3 2V6H7V2Z"/><path fill="#FFFFFF" d="M3 2H7V6H3Z"/></g></svg>

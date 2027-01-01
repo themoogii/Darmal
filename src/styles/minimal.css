@@ -322,7 +322,8 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
   .option-wheel-item[aria-selected="true"] { color: Highlight; text-decoration: underline; }
 }
 
-.site-identity .brand::before { content: ""; display: inline-block; flex: none; width: var(--brand-mark-size); height: var(--brand-mark-size); margin-right: var(--s3); background: linear-gradient(var(--icon-gradient-angle), var(--accent), var(--accent-hover)); border-radius: var(--radius-inset); box-shadow: var(--brand-mark-shadow); vertical-align: middle; }
+.brand-logo { display: block; flex: none; width: auto; height: var(--brand-logo-h); }
+.brand-key { fill: var(--brand-key); }
 @media (min-width: 761px) and (max-width: 960px) {
 }
 @media (prefers-reduced-motion: no-preference) and (forced-colors: none) {
@@ -330,11 +331,10 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
   @keyframes specimen-arrive { from { transform: translateY(var(--s3)); } to { transform: translateY(0); } }
 }
 @media (forced-colors: active) {
-  .site-identity .brand::before { background: Highlight; }
-  .site-identity .brand::before { border: var(--line-w) solid ButtonText; box-shadow: none; }
+  .brand-key { fill: Highlight; }
 }
 
-/* The brand mark's relief appears on a few actions and family surfaces. */
+/* A shallow relief appears on a few actions and family surfaces. */
 :is(.pill.solid, .btn-primary,
     .try-heading .setting-choice[aria-pressed="true"], .phone-feed-heading) {
   --tactile-face: var(--relief-orange-face);
