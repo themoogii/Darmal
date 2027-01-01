@@ -1,4 +1,4 @@
-import {useState} from "react";
+import {useEffect, useRef, useState} from "react";
 import {Link} from "@tanstack/react-router";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
 import {useAuth} from "../lib/auth";
@@ -64,12 +64,25 @@ function CollectionEditor({collection, saved, onDeleted}: {collection: SavedFont
 
 export function SaveFontActions({font, saved}: {font: Font; saved: Saved}) {
   const {user, data, mutation, query} = saved;
+  const picker = useRef<HTMLDetailsElement>(null);
+  const [open, setOpen] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    const outside = (e: PointerEvent) => {if (picker.current && !picker.current.contains(e.target as Node)) picker.current.open = false;};
+    const escape = (e: KeyboardEvent) => {
+      if (e.key !== "Escape" || !picker.current) return;
+      if (picker.current.contains(document.activeElement)) picker.current.querySelector("summary")?.focus();
+      picker.current.open = false;
+    };
+    document.addEventListener("pointerdown", outside);document.addEventListener("keydown", escape);
+    return () => {document.removeEventListener("pointerdown", outside);document.removeEventListener("keydown", escape);};
+  }, [open]);
   if (!user) return null;
   const favourite = data?.favourites.includes(font.id) ?? false;
   return <div className="font-save-actions">
     <button className="sample-choice" aria-label={`${favourite ? "Unfavourite" : "Favourite"} ${font.name}`} aria-pressed={favourite}
       disabled={mutation.isPending || !data || query.isError} onClick={() => mutation.mutate({action: "favourite", fontId: font.id, saved: !favourite})}>{favourite ? "♥ Saved" : "♡ Favourite"}</button>
-    <details className="font-collection-picker"><summary className="sample-choice">Collections<span className="sr"> for {font.name}</span></summary>
+    <details ref={picker} className="font-collection-picker" onToggle={e => setOpen(e.currentTarget.open)}><summary className="sample-choice">Collections<span className="sr"> for {font.name}</span></summary>
       <div className="collection-choices">{data?.collections.length ? data.collections.map(c => <button key={c.id} className="sample-choice" disabled={mutation.isPending}
         aria-pressed={c.fontIds.includes(font.id)} onClick={() => mutation.mutate({action: "membership", fontId: font.id, collectionId: c.id, saved: !c.fontIds.includes(font.id)})}>{c.fontIds.includes(font.id) ? "✓ " : "+ "}{c.name}</button>)
         : <p className="tool-note">Create a collection in the Collections section above.</p>}</div>

@@ -154,7 +154,8 @@
 
   /* In-page filters and specimen settings */
   --library-search-width: 260px;
-  --library-actions-width: 208px;
+  --library-actions-width: 232px;
+  --collection-list-height: 280px;
   --library-grid-width: 360px;
   --t-library-name: 20px;
   --library-vertical-height: 192px;

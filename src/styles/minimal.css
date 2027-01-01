@@ -362,15 +362,18 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 .collection-form > button { min-height: var(--control-h-lg); }
 .collection-form .f-field { flex: 1 1 var(--saved-name-width); min-width: 0; }
 .collection-edit { display: grid; gap: var(--s3); }
-.collection-choices { display: grid; gap: var(--s2); padding-block: var(--s2); }
-.font-save-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; gap: var(--s2); width: 100%; max-width: 100%; }
-.font-collection-picker { min-width: 0; max-width: 100%; }
-.font-collection-picker summary { display: inline-flex; align-items: center; cursor: pointer; list-style: none; }
+.collection-choices { position: absolute; z-index: 3; top: calc(100% + var(--s2)); right: 0; display: grid; gap: var(--s2); width: calc(200% + var(--s2)); max-height: var(--collection-list-height); overflow-y: auto; padding: var(--s2); background: var(--paper); border: var(--line-w) solid var(--control-edge); }
+/* A font's actions are one grid of equal keys, in every view and at every width. */
+.catalogue-page .library-card-end, .catalogue-page .is-grid .library-card-end { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(var(--control-h), auto); align-content: center; align-items: stretch; gap: var(--s2); }
+.library-card-end > .price { grid-column: 1 / -1; align-self: center; }
+.font-save-actions, .catalogue-page .fnt .library-card-end .card-actions { display: contents; }
+.library-card-end :is(.sample-choice, .library-try, .compare-toggle) { display: flex; align-items: center; justify-content: center; width: 100%; min-width: 0; height: 100%; min-height: var(--control-h); margin: 0; padding: var(--s1) var(--s2); font-size: var(--t-small); line-height: 1.3; text-align: center; }
+/* The collection list opens over the page, so the keys stay in place. */
+.font-collection-picker { position: relative; min-width: 0; }
+.font-collection-picker summary { cursor: pointer; list-style: none; }
 .font-collection-picker summary::-webkit-details-marker { display: none; }
 .font-collection-picker[open] summary { background: var(--press); }
-.collection-choices .sample-choice { width: 100%; text-align: left; overflow-wrap: anywhere; }
-.saved-library .sample-choice[aria-pressed="true"], .font-save-actions .sample-choice[aria-pressed="true"] { background: var(--press); border-color: var(--ink); }
-.font-save-actions > button { white-space: normal; padding-inline: var(--s2); }
+.library-card-end .collection-choices .sample-choice { justify-content: flex-start; padding-inline: var(--s3); text-align: start; overflow-wrap: anywhere; }
 .bulk-upload { margin-block: var(--s5); }
 .bulk-files { display: grid; }
 .bulk-file { display: grid; grid-template-columns: var(--bulk-file-tracks); gap: var(--s4); align-items: center; padding-block: var(--s3); border-top: var(--line-w) solid var(--line); }
@@ -389,14 +392,7 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 @media (max-width: 760px) {
   .bulk-file { grid-template-columns: minmax(0, 1fr); gap: var(--s1); }
   .collection-form > button { flex: 1 1 auto; }
-  .font-save-actions { justify-content: flex-start; width: 100%; }
-  .catalogue-page .library-card-end { flex-wrap: wrap; }
-  .font-collection-picker { flex: 1; }
 }
-.font-save-actions > *, .font-save-actions .sample-choice { min-width: 0; width: 100%; }
-.font-collection-picker summary { justify-content: center; padding-inline: var(--s2); }
-.font-collection-picker[open] { grid-column: 1 / -1; }
-.catalogue-page .is-grid .library-card-end { flex-wrap: wrap; }
 .font-save-actions button:disabled, .saved-library button:disabled { opacity: .5; cursor: default; }
 
 /* One style of a family, chosen the same way on every page. */
