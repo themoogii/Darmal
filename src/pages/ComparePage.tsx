@@ -7,10 +7,12 @@ import {specimenStyle, specimenWord} from "../lib/specimen";
 import type {ExplorerSearch} from "../lib/explorer";
 import {comparisonPicks, togglePick} from "../lib/workflow";
 import {TryTextEditor, TryTextSpecimen} from "../components/TryText";
+import {chosenStyle, inStyle, styleCount, useFamilyWeights} from "../lib/family";
+import {StylePicker} from "../components/StylePicker";
 import {tryText, tryTextLayout} from "../lib/try-text";
 import {useRefit}          from "../components/FitWord";
 import {
-  FALLBACK_NOTE, DEFAULT_WORD, catLabel, family, money, useFonts,
+  FALLBACK_NOTE, DEFAULT_WORD, catLabel, family, fontStyle, money, useFonts,
 } from "../lib/catalog";
 import type {Font} from "../server/types";
 
@@ -26,6 +28,7 @@ export default function ComparePage({s, onChange: set}: {s: ExplorerSearch; onCh
   const shown = picks
     .map((slug) => fonts.find((f) => f.slug === slug))
     .filter((f): f is Font => !!f);
+  useFamilyWeights(shown, Boolean(s.face));
   const href  = useRouterState({select: (st) => st.location.href});
   const link  = typeof window === "undefined"
     ? href
@@ -55,6 +58,7 @@ export default function ComparePage({s, onChange: set}: {s: ExplorerSearch; onCh
         </div>
 
         <div className="wrap">
+          {shown.length > 0 && <StylePicker fonts={shown} face={s.face} onFace={face => set({face}, true)} />}
           {shown.length > 0 && <SpecimenControls state={s} onChange={set} />}
           {loading && <LoadingState label="Фонтуудыг ачаалж байна…" />}
           {failed && (
@@ -137,10 +141,10 @@ function Rows({word, fonts, onRemove, state}: {
 
   return (
     <div className="cmp-rows" ref={root}>
-      {fonts.map((f) => (
+      {fonts.map((font) => [font, inStyle(font, state.face)] as const).map(([font, f]) => (
         <article className="cmp-row" key={f.slug}>
           {tryTextLayout(word) !== "word" ? <TryTextSpecimen font={f} text={word} state={state} /> : state.vertical === "on" ? <FontSpecimen font={f} text={word} state={state} /> :
-            <p className="cmp-word" lang={state.lang ?? "mn"} style={{...specimenStyle(state), fontFamily: family(f), fontWeight: f.displayWeight}}><span className="fitin">{word}</span></p>}
+            <p className="cmp-word" lang={state.lang ?? "mn"} style={{...specimenStyle(state), fontFamily: family(f), fontStyle: fontStyle(f, f.displayWeight), fontWeight: f.displayWeight}}><span className="fitin">{word}</span></p>}
           {state.vertical !== "on" && tryTextLayout(word) === "word" && <MissingGlyphNotice font={f} text={word} />}
           <CapabilityBadges font={f} />
           {f.category === "cyrillic" && <p className="coverage-note">{FALLBACK_NOTE}</p>}
@@ -153,6 +157,7 @@ function Rows({word, fonts, onRemove, state}: {
             >
               {f.name}
             </Link>
+            <span>{chosenStyle(font, state.face).name} · {styleCount(font)}</span>
             <span>{catLabel(f.category)}</span>
             <span className="price">{money(f.price)}</span>
             <button

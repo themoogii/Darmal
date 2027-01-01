@@ -6,6 +6,8 @@ import {Link} from "@tanstack/react-router";
 import {ProximityTitle} from "../components/ProximityTitle";
 import {SpecimenControls, GlyphInspector, CapabilityBadges} from "../components/SpecimenTools";
 import {DEFAULT_WORD, FALLBACK_NOTE, useFonts} from "../lib/catalog";
+import {inStyle, useFamilyWeights} from "../lib/family";
+import {StylePicker} from "../components/StylePicker";
 import {tryText} from "../lib/try-text";
 import {SupportBadge} from "../components/SupportBadge";
 import type {ExplorerSearch} from "../lib/explorer";
@@ -18,6 +20,8 @@ export default function TesterPage({s, onChange: set}: {
 }) {
   const {fonts, loading, failed, retry} = useFonts();
   const font = selectedFont(fonts, s.font);
+  const drawn = font && inStyle(font, s.face);
+  useFamilyWeights(font ? [font] : [], Boolean(s.face));
   const index = font ? fonts.indexOf(font) : -1;
   const typed = tryText(s, specimenWord(s, s.ug, DEFAULT_WORD));
   const word = typed.trim() ? typed : specimenWord(s, undefined, DEFAULT_WORD);
@@ -38,8 +42,9 @@ export default function TesterPage({s, onChange: set}: {
         {loading && <LoadingState label="Фонтыг ачаалж байна…" />}
         {failed && <div className="state" role="alert"><p>Фонт ачаалагдсангүй.</p><button className="pill" type="button" onClick={retry}>Дахин оролдох</button></div>}
         {!loading && !failed && !font && <p className="state">{s.font ? "Сонгосон фонт санд байхгүй байна. Сангаас өөр фонт сонгоно уу." : "Фонтын сан одоогоор хоосон байна."}</p>}
-        {font && <>
-          <TryTextSpecimen font={font} text={word} state={s} />
+        {font && drawn && <>
+          <StylePicker fonts={[font]} face={s.face} onFace={face => set({face}, true)} />
+          <TryTextSpecimen font={drawn} text={word} state={s} />
           <SpecimenControls state={s} onChange={(patch) => set({...patch, ...("ug" in patch ? {sample: undefined} : {})})} font={font} />
           <CapabilityBadges font={font} />
           <div className="coverage-note"><SupportBadge label="Ө/Ү" value={font.category === "mongolian"} />{font.category === "cyrillic" && <p>{FALLBACK_NOTE}</p>}</div>
@@ -51,6 +56,6 @@ export default function TesterPage({s, onChange: set}: {
           </div>
         </>}
       </section>
-      {font && <div className="wrap"><GlyphInspector font={font} state={s} onChange={set} /></div>}
+      {drawn && <div className="wrap"><GlyphInspector font={drawn} state={s} onChange={set} /></div>}
   </>;
 }

@@ -445,3 +445,11 @@ body { font-size: var(--t-body); line-height: var(--body-leading); }
 .font-collection-picker[open] { grid-column: 1 / -1; }
 .catalogue-page .is-grid .library-card-end { flex-wrap: wrap; }
 .font-save-actions button:disabled, .saved-library button:disabled { opacity: .5; cursor: default; }
+
+/* One style of a family, chosen the same way on every page. */
+.style-picker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s2) var(--s4); margin-block: var(--s3); min-width: 0; }
+.print-try-tools .style-picker { margin: 0; }
+.library-styles { display: flex; flex-wrap: wrap; gap: var(--s1) var(--s3); margin: 0; font-size: var(--t-small); }
+.library-styles a { padding-block: var(--s1); color: var(--ink); }
+.related-fonts { padding-block: var(--s5); }
+.related-fonts h2 { font-size: var(--t-h3); margin-bottom: var(--s4); }

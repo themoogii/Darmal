@@ -1,5 +1,6 @@
 import type {CSSProperties} from "react";
 import type {Font, FontCapabilities} from "../server/types";
+import {faceParam, stylesOf} from "./family";
 import {SAMPLE_LAYOUTS, SAMPLE_LIMITS, type SampleLayout} from "./real-specimen";
 
 export const GLYPHS = ["₮", "№", "«", "»", "Ө", "ө", "Ү", "ү", "0", "1", "ᠮ", "ᠣ", "ᠩ", "ᠭ", "ᠯ"];
@@ -8,6 +9,10 @@ export const FEATURE_TAGS = ["locl", "tnum", "smcp"] as const;
 export type FeatureTag = typeof FEATURE_TAGS[number];
 export type CapabilityFilter = "tugrik" | "numero" | "quotes" | "traditional";
 export interface SpecimenSearch {
+  /** The chosen style of a family: "700" or "700i". */
+  face?: string;
+  /** Library: only families with two or more styles. */
+  styles?: "on";
   needs?: string;
   vertical?: "on";
   locl?: "off";
@@ -56,6 +61,8 @@ export function specimenSearch(s: Record<string, unknown>): SpecimenSearch {
       typeof s[key] === "string" || typeof s[key] === "number" ? String(s[key]).slice(0, limit) : undefined])),
     sample: SAMPLE_LAYOUTS.some((layout) => layout.id !== "word" && layout.id === s.sample)
       ? s.sample as SpecimenSearch["sample"] : undefined,
+    face: faceParam(typeof s.face === "string" || typeof s.face === "number" ? String(s.face) : undefined),
+    styles: s.styles === "on" ? "on" : undefined,
     needs: FILTERS.filter((f) => need.includes(f.id)).map((f) => f.id).join(",") || undefined,
     vertical: s.vertical === "on" ? "on" : undefined,
     locl: s.locl === "off" ? "off" : undefined,
@@ -83,7 +90,11 @@ export function matchesNeeds(font: Font, s: SpecimenSearch) {
   return needed(s).every((key) => support(font, key as CapabilityFilter) === true);
 }
 export function matchesLibraryFont(font: Font, s: SpecimenSearch & {q?: string}) {
-  return font.name.toLocaleLowerCase().includes((s.q ?? "").trim().toLocaleLowerCase()) &&
+  const styles = stylesOf(font), q = (s.q ?? "").trim().toLocaleLowerCase();
+  // "arial bold" finds the Arial family that has a Bold.
+  const words = q.split(/\s+/), name = font.name.toLocaleLowerCase();
+  const found = name.includes(q) || (words.some(word => name.includes(word)) && styles.some(({name: style}) => words.every(word => name.includes(word) || style.toLowerCase().split(" ").includes(word))));
+  return found && (s.styles !== "on" || styles.length > 1) &&
     matchesNeeds(font, s) && (s.vertical !== "on" || support(font, "traditional") === true);
 }
 export function featureSupport(c: FontCapabilities | null, tag: FeatureTag, s: SpecimenSearch = {}): boolean | null {

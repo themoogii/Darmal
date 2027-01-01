@@ -8,6 +8,7 @@ import {SupportBadge} from "../components/SupportBadge";
 import {CATEGORIES, MAX_WORD, coverageNote, money, useFonts} from "../lib/catalog";
 import {MONGOLIAN_SAMPLE, support} from "../lib/specimen";
 import type {ExplorerSearch} from "../lib/explorer";
+import {styleCount} from "../lib/family";
 import {usePhoneLayout} from "../lib/phone-layout";
 
 /** The home page prints the first fonts of the catalogue; the library has all. */
@@ -22,7 +23,7 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
   const navigate = useNavigate({from: "/"});
   const printed = fonts.slice(0, PRINTED);
   const own = state.ug?.trim() ? state.ug.slice(0, MAX_WORD) : "";
-  const browse = {...state, q: undefined, needs: undefined, cats: undefined, feed: undefined};
+  const browse = {...state, q: undefined, needs: undefined, styles: undefined, cats: undefined, feed: undefined};
 
   if (phone && state.feed === "on")
     return <PhoneFontFeed state={state} fonts={fonts} loading={loading} failed={failed} retry={retry} />;
@@ -51,7 +52,7 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
             <h2><Link {...to}>{font.name}</Link></h2>
             <Link {...to} className="print-drop" tabIndex={-1} aria-hidden="true"><PrintStrip font={font} text={own || WORDS[i % WORDS.length]} order={i} /></Link>
             <div className="print-facts">
-              <p>{font.weights.length} зузаан. {money(font.price)}.{font.designerName ? ` ${font.designerName}.` : ""}</p>
+              <p>{styleCount(font)}. {money(font.price)}.{font.designerName ? ` ${font.designerName}.` : ""}</p>
               <p className="print-support"><SupportBadge label="Ө/Ү" value={font.category === "mongolian"} /><SupportBadge label="₮" value={support(font, "tugrik")} /></p>
               <Link {...to} className="print-button" aria-label={`${font.name} фонтыг үзэх`}>Фонтыг үзэх</Link>
             </div>

@@ -43,8 +43,8 @@ above, facts below. Its text, colours, fonts and drawings are not used.
   a face with Bulgarian default forms: Mongolian readers misread its д, г, л.
 - Home prints the first nine catalogue fonts, three to a row, and links to the rest. The word field writes `ug` and
   prints that word on every strip. Long words shrink to fit the strip.
-- A font page prints one sheet with a line per weight, or four words when there are fewer
-  than four weights. "Туршаад үз" is a short try-out; `/try` has all the tools.
+- A font page prints one sheet with a line per style, or four words when there are fewer
+  than four styles. "Туршаад үз" is a short try-out; `/try` has all the tools.
 - The strips feed out once, in order. Reduced motion shows them at once.
 - Phones get the same home page. The older one-font-at-a-time browser opens
   from its last link as `/?feed=on`.
@@ -413,6 +413,16 @@ are followed by `industrial.css`, then `phone.css`, `play.css`, and finally
 `minimal.css`. The last file defines the current restrained page layout and
 chrome; it preserves native specimen rendering, supplied bubble materials,
 and loader animation.
+
+## Font families
+
+One catalogue entry is a family. `src/lib/family.ts` names and orders its styles
+(Regular, Italic, Bold, Bold Italic); pages never list weights themselves. `StylePicker`
+chooses a style in `/try`, comparison, `/fix`, the phone feed, and the font page. The choice
+lives in the address as `face=700i`; a family without that style draws its nearest real one.
+Cards say "4 загвар", and families of two to four styles link each style to the tester.
+The library filter "Гэр бүл" keeps entries with two or more styles. Entries that are cuts
+of one design ("Arial", "Arial Black") link to each other under "Ойролцоо гэр бүл".
 
 ## Saved fonts and bulk upload
 

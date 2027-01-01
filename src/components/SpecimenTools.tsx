@@ -17,14 +17,14 @@ type Change = (patch: SpecimenSearch & {ug?: string}, replace?: boolean) => void
 const FEATURE_NAMES = {locl: "Нутгийн хэлбэр", tnum: "Ижил өргөнтэй тоо", smcp: "Жижиг капитель"};
 
 export function CapabilityFilters({state, onChange}: {state: SpecimenSearch; onChange: Change}) {
-  const active = needed(state);
+  const active = needed(state), chosen = active.length + Number(state.styles === "on");
   const detail = {tugrik: "U+20AE", numero: "U+2116", quotes: "U+00AB · U+00BB", traditional: "Үндсэн үсэг · Залгалт"};
   return <fieldset className="font-filter-panel">
     <legend className="sr">Үсгийн дэмжлэгээр шүүх</legend>
-    {active.length > 1 && <div className="filter-heading">
+    {chosen > 1 && <div className="filter-heading">
       <button className="filter-reset" type="button" aria-label="Шүүлт цэвэрлэх"
-        disabled={!active.length} onClick={() => onChange({needs: undefined})}>
-        Цэвэрлэх{active.length > 0 ? ` (${active.length})` : ""}
+        onClick={() => onChange({needs: undefined, styles: undefined})}>
+        Цэвэрлэх ({chosen})
       </button>
     </div>}
     <div className="filter-options">
@@ -37,6 +37,12 @@ export function CapabilityFilters({state, onChange}: {state: SpecimenSearch; onC
         <span className="filter-checkbox" aria-hidden="true">{active.includes(f.id) ? "✓" : ""}</span>
         <span className="filter-copy"><strong>{f.label}</strong><span>{detail[f.id]}</span></span>
       </label>)}
+      <label className="filter-option" data-checked={state.styles === "on"}>
+        <input className="filter-input" type="checkbox" checked={state.styles === "on"} aria-label="Олон загвартай гэр бүл"
+          onChange={() => onChange({styles: state.styles === "on" ? undefined : "on"})} />
+        <span className="filter-checkbox" aria-hidden="true">{state.styles === "on" ? "✓" : ""}</span>
+        <span className="filter-copy"><strong>Гэр бүл</strong><span>2 ба түүнээс олон загвар</span></span>
+      </label>
     </div>
     <p className="tool-note filter-note">Сонгосон тэмдэг, бичигтэй фонтоор шүүнэ.</p>
   </fieldset>;

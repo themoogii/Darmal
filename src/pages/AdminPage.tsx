@@ -1,5 +1,6 @@
 import {useEffect, useRef, useState, type FormEvent, type ReactNode} from "react";
 import {BulkFontUpload} from "../components/BulkFontUpload";
+import {styleCount, stylesOf} from "../lib/family";
 import {ManyFontsEditor} from "../components/ManyFontsEditor";
 import {LoadingState} from "../components/LoadingState";
 import {Link} from "@tanstack/react-router";
@@ -86,8 +87,8 @@ export default function AdminPage({s, onChange: set}: {s: AdminSearch; onChange:
             <div className="admin-records" role="list">
               {catalogue ? visibleFonts.map((f) => <article className="admin-record" role="listitem" key={f.id} data-selected={s.edit === String(f.id)}>
                 {many ? <label className="bulk-file-choice"><input type="checkbox" checked={!unticked.has(f.id)} onChange={() => setUnticked((old) => {const next = new Set(old);if (!next.delete(f.id)) next.add(f.id);return next;})} />
-                  <span><strong>{f.name}</strong><span className="adm-sub">{f.designerName || catLabel(f.category)}</span></span></label>
-                  : <div><h2>{f.name}</h2><p className="adm-sub">{f.designerName || catLabel(f.category)}</p></div>}
+                  <span><strong>{f.name}</strong><span className="adm-sub">{f.designerName || catLabel(f.category)} · {styleCount(f)}</span></span></label>
+                  : <div><h2>{f.name}</h2><p className="adm-sub">{f.designerName || catLabel(f.category)} · {styleCount(f)}</p></div>}
                 <span className="admin-badge" data-published={f.published}>{f.published ? "Нийтэлсэн" : "Ноорог"}</span>
                 <button className="pill" type="button" aria-label={`${f.name} засах`} onClick={() => {setNotice("");set({edit: String(f.id)});}}>Засах</button>
               </article>) : visibleSubmissions.map((v) => <article className="admin-record" role="listitem" key={v.id} data-selected={s.submission === v.id}>
@@ -185,7 +186,7 @@ function FontEditor({font, onClose, onSaved}: {font?: AdminFont; onClose: () => 
       <Field label="Эрэмбэ"><input className="f-input" type="number" min={0} max={1000000} value={v.sort} onChange={(e) => patch("sort", Number(e.target.value))} /></Field>
     </div>
     <fieldset className="admin-fieldset"><legend className="f-label">Кирилл ангилал</legend><div className="f-choices">{CATEGORIES.map((c) => <button className="pill" type="button" key={c.id} aria-pressed={v.category === c.id} onClick={() => patch("category", c.id)}>{c.label}</button>)}</div></fieldset>
-    {!!font?.faces?.length && <p className="f-hint">{font.faces.length} uploaded faces · {font.weights.join(", ")}. Replacing the file replaces the family’s uploaded faces.</p>}
+    {!!font?.faces?.length && <p className="f-hint">{styleCount(font)}: {stylesOf(font).map(s => s.name).join(", ")}. Replacing the file replaces the family’s uploaded faces.</p>}
     <div className="f-upload">
       <input ref={input} className="sr" tabIndex={-1} aria-label="Сорьцын фонтын файл" type="file" accept={FONT_FILE_ACCEPT} onChange={(e) => {
         const next = e.target.files?.[0];if (next) {const problem = fontFileError(next);setError(problem ?? "");if (!problem) setFile(next);} e.target.value = "";
