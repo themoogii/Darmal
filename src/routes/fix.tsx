@@ -1,3 +1,4 @@
+import {DotText} from "../components/Dots";
 import {useId} from "react";
 import {Link, createFileRoute} from "@tanstack/react-router";
 import {SiteNav} from "../components/Site";
@@ -34,7 +35,7 @@ function FontFix() {
         <div className="type"><label className="f-label" htmlFor="fix-source">Эх үсэг</label><input id="fix-source" value={state.fixGlyph ? text : state.ug ?? DEFAULT_FIX_TEXT} maxLength={24} spellCheck={false} autoComplete="off"
           onChange={event => set({ug: event.currentTarget.value, fixGlyph: undefined}, true)} /></div>
         <PlayFontPicker fonts={fonts} font={font ?? FALLBACK_FONT} onChange={slug => set({font: slug})} />
-        <div className="glyph-zoom relax-zoom"><div className="glyph-zoom-label"><label htmlFor={zoomId}>Томруулах</label><output htmlFor={zoomId}>{zoom}%</output></div>
+        <div className="glyph-zoom relax-zoom"><div className="glyph-zoom-label"><label htmlFor={zoomId}>Томруулах</label><output htmlFor={zoomId}><DotText>{`${zoom}%`}</DotText></output></div>
           <input id={zoomId} type="range" min={GLYPH_ZOOM.min} max={GLYPH_ZOOM.max} value={zoom} aria-valuetext={`${zoom}%`}
             onChange={event => {const value = Number(event.currentTarget.value);set({zoom: value === GLYPH_ZOOM.default ? undefined : value}, true);}} /></div>
       </div>

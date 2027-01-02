@@ -1,3 +1,4 @@
+import {DotText} from "../components/Dots";
 import {Link, useNavigate} from "@tanstack/react-router";
 import {DotLetter} from "../components/DotLetter";
 import {LoadingState} from "../components/LoadingState";
@@ -9,7 +10,7 @@ import {SupportBadge} from "../components/SupportBadge";
 import {CATEGORIES, MAX_WORD, coverageNote, money, useFonts} from "../lib/catalog";
 import {MONGOLIAN_SAMPLE, support} from "../lib/specimen";
 import type {ExplorerSearch} from "../lib/explorer";
-import {styleCount} from "../lib/family";
+import {stylesOf} from "../lib/family";
 import {usePhoneLayout} from "../lib/phone-layout";
 
 /** The home page prints the first fonts of the catalogue; the library has all. */
@@ -54,26 +55,26 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
             <h2><Link {...to}>{font.name}</Link></h2>
             <Link {...to} className="print-drop" tabIndex={-1} aria-hidden="true"><PrintStrip font={font} text={own || WORDS[i % WORDS.length]} order={i} /></Link>
             <div className="print-facts">
-              <p>{styleCount(font)}. {money(font.price)}.{font.designerName ? ` ${font.designerName}.` : ""}</p>
+              <p><DotText>{stylesOf(font).length}</DotText> загвар. {money(font.price)}.{font.designerName ? ` ${font.designerName}.` : ""}</p>
               <p className="print-support"><SupportBadge label="Ө/Ү" value={font.category === "mongolian"} /><SupportBadge label="₮" value={support(font, "tugrik")} /></p>
               <Link {...to} className="print-button" aria-label={`${font.name} фонтыг үзэх`}>Фонтыг үзэх</Link>
             </div>
           </article>;
         })}
-        {fonts.length > printed.length && <Link className="print-button print-all" to="/fonts" search={browse}>Бүх {fonts.length} фонтыг үзэх</Link>}
+        {fonts.length > printed.length && <Link className="print-button print-all" to="/fonts" search={browse}>Бүх <DotText>{fonts.length}</DotText> фонтыг үзэх</Link>}
       </section>}
 
       <section className="print-more" aria-labelledby="home-library-title">
         <h2 id="home-library-title">Сангаас хайх</h2>
         <div className="print-links">
           {CATEGORIES.map(category => <Link key={category.id} to="/fonts" search={{...browse, cats: category.id}}>
-            <h3>{category.label}</h3><p>{coverageNote(category.id)}</p><b aria-hidden="true">{category.id === "mongolian" ? "Өө Үү" : "Оо Уу"}</b>
+            <h3>{category.label}</h3><p>{coverageNote(category.id)}</p><b aria-hidden="true"><DotText>{category.id === "mongolian" ? "Өө Үү" : "Оо Уу"}</DotText></b>
           </Link>)}
           <Link to="/fonts" search={{...browse, needs: "tugrik,numero", vertical: undefined, tnum: "on", ug: "1 250 000 ₮ № 25"}}>
-            <h3>Дэлгэц ба санхүү</h3><p>Төгрөгийн тэмдэг, дугаар, тоон мэдээлэлтэй ажилд.</p><b aria-hidden="true">₮ №</b>
+            <h3>Дэлгэц ба санхүү</h3><p>Төгрөгийн тэмдэг, дугаар, тоон мэдээлэлтэй ажилд.</p><b aria-hidden="true"><DotText>₮ №</DotText></b>
           </Link>
           <Link to="/fonts" search={{...browse, needs: "quotes", vertical: undefined, ug: "«Монгол үг»"}}>
-            <h3>Хэвлэл ба редакц</h3><p>Хашилттай гарчиг, нийтлэл, урт бичвэрт.</p><b aria-hidden="true">« »</b>
+            <h3>Хэвлэл ба редакц</h3><p>Хашилттай гарчиг, нийтлэл, урт бичвэрт.</p><b aria-hidden="true"><DotText>« »</DotText></b>
           </Link>
           <Link to="/fonts" search={{...browse, needs: "traditional", vertical: "on", ug: MONGOLIAN_SAMPLE}}>
             <h3>Монгол бичиг</h3><p>{!loading && !failed && !fonts.some(font => support(font, "traditional") === true) ? "Баталгаажсан фонт одоогоор алга." : "Босоо бичиг, үсгийн залгалтаар хайх."}</p>
