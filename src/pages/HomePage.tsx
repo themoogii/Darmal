@@ -1,4 +1,5 @@
 import {Link, useNavigate} from "@tanstack/react-router";
+import {DotLetter} from "../components/DotLetter";
 import {LoadingState} from "../components/LoadingState";
 import {NightSwitch} from "../components/NightSwitch";
 import {PhoneFontFeed} from "../components/PhoneFontFeed";
@@ -32,8 +33,8 @@ export default function HomePage({state}: {state: ExplorerSearch}) {
     <SiteNav />
     <main className="print-page">
       <section className="print-top" aria-labelledby="home-purpose">
-        <h1 className="print-title" id="home-purpose">Монгол кирилл фонт</h1>
-        <span className="print-letter" aria-hidden="true" />
+        <h1 className="print-title" id="home-purpose">Монгол фонтууд</h1>
+        <DotLetter />
         <div className="print-intro">
           <p>Фонт хайж, өөрийн үгээр туршаад харьцуул.</p>
           <label className="print-own"><span>Өөрийн үгээ хэвлэ</span>

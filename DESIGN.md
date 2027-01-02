@@ -25,8 +25,10 @@ solid logo too bold and hard.
 - Dots take the surrounding ink. The full stop is `--brand-dot`: orange, and white
   (`--field-stop`) on orange grounds.
 - The logo works on black and on the site's grey, white, orange and blue.
-- The large letter on the home page is `public/letter-dots.svg`, the fine cut, used as
-  a mask so it takes the page's ink. Sizes: `--print-letter`, `--print-letter-small`.
+- The large letter on the home page is `public/letter-dots.svg`, the fine cut, in
+  the page's ink. `DotLetter.tsx` moves its dots like the footer's: they spring away from
+  the pointer, turn white as they go, and a press sends a ripple. With reduced motion or
+  forced colours it stays a still mask. Sizes: `--print-letter`, `--print-letter-small`.
 
 ## The orange square
 

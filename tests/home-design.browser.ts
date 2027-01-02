@@ -51,7 +51,7 @@ test("motion preferences restore a complete static homepage and route changes le
     await page.emulateMedia({reducedMotion: "reduce"});
     await page.waitForFunction(() => [...document.querySelectorAll('.home-font, .home-title .vfc-word')].every(el => getComputedStyle(el).transform === 'none' && getComputedStyle(el).clipPath === 'none'));
     await page.emulateMedia({forcedColors: "active"});
-    assert.equal(await page.getByRole("heading", {level: 1}).innerText().then(text => text.includes("Монгол кирилл фонт.")), true);
+    assert.equal(await page.getByRole("heading", {level: 1}).innerText().then(text => text.includes("Монгол фонтууд.")), true);
     await page.getByRole("navigation", {name: "Үндсэн цэс", exact: true}).getByRole("link", {name: "Турших", exact: true}).click();
     await page.locator(".option-wheel").waitFor();
     assert.equal(await page.locator(".home-page, .pin-spacer, #smooth-wrapper").count(), 0);

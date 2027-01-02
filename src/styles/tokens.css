@@ -347,7 +347,7 @@
     --print-band: 56px;
     --band-top: var(--s5);
     --t-print-line: min(38px, 9.6vw);
-    --t-print-title: clamp(40px, 12.4vw, 72px);
+    --t-print-title: clamp(36px, 11vw, 72px);
     --option-wheel-height: 200px;
     --option-wheel-inset: 24px;
     --pad: 16px;
