@@ -1,5 +1,6 @@
 import * as React from "react";
 import {interactionAudio} from "../lib/interaction-audio";
+import {DotMark} from "./Dots";
 import {positionHint} from "./CompareToggle";
 
 export interface FooterLink { label: string; href: string; }
@@ -268,7 +269,7 @@ export default function HalftoneWordmarkFooter({
           onPointerEnter={(e) => positionHint(e.currentTarget)} onFocus={(e) => positionHint(e.currentTarget)} onClick={() => window.scrollTo({
           top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
         })}>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 20V4m-7 7 7-7 7 7" /></svg>
+          <DotMark name="up" />
           <span className="compare-toggle-hint" aria-hidden="true">Дээш буцах</span>
         </button>}
         {actions}

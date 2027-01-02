@@ -1,3 +1,4 @@
+import {DotMark} from "../components/Dots";
 import {ProximityTitle} from "../components/ProximityTitle";
 import {LoadingState} from "../components/LoadingState";
 import {useCallback, useLayoutEffect, useRef, useState} from "react";
@@ -53,7 +54,7 @@ export default function ComparePage({s, onChange: set}: {s: ExplorerSearch; onCh
     <>
         <div className="wrap page-head">
           <ProximityTitle as="h2" className="h2">Харьцуулах</ProximityTitle>
-          <Link className="pill" to="/fonts" search={s}>Сангаас фонт нэмэх ↗</Link>
+          <Link className="pill" to="/fonts" search={s}>Сангаас фонт нэмэх <DotMark name="out" /></Link>
           {shown.length > 0 && <TryTextEditor text={typed} onChange={ug => set({ug: ug === DEFAULT_WORD ? undefined : ug, sample: undefined}, true)} />}
         </div>
 

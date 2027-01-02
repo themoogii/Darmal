@@ -1,3 +1,4 @@
+import {DotMark} from "./Dots";
 import {useEffect, useRef, useState} from "react";
 import {Link} from "@tanstack/react-router";
 import {useMutation, useQuery, useQueryClient} from "@tanstack/react-query";
@@ -81,7 +82,7 @@ export function SaveFontActions({font, saved}: {font: Font; saved: Saved}) {
   const favourite = data?.favourites.includes(font.id) ?? false;
   return <div className="font-save-actions">
     <button className="sample-choice" aria-label={`${favourite ? "Unfavourite" : "Favourite"} ${font.name}`} aria-pressed={favourite}
-      disabled={mutation.isPending || !data || query.isError} onClick={() => mutation.mutate({action: "favourite", fontId: font.id, saved: !favourite})}>{favourite ? "♥ Saved" : "♡ Favourite"}</button>
+      disabled={mutation.isPending || !data || query.isError} onClick={() => mutation.mutate({action: "favourite", fontId: font.id, saved: !favourite})}><DotMark name={favourite ? "hearted" : "heart"} /> {favourite ? "Saved" : "Favourite"}</button>
     <details ref={picker} className="font-collection-picker" onToggle={e => setOpen(e.currentTarget.open)}><summary className="sample-choice">Collections<span className="sr"> for {font.name}</span></summary>
       <div className="collection-choices">{data?.collections.length ? data.collections.map(c => <button key={c.id} className="sample-choice" disabled={mutation.isPending}
         aria-pressed={c.fontIds.includes(font.id)} onClick={() => mutation.mutate({action: "membership", fontId: font.id, collectionId: c.id, saved: !c.fontIds.includes(font.id)})}>{c.fontIds.includes(font.id) ? "✓ " : "+ "}{c.name}</button>)

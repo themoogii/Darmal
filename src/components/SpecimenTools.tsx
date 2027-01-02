@@ -1,3 +1,4 @@
+import {DotText} from "./Dots";
 import {useEffect, useId} from "react";
 import {useRouterState} from "@tanstack/react-router";
 import {useMutation, useQueryClient} from "@tanstack/react-query";
@@ -179,7 +180,7 @@ export function GlyphInspector({font, state, onChange}: {font: Font; state: Spec
         {checked === undefined && <p>Өөр фонтын орлуулсан глиф харагдаж болох тул дэмжлэг гэж тооцохгүй.</p>}
         {font.capabilities && <p>Шалгасан зузаан: {font.capabilities.weight} · {new Date(font.capabilities.checkedAt).toLocaleDateString("mn-MN")}</p>}
         <div className="glyph-zoom">
-          <div className="glyph-zoom-label"><label htmlFor={zoomId}>Глифийн хэмжээ</label><output htmlFor={zoomId}>{zoom}%</output></div>
+          <div className="glyph-zoom-label"><label htmlFor={zoomId}>Глифийн хэмжээ</label><output htmlFor={zoomId}><DotText>{`${zoom}%`}</DotText></output></div>
           <input id={zoomId} type="range" min={GLYPH_ZOOM.min} max={GLYPH_ZOOM.max} step={1} value={zoom}
             aria-valuetext={`${zoom}%`} onChange={(e) => {
               const value = Number(e.currentTarget.value);

@@ -1,5 +1,6 @@
 // Bubble Wrap supplied by the owner, from xevrion/ui-lab.
 // Original hex packing, sweep hit testing, squash and diagonal refill retained.
+import {DotText} from "./Dots";
 import {memo, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type PointerEvent, type ReactNode} from "react";
 import {motion} from "motion/react";
 import {interactionAudio} from "../lib/interaction-audio";
@@ -118,7 +119,7 @@ export function BubbleWrap({rows = 4, cols = 6, fill = false, label = "Хөөс 
   return <div className={cn("bubble-wrap", fill && "bubble-wrap-fill", className)}>
     <div className="bubble-toolbar">
       <p className="bubble-status"><span className={cn("bubble-count", done && "bubble-status-hidden")}>
-        <span>{count}</span><span className="bubble-count-total"> / {total} хагарсан</span>
+        <DotText large>{count}</DotText><span className="bubble-count-total"> / <DotText>{total}</DotText> хагарсан</span>
       </span><span aria-live="polite" className={cn("bubble-complete", !done && "bubble-status-hidden")}>{done ? "Бүгд хагарлаа" : ""}</span></p>
       <div className="bubble-toolbar-actions"><button type="button" onClick={reset} disabled={count === 0} className="pill bubble-reset">Дахин дүүргэх</button>{actions}</div>
     </div>

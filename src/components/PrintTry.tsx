@@ -1,3 +1,4 @@
+import {DotText} from "./Dots";
 import {useState, type CSSProperties} from "react";
 import {Link} from "@tanstack/react-router";
 import {PRESETS, family} from "../lib/catalog";
@@ -19,7 +20,7 @@ export function PrintTry({font, text, onText, face, onFace}: {font: Font; text?:
       <p>Өөрийн үгээ бич, эсвэл доороос сонго.</p>
       <div className="print-words">{PRESETS.map(word => <button key={word} type="button" aria-pressed={text === word} onClick={() => onText(word)}>{word}</button>)}</div>
       <StylePicker fonts={[font]} face={face} onFace={onFace} />
-      <label><span>Хэмжээ <output>{size}</output></span>
+      <label><span>Хэмжээ <output><DotText>{size}</DotText></output></span>
         <input type="range" min={16} max={240} value={size} onChange={e => setSize(Number(e.target.value))} /></label>
       <Link className="print-more-tools" to="/try" search={prev => ({...explorerSearch(prev), feed: undefined, font: font.slug})}>Бүх тохиргоогоор турших</Link>
     </div>

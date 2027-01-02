@@ -1,3 +1,4 @@
+import {DotMark, DotText} from "../components/Dots";
 import {CompareToggle} from "../components/CompareToggle";
 import {LoadingState} from "../components/LoadingState";
 import {useEffect}             from "react";
@@ -12,7 +13,7 @@ import {FontDownload} from "../components/FontDownload";
 import {
   FALLBACK_NOTE, catLabel, family, fontStyle, money, useFonts, licenseName,
 } from "../lib/catalog";
-import {inStyle, relatedFonts, styleCount, stylesOf, useFamilyWeights} from "../lib/family";
+import {inStyle, relatedFonts, stylesOf, useFamilyWeights} from "../lib/family";
 
 // Reference sheet. Editing and glyph inspection live on /try.
 export const Route = createFileRoute("/font/$slug")({
@@ -79,7 +80,7 @@ function FontPage() {
           <div className="print-font-intro">
             <h1 className="print-title" data-long={font.name.length > 9 || undefined}>{font.name}</h1>
             {font.description && <p>{font.description}</p>}
-            <p>{catLabel(font.category)}. {styleCount(font)}. {licenseName(font)}. <span className="price">{money(font.price)}</span>.{font.designerName ? ` ${font.designerName}.` : ""}</p>
+            <p>{catLabel(font.category)}. <DotText>{styles.length}</DotText> загвар. {licenseName(font)}. <span className="price">{money(font.price)}</span>.{font.designerName ? ` ${font.designerName}.` : ""}</p>
             {font.category === "cyrillic" && <p>{FALLBACK_NOTE}</p>}
             <FontDownload key={font.id} fontId={font.id} name={font.name} open={s.download === "on"}
               onOpenChange={open => void navigate({search: prev => ({...prev, download: open ? "on" : undefined}), resetScroll: false})} />
@@ -92,7 +93,7 @@ function FontPage() {
           </div>
           <ol className="print-weights" aria-label="Загварууд">
             {strips.map(({style, word}, i) => <li key={i}>
-              <span className="print-weight">{style.name}</span>
+              <span className="print-weight">{style.name} <DotText>{style.weight}</DotText></span>
               <span className="print-line" lang="mn" aria-hidden="true" style={{fontFamily: family(font), fontWeight: style.weight, fontStyle: style.style}}>{word}</span>
             </li>)}
           </ol>
@@ -107,7 +108,7 @@ function FontPage() {
           {(font.licenseNotes || font.licenseUrl) && <div className="reference-license" role="group" aria-label="Ашиглах эрх">
             <h3>{licenseName(font)}</h3>
             {font.licenseNotes && <p>{font.licenseNotes}</p>}
-            {font.licenseUrl && font.licenseUrl !== font.sourceUrl && <a className="pill" href={font.licenseUrl} target="_blank" rel="noopener noreferrer">Лицензийн нөхцөл ↗</a>}
+            {font.licenseUrl && font.licenseUrl !== font.sourceUrl && <a className="pill" href={font.licenseUrl} target="_blank" rel="noopener noreferrer">Лицензийн нөхцөл <DotMark name="out" /></a>}
           </div>}
         </section>
 

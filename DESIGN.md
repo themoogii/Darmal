@@ -50,6 +50,23 @@ corners on controls.
 The second pattern is a ground of square dots (`--dot-ground`), used for the `/add`
 drop area.
 
+## Small dotted details
+
+The owner asked for small dotted details, about 7 to 10% of a screen (2027-01-02). They
+carry the logo's square dots into the parts that are signs, not words:
+
+- **Signs** (`DotMark` in `Dots.tsx`): check, cross, unknown, the ↗ and up arrows, heart,
+  sound and compare. 2px dots (`--dot-sign`).
+- **Numbers** (`DotText`): counts, percentages, sizes and weights. 1.5px dots inside a line
+  (`--dot-inline`), 3px beside a heading (`--dot-number`). The plain text stays for screen
+  readers. Characters without a drawing fall back to ordinary text.
+- **Lines**: library headings and rows, and the home page's links (`--dot-line`).
+- **The edge** of an orange area: five rows of shrinking dots (`--dot-edge`), three on
+  `/fix` and the desktop home page. Nothing may sit on it, so what follows starts below.
+
+Words stay in Inter, and menu icons and the letter editor's tools stay drawn lines. A new
+sign or digit is added as rows of `#` and `.` in `Dots.tsx`.
+
 ## Printed pages: home, font and add
 
 "Дармал" means printed. Each font's word stands on a white sheet, and the sheets hang

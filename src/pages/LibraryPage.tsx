@@ -1,3 +1,4 @@
+import {DotMark, DotText} from "../components/Dots";
 import {useSavedLibrary, SavedLibraryPanel, SaveFontActions} from "../components/SavedLibrary";
 import {CompareToggle, positionHint} from "../components/CompareToggle";
 import {LoadingState} from "../components/LoadingState";
@@ -105,7 +106,7 @@ export default function LibraryPage({s, onChange: set}: {
           const items = filtered.filter((f) => f.category === category.id);
           const shown = PAGE * (pages[category.id] ?? 1);
           return <section className="cat" key={category.id} aria-labelledby={`category-${category.id}`}>
-            <div className="cat-title"><h2 id={`category-${category.id}`}>{category.label}</h2><span className="count">{items.length}</span>
+            <div className="cat-title"><h2 id={`category-${category.id}`}>{category.label}</h2><span className="count"><DotText large>{items.length}</DotText></span>
               {only.length > 0 && <button className="filter-reset" type="button" onClick={() => set({cats: undefined})}>Бүх фонтыг үзэх</button>}</div>
             <div className="cat-b">
               {!loading && !failed && !items.length && fonts.length > 0 && <p className="category-note">Энэ ангилалд фонт алга.</p>}
@@ -117,7 +118,7 @@ export default function LibraryPage({s, onChange: set}: {
                   <h3 className="library-font-name"><Link className="name" to="/font/$slug" params={{slug: font.slug}} search={{...s, font: font.slug}}>{font.name}</Link></h3>
                   <div className="library-font-details">
                     {font.designerName && <span>{font.designerName}</span>}
-                    <span>{styleCount(font)}</span>
+                    <span><DotText>{stylesOf(font).length}</DotText> загвар</span>
                     <span className="library-license-tag">{licenseName(font)}</span>
                   </div>
                   <StyleLinks font={font} s={s} />
@@ -129,7 +130,7 @@ export default function LibraryPage({s, onChange: set}: {
                   {font.price > 0 && <span className="price">{money(font.price)}</span>}
                   <SaveFontActions font={font} saved={saved} />
                   <div className="card-actions">
-                    <Link className="pill solid library-try" to="/try" search={{...s, font: font.slug, mode: undefined}} aria-label={`${font.name} турших`}>Турших ↗</Link>
+                    <Link className="pill solid library-try" to="/try" search={{...s, font: font.slug, mode: undefined}} aria-label={`${font.name} турших`}>Турших <DotMark name="out" /></Link>
                     <CompareToggle name={font.name} selected={picks.includes(font.slug)}
                       onToggle={() => set({cmp: togglePick(picks, font.slug)})} />
                   </div>
@@ -153,7 +154,7 @@ export default function LibraryPage({s, onChange: set}: {
           </button>)}
           {picks.length > 1 && <button className="filter-reset" type="button" onClick={() => set({cmp: undefined})}>Бүгдийг цэвэрлэх</button>}
         </div>
-        <Link className="pill solid" to="/try" search={{...s, mode: "compare"}}>Харьцуулж турших ↗</Link>
+        <Link className="pill solid" to="/try" search={{...s, mode: "compare"}}>Харьцуулж турших <DotMark name="out" /></Link>
         {available.length < 2 && <p className="tool-note">Харьцуулахын тулд сангаас дор хаяж хоёр фонт сонгоно уу.</p>}
         {!loading && !failed && picks.length !== available.length && <p className="tool-note">Зарим сонгосон фонт санд байхгүй байна. Сонголтоос хасаж болно.</p>}
       </section>}

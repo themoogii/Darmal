@@ -1,3 +1,4 @@
+import {DotText} from "../components/Dots";
 import {useEffect, useMemo, useRef, useState, type CSSProperties, type DragEvent} from "react";
 import {LetterEditor, type Drawing, type StartOption} from "../components/LetterEditor";
 import {SiteFoot, SiteNav} from "../components/Site";
@@ -150,14 +151,14 @@ export default function AddLettersPage() {
           {font.missing.length > 0 ? <p>Нэмсэн үсэг: {done ? list(done.added.map(item => item.letter)) : "алга"}</p> : <p>Энэ фонтод Ө ө Ү ү бүгд байна. Хүсвэл гараар засаж болно.</p>}
           {done && done.failed.length > 0 && <p><b>{list(done.failed)}</b> үсгийг автоматаар зурж чадсангүй. Гараар зурж болно.</p>}
           {!source.cyrillic && <p className="add-warning">Энэ фонтод кирилл цагаан толгой бүрэн алга. Ө, Ү нэмэгдэнэ, харин бусад дутуу кирилл үсэг өөр фонтоор харагдана.</p>}
-          {source.weights.length > 1 && <label><span>Фонтын зузаан <output>{weight}</output></span>
+          {source.weights.length > 1 && <label><span>Фонтын зузаан <output><DotText>{weight}</DotText></output></span>
             <input type="range" min={0} max={source.weights.length - 1} value={source.weights.indexOf(weight)} aria-valuetext={String(weight)}
               onChange={event => choose(source.weights[Number(event.target.value)])} /></label>}
-          {has("Өө") && <label><span>Ө-ийн зураасны зузаан <output>{percent(tuning.bar)}</output></span>
+          {has("Өө") && <label><span>Ө-ийн зураасны зузаан <output><DotText>{percent(tuning.bar)}</DotText></output></span>
             <input type="range" min={.5} max={1.6} step={.05} value={tuning.bar} onChange={event => tune({bar: Number(event.target.value)})} /></label>}
-          {has("Өө") && <label><span>Ө-ийн зураасны өндөр <output>{percent(tuning.barHeight)}</output></span>
+          {has("Өө") && <label><span>Ө-ийн зураасны өндөр <output><DotText>{percent(tuning.barHeight)}</DotText></output></span>
             <input type="range" min={-1} max={1} step={.05} value={tuning.barHeight} onChange={event => tune({barHeight: Number(event.target.value)})} /></label>}
-          {has("ү") && <label><span>ү-ийн сүүлний урт <output>{percent(tuning.tail)}</output></span>
+          {has("ү") && <label><span>ү-ийн сүүлний урт <output><DotText>{percent(tuning.tail)}</DotText></output></span>
             <input type="range" min={.65} max={1} step={.05} value={tuning.tail} onChange={event => tune({tail: Number(event.target.value)})} /></label>}
           <div className="add-actions">
             {done && <button className="print-button" type="button" disabled={busy} onClick={() => void save()}>{done.extension.toUpperCase()} татах</button>}

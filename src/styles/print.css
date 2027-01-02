@@ -11,20 +11,20 @@
 /* About a fifth of a first screen is orange (owner's rule): the header on every page,
    plus one area below it. Border images paint to the window's edges without scrolling. */
 body .top { background: var(--field-press); color: var(--field-ink); border-color: transparent; }
-:is(.san-head, .try-heading, .license-page > h1, .f-page > .f-head, .f-page > h1.f-title, .adm-head, .font-fix-intro, .add-title) {
+:is(.catalogue-page .san-head, .try-heading, .license-page > h1, .f-page > .f-head, .f-page > h1.f-title, .adm-head, .font-fix-intro, .add-title) {
   border-image: conic-gradient(var(--field-press) 0 0) fill 0 / 0 / 0 100vmax; color: var(--field-ink);
 }
-:is(body .top, .san-head, .try-heading, .license-page > h1, .f-page > .f-head, .f-page > h1.f-title, .adm-head, .font-fix-intro, .add-title, .print-font-intro) { --brand-dot: var(--field-stop); }
+:is(body .top, .catalogue-page .san-head, .try-heading, .license-page > h1, .f-page > .f-head, .f-page > h1.f-title, .adm-head, .font-fix-intro, .add-title, .print-font-intro) { --brand-dot: var(--field-stop); }
 :is(.catalogue-page, .license-page, .f-page, .adm-page) { padding-top: 0; }
-:is(.san-head, .try-heading, .license-page > h1, .f-page > .f-head, .f-page > h1.f-title, .adm-head) { margin-top: 0; padding-block: var(--band-top) var(--band-bottom); }
+:is(.catalogue-page .san-head, .try-heading, .license-page > h1, .f-page > .f-head, .f-page > h1.f-title, .adm-head) { margin-top: 0; padding-block: var(--band-top) var(--band-bottom); }
 .catalogue-page .san-head, .license-page > h1, .f-page > h1.f-title, .adm-head { margin-bottom: var(--s5); }
 .f-page > .f-head .f-lead { margin-bottom: 0; }
 .font-fix-intro { margin-top: calc(-1 * var(--s3)); padding-block: var(--s4); }
 .font-fix-intro .tool-note { color: inherit; }
 /* On orange the options are outlines and the chosen one is black. */
-.san-head .toggle { background: none; border-color: transparent; }
-:is(.san-head, .try-heading, .adm-head) :is(.pill, .setting-choice, button.hardware-icon) { background: transparent; border-color: var(--field-ink); color: var(--field-ink); }
-:is(.san-head, .try-heading) [aria-pressed="true"]:is(button, .pill, .setting-choice) { background: var(--field-solid); border-color: var(--field-solid); color: var(--field-solid-ink); }
+.catalogue-page .san-head .toggle { background: none; border-color: transparent; }
+:is(.catalogue-page .san-head, .try-heading, .adm-head) :is(.pill, .setting-choice, button.hardware-icon) { background: transparent; border-color: var(--field-ink); color: var(--field-ink); }
+:is(.catalogue-page .san-head, .try-heading) [aria-pressed="true"]:is(button, .pill, .setting-choice) { background: var(--field-solid); border-color: var(--field-solid); color: var(--field-solid-ink); }
 
 /* The letter of the logo in its fine dots. It takes the ink of the page. */
 .print-letter { position: relative; width: calc(var(--print-letter) * 1.112); height: var(--print-letter); }
@@ -38,7 +38,7 @@ body .top { background: var(--field-press); color: var(--field-ink); border-colo
 .print-top:has(.print-letter) > :is(.print-title, .print-intro) { grid-column: 1; }
 .print-top { padding: var(--s5) var(--print-edge) var(--s4); background: var(--field-ground); }
 /* The letter's own orange ground, hanging from the header at the window's edge. */
-.print-top:has(.print-letter) { isolation: isolate; overflow: clip; }
+.print-top:has(.print-letter) { isolation: isolate; overflow-x: clip; }
 .print-top:has(.print-letter)::before { content: ""; z-index: -1; grid-column: 2; grid-row: 1 / span 2; align-self: stretch; margin: calc(-1 * var(--s5)) calc(-1 * var(--print-edge)) calc(-1 * var(--s4)) calc(-1 * var(--s6)); background: var(--field-press); }
 .print-intro { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto; align-items: end; gap: var(--s5) var(--s8); margin-top: var(--s5); }
 .print-intro > p { max-width: 22ch; font-size: var(--t-lead); font-weight: 400; line-height: 1.5; }
@@ -74,7 +74,7 @@ a.print-drop:hover .print-strip { background: var(--accent); color: var(--accent
 
 .print-more { padding: var(--section-space) var(--print-edge); background: var(--paper); color: var(--ink); }
 .print-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: var(--s6) var(--s5); margin-top: var(--s6); }
-.print-links a { display: flex; flex-direction: column; gap: var(--s2); padding-top: var(--s4); border-top: var(--line-w) solid var(--ink); text-decoration: none; }
+.print-links a { display: flex; flex-direction: column; gap: var(--s2); padding-top: var(--s4); background: var(--dot-line-tile) 0 0 / var(--dot-line-step) var(--dot-line) repeat-x; text-decoration: none; }
 .print-links h3 { font-size: var(--t-lead); font-weight: 500; }
 .print-links p { color: var(--ink-muted); font-size: var(--t-control); }
 .print-links b { margin-top: auto; padding-top: var(--s4); font: 400 var(--t-row)/1.1 var(--font-body); }
@@ -208,3 +208,41 @@ input:focus-visible + .add-drop { outline: 3px solid var(--ink); outline-offset:
 /* The drawing tools keep their own small headings. */
 .print-page .vector-editor h2 { font: 500 var(--t-control)/1.3 var(--font-body); }
 .add-hand [aria-label="Зурах үсэг"] button { min-width: var(--control-h); font-size: var(--t-h3); }
+
+/* Small details in the logo's square dots: signs, numbers, lines and the orange edge.
+   Words, menu icons and the letter editor's tools stay as they are. */
+*, ::before, ::after { --dot-line-tile: linear-gradient(90deg, var(--dot-line-ink, var(--ink)) 50%, transparent 0); }
+.dots { --dot: var(--dot-sign); display: inline-block; flex: none; width: calc(var(--cols) * var(--dot)); height: calc(var(--rows) * var(--dot)); vertical-align: baseline; }
+.dot-text .dots { --dot: var(--dot-inline); }
+.dot-text .dots-large { --dot: var(--dot-number); }
+.dot-text { position: relative; white-space: nowrap; }
+.print-links b .dot-text .dots { --dot: var(--dot-sample); }
+:is(.sample-choice, .library-try, .pill, .print-button) { gap: .5em; }
+button.hardware-icon > .dots { width: calc(var(--cols) * var(--dot)); height: calc(var(--rows) * var(--dot)); }
+/* An orange area ends in rows of smaller and smaller dots, as in a halftone. */
+:where(.catalogue-page .san-head, .try-heading, .license-page > h1, .f-page > .f-head, .f-page > h1.f-title, .adm-head, .font-fix-intro, .add-title, .print-font-intro, .print-font-intro .print-title) { position: relative; }
+:where(.catalogue-page .san-head, .try-heading, .license-page > h1, .f-page > .f-head, .f-page > h1.f-title, .adm-head, .font-fix-intro, .add-title, .print-font-intro)::before,
+.print-top:has(.print-letter)::after {
+  content: ""; height: var(--dot-edge-h); background: var(--field-press); mask: var(--dot-edge) repeat-x; pointer-events: none;
+}
+:where(.catalogue-page .san-head, .try-heading, .license-page > h1, .f-page > .f-head, .f-page > h1.f-title, .adm-head, .font-fix-intro, .add-title)::before { position: absolute; top: 100%; inset-inline: -100vmax; }
+body :is(.catalogue-page .san-head, .try-heading, .adm-head, .add-title, .license-page > h1, .f-page > .f-head, .f-page > h1.f-title) { margin-bottom: calc(var(--dot-edge-h) + var(--s3)); }
+body .font-fix-intro { --dot-edge-h: 30px; margin-bottom: calc(var(--dot-edge-h) + var(--s2)); }
+.print-font-intro::before { position: absolute; top: 100%; inset-inline: 0; }
+.print-font-intro:has(.download-panel)::before { content: none; }
+.print-font-intro:has(.download-panel) .print-title { margin-bottom: var(--dot-edge-h); }
+.print-font-intro:has(.download-panel) .print-title::before { content: ""; position: absolute; top: 100%; inset-inline: 0; height: var(--dot-edge-h); background: var(--field-press); mask: var(--dot-edge) repeat-x; pointer-events: none; }
+.print-top:has(.print-letter)::after { z-index: -1; grid-column: 2; grid-row: 2; align-self: end; margin: 0 calc(-1 * var(--print-edge)) calc(-1 * var(--s4) - var(--dot-edge-h)) calc(-1 * var(--s6)); }
+.print-top:has(.print-letter) { --dot-edge-h: 30px; position: relative; z-index: 1; }
+.print-top:has(.print-letter) + .print-ground { padding-top: var(--s5); }
+@media (max-width: 1100px) {
+  .print-font-intro::before { content: none; }
+  .print-font-intro .print-title { margin-bottom: var(--dot-edge-h); }
+  .print-font-intro .print-title::before { content: ""; position: absolute; top: 100%; inset-inline: 0; height: var(--dot-edge-h); background: var(--field-press); mask: var(--dot-edge) repeat-x; pointer-events: none; }
+  .print-top:has(.print-letter) { --dot-edge-h: 50px; }
+  .print-top:has(.print-letter)::after { grid-column: 1 / -1; grid-row: 1; margin: 0 calc(-1 * var(--print-edge)) calc(-1 * var(--s5) - var(--dot-edge-h)); }
+  .print-top:has(.print-letter) > .print-intro { padding-top: calc(var(--dot-edge-h) + var(--s2)); }
+}
+.catalogue-page .fnt, .catalogue-page .is-grid .fnt { --dot-line-ink: var(--control-edge); }
+.catalogue-page .fnt:not(.is-grid *) { border-block: 0; background: var(--dot-line-tile) 0 100% / var(--dot-line-step) 2px repeat-x; }
+.phone-feed-name .dots { margin-inline-start: .35em; }

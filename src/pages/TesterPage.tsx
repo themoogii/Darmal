@@ -1,3 +1,4 @@
+import {DotMark} from "../components/Dots";
 import {CompareToggle} from "../components/CompareToggle";
 import {LoadingState} from "../components/LoadingState";
 import {TryTextEditor, TryTextSpecimen} from "../components/TryText";
@@ -49,8 +50,8 @@ export default function TesterPage({s, onChange: set}: {
           <CapabilityBadges font={font} />
           <div className="coverage-note"><SupportBadge label="Ө/Ү" value={font.category === "mongolian"} />{font.category === "cyrillic" && <p>{FALLBACK_NOTE}</p>}</div>
           <div className="acts">
-            <Link className="pill" to="/font/$slug" params={{slug: font.slug}} search={state}>Мэдээлэл ба лиценз ↗</Link>
-            <Link className="pill" to="/fix" search={{...state, ug: undefined, fixGlyph: "Ө"}}>Үсэг засах ↗</Link>
+            <Link className="pill" to="/font/$slug" params={{slug: font.slug}} search={state}>Мэдээлэл ба лиценз <DotMark name="out" /></Link>
+            <Link className="pill" to="/fix" search={{...state, ug: undefined, fixGlyph: "Ө"}}>Үсэг засах <DotMark name="out" /></Link>
             <CompareToggle name={font.name} selected={picks.includes(font.slug)}
               onToggle={() => set({cmp: togglePick(picks, font.slug)})} />
           </div>

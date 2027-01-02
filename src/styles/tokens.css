@@ -76,10 +76,7 @@
   --option-wheel-fade: .15;
   --option-wheel-min-opacity: .35;
   --option-wheel-smoothing: 200;
-  --support-mark-size: 20px;
-  --support-check-size: 16px;
   --support-present-ink: #15803D;
-  --support-cross-size: 16px;
   --support-missing-ink: #B91C1C;
   --interaction-duration: 120ms;
   --status-size: 8px;
@@ -113,6 +110,16 @@
   /* A ground of printed dots, in the logo's square grid. */
   --dot-size: 2px;
   --dot-step: 12px;
+  /* Small signs and numbers: one dot of their grid, at three sizes. */
+  --dot-sign: 2px;
+  --dot-inline: 1.5px;
+  --dot-number: 3px;
+  --dot-sample: clamp(4px, .36vw, 6px);
+  /* A printed line, and the edge where an orange area ends in smaller and smaller dots. */
+  --dot-line: 3px;
+  --dot-line-step: 6px;
+  --dot-edge: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='50' shape-rendering='crispEdges'%3E%3Cpath d='M.5 .5h9v9h-9zM1.5 11.5h7v7h-7zM2.5 22.5h5v5h-5zM3.5 33.5h3v3h-3zM4 44h2v2h-2z'/%3E%3C/svg%3E");
+  --dot-edge-h: 50px;
   --dot-ground: conic-gradient(from 270deg at var(--dot-size) var(--dot-size), var(--control-edge) 90deg, transparent 0) 0 0 / var(--dot-step) var(--dot-step);
   --t-h3: 22px;
   --t-h2: 32px;
@@ -292,7 +299,7 @@
   --foot: var(--bg);
   --foot-ink: var(--accent);
   --foot-stop: var(--ink);
-  --band-top: var(--s7);
+  --band-top: var(--s6);
   --band-bottom: var(--s5);
   --ground-ink: var(--ink);
   --strip: var(--surface);

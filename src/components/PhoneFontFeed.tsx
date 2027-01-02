@@ -1,3 +1,4 @@
+import {DotMark} from "./Dots";
 import {useRef, type CSSProperties} from "react";
 import {Link, useNavigate} from "@tanstack/react-router";
 import {DEFAULT_WORD, MAX_WORD, fontStyle, family, licenseName, wordParam} from "../lib/catalog";
@@ -38,7 +39,7 @@ export function PhoneFontFeed({state, fonts, loading, failed, retry}: {
       <h1 className="sr">Фонт нээх</h1>
       {loading ? <LoadingState label="Фонтуудыг ачаалж байна…" /> : failed ? <div className="state" role="alert"><p>Фонтын сан ачаалагдсангүй.</p><button className="pill" onClick={retry}>Дахин оролдох</button></div> : !font ? <div className="state"><p>Сонгосон шүүлтэд тохирох фонт алга.</p>{(state.q || state.needs || state.styles || state.vertical) && <button className="pill" onClick={() => set({q: undefined, needs: undefined, styles: undefined, vertical: undefined})}>Шүүлт цэвэрлэх</button>}</div> : <>
         <div className="phone-feed-heading">
-          <div><Link className="phone-feed-name" to="/font/$slug" params={{slug: font.slug}} search={{...state, font: font.slug}}>{font.name} ↗</Link>
+          <div><Link className="phone-feed-name" to="/font/$slug" params={{slug: font.slug}} search={{...state, font: font.slug}}>{font.name} <DotMark name="out" /></Link>
             <p>{styleCount(font)} · {licenseName(font)}</p></div>
           <CompareToggle name={font.name} selected={picks.includes(font.slug)} onToggle={toggle} />
         </div>
